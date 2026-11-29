@@ -18,7 +18,8 @@ for shops in N.values():
         except Exception as e:
             code = str(e)[:80]
         res[s['ja']] = {'url': u, 'status': code}
-        if not (isinstance(code, int) and code < 400): bad.append(s['ja'])
+        # 403/418/429/503 はロボット除けのことが多いので「要目視」に。404/410 とつながらないものを「切れ」とする
+        if not isinstance(code, int) or code in (404, 410): bad.append(s['ja'])
         print(code, s['ja'], u)
 json.dump({'checked': datetime.date.today().isoformat(), 'bad': bad, 'links': res},
           open(os.path.join(ROOT, 'data/nearby-linkcheck.json'), 'w'), ensure_ascii=False, indent=1)

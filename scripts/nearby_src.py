@@ -26,7 +26,7 @@ N = {
        url='https://www.asakusaimahan.co.jp/kokusai', facts={'cards': 'Credit cards accepted', 'reserve': 'Reservations by phone'}, src=['https://www.asakusaimahan.co.jp/kokusai', 'https://www.asakusaimahan.co.jp/company/']),
   dict(ja='梅園 浅草本店', en='Umezono (Asakusa main shop)', kind='sweets', walk=4, osm='梅園',
        note_en="A sweets house since 1854 that began as a tea stall in a corner of one of Senso-ji's sub-temples. Its signature is awa-zenzai: warm millet mochi under smooth red bean paste.",
-       url='https://www.asakusa-umezono.co.jp/', facts={}, pics=['nr-umezono', 'nr-awazenzai'], src=['https://www.asakusa-umezono.co.jp/']),
+       url='https://www.instagram.com/asakusa_umezono1854/', facts={}, pics=['nr-umezono', 'nr-awazenzai'], src=['https://www.asakusa-umezono.co.jp/']),
  ],
  'Q221716': [  # 清水寺
   dict(ja='七味家本舗 清水本店', osm='七味家', pics=['nr-shichimiya2', 'nr-shichimi'], en='Shichimiya Honpo (Kiyomizu main shop)', kind='souvenir', walk=5,
