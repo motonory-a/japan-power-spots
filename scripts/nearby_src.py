@@ -4,6 +4,7 @@
 # kind: cafe / sweets / meal / souvenir / experience
 # facts: 公式で確かめた旅行者向けの情報(en_menu / cards / veg / reserve)。わからないものは書かない。
 CHECKED = '2026-11-29'
+LIVE = True  # 2026-11-29 アッキーOKで本番に出した
 N = {
  'Q714828': [  # 伏見稲荷大社
   dict(ja='Vermillion - espresso bar & info.', osm='', pics=['nr-vermillion'], en='Vermillion – espresso bar & info.', kind='cafe', walk=3,

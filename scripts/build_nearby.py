@@ -6,8 +6,7 @@ import json, os, sys
 from PIL import Image
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, 'scripts'))
-from nearby_src import N, CHECKED
-LIVE = '--live' in sys.argv
+from nearby_src import N, CHECKED, LIVE
 OUT = os.path.join(ROOT, 'assets/img/nearby'); os.makedirs(OUT, exist_ok=True)
 gp = os.path.join(ROOT, 'data/nearby-geo.json')
 GEO = json.load(open(gp, encoding='utf-8')) if os.path.exists(gp) else {}
