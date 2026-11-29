@@ -6,15 +6,15 @@
 CHECKED = '2026-11-29'
 N = {
  'Q714828': [  # 伏見稲荷大社
-  dict(ja='Vermillion - espresso bar & info.', osm='Vermillion|ヴァーミリオン', pics=['nr-vermillion'], en='Vermillion – espresso bar & info.', kind='cafe', walk=3,
+  dict(ja='Vermillion - espresso bar & info.', osm='', pics=['nr-vermillion'], en='Vermillion – espresso bar & info.', kind='cafe', walk=3,
        note_en='A Melbourne-style espresso bar named after the vermilion torii, run by a family whose tea house has stood on Inari mountain for over a century.',
        url='https://www.vermillioncafe.com/', facts={}, src=['https://www.vermillioncafe.com/access', 'https://www.vermillioncafe.com/yakuriki']),
-  dict(ja='Vermillion - cafe.', osm='Vermillion|ヴァーミリオン', pics=['nr-vermillion-cafe'], en='Vermillion – cafe.', kind='cafe', walk=7,
+  dict(ja='Vermillion - cafe.', osm='', pics=['nr-vermillion-cafe'], en='Vermillion – cafe.', kind='cafe', walk=7,
        note_en='The bigger sister café: espresso, matcha latte and brunch plates made with Kyoto ingredients.',
        url='https://www.vermillioncafe.com/cafe', facts={'veg': 'Vegetarian and vegan dishes on the menu'}, src=['https://www.vermillioncafe.com/cafe']),
  ],
  'Q615183': [  # 浅草寺
-  dict(ja='舟和 本店', osm='舟和', pics=['nr-funawa', 'nr-funawa-yokan'], en='Funawa (main shop)', kind='sweets', walk=5,
+  dict(ja='舟和 本店', osm='舟和.*本店', pics=['nr-funawa', 'nr-funawa-yokan'], en='Funawa (main shop)', kind='sweets', walk=5,
        note_en='The shop that created imo-yokan, a sweet-potato confection, in 1902. Buy it downstairs or sit in the tea room upstairs.',
        url='https://funawa.jp/', facts={}, src=['https://funawa.jp/fr/1', 'https://funawa.jp/fr/129']),
   dict(ja='浅草今半 国際通り本店', osm='今半', pics=['nr-imahan', 'nr-imahan-don'], en='Asakusa Imahan (Kokusai-dori main restaurant)', kind='meal', walk=12,

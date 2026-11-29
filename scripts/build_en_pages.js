@@ -73,12 +73,15 @@ function nearbySection(list) {
   const cards = list.map((n) => {
     const maps = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(n.ja);
     const facts = Object.values(n.facts || {});
+    const pics = (n.pics || []).map((ph) => `<figure class="ed-near-pic${ph.ai ? ' is-ai' : ''}"><picture><source srcset="../../${ph.f}.webp" type="image/webp"><img src="../../${ph.f}.jpg" width="${ph.w}" height="${ph.h}" loading="lazy" alt="${esc(ph.ai ? 'AI-made image of a typical ' + (KIND_EN[n.kind] || '').toLowerCase() + ' item' : n.en)}"></picture>${ph.ai ? '<i class="ed-ai-badge">AI image</i>' : ''}<figcaption>${ph.ai ? 'AI-made image for mood — not the shop\'s actual item' : `${ph.cap ? esc(ph.cap) + '. ' : ''}Photo: <a href="${esc(ph.page)}" target="_blank" rel="noopener">${esc(ph.artist)}</a>, ${esc(ph.license)}`}</figcaption></figure>`).join('');
+    const sv = n.geo ? `https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=${n.geo[0]},${n.geo[1]}` : '';
     return `<li class="ed-near">
+          ${pics ? `<div class="ed-near-pics">${pics}</div>` : ''}
           <p class="ed-near-kind">${esc(KIND_EN[n.kind] || n.kind)} · about ${n.walk} min walk</p>
           <h3>${esc(n.en)}${n.ja !== n.en ? ` <span lang="ja">${esc(n.ja)}</span>` : ''}</h3>
           <p>${esc(n.note_en)}</p>
           ${facts.length ? `<ul class="ed-near-facts">${facts.map((f) => `<li>${esc(f)}</li>`).join('')}</ul>` : ''}
-          <p class="ed-near-btns"><a class="btn-sub en-btn" href="${esc(n.url)}" target="_blank" rel="noopener">Official site</a> <a class="btn-sub en-btn" href="${maps}" target="_blank" rel="noopener">Map</a></p>
+          <p class="ed-near-btns"><a class="btn-sub en-btn" href="${esc(n.url)}" target="_blank" rel="noopener">Official site</a> <a class="btn-sub en-btn" href="${maps}" target="_blank" rel="noopener">Map</a>${sv ? ` <a class="btn-sub en-btn" href="${sv}" target="_blank" rel="noopener">Storefront (Street View)</a>` : ''}</p>
         </li>`;
   }).join('\n        ');
   return `<section class="en-spot-sec ed-nearby" id="nearby">

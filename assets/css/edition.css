@@ -219,3 +219,12 @@
 .ed-near p{margin:6px 0}.ed-near-facts{margin:4px 0;padding-left:18px;font-size:14px}
 .ed-near-btns a{margin-right:6px}
 @media (min-width:760px){.ed-near-list{grid-template-columns:1fr 1fr}}
+
+/* 近くのお店の写真(2026-11-29) */
+.ed-near-pics{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:0 0 8px}
+.ed-near-pics:has(figure:only-child){grid-template-columns:1fr}
+.ed-near-pic{margin:0;position:relative}
+.ed-near-pic img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:10px;display:block}
+.ed-near-pic figcaption{font-size:11px;color:#8a7a66;line-height:1.35;margin-top:3px}
+.ed-near-pic figcaption a{color:inherit}
+.ed-near-pic .ed-ai-badge{top:6px;bottom:auto}
