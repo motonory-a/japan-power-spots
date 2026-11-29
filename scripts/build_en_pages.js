@@ -89,7 +89,7 @@ function nearbySection(list) {
       <ul class="ed-near-list">
         ${cards}
       </ul>
-      <p class="small">Checked on the shops' official sites in ${String(NEARBY.checked || '').slice(0, 7).replace('-', '/')}. Hours, prices and menus change — please see the official site before you go. Walking times are rough. No paid listings and no ranking.</p>
+      <p class="small">Checked against the shops' own sites or shop-approved listings in ${String(NEARBY.checked || '').slice(0, 7).replace('-', '/')}. Hours, prices and menus change — please see the official site before you go. Walking times are rough. No paid listings and no ranking.</p>
     </section>`;
 }
 const WIKI = fs.existsSync(r('data/en-wiki.json')) ? JSON.parse(fs.readFileSync(r('data/en-wiki.json'), 'utf8')) : {};
