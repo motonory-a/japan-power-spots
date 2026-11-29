@@ -373,3 +373,8 @@ nr-yakigaki | commons:grilled oysters Miyajima
 nr-kasanoya | commons:Kasanoya Dazaifu
 nr-umegae | commons:umegae mochi
 nr-starbucks-dazaifu | commons:Starbucks Dazaifu Kengo Kuma
+nr-morinoterrace | commons:Mori no Terrace Meiji Jingu cafe
+nr-forestterrace | commons:Forest Terrace Meiji Jingu
+nr-tenkyokudo | commons:Tenkyokudo Nara kudzu
+nr-kuzumochi | commons:kuzumochi kinako kuromitsu
+nr-kojoato | commons:Kojoato Jimushitsu Nara

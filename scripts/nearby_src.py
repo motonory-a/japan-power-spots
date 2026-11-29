@@ -62,4 +62,20 @@ N = {
        note_en='A 2011 shop by architect Kengo Kuma, built from some 2,000 interlocking wooden sticks that run from the street to a small garden at the back.',
        url='https://www.starbucks.co.jp/store/concept/dazaifu/', facts={'veg': 'Plant-based items available'}, pics=['nr-starbucks-dazaifu'], src=['https://www.gltjp.com/zh-hans/directory/item/13309/']),
  ],
+ 'Q287165': [  # 明治神宮
+  dict(ja='CAFÉ 杜のテラス', en='Café Mori no Terrace', kind='cafe', walk=10, osm='杜のテラス',
+       note_en="A café inside the shrine grounds by the south entrance. Part of its woodwork comes from trees that fell naturally in the shrine's forest, and the chair backs name the kind of wood.",
+       url='https://www.meijijingu.or.jp/', facts={}, pics=['nr-morinoterrace', 'nr-mori-cafe'], src=['https://www.mlit.go.jp/tagengo-db/H30-00538.html']),
+  dict(ja='フォレストテラス明治神宮', en='Forest Terrace Meiji Jingu', kind='meal', walk=5, osm='フォレストテラス',
+       note_en='Restaurants, a rest area and souvenir shops run within the shrine grounds, along the south approach.',
+       url='https://www.meijijingu.or.jp/', facts={}, pics=['nr-forestterrace'], src=['https://www.mlit.go.jp/tagengo-db/H30-00538.html']),
+ ],
+ 'Q460367': [  # 東大寺
+  dict(ja='吉野本葛 天極堂 奈良本店', en='Tenkyokudo (Nara main shop)', kind='meal', walk=8, osm='天極堂',
+       note_en="Run by a kudzu-starch maker founded in 1870, on the site of Todai-ji's old west gate. Kudzu noodles, sesame tofu and kuzumochi — a gentle, very Nara meal.",
+       url='https://www.kudzu.co.jp/', facts={'cards': 'Credit cards accepted'}, pics=['nr-tenkyokudo', 'nr-kuzumochi'], src=['https://www.gltjp.com/ja/directory/item/11856/']),
+  dict(ja='工場跡事務室', en='Kojoato Jimushitsu', kind='cafe', walk=15, osm='工場跡事務室',
+       note_en='A café in the office of an old lactic-drink factory, a registered cultural property. Yamato tea drinks and a weekend morning set.',
+       url='https://www.kojoato.jp/', facts={'en_menu': 'Menu has English', 'cards': 'Cash only'}, pics=['nr-kojoato', 'nr-yamatocha'], src=['https://www.gltjp.com/zh-hant/directory/item/13122/']),
+ ],
 }
