@@ -227,6 +227,10 @@
     "biteSince": "desde {y}",
     "bitePhotoNote": "Las fotos muestran un ejemplo del plato, no necesariamente el de la tienda",
     "biteAi": "Ilustración IA",
-    "biteAiNote": "Las imágenes marcadas como «Ilustración IA» son dibujos del plato hechos con IA, no fotos de la tienda."
+    "biteAiNote": "Las imágenes marcadas como «Ilustración IA» son dibujos del plato hechos con IA, no fotos de la tienda.",
+    "biteHeroH1": "Los lugares sagrados de Japón,<br> y el bocado local de después",
+    "biteHeroP": "Santuarios y templos, y las viejas tiendas a sus puertas. Comprobamos que cada una sigue vendiéndolo.",
+    "heroAiCredit": "Imagen superior: ilustración generada con IA (no es una persona real ni un santuario concreto).",
+    "heroAlt_p7": "Una viajera sonriente comiendo un age-momiji en la calle Omotesando de Miyajima"
   }
 }

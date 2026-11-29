@@ -207,3 +207,7 @@
 @media (max-width:700px){.ed-hero-p1 img{object-position:50% 40%}}
 .ed-bitecard-img,.ed-bite-pic{position:relative}.ed-bite-pic{display:block}
 .ed-ai-badge{position:absolute;left:6px;bottom:6px;background:rgba(0,0,0,.62);color:#fff;font-style:normal;font-size:11px;line-height:1;padding:4px 7px;border-radius:999px;letter-spacing:.02em}
+/* 国ごとの顔の見えるトップ(p4〜):p1〜p3と同じ見せ方 */
+.ed-hero-face img{object-position:72% 40%}
+@media (max-width:700px){.ed-hero-face .ed-hero-text{bottom:84px;top:auto;padding-top:20px;padding-bottom:20px;background:linear-gradient(transparent,rgba(30,15,60,.78) 55%)}.ed-hero-face img{object-position:70% 40%}}
+@media (min-width:760px){.ed-hero-face .ed-hero-text{top:0;right:auto;width:52%;display:flex;flex-direction:column;justify-content:flex-end;padding-right:24px;background:linear-gradient(90deg,rgba(30,15,60,.82),rgba(30,15,60,.5) 70%,transparent)}.ed-hero-face img{height:min(80vh,640px);object-position:60% 35%}}

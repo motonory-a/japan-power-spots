@@ -227,6 +227,10 @@
     "biteSince": "depuis {y}",
     "bitePhotoNote": "Les photos montrent un exemple du plat, pas forcément celui de la boutique",
     "biteAi": "Illustration IA",
-    "biteAiNote": "Les images marquées « Illustration IA » sont des dessins du plat créés par IA, pas des photos de la boutique."
+    "biteAiNote": "Les images marquées « Illustration IA » sont des dessins du plat créés par IA, pas des photos de la boutique.",
+    "biteHeroH1": "Les lieux sacrés du Japon —<br> et la douceur locale qui suit",
+    "biteHeroP": "Sanctuaires et temples, et les vieilles boutiques à leurs portes. Nous avons vérifié que chacune la vend toujours.",
+    "heroAiCredit": "Image du haut : illustration générée par IA (ni une personne réelle, ni un sanctuaire précis).",
+    "heroAlt_p6": "Une voyageuse souriante qui goûte un yomogi mochi près du Todai-ji, à Nara"
   }
 }
