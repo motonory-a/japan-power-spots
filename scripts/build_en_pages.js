@@ -64,6 +64,31 @@ function biteSection(m, root) {
       </div>
     </section>`;
 }
+// ---------- 近くのお店(2026-11-29〜、data/nearby.js) ----------
+const NEARBY = fs.existsSync(r('data/nearby.js')) ? require(r('data/nearby.js')) : { spots: {} };
+const NEAR_PREVIEW = (() => { const i = process.argv.indexOf('--nearby-preview'); return i > 0 ? process.argv[i + 1] : ''; })();
+const NEAR_ON = !!NEAR_PREVIEW || !!NEARBY.live;
+const KIND_EN = { cafe: 'Café', sweets: 'Sweets', meal: 'Meal', souvenir: 'Souvenirs', experience: 'Experience' };
+function nearbySection(list) {
+  const cards = list.map((n) => {
+    const maps = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(n.ja);
+    const facts = Object.values(n.facts || {});
+    return `<li class="ed-near">
+          <p class="ed-near-kind">${esc(KIND_EN[n.kind] || n.kind)} · about ${n.walk} min walk</p>
+          <h3>${esc(n.en)}${n.ja !== n.en ? ` <span lang="ja">${esc(n.ja)}</span>` : ''}</h3>
+          <p>${esc(n.note_en)}</p>
+          ${facts.length ? `<ul class="ed-near-facts">${facts.map((f) => `<li>${esc(f)}</li>`).join('')}</ul>` : ''}
+          <p class="ed-near-btns"><a class="btn-sub en-btn" href="${esc(n.url)}" target="_blank" rel="noopener">Official site</a> <a class="btn-sub en-btn" href="${maps}" target="_blank" rel="noopener">Map</a></p>
+        </li>`;
+  }).join('\n        ');
+  return `<section class="en-spot-sec ed-nearby" id="nearby">
+      <h2>Near here: places to eat, drink and shop</h2>
+      <ul class="ed-near-list">
+        ${cards}
+      </ul>
+      <p class="small">Checked on the shops' official sites in ${String(NEARBY.checked || '').slice(0, 7).replace('-', '/')}. Hours, prices and menus change — please see the official site before you go. Walking times are rough. No paid listings and no ranking.</p>
+    </section>`;
+}
 const WIKI = fs.existsSync(r('data/en-wiki.json')) ? JSON.parse(fs.readFileSync(r('data/en-wiki.json'), 'utf8')) : {};
 
 // ---------- 小さな道具 ----------
@@ -226,7 +251,7 @@ function spotPage(p) {
       ${her ? `<p><b>Heritage:</b> ${esc(her)}</p>` : ''}
       <p class="small">Blessings are the traditional ones associated with this place's deities, name or local custom.</p>
     </section>
-${BITE_ON && BITE_OF[s.wikidata] ? '    ' + biteSection(BITE_OF[s.wikidata], '../../') + '\n' : ''}    <section class="en-spot-sec">
+${BITE_ON && BITE_OF[s.wikidata] ? '    ' + biteSection(BITE_OF[s.wikidata], '../../') + '\n' : ''}${NEAR_ON && NEARBY.spots[s.wikidata] ? '    ' + nearbySection(NEARBY.spots[s.wikidata]) + '\n' : ''}    <section class="en-spot-sec">
       <h2>Getting there</h2>
       <ul>${cities.map((x) => `<li>From ${esc(x.label)}: ${fmtMin(x.min)} by train &amp; bus (${Math.round(x.km)} km, rough estimate)</li>`).join('')}</ul>
       ${s.verified && s.verified.official ? `<p><a href="${esc(s.verified.official)}" target="_blank" rel="noopener">Official website</a> (Japanese) — please check opening hours before you go.</p>` : ''}
@@ -294,6 +319,20 @@ ${FOOT}<script src="../mylist.js"></script>
 }
 
 // ---------- 書き出し ----------
+if (NEAR_PREVIEW) {
+  const pd = r(path.join(NEAR_PREVIEW, 'spots'));
+  fs.mkdirSync(pd, { recursive: true });
+  const list = pages.filter((p) => NEARBY.spots[p.s.wikidata]);
+  list.forEach((p) => {
+    const h = spotPage(p)
+      .replace(/(href|src)="\.\.\/(?!\.\.\/)/g, '$1="../../en/')
+      .replace(/<link rel="canonical"[^>]*>/, '<meta name="robots" content="noindex,nofollow">')
+      .replace('<main class="en-spot">', '<p class="ed-preview">Preview: "near here" shops (not public yet) · <a href="../../en/spots/' + p.slug + '.html">current page</a></p>\n<main class="en-spot">');
+    fs.writeFileSync(path.join(pd, p.slug + '.html'), h);
+  });
+  console.log('確認用:' + NEAR_PREVIEW + '/spots に ' + list.length + 'ページ');
+  process.exit(0);
+}
 if (BITE_PREVIEW) {
   const pd = r(path.join(BITE_PREVIEW, 'spots'));
   fs.mkdirSync(pd, { recursive: true });

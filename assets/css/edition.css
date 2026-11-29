@@ -211,3 +211,11 @@
 .ed-hero-face img{object-position:72% 40%}
 @media (max-width:700px){.ed-hero-face .ed-hero-text{bottom:84px;top:auto;padding-top:20px;padding-bottom:20px;background:linear-gradient(transparent,rgba(30,15,60,.78) 55%)}.ed-hero-face img{object-position:70% 40%}}
 @media (min-width:760px){.ed-hero-face .ed-hero-text{top:0;right:auto;width:52%;display:flex;flex-direction:column;justify-content:flex-end;padding-right:24px;background:linear-gradient(90deg,rgba(30,15,60,.82),rgba(30,15,60,.5) 70%,transparent)}.ed-hero-face img{height:min(80vh,640px);object-position:60% 35%}}
+/* 近くのお店 */
+.ed-near-list{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.ed-near{border:1px solid #e6dcc8;border-radius:14px;padding:12px 14px;background:#fffdf8}
+.ed-near h3{margin:2px 0 6px;font-size:17px}.ed-near h3 span{font-size:13px;color:#7a6a55;font-weight:400}
+.ed-near-kind{margin:0;font-size:12px;color:#7a5aa8;font-weight:600;letter-spacing:.02em}
+.ed-near p{margin:6px 0}.ed-near-facts{margin:4px 0;padding-left:18px;font-size:14px}
+.ed-near-btns a{margin-right:6px}
+@media (min-width:760px){.ed-near-list{grid-template-columns:1fr 1fr}}
