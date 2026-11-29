@@ -1,0 +1,20 @@
+{
+  "id": "/japan-power-spots/app/",
+  "name": "Japan Power Spot Journey",
+  "short_name": "Power Spot Japan",
+  "description": "Japan's shrines and temples, city by city — with the local bite to try after you pray. English, 한국어, 繁體中文, Français, Español.",
+  "lang": "en",
+  "dir": "ltr",
+  "start_url": "/japan-power-spots/app/?source=android",
+  "scope": "/japan-power-spots/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#4B2D7E",
+  "theme_color": "#4B2D7E",
+  "categories": ["travel"],
+  "icons": [
+    {"src": "../assets/img/icon/icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "../assets/img/icon/icon-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "../assets/img/icon/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}

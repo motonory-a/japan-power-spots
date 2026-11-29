@@ -4,6 +4,8 @@
   var standalone = false;
   try { standalone = matchMedia("(display-mode: standalone)").matches || navigator.standalone === true; } catch(e){}
   function ga(n){ try { if (typeof gtag === "function") gtag("event", n); } catch(e){} }
+  // 言語を切り替えたら覚えておく(アプリの最初の画面 app/ が次からその言語を開く)
+  document.addEventListener("click", function(e){ var a = e.target && e.target.closest ? e.target.closest(".ed-langs a[hreflang]") : null; if (!a) return; try { localStorage.setItem("psjLang", a.getAttribute("hreflang")); } catch(_){} });
   if ("serviceWorker" in navigator && root) addEventListener("load", function(){ navigator.serviceWorker.register(root + "sw.js", {scope: root}).catch(function(){}); });
   if (standalone) ga("open_from_homescreen");
   addEventListener("appinstalled", function(){ ga("app_installed"); var c = document.getElementById("install-card"); if (c) c.hidden = true; });

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-CX2WH9VGQ5"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-CX2WH9VGQ5');</script>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<meta name="theme-color" content="#4B2D7E">
+<title>Japan Power Spot Journey</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="../assets/img/icon/icon-192.png">
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%}
+body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:#4B2D7E;color:#fff;display:flex;align-items:center;justify-content:center}
+.w{width:100%;max-width:420px;padding:28px 22px;text-align:center}
+.w img{width:84px;height:84px;border-radius:20px}
+h1{font-size:20px;margin:14px 0 4px;font-weight:700}
+p{margin:0 0 18px;color:#e9dcff;font-size:14px;line-height:1.5}
+ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+button{width:100%;font-size:18px;padding:14px;border-radius:14px;border:2px solid rgba(255,255,255,.35);background:rgba(255,255,255,.08);color:#fff;cursor:pointer}
+button.on{background:#F2D896;color:#3a2266;border-color:#F2D896;font-weight:700}
+.note{margin-top:16px;font-size:12px;color:#cdb9f0}
+#pick[hidden]{display:none}
+</style>
+</head><body>
+<div class="w" id="pick" hidden>
+<img src="../assets/img/icon/icon-192.png" alt="">
+<h1 id="h">Choose your language</h1>
+<p id="s">Japan's shrines and temples, city by city.</p>
+<ul id="list"></ul>
+<p class="note" id="n">You can change it any time from the language links at the top of each page.</p>
+</div>
+<script>
+(function(){
+  // 5言語。サイトのフォルダと hreflang の対応
+  var L = [
+    {k:'en', d:'../en/', label:'English', h:'Choose your language', s:"Japan's shrines and temples, city by city.", n:'You can change it any time from the language links at the top of each page.'},
+    {k:'ko', d:'../ko/', label:'한국어', h:'언어를 선택해 주세요', s:'도시별로 만나는 일본의 신사와 절.', n:'각 페이지 위쪽의 언어 링크에서 언제든지 바꿀 수 있어요.'},
+    {k:'zh-Hant', d:'../zh/', label:'繁體中文', h:'請選擇語言', s:'依城市探訪日本的神社與寺院。', n:'之後也可以隨時從每頁上方的語言連結切換。'},
+    {k:'fr', d:'../fr/', label:'Français', h:'Choisissez votre langue', s:'Les sanctuaires et temples du Japon, ville par ville.', n:'Vous pourrez la changer à tout moment avec les liens de langue en haut de chaque page.'},
+    {k:'es', d:'../es/', label:'Español', h:'Elige tu idioma', s:'Los santuarios y templos de Japón, ciudad por ciudad.', n:'Puedes cambiarlo cuando quieras desde los enlaces de idioma arriba de cada página.'}
+  ];
+  var DEST = {ja:'../'}; L.forEach(function(x){ DEST[x.k] = x.d; });
+  var q = new URLSearchParams(location.search);
+  function ga(n,p){ try{ gtag('event', n, p||{}); }catch(e){} }
+  try { if (document.referrer.indexOf('android-app://') === 0 || q.get('source') === 'android') { sessionStorage.setItem('psjApp','1'); ga('open_android_app'); } } catch(e){}
+  var saved = null; try { saved = localStorage.getItem('psjLang'); } catch(e){}
+  if (saved && DEST[saved] && q.get('pick') !== '1') { location.replace(DEST[saved]); return; }
+  // スマホの言語から、いちばん合う言語を選んでおく(5言語以外は英語)
+  function guess(){
+    var langs = (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || 'en']);
+    for (var i=0;i<langs.length;i++){
+      var t = String(langs[i]).toLowerCase();
+      if (/^zh-(tw|hk|mo|hant)/.test(t)) return 'zh-Hant';
+      if (/^zh/.test(t)) continue; // 簡体字は別のサイト(準備中)。いまは英語へ
+      var b = t.split('-')[0];
+      if (b === 'ko' || b === 'fr' || b === 'es' || b === 'en') return b;
+    }
+    return 'en';
+  }
+  var g = guess(), cur = L.filter(function(x){return x.k===g;})[0];
+  document.documentElement.lang = g;
+  document.getElementById('h').textContent = cur.h;
+  document.getElementById('s').textContent = cur.s;
+  document.getElementById('n').textContent = cur.n;
+  var list = document.getElementById('list');
+  [cur].concat(L.filter(function(x){return x!==cur;})).forEach(function(x){
+    var li = document.createElement('li'), b = document.createElement('button');
+    b.type = 'button'; b.textContent = x.label; b.lang = x.k; if (x === cur) b.className = 'on';
+    b.onclick = function(){ try{ localStorage.setItem('psjLang', x.k); }catch(e){} ga('app_language', {language: x.k}); location.href = x.d; };
+    li.appendChild(b); list.appendChild(li);
+  });
+  document.getElementById('pick').hidden = false;
+})();
+</script>
+<script src="../assets/js/pwa.js" defer></script>
+</body></html>
