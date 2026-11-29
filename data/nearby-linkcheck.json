@@ -1,0 +1,87 @@
+{
+ "checked": "2026-11-29",
+ "bad": [
+  "梅園 浅草本店",
+  "% ARABICA 京都東山",
+  "藤い屋 宮島本店",
+  "スターバックス コーヒー 太宰府天満宮表参道店"
+ ],
+ "links": {
+  "Vermillion - espresso bar & info.": {
+   "url": "https://www.vermillioncafe.com/",
+   "status": 200
+  },
+  "Vermillion - cafe.": {
+   "url": "https://www.vermillioncafe.com/cafe",
+   "status": 200
+  },
+  "祢ざめ家": {
+   "url": "http://nezameya.com/",
+   "status": 200
+  },
+  "舟和 本店": {
+   "url": "https://funawa.jp/",
+   "status": 200
+  },
+  "浅草今半 国際通り本店": {
+   "url": "https://www.asakusaimahan.co.jp/kokusai",
+   "status": 200
+  },
+  "梅園 浅草本店": {
+   "url": "https://www.asakusa-umezono.co.jp/",
+   "status": "<urlopen error [Errno 111] Connection refused>"
+  },
+  "七味家本舗 清水本店": {
+   "url": "https://www.shichimiya.co.jp/",
+   "status": 200
+  },
+  "% ARABICA 京都東山": {
+   "url": "https://arabica.coffee/locations/japan/kyoto/",
+   "status": 418
+  },
+  "梅園 清水店": {
+   "url": "https://umezono-kyoto.com/",
+   "status": 200
+  },
+  "赤福 本店": {
+   "url": "https://www.akafuku.co.jp/",
+   "status": 200
+  },
+  "すし久": {
+   "url": "https://www.okageyokocho.co.jp/",
+   "status": 200
+  },
+  "藤い屋 宮島本店": {
+   "url": "https://www.fujiiya.co.jp/",
+   "status": 403
+  },
+  "牡蠣屋": {
+   "url": "https://www.kaki-ya.jp/",
+   "status": 200
+  },
+  "かさの家": {
+   "url": "http://www.kasanoya.com/",
+   "status": 200
+  },
+  "スターバックス コーヒー 太宰府天満宮表参道店": {
+   "url": "https://www.starbucks.co.jp/store/concept/dazaifu/",
+   "status": 503
+  },
+  "CAFÉ 杜のテラス": {
+   "url": "https://www.meijijingu.or.jp/",
+   "status": 200
+  },
+  "フォレストテラス明治神宮": {
+   "url": "https://www.meijijingu.or.jp/",
+   "status": 200
+  },
+  "吉野本葛 天極堂 奈良本店": {
+   "url": "https://www.kudzu.co.jp/",
+   "status": 200
+  },
+  "工場跡事務室": {
+   "url": "https://www.kojoato.jp/",
+   "status": 200
+  }
+ }
+}
