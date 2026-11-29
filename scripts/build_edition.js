@@ -30,6 +30,9 @@ const ED = JSON.parse(fs.readFileSync(r('data/editions/' + LANG + '.json'), 'utf
 const T = ED.t;
 const HERO = arg('--hero', '') || (ED.home && ED.home.hero) || '';
 const MONZEN = require('../data/monzen.js');
+// 近くのお店(data/nearby.js、scripts/build_nearby.py が作る)。都市のページに、スポットごとにまとめて出す
+const NEARBY = fs.existsSync(r('data/nearby.js')) ? require('../data/nearby.js') : { spots: {} };
+const NEAR_UI_EN = { h: 'Near the shrines of {city}: eat, drink, shop', sub: "Checked against the shops' own sites or shop-approved listings (November 2026). Hours and prices change — see the official site before you go. No paid listings, no ranking.", kind: { cafe: 'Café', sweets: 'Sweets', meal: 'Meal', souvenir: 'Souvenirs', experience: 'Experience' }, walk: 'about {n} min walk', site: 'Official site', map: 'Map', sv: 'Storefront (Street View)', ai: "AI-made image for mood — not the shop's actual item", photo: 'Photo', caps: {} };
 const fill = (s, o) => String(s).replace(/\{(\w+)\}/g, (m, k) => (k in o ? o[k] : m));
 
 // ---------- 共通のデータを読む(ブラウザと同じファイル) ----------
@@ -242,11 +245,46 @@ function cityPage(c) {
     ${biteCredits(inCity, depth)}
   </section>`;
   })()}
+  ${nearbyCity(c, d, o, depth)}
   ${foodSection(c, depth)}
   ${miniCards(depth, '../../')}
   <p class="ed-credits" data-credits hidden></p>
 </main>
 ` + foot(depth);
+}
+
+const NEAR_ALIAS = { Q11581011: 'Q687168' };  // 内宮(皇大神宮)→ 伊勢神宮(この版のスポット一覧での番号)
+function nearbyCity(c, d, o, depth) {
+  if (!NEARBY.live) return '';
+  const U = (NEARBY.ui || {})[LANG] || NEAR_UI_EN;
+  const R = '../'.repeat(depth);
+  const groups = Object.keys(NEARBY.spots).map((q) => {
+    const s = SPOTS.find((x) => x.wikidata === (NEAR_ALIAS[q] || q)); if (!s) return null;
+    const min = D.estimateMinutes(D.distanceKm(c.lat, c.lon, s.lat, s.lon), transit);
+    return (min <= 75 || d.near.some((x) => x.s === s)) ? { s, min, list: NEARBY.spots[q] } : null;  // 都市からおよそ75分以内のスポットだけ
+  }).filter(Boolean).sort((a, b) => a.min - b.min);
+  if (!groups.length) return '';
+  const card = (n) => {
+    const t = (n.t || {})[LANG] || { name: n.en, note: n.note_en, facts: Object.values(n.facts || {}) };
+    const pics = (n.pics || []).map((ph) => {
+      const cap = ph.ai ? esc(U.ai) : `${ph.cap ? esc((U.caps || {})[ph.cap] || ph.cap) + '. ' : ''}${esc(U.photo)}: <a href="${esc(ph.page)}" target="_blank" rel="noopener">${esc(ph.artist)}</a>, ${esc(ph.license)}`;
+      return `<figure class="ed-near-pic${ph.ai ? ' is-ai' : ''}"><picture><source srcset="${R}${ph.f}.webp" type="image/webp"><img src="${R}${ph.f}.jpg" width="${ph.w}" height="${ph.h}" loading="lazy" alt="${esc(t.name)}"></picture>${ph.ai ? '<i class="ed-ai-badge">AI</i>' : ''}<figcaption>${cap}</figcaption></figure>`;
+    }).join('');
+    const maps = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(n.ja);
+    const sv = n.geo ? `https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=${n.geo[0]},${n.geo[1]}` : '';
+    return `<li class="ed-near">${pics ? `<div class="ed-near-pics">${pics}</div>` : ''}
+      <p class="ed-near-kind">${esc((U.kind || {})[n.kind] || n.kind)} · ${esc(fill(U.walk, { n: n.walk }))}</p>
+      <h3>${esc(t.name)}${t.name !== n.ja ? ` <span lang="ja">${esc(n.ja)}</span>` : ''}</h3>
+      <p>${esc(t.note)}</p>
+      ${t.facts && t.facts.length ? `<ul class="ed-near-facts">${t.facts.map((f) => `<li>${esc(f)}</li>`).join('')}</ul>` : ''}
+      <p class="ed-near-btns"><a class="ed-purple" href="${esc(n.url)}" target="_blank" rel="noopener">${esc(U.site)}</a> <a class="ed-purple" href="${maps}" target="_blank" rel="noopener">${esc(U.map)}</a>${sv ? ` <a class="ed-purple" href="${sv}" target="_blank" rel="noopener">${esc(U.sv)}</a>` : ''}</p></li>`;
+  };
+  return `<section class="ed-sec ed-nearby">
+    <h2 class="ed-h2">${esc(fill(U.h, o))}</h2>
+    <p class="ed-sub">${esc(U.sub)}</p>
+    ${groups.map((g) => `<h3 class="ed-near-spot"><a href="${spotHref(g.s, depth)}" data-label="${g.s.wikidata}">${esc(g.s.en)}</a></h3>
+    <ul class="ed-near-list">${g.list.map(card).join('\n')}</ul>`).join('\n')}
+  </section>`;
 }
 // その都市の都道府県の名物料理(data/ranking.js の TOP5)。写真は Wikimedia Commons(撮影者とライセンスを下に出す)
 function foodSection(c, depth) {

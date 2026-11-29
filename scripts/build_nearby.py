@@ -7,6 +7,7 @@ from PIL import Image
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, 'scripts'))
 from nearby_src import N, CHECKED, LIVE
+from nearby_i18n import TX, FACTS, UI
 OUT = os.path.join(ROOT, 'assets/img/nearby'); os.makedirs(OUT, exist_ok=True)
 gp = os.path.join(ROOT, 'data/nearby-geo.json')
 GEO = json.load(open(gp, encoding='utf-8')) if os.path.exists(gp) else {}
@@ -36,9 +37,14 @@ for q, shops in N.items():
         s = dict(s); s.pop('osm', None)
         s['pics'] = [p for p in (pic(k) for k in s.get('pics', [])) if p]
         if s['ja'] in GEO: s['geo'] = GEO[s['ja']][:2]
+        tx = TX.get(s['ja'])
+        if tx:
+            s['t'] = {l: {'name': v[0], 'note': v[1], 'facts': [FACTS.get(f, {}).get(l, f) for f in (s.get('facts') or {}).values()]} for l, v in tx.items()}
+        else:
+            print('訳なし', s['ja'])
         L.append(s)
     spots[q] = L
-data = {'checked': CHECKED, 'live': LIVE, 'spots': spots}
+data = {'checked': CHECKED, 'live': LIVE, 'ui': UI, 'spots': spots}
 open(os.path.join(ROOT, 'data/nearby.js'), 'w', encoding='utf-8').write(
     '// 近くのお店(scripts/build_nearby.py が scripts/nearby_src.py から作る)\nvar NEARBY = ' + json.dumps(data, ensure_ascii=False) + ';\nif (typeof module !== "undefined") module.exports = NEARBY;\n')
 print('ok', sum(len(v) for v in spots.values()), '軒')
