@@ -49,7 +49,7 @@ N = {
  'Q191763': [  # 厳島神社
   dict(ja='藤い屋 宮島本店', en='Fujiiya (Miyajima main shop)', kind='sweets', walk=5, osm='藤い屋',
        note_en='A long-running momiji manju maker — maple-leaf cakes filled with red bean paste. You can sit down and eat them freshly baked.',
-       url='https://www.fujiiya.co.jp/', facts={}, pics=['nr-fujiiya', 'nr-momiji'], src=['https://www.city.hiroshima.lg.jp/hiroshima-brand/tokusan/1026502/1026507/1014699.html']),
+       url='https://www.fujiiya.co.jp/', facts={}, pics=['nr-fujiiya'], src=['https://www.city.hiroshima.lg.jp/hiroshima-brand/tokusan/1026502/1026507/1014699.html']),
   dict(ja='牡蠣屋', en='Kakiya', kind='meal', walk=5, osm='牡蠣屋',
        note_en='An oyster specialist on the main shopping street. Oysters from Jigozen, just across the water, are grilled over a fierce flame at the door; there is wine too.',
        url='https://www.kaki-ya.jp/', facts={'cards': 'Cash only'}, pics=['nr-kakiya', 'nr-yakigaki'], src=['https://www.gltjp.com/ja/directory/item/11424/']),

@@ -11,7 +11,10 @@ LIVE = '--live' in sys.argv
 OUT = os.path.join(ROOT, 'assets/img/nearby'); os.makedirs(OUT, exist_ok=True)
 gp = os.path.join(ROOT, 'data/nearby-geo.json')
 GEO = json.load(open(gp, encoding='utf-8')) if os.path.exists(gp) else {}
-CAP = {'nr-shichimiya2': 'Old postcard of the shop'}
+CAP = {'nr-shichimiya2': 'Old postcard of the shop',
+       'nr-mitarashi': 'Typical mitarashi dango, not from this shop',
+       'nr-yakigaki': 'Grilled oysters on Miyajima, not necessarily this shop',
+       'nr-fujiiya': "Fujiiya's momiji manju"}
 def pic(k):
     src = os.path.join(ROOT, 'ig/src', k + '.jpg'); ai = os.path.join(ROOT, 'ig/ai', k + '.jpg')
     if os.path.exists(src):
