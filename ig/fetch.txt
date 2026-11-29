@@ -345,3 +345,14 @@ mz-kusadango3 | commons:Shibamata kusa dango
 mz-kusadango4 | commons:草だんご 柴又
 mz-manyogayu | commons:春日荷茶屋
 mz-hangan2 | commons:判官さま 六花亭
+# 近くのお店の写真(2026-11-29、Commonsの自由ライセンスのみ)
+nr-funawa | commons:intitle:"Funawa-1"
+nr-funawa-yokan | commons:Funawa imo yokan
+nr-imahan | commons:intitle:"Asakusa Imahan Kokusai-dori main branch"
+nr-imahan-don | commons:intitle:"Centennial beef bowl of Asakusa Imahan"
+nr-imahan-suki | commons:Sukiyaki Imahan Asakusa
+nr-shichimiya | commons:incategory:Shichimiya_Honpo
+nr-shichimiya2 | commons:incategory:Shichimiya_Honpo
+nr-arabica | commons:intitle:"Arabica Kyoto Higashiyama by Takumi Ota"
+nr-arabica2 | commons:intitle:"Arabica Kyoto Higashiyama"
+nr-vermillion | commons:Vermillion espresso Fushimi Inari
