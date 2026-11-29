@@ -356,3 +356,20 @@ nr-shichimiya2 | commons:incategory:Shichimiya_Honpo
 nr-arabica | commons:intitle:"Arabica Kyoto Higashiyama by Takumi Ota"
 nr-arabica2 | commons:intitle:"Arabica Kyoto Higashiyama"
 nr-vermillion | commons:Vermillion espresso Fushimi Inari
+nr-nezameya | commons:Nezameya Fushimi Inari
+nr-inari-sushi | commons:inarizushi
+nr-umezono | commons:Umezono Asakusa
+nr-awazenzai | commons:awa zenzai
+nr-umezono-kyoto | commons:Umezono Kyoto mitarashi
+nr-mitarashi | commons:mitarashi dango
+nr-akafuku | commons:Akafuku honten Ise
+nr-akafuku-mochi | commons:Akafuku mochi
+nr-sushikyu | commons:Sushikyu Okage Yokocho
+nr-tekone | commons:tekonezushi
+nr-fujiiya | commons:Fujiiya Miyajima
+nr-momiji | commons:momiji manju
+nr-kakiya | commons:Kakiya Miyajima oyster
+nr-yakigaki | commons:grilled oysters Miyajima
+nr-kasanoya | commons:Kasanoya Dazaifu
+nr-umegae | commons:umegae mochi
+nr-starbucks-dazaifu | commons:Starbucks Dazaifu Kengo Kuma
