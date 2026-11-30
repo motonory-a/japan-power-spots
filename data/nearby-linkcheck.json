@@ -1,11 +1,6 @@
 {
- "checked": "2026-11-29",
- "bad": [
-  "梅園 浅草本店",
-  "% ARABICA 京都東山",
-  "藤い屋 宮島本店",
-  "スターバックス コーヒー 太宰府天満宮表参道店"
- ],
+ "checked": "2026-11-30",
+ "bad": [],
  "links": {
   "Vermillion - espresso bar & info.": {
    "url": "https://www.vermillioncafe.com/",
@@ -28,8 +23,8 @@
    "status": 200
   },
   "梅園 浅草本店": {
-   "url": "https://www.asakusa-umezono.co.jp/",
-   "status": "<urlopen error [Errno 111] Connection refused>"
+   "url": "https://www.instagram.com/asakusa_umezono1854/",
+   "status": 200
   },
   "七味家本舗 清水本店": {
    "url": "https://www.shichimiya.co.jp/",
