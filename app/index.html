@@ -43,6 +43,8 @@ button.on{background:#F2D896;color:#3a2266;border-color:#F2D896;font-weight:700}
   var q = new URLSearchParams(location.search);
   function ga(n,p){ try{ gtag('event', n, p||{}); }catch(e){} }
   try { if (document.referrer.indexOf('android-app://') === 0 || q.get('source') === 'android') { sessionStorage.setItem('psjApp','1'); ga('open_android_app'); } } catch(e){}
+  // タクシーの紹介カード(QR)から来た人(2026-11-30)
+  try { if (q.get('source') === 'taxi') ga('taxi_card_open', {card: q.get('c') || 'v1'}); } catch(e){}
   var saved = null; try { saved = localStorage.getItem('psjLang'); } catch(e){}
   if (saved && DEST[saved] && q.get('pick') !== '1') { location.replace(DEST[saved]); return; }
   // スマホの言語から、いちばん合う言語を選んでおく(5言語以外は英語)
@@ -51,7 +53,7 @@ button.on{background:#F2D896;color:#3a2266;border-color:#F2D896;font-weight:700}
     for (var i=0;i<langs.length;i++){
       var t = String(langs[i]).toLowerCase();
       if (/^zh-(tw|hk|mo|hant)/.test(t)) return 'zh-Hant';
-      if (/^zh/.test(t)) continue; // 簡体字は別のサイト(準備中)。いまは英語へ
+      if (/^zh/.test(t)) return 'zh-Hant'; // 簡体字の人も、簡体字版ができるまでは繁體中文へ(英語より読みやすい)
       var b = t.split('-')[0];
       if (b === 'ko' || b === 'fr' || b === 'es' || b === 'en') return b;
     }
