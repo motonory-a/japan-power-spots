@@ -32,6 +32,11 @@ const HERO = arg('--hero', '') || (ED.home && ED.home.hero) || '';
 const MONZEN = require('../data/monzen.js');
 // 近くのお店(data/nearby.js、scripts/build_nearby.py が作る)。都市のページに、スポットごとにまとめて出す
 const NEARBY = fs.existsSync(r('data/nearby.js')) ? require('../data/nearby.js') : { spots: {} };
+// 簡体字版:一品・近くのお店の訳は data/zh-cn-extra.js(scripts/make_zh_cn.py が繁體中文から作る)
+const ZX = LANG === 'zh-cn' ? require('../data/zh-cn-extra.js') : null;
+const AMAP = !!ED.amap;
+const amapNav = (o, s, name) => `https://uri.amap.com/navigation?from=${o.lon},${o.lat},${encodeURIComponent(o.name || '')}&amp;to=${s.lon},${s.lat},${encodeURIComponent(name || '')}&amp;mode=bus&amp;coordinate=wgs84&amp;callnative=1&amp;src=japan-power-spots`;
+const amapMarker = (lat, lon, name) => `https://uri.amap.com/marker?position=${lon},${lat}&amp;name=${encodeURIComponent(name)}&amp;coordinate=wgs84&amp;callnative=1&amp;src=japan-power-spots`;
 const NEAR_UI_EN = { h: 'Near the shrines of {city}: eat, drink, shop', sub: "Checked against the shops' own sites or shop-approved listings (November 2026). Hours and prices change — see the official site before you go. No paid listings, no ranking.", kind: { cafe: 'Café', sweets: 'Sweets', meal: 'Meal', souvenir: 'Souvenirs', experience: 'Experience' }, walk: 'about {n} min walk', site: 'Official site', map: 'Map', sv: 'Storefront (Street View)', ai: "AI-made image for mood — not the shop's actual item", photo: 'Photo', caps: {} };
 const fill = (s, o) => String(s).replace(/\{(\w+)\}/g, (m, k) => (k in o ? o[k] : m));
 
@@ -81,7 +86,8 @@ const hours = (min) => Math.round(min / 60 * 10) / 10;
 
 // ---------- 共通の部品 ----------
 const LANGS = [['ja', '', '日本語'], ['en', 'en/', 'English'], ['zh-Hant', 'zh/', '繁體中文'], ['ko', 'ko/', '한국어'], ['fr', 'fr/', 'Français'], ['es', 'es/', 'Español']];
-const HTML_LANG = LANG === 'zh' ? 'zh-Hant' : LANG;
+if (LANG === 'zh-cn') LANGS.splice(3, 0, ['zh-CN', 'zh-cn/', '简体中文']);  // 簡体字版は確認中。ほかの言語のページにはまだ出さない
+const HTML_LANG = LANG === 'zh' ? 'zh-Hant' : LANG === 'zh-cn' ? 'zh-CN' : LANG;
 // 公開中の言語版と、それぞれにあるページ(都市・一覧・ガイド・診断・旅程・マイリスト)
 const EDITION_PAGES = fs.readdirSync(path.join(__dirname, '..', 'data', 'editions')).filter((f) => f.endsWith('.json')).map((f) => {
   const e = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data', 'editions', f), 'utf8'));
@@ -175,7 +181,7 @@ const typeShort = (s) => (s.category === '神社' ? T.shrine : s.category === '�
 function spotItem(s, depth, note, small, from) {
   const b = blessings(s);
   // 都市のページでは、その都市から電車・バスでの道順(Google マップ)をすぐ開けるボタンを付ける
-  const go = from ? `<a class="ed-go" href="https://www.google.com/maps/dir/?api=1&amp;origin=${from.lat},${from.lon}&amp;destination=${s.lat},${s.lon}&amp;travelmode=transit" target="_blank" rel="noopener">${ICON.pin}${esc(T.go)}</a>` : '';
+  const go = from ? `<a class="ed-go" href="${AMAP ? amapNav(from, s, s.name) : `https://www.google.com/maps/dir/?api=1&amp;origin=${from.lat},${from.lon}&amp;destination=${s.lat},${s.lon}&amp;travelmode=transit`}" target="_blank" rel="noopener">${ICON.pin}${esc(T.go)}</a>` : '';
   return `<li class="ed-spot${small ? ' ed-spot-s' : ''}${go ? ' ed-has-go' : ''}" data-q="${s.wikidata}">${go}<a href="${spotHref(s, depth)}">
     <span class="ed-thumb" aria-hidden="true"></span>
     <span class="ed-spot-body"><span class="ed-spot-name" data-label="${s.wikidata}">${esc(s.en)}</span><span class="ed-spot-ja" lang="ja">${esc(s.name)}</span>
@@ -256,7 +262,7 @@ function cityPage(c) {
 const NEAR_ALIAS = { Q11581011: 'Q687168' };  // 内宮(皇大神宮)→ 伊勢神宮(この版のスポット一覧での番号)
 function nearbyCity(c, d, o, depth) {
   if (!NEARBY.live) return '';
-  const U = (NEARBY.ui || {})[LANG] || NEAR_UI_EN;
+  const U = (ZX && ZX.nearbyUI) || (NEARBY.ui || {})[LANG] || NEAR_UI_EN;
   const R = '../'.repeat(depth);
   const groups = Object.keys(NEARBY.spots).map((q) => {
     const s = SPOTS.find((x) => x.wikidata === (NEAR_ALIAS[q] || q)); if (!s) return null;
@@ -265,13 +271,13 @@ function nearbyCity(c, d, o, depth) {
   }).filter(Boolean).sort((a, b) => a.min - b.min);
   if (!groups.length) return '';
   const card = (n) => {
-    const t = (n.t || {})[LANG] || { name: n.en, note: n.note_en, facts: Object.values(n.facts || {}) };
+    const t = (ZX && ZX.nearby[n.ja]) || (n.t || {})[LANG] || { name: n.en, note: n.note_en, facts: Object.values(n.facts || {}) };
     const pics = (n.pics || []).map((ph) => {
       const cap = ph.ai ? esc(U.ai) : `${ph.cap ? esc((U.caps || {})[ph.cap] || ph.cap) + '. ' : ''}${esc(U.photo)}: <a href="${esc(ph.page)}" target="_blank" rel="noopener">${esc(ph.artist)}</a>, ${esc(ph.license)}`;
       return `<figure class="ed-near-pic${ph.ai ? ' is-ai' : ''}"><picture><source srcset="${R}${ph.f}.webp" type="image/webp"><img src="${R}${ph.f}.jpg" width="${ph.w}" height="${ph.h}" loading="lazy" alt="${esc(t.name)}"></picture>${ph.ai ? '<i class="ed-ai-badge">AI</i>' : ''}<figcaption>${cap}</figcaption></figure>`;
     }).join('');
-    const maps = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(n.ja);
-    const sv = n.geo ? `https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=${n.geo[0]},${n.geo[1]}` : '';
+    const maps = AMAP ? (n.geo ? amapMarker(n.geo[0], n.geo[1], n.ja) : 'https://uri.amap.com/search?keyword=' + encodeURIComponent(n.ja) + '&amp;callnative=1') : 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(n.ja);
+    const sv = n.geo && !AMAP ? `https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=${n.geo[0]},${n.geo[1]}` : '';
     return `<li class="ed-near">${pics ? `<div class="ed-near-pics">${pics}</div>` : ''}
       <p class="ed-near-kind">${esc((U.kind || {})[n.kind] || n.kind)} · ${esc(fill(U.walk, { n: n.walk }))}</p>
       <h3>${esc(t.name)}${t.name !== n.ja ? ` <span lang="ja">${esc(n.ja)}</span>` : ''}</h3>
@@ -310,7 +316,7 @@ function foodSection(c, depth) {
     <p class="ed-sub">${esc(T.foodSub)}</p>
     <ul class="ed-foods">${items}</ul>
     <p class="ed-more ed-more-d"><a href="${up(depth)}${LANG}/ranking.html">${esc(T.foodMore)}</a></p>
-    ${credits.length ? `<p class="ed-credits">${({ ko: '사진', zh: '照片', es: 'Fotos' })[LANG] || 'Photos'} (Wikimedia Commons): ${credits.join(' · ')}</p>` : ''}
+    ${credits.length ? `<p class="ed-credits">${({ ko: '사진', zh: '照片', 'zh-cn': '照片', es: 'Fotos' })[LANG] || 'Photos'} (Wikimedia Commons): ${credits.join(' · ')}</p>` : ''}
   </section>`;
 }
 function miniCards(depth, base) {
@@ -389,9 +395,9 @@ function guidePage() {
 
 // ---------- 参拝のあとの一品(data/monzen.js) ----------
 // 言語ごとの文章は item.t[LANG](name, note, where)。無い言語は英語
-const BITE_ON = !!HERO || (MONZEN.live && (LANG === 'en' || (MONZEN.langs || []).indexOf(LANG) !== -1));
+const BITE_ON = !!HERO || (MONZEN.live && (LANG === 'en' || (MONZEN.langs || []).indexOf(LANG === 'zh-cn' ? 'zh' : LANG) !== -1));
 const BT = (k, en) => (T[k] || en);
-function biteTx(m) { const t = (m.t || {})[LANG] || {}; return { name: t.name || m.en, note: t.note || m.note, where: t.where || m.where, shop: t.shop || m.shop_en }; }
+function biteTx(m) { const t = (ZX && ZX.monzen[m.ja]) || (m.t || {})[LANG] || {}; return { name: t.name || m.en, note: t.note || m.note, where: t.where || m.where, shop: t.shop || m.shop_en }; }
 function biteHrefD(q, depth) {
   const s = SPOTS.find((x) => x.wikidata === q);
   if (!s) return '';

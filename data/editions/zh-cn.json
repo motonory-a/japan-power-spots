@@ -1,0 +1,247 @@
+{
+ "_note": "简体字版の設定(アッキー決定 2026-11-30:中国本土への宣伝はしない。日本に来ている中国語の旅行者・シンガポール・マレーシアなど向けに簡体字のページだけ作る)。scripts/make_zh_cn.py が zh.json から作る。直接直さず、make_zh_cn.py の ZHCN_OVERRIDE を直す。",
+ "lang": "zh-cn",
+ "live": false,
+ "locale": "zh_CN",
+ "siteName": "日本能量景点之旅",
+ "cities": [
+  {
+   "key": "tokyo",
+   "name": "东京",
+   "slug": "tokyo",
+   "pref": "东京都",
+   "region": "关东",
+   "tagline": "都市森林里的神社，搭电车就能到的古寺小镇。",
+   "lat": 35.6812,
+   "lon": 139.7671
+  },
+  {
+   "key": "osaka",
+   "name": "大阪",
+   "slug": "osaka",
+   "pref": "大阪府",
+   "region": "关西",
+   "tagline": "美食之都，也是前往京都・奈良・高野山的据点。",
+   "lat": 34.6661,
+   "lon": 135.501
+  },
+  {
+   "key": "kyoto",
+   "name": "京都",
+   "slug": "kyoto",
+   "pref": "京都府",
+   "region": "关西",
+   "tagline": "千年古都，有名的神社和寺院多到一趟玩不完。",
+   "lat": 34.9858,
+   "lon": 135.7588
+  },
+  {
+   "key": "fukuoka",
+   "name": "福冈",
+   "slug": "fukuoka",
+   "pref": "福冈県",
+   "region": "九州",
+   "pins": [
+    "Q710786"
+   ],
+   "tagline": "九州的玄关，搭电车就能去太宰府天满宫。",
+   "lat": 33.5902,
+   "lon": 130.4207
+  },
+  {
+   "key": "naha",
+   "name": "冲绳（那霸）",
+   "slug": "okinawa-naha",
+   "pref": "冲縄県",
+   "region": "冲绳",
+   "pins": [
+    "Q704636"
+   ],
+   "tagline": "海边断崖上的波上宫，和琉球独特的祈祷文化。",
+   "lat": 26.2124,
+   "lon": 127.6792
+  },
+  {
+   "key": "sapporo",
+   "name": "札幌",
+   "slug": "sapporo",
+   "pref": "北海道",
+   "region": "北海道",
+   "pins": [
+    "Q710826"
+   ],
+   "tagline": "北海道旅行的起点，北海道神宫和辽阔的大自然。",
+   "lat": 43.0687,
+   "lon": 141.3508
+  },
+  {
+   "key": "nara",
+   "name": "奈良",
+   "slug": "nara",
+   "pref": "奈良県",
+   "region": "关西",
+   "tagline": "古都的大寺院，和小鹿悠游的公园。",
+   "lat": 34.6851,
+   "lon": 135.805
+  },
+  {
+   "key": "nagoya",
+   "name": "名古屋",
+   "slug": "nagoya",
+   "pref": "爱知県",
+   "region": "中部",
+   "pins": [
+    "Q482065"
+   ],
+   "tagline": "供奉草薙神剑的热田神宫所在的城市。",
+   "lat": 35.1709,
+   "lon": 136.8815
+  },
+  {
+   "key": "hiroshima",
+   "name": "广岛・宫岛",
+   "slug": "hiroshima-miyajima",
+   "pref": "広岛県",
+   "region": "中国地方",
+   "pins": [
+    "Q191763"
+   ],
+   "tagline": "以海上大鸟居闻名的严岛神社。",
+   "lat": 34.3978,
+   "lon": 132.4752
+  },
+  {
+   "key": "takayama",
+   "name": "高山（飞驒）",
+   "slug": "takayama",
+   "pref": "岐阜県",
+   "region": "中部",
+   "pins": [
+    "Q11537980"
+   ],
+   "tagline": "保留古老街景的山城，樱山八幡宫与高山祭。",
+   "lat": 36.141,
+   "lon": 137.2516
+  }
+ ],
+ "buildCities": [
+  "tokyo",
+  "osaka",
+  "kyoto",
+  "fukuoka",
+  "naha",
+  "sapporo",
+  "nara",
+  "nagoya",
+  "hiroshima",
+  "takayama"
+ ],
+ "cityRules": {
+  "nearMinutes": 60,
+  "dayTripMinutes": 150,
+  "perGroup": 12,
+  "routeKm": 25
+ },
+ "home": {
+  "featuredCount": 8
+ },
+ "skip": {
+  "_note": "en.json と同じ+繁体中文版の i18n の exclude(靖国神社・护国神社)。繁体中文版だけ追加(推测による配虑):日清・日露戦争の军人をまつる Q1384780 东郷神社・Q3342690 乃木神社",
+  "q": [
+   "Q242803",
+   "Q1333799",
+   "Q27103981",
+   "Q11581011",
+   "Q16482294",
+   "Q1148463",
+   "Q2815999",
+   "Q1384780",
+   "Q3342690"
+  ]
+ },
+ "t": {
+  "preview": "新版简体中文预览（尚未公开）",
+  "current": "目前网站",
+  "byline": "by Akki, the Higher-Dimensional Negotiator",
+  "navCities": "依城市",
+  "navAll": "所有景点",
+  "navGuide": "参拜方式",
+  "navList": "我的清单",
+  "footData": "地图数据 © <a href=\"https://www.openstreetmap.org/copyright\" target=\"_blank\" rel=\"noopener\">OpenStreetMap contributors</a> · 地点数据：OpenStreetMap、Wikidata · 照片：Wikimedia Commons",
+  "footRun": "经营：Akki, the Higher-Dimensional Negotiator（东京）",
+  "home": "首页",
+  "cities": "依城市",
+  "minFmt": "约 {m} 分钟",
+  "hourFmt": "约 {h} 小时",
+  "hourMinFmt": "约 {h} 小时 {m} 分钟",
+  "shrine": "神社",
+  "temple": "寺院",
+  "cityTitle": "{city}的能量景点：神社・寺院・圣地",
+  "cityDesc": "从{city}出发可以去的知名神社、寺院和圣地共 {n} 处，附交通时间和一日路线。{tagline}",
+  "cityH1": "{city}的能量景点",
+  "cityCount": "约 {h} 小时内可到达的<br>知名圣地 {n} 处",
+  "findBtn": "找出适合我的地方",
+  "nearH": "{city}市区与周边",
+  "nearSub": "搭电车・巴士约 1 小时以内。交通时间仅供参考。",
+  "tripsH": "从{city}出发的一日游",
+  "routesH": "一天走得完的路线",
+  "routesSub": "所有地点都已在官方网站确认。",
+  "routeMap": "在 Google 地图打开路线",
+  "miniGuide": "神社・寺院<br>参拜方式",
+  "miniPlan": "每日<br>行程规划",
+  "miniFood": "日本在地<br>美食图鉴",
+  "citiesTitle": "依城市找能量景点",
+  "citiesDesc": "东京、大阪、京都、福冈、冲绳、札幌等，从住宿城市出发可以去的神社、寺院和圣地。",
+  "citiesH1": "你住在哪里？",
+  "citiesLead": "选择住宿的城市，就能看到从那里出发可以去的圣地，以及交通时间和路线。",
+  "guideTitle": "日本神社・寺院参拜方式",
+  "guideDesc": "从鸟居、净手、祈祷方式到御朱印和御守，日本神社与寺院的简单参拜礼仪。",
+  "guideCrumb": "参拜方式",
+  "guideH1": "神社与寺院的参拜方式",
+  "finderCrumb": "寻找能量景点",
+  "finderTitle": "找出适合你的能量景点",
+  "finderDesc": "告诉我们你的愿望、住宿地点和生日，为你推荐适合的日本神社、寺院和圣地。",
+  "planCrumb": "规划行程",
+  "planTitle": "规划每日的日本旅行行程",
+  "planDesc": "输入旅行的城市和日期，每天为你推荐从住宿地点出发、位于吉方位的能量景点。",
+  "listCrumb": "我的清单",
+  "listTitle": "我的能量景点清单",
+  "listDesc": "你收藏的神社和寺院。可以在 Google 地图用路线打开，或分享给朋友。",
+  "homeTitle": "{site}｜日本的神社・寺院・圣地之旅",
+  "homeDesc": "依住宿城市、愿望或地区，寻找日本的神社、寺院、神木和瀑布。还有参拜方式、一日路线和吉日。",
+  "heroAlt": "沿着石灯笼排列的参道走向红色鸟居的旅人",
+  "heroH1": "日本的圣地，<br>轻松走访",
+  "heroP": "神社、寺院、神木、瀑布，连同交通方式和参拜方法一起告诉你。",
+  "doorsAria": "从这里开始",
+  "door1": "你住在<br>哪里？",
+  "door2": "你的<br>愿望是？",
+  "door3": "依地区<br>浏览",
+  "featH": "第一次来推荐这些地方",
+  "featSub": "每个都道府县挑选一处，已在官方网站确认的知名圣地。",
+  "planByCity": "依城市寻找",
+  "allCities": "查看全部 {n} 个城市 ›",
+  "akkiAlt": "本网站的向导 Akki",
+  "akkiH": "你好，我是 Akki。",
+  "akkiP": "我在日本以 <b>Akki, the Higher-Dimensional Negotiator</b> 的身分活动。出生于横须贺，住在东京，日本的神社和圣地是我生活与工作中很重要的一部分。",
+  "akkiLinks": "<a href=\"https://www.instagram.com/japan_psj/\" target=\"_blank\" rel=\"noopener\">Instagram @japan_psj</a> · <a href=\"https://www.youtube.com/@nigihayahi03\" target=\"_blank\" rel=\"noopener\">YouTube</a>",
+  "foodH": "在{pref}品尝在地美食",
+  "foodSub": "当地最有名的料理。更多料理请看在地美食图鉴。",
+  "foodMore": "查看在地美食排行 ›",
+  "go": "路线",
+  "biteH": "参拜后的一口:门前名产",
+  "biteSub": "各神社、寺院门前代代相传的点心。我们确认了每家店现在仍有贩售(2026年11月)。",
+  "biteCityH": "{city}周边・参拜后的一口",
+  "biteSince": "{y}年创业",
+  "bitePhotoNote": "食物照片为料理示意,不一定是该店的照片",
+  "biteAi": "AI插图",
+  "biteAiNote": "标示「AI插图」的图片是AI绘制的料理插图,并非该店的照片。",
+  "biteHeroH1": "日本的圣地,<br>参拜后再尝一口",
+  "biteHeroP": "神社与寺院,还有门前的老店。每家店是否仍在贩售,我们都一一确认过。",
+  "heroAiCredit": "上方图片:AI 生成的插图(非真实人物,也非特定神社)。",
+  "heroAlt_p5": "在浅草仲见世品尝黍团子、笑容满面的旅客",
+  "amapGo": "高德地图导航",
+  "amapMap": "高德地图",
+  "gmapAlt": "Google 地图"
+ },
+ "amap": false
+}

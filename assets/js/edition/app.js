@@ -109,8 +109,8 @@
     var q = s.wikidata || s.q;
     var l = labels[q];
     var kana = /[\u3040-\u30ff]/;
-    if (LANG !== 'en' && l && l.n && (LANG === 'zh' ? !kana.test(l.n) : !/[\u3040-\u30ff\u4e00-\u9fff]/.test(l.n))) return l.n;
-    if (LANG === 'zh') return '';
+    if (LANG !== 'en' && l && l.n && (/^zh/.test(LANG) ? !kana.test(l.n) : !/[\u3040-\u30ff\u4e00-\u9fff]/.test(l.n))) return l.n;
+    if (/^zh/.test(LANG)) return '';
     if (EN.names && EN.names[q]) return EN.names[q];
     if (LBL[q] && LBL[q][0]) return LBL[q][0];
     if (l && l.n && !/[\u3040-\u30ff\u4e00-\u9fff]/.test(l.n)) return l.n;
@@ -404,7 +404,11 @@
     setTimeout(function () { resultMap.invalidateSize(); resultMap.fitBounds(pts, { padding: [30, 30], maxZoom: 13 }); }, 50);
   }
 
+  // 簡体字版(中国本土向け):Google 地图は使えないので高德地图で道順を開く(日本国内は座標のずれなし)
+  var AMAP = !!EN.amap;  // 版の設定(i18n の amap)で高德地图に切り替える。いまはどの版も使っていない
+  function amapNav(o, s) { return 'https://uri.amap.com/navigation?from=' + o.lon + ',' + o.lat + ',' + encodeURIComponent('起点') + '&to=' + s.lon + ',' + s.lat + ',' + encodeURIComponent(s.name || '') + '&mode=bus&coordinate=wgs84&callnative=1&src=japan-power-spots'; }
   function gmapsDir(o, s, modeKey) {
+    if (AMAP) return amapNav(o, s);
     var m = cfg.travelModes[modeKey] ? cfg.travelModes[modeKey].gmaps : 'transit';
     return 'https://www.google.com/maps/dir/?api=1&origin=' + o.lat + ',' + o.lon + '&destination=' + s.lat + ',' + s.lon + '&travelmode=' + m;
   }
@@ -479,7 +483,7 @@
       var fj = Food.meibutsu(s.prefecture);
       // 中国語版は漢字の日本語名のほうが伝わる。ほかは英語名
       var GT = window.GOURMET_T || null;
-      var lab = function (ja, en) { return ja.map(function (n, i) { var t = GT && GT[n]; return t && t[0] ? t[0] : (LANG === 'zh' ? n : en[i]); }); };
+      var lab = function (ja, en) { return ja.map(function (n, i) { var t = GT && GT[n]; return t && t[0] ? t[0] : (/^zh/.test(LANG) ? n : en[i]); }); };
       if (fe.length) {
         var fb = el('div', 'en-food');
         fb.append(el('p', 'en-food-head', U('foodHead')));
@@ -495,7 +499,7 @@
         if (GG) { var gw = GG.filter(function (d) { return FPh[d[0]]; }).slice(0, 4); if (gw.length >= 4) { fj = gw.map(function (d) { return d[0]; }); fe = gw.map(function (d) { return d[1]; }); } }
         addSec(pn ? U('foodLocalOf', { pref: pn }) : U('foodLocal'), fj, fe);
         if (se && sj) addSec(LANG === 'en' ? 'In season (' + se.season + ', ' + se.region + ')' : U('foodSeason'), sj.items, se.items);
-        var fl = link('https://www.google.com/maps/search/' + encodeURIComponent(U('foodMapsQ')) + '/@' + s.lat + ',' + s.lon + ',15z', U('foodMaps'), 'en-food-link');
+        var fl = link(AMAP ? 'https://uri.amap.com/search?keyword=' + encodeURIComponent(U('foodMapsQ')) + '&center=' + s.lon + ',' + s.lat + '&callnative=1&src=japan-power-spots' : 'https://www.google.com/maps/search/' + encodeURIComponent(U('foodMapsQ')) + '/@' + s.lat + ',' + s.lon + ',15z', U('foodMaps'), 'en-food-link');
         fl.setAttribute('data-track', 'food_search');
         fb.append(fl);
         if (GG && GG.length > 4) {

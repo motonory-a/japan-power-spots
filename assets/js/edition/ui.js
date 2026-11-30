@@ -19,7 +19,7 @@
 
   // 英語以外の版:スポットの名前をその言語の名前に替える(Wikidata のラベル。無いものは英語のまま)
   var lang = (document.documentElement.lang || 'en').toLowerCase();
-  var wl = lang === 'zh-hant' ? 'zh-hant|zh-tw|zh' : lang;
+  var wl = lang === 'zh-hant' ? 'zh-hant|zh-tw|zh' : lang === 'zh-cn' ? 'zh-cn|zh-hans|zh' : lang;
   var labelEls = lang === 'en' ? [] : Array.prototype.slice.call(document.querySelectorAll('[data-label]'));
   if (labelEls.length) {
     var ids = labelEls.map(function (e) { return e.getAttribute('data-label'); }).filter(function (q, i, a) { return a.indexOf(q) === i; });
@@ -68,7 +68,7 @@
     var box = document.querySelector('[data-credits]');
     var list = Object.keys(used);
     if (!box || !list.length) return;
-    box.append(({ ko: '사진', 'zh-hant': '照片', fr: 'Photos', es: 'Fotos' }[lang] || 'Photos') + ' (Wikimedia Commons): ');
+    box.append(({ ko: '사진', 'zh-hant': '照片', 'zh-cn': '照片', fr: 'Photos', es: 'Fotos' }[lang] || 'Photos') + ' (Wikimedia Commons): ');
     list.forEach(function (page, i) {
       var a = document.createElement('a');
       a.href = page; a.target = '_blank'; a.rel = 'noopener noreferrer';
