@@ -24,9 +24,10 @@ with sync_playwright() as p:
             pg.wait_for_timeout(2500)
             pg.add_style_tag(content='.psj-share,.psj-qr,.psj-toast{display:none!important}')
             if sel:
-                el = pg.query_selector(sel)
-                if el:
-                    el.scroll_into_view_if_needed(); pg.evaluate('window.scrollBy(0,-70)'); pg.wait_for_timeout(1200)
+                # 画像の読み込みで位置がずれるので、2回合わせる(見出しが上の帯の下に来るように)
+                for _ in range(2):
+                    pg.evaluate("s => { const e = document.querySelector(s); if (e) window.scrollTo(0, e.getBoundingClientRect().top + window.scrollY - 64); }", sel)
+                    pg.wait_for_timeout(1500)
             f = os.path.join(out, code, '%d-%s.png' % (i, name))
             pg.screenshot(path=f)
             print('ok', f)
