@@ -378,3 +378,14 @@ nr-forestterrace | commons:Forest Terrace Meiji Jingu
 nr-tenkyokudo | commons:Tenkyokudo Nara kudzu
 # nr-kuzumochi | commons:kuzumochi kinako kuromitsu
 nr-kojoato | commons:Kojoato Jimushitsu Nara
+# w5 (2026-12-14〜20) 冬至のゆず湯・かぼちゃ(言語ごとに別の写真)
+w5-yuzu-1 | commons:yuzuyu bath
+w5-yuzu-2 | commons:yuzuyu bath
+w5-yuzu-3 | commons:yuzu bath Japan winter solstice
+w5-yuzu-4 | commons:柚子湯
+w5-yuzu-5 | commons:yuzu citrus junos fruit
+w5-yuzu-6 | commons:yuzu citrus junos fruit
+w5-kabocha-1 | commons:kabocha nimono
+w5-kabocha-2 | commons:kabocha squash simmered Japanese
+w5-kabocha-3 | commons:itoko-ni azuki kabocha
+w5-kabocha-4 | commons:kabocha squash
