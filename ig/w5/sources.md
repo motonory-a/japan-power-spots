@@ -1,0 +1,12 @@
+# w5 (2026-12-14〜20) の事実と出典
+- 天赦日:2026-12-16 は2026年最後の天赦日・一粒万倍日と重なる(ベストカレンダー https://bestcalendar.jp/guides/kichijitsu/tenshobi-ichiryumanbaibi)
+- 冬至:2026-12-22 5:50(国立天文台 暦要項 https://eco.mtk.nao.ac.jp/koyomi/yoko/2026/rekiyou262.html)
+- 満月:2026-12-24 10:28 JST(Star Walk https://starwalk.space/ja/news/full-moon-december-cold-moon)
+- 穴八幡宮 一陽来復御守:冬至から節分まで頒布/冬至・大晦日・節分の夜中12時ちょうどに壁や柱に直接お祀り/最寄りは東西線早稲田駅(公式FAQ https://www.anahachimanguu.jp/faq/)
+- 芸能浅間神社:花園神社の境内社、芸能の神(LIVE JAPAN https://livejapan.com/en/spot/lj0001918 )、木花之佐久夜毘売・富士塚の上・芸能人の参拝(たびねす系 tabi-mag https://tabi-mag.jp/tk1605/)。花園神社は新宿三丁目駅E2出口から近い(LIVE JAPAN)
+- 酉の市:11月の酉の日、熊手は商売繁盛の縁起物(LIVE JAPAN)。2026年は一の酉11/7・二の酉11/19(own.json facts)。投稿では日付は書かず「今年11月の様子」
+- 千葉神社:厄除開運・八方除の妙見様のご本宮、妙見様は星の神様、境内に千葉天神(学問の神)、JR千葉駅から徒歩約10分(まるごとe!ちば https://maruchiba.jp/spot/detail_10123.html)
+- 吉備津彦神社:吉備津彦命(桃太郎のモデル)をまつる、夏至の朝日が鳥居の正面から昇るので「朝日の宮」、JR備前一宮駅から徒歩約3分(岡山観光WEB https://www.okayama-kanko.jp/spot/10048)。冬至の朝日の話は確認できないので書かない
+- 初詣の基本(参道の中央・手水・二礼二拍手一礼・寺は拍手しない)は一般的な作法。「神社によって違う」と添えた
+- 冬至のゆず湯・かぼちゃは一般的な風習。「〜と言われる」で書いた
+- Commons:w5-yuzu-3(Nori Norisa, CC BY 2.0)、w5-yuzu-5(Nagarazoku from TOKYO, CC BY-SA 2.0)、w5-kabocha-1(Kentin, CC BY-SA 4.0)

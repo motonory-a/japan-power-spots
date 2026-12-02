@@ -1,0 +1,12 @@
+/home/claude/japan-power-spots/ig/w5/out/r-12-14-es.mp4
+/home/claude/japan-power-spots/ig/w5/out/r-12-15-es.mp4
+/home/claude/japan-power-spots/ig/w5/out/r-12-16-es.mp4
+/home/claude/japan-power-spots/ig/w5/out/r-12-17-es.mp4
+Traceback (most recent call last):
+  File "/home/claude/japan-power-spots/ig/w5/build.py", line 26, in <module>
+    print(build(lang, day), flush=True)
+          ~~~~~^^^^^^^^^^^
+  File "/home/claude/japan-power-spots/ig/w5/build.py", line 12, in build
+    shots = [dict(s) for s in C.R[(lang, theme)]]
+                              ~~~^^^^^^^^^^^^^^^
+KeyError: ('es', 'A')

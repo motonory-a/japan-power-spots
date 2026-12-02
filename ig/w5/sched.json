@@ -1,0 +1,844 @@
+[
+ {
+  "lang": "en",
+  "blogId": "8007581",
+  "date": "2026-12-14T12:30:00+09:00",
+  "kind": "STORY",
+  "file": "s-12-14-en.jpg",
+  "info": "{\"autoPublish\": true, \"draft\": false, \"providers\": [{\"network\": \"instagram\"}], \"publicationDate\": {\"dateTime\": \"2026-12-14T12:30:00\", \"timezone\": \"Asia/Tokyo\"}, \"media\": [\"https://raw.githubusercontent.com/motonory-a/japan-power-spots/main/ig/w5/out/s-12-14-en.jpg\"], \"mediaAltText\": [], \"firstCommentText\": \"\", \"shortener\": false, \"smartLinkData\": {\"ids\": []}, \"descendants\": [], \"hasNotReadNotes\": false, \"instagramData\": {\"type\": \"STORY\", \"isAiGenerated\": false}}"
+ },
+ {
+  "lang": "es",
+  "blogId": "8050134",
+  "date": "2026-12-14T12:30:00+09:00",
+  "kind": "STORY",
+  "file": "s-12-14-es.jpg",
+  "info": "{\"autoPublish\": true, \"draft\": false, \"providers\": [{\"network\": \"instagram\"}], \"publicationDate\": {\"dateTime\": \"2026-12-14T12:30:00\", \"timezone\": \"Asia/Tokyo\"}, \"media\": [\"https://raw.githubusercontent.com/motonory-a/japan-power-spots/main/ig/w5/out/s-12-14-es.jpg\"], \"mediaAltText\": [], \"firstCommentText\": \"\", \"shortener\": false, \"smartLinkData\": {\"ids\": []}, \"descendants\": [], \"hasNotReadNotes\": false, \"instagramData\": {\"type\": \"STORY\", \"isAiGenerated\": false}}"
+ },
+ {
+  "lang": "fr",
+  "blogId": "8023857",
+  "date": "2026-12-14T12:30:00+09:00",
+  "kind": "STORY",
+  "file": "s-12-14-fr.jpg",
+  "info": "{\"autoPublish\": true, \"draft\": false, \"providers\": [{\"network\": \"instagram\"}], \"publicationDate\": {\"dateTime\": \"2026-12-14T12:30:00\", \"timezone\": \"Asia/Tokyo\"}, \"media\": [\"https://raw.githubusercontent.com/motonory-a/japan-power-spots/main/ig/w5/out/s-12-14-fr.jpg\"], \"mediaAltText\": [], \"firstCommentText\": \"\", \"shortener\": false, \"smartLinkData\": {\"ids\": []}, \"descendants\": [], \"hasNotReadNotes\": false, \"instagramData\": {\"type\": \"STORY\", \"isAiGenerated\": false}}"
+ },
+ {
+  "lang": "jp",
+  "blogId": "8050350",
+  "date": "2026-12-14T12:30:00+09:00",
+  "kind": "STORY",
+  "file": "s-12-14-jp.jpg",
+  "info": "{\"autoPublish\": true, \"draft\": false, \"providers\": [{\"network\": \"instagram\"}], \"publicationDate\": {\"dateTime\": \"2026-12-14T12:30:00\", \"timezone\": \"Asia/Tokyo\"}, \"media\": [\"https://raw.githubusercontent.com/motonory-a/japan-power-spots/main/ig/w5/out/s-12-14-jp.jpg\"], \"mediaAltText\": [], \"firstCommentText\": \"\", \"shortener\": false, \"smartLinkData\": {\"ids\": []}, \"descendants\": [], \"hasNotReadNotes\": false, \"instagramData\": {\"type\": \"STORY\", \"isAiGenerated\": false}}"
+ },
+ {
+  "lang": "ko",
+  "blogId": "8023628",
+  "date": "2026-12-14T12:30:00+09:00",
+  "kind": "STORY",
+  "file": "s-12-14-ko.jpg",
+  "info": "{\"autoPublish\": true, \"draft\": false, \"providers\": [{\"network\": \"instagram\"}], \"publicationDate\": {\"dateTime\": \"2026-12-14T12:30:00\", \"timezone\": \"Asia/Tokyo\"}, \"media\": [\"https://raw.githubusercontent.com/motonory-a/japan-power-spots/main/ig/w5/out/s-12-14-ko.jpg\"], \"mediaAltText\": [], \"firstCommentText\": \"\", \"shortener\": false, \"smartLinkData\": {\"ids\": []}, \"descendants\": [], \"hasNotReadNotes\": false, \"instagramData\": {\"type\": \"STORY\", \"isAiGenerated\": false}}"
+ },
+ {
+  "lang": "st",
+  "blogId": "7861854",
+  "date": "2026-12-14T12:30:00+09:00",
+  "kind": "STORY",
+  "file": "s-12-14-st.jpg",
+  "info": "{\"autoPublish\": true, \"draft\": false, \"providers\": [{\"network\": \"instagram\"}], \"publicationDate\": {\"dateTime\": \"2026-12-14T12:30:00\", \"timezone\": \"Asia/Tokyo\"}, \"media\": [\"https://raw.githubusercontent.com/motonory-a/japan-power-spots/main/ig/w5/out/s-12-14-st.jpg\"], \"mediaAltText\": [], \"firstCommentText\": \"\", \"shortener\": false, \"smartLinkData\": {\"ids\": []}, \"descendants\": [], \"hasNotReadNotes\": false, \"instagramData\": {\"type\": \"STORY\", \"isAiGenerated\": false}}"
+ },
+ {
+  "lang": "zh",
+  "blogId": "8008367",
+  "date": "2026-12-14T12:30:00+09:00",
+  "kind": "STORY",
+  "file": "s-12-14-zh.jpg",
+  "info": "{\"autoPublish\": true, \"draft\": false, \"providers\": [{\"network\": \"instagram\"}], \"publicationDate\": {\"dateTime\": \"2026-12-14T12:30:00\", \"timezone\": \"Asia/Tokyo\"}, \"media\": [\"https://raw.githubusercontent.com/motonory-a/japan-power-spots/main/ig/w5/out/s-12-14-zh.jpg\"], \"mediaAltText\": [], \"firstCommentText\": \"\", \"shortener\": false, \"smartLinkData\": {\"ids\": []}, \"descendants\": [], \"hasNotReadNotes\": false, \"instagramData\": {\"type\": \"STORY\", \"isAiGenerated\": false}}"
+ },
+ {
+  "lang": "fr",
+  "blogId": "8023857",
+  "date": "2026-12-14T18:00:00+09:00",
+  "kind": "REEL",
+  "theme": "D",
+  "file": "r-12-14-fr.mp4",
+  "text": "Une amulette qu’on colle au mur… pile à minuit 🎍\n\nL’« Ichiyō Raifuku » du sanctuaire Anahachiman-gū (Waseda, Tokyo) n’est donnée que du solstice d’hiver jusqu’à Setsubun, début février. Selon le sanctuaire, on la colle directement sur un mur ou un pilier, au moment exact où l’on passe minuit, la nuit du solstice, du 31 décembre ou de Setsubun.\n\n✔ Solstice d’hiver 2026 : 22 décembre (Observatoire astronomique national du Japon)\n✔ Station la plus proche : Waseda (ligne Tōzai)\n✔ Photos de notre guide Akki @nigihayahi03\n\n📌 Enregistrez-le si vous êtes à Tokyo cet hiver\n💬 Vous resteriez éveillé jusqu’à minuit pour ça ?\n\nTokyo sacré 👉 lien dans la bio → page Tokyo\n\n#Tokyo #omamori #sanctuaire #voyagejapon #japon",
+  "info": "{\"autoPublish\": true, \"draft\": false, \"providers\": [{\"network\": \"instagram\"}], \"publicationDate\": {\"dateTime\": \"2026-12-14T18:00:00\", \"timezone\": \"Asia/Tokyo\"}, \"text\": \"Une amulette qu’on colle au mur… pile à minuit 🎍\\n\\nL’« Ichiyō Raifuku » du sanctuaire Anahachiman-gū (Waseda, Tokyo) n’est donnée que du solstice d’hiver jusqu’à Setsubun, début février. Selon le sanctuaire, on la colle directement sur un mur ou un pilier, au moment exact où l’on passe minuit, la nuit du solstice, du 31 décembre ou de Setsubun.\\n\\n✔ Solstice d’hiver 2026 : 22 décembre (Observatoire astronomique national du Japon)\\n✔ Station la plus proche : Waseda (ligne Tōzai)\\n✔ Photos de notre guide Akki @nigihayahi03\\n\\n📌 Enregistrez-le si vous êtes à Tokyo cet hiver\\n💬 Vous resteriez éveillé jusqu’à minuit pour ça ?\\n\\nTokyo sacré 👉 lien dans la bio → page Tokyo\\n\\n#Tokyo #omamori #sanctuaire #voyagejapon #japon\", \"media\": [\"https://raw.githubusercontent.com/motonory-a/japan-power-spots/main/ig/w5/out/r-12-14-fr.mp4\"], \"mediaAltText\": [], \"firstCommentText\": \"\", \"shortener\": false, \"smartLinkData\": {\"ids\": []}, \"descendants\": [], \"hasNotReadNotes\": false, \"instagramData\": {\"type\": \"REEL\", \"showReelOnFeed\": true, \"isAiGenerated\": false}}"
+ },
+ {
+  "lang": "es",
+  "blogId": "8050134",
+  "date": "2026-12-14T18:30:00+09:00",
+  "kind": "REEL",
+  "theme": "I",
+  "file": "r-12-14-es.mp4",
+  "text": "Hatsumode: 5 claves para tu primera visita del año ⛩\n\n1. Inclínate ante el torii. El centro del camino es para los kami: camina por un lado\n2. Purifica manos y boca en el temizuya (primero la izquierda, luego la derecha)\n3. En el santuario: dos reverencias, dos palmadas y una reverencia. En el templo: manos juntas, sin aplaudir\n4. Del 1 al 3 de enero hay mucha gente: ve temprano o unos días después, sobre todo con niños\n5. Puedes devolver al santuario el omamori del año pasado\n\nLas normas cambian según el lugar: sigue las indicaciones.\n\n📌 Guárdalo para Año Nuevo en Japón\n💬 ¿Dónde harías tu primer Hatsumode?\n\nDescubre tu lugar sagrado 👉 enlace en la bio\n\n#hatsumode #añonuevojapones #santuario #viajarajapon #japon",
+  "info": "{\"autoPublish\": true, \"draft\": false, \"providers\": [{\"network\": \"instagram\"}], \"publicationDate\": {\"dateTime\": \"2026-12-14T18:30:00\", \"timezone\": \"Asia/Tokyo\"}, \"text\": \"Hatsumode: 5 claves para tu primera visita del año ⛩\\n\\n1. Inclínate ante el torii. El centro del camino es para los kami: camina por un lado\\n2. Purifica manos y boca en el temizuya (primero la izquierda, luego la derecha)\\n3. En el santuario: dos reverencias, dos palmadas y una reverencia. En el templo: manos juntas, sin aplaudir\\n4. Del 1 al 3 de enero hay mucha gente: ve temprano o unos días después, sobre todo con niños\\n5. Puedes devolver al santuario el omamori del año pasado\\n\\nLas normas cambian según el lugar: sigue las indicaciones.\\n\\n📌 Guárdalo para Año Nuevo en Japón\\n💬 ¿Dónde harías tu primer Hatsumode?\\n\\nDescubre tu lugar sagrado 👉 enlace en la bio\\n\\n#hatsumode #añonuevojapones #santuario #viajarajapon #japon\", \"media\": [\"https://raw.githubusercontent.com/motonory-a/japan-power-spots/main/ig/w5/out/r-12-14-es.mp4\"], \"mediaAltText\": [], \"firstCommentText\": \"\", \"shortener\": false, \"smartLinkData\": {\"ids\": []}, \"descendants\": [], \"hasNotReadNotes\": false, \"instagramData\": {\"type\": \"REEL\", \"showReelOnFeed\": true, \"isAiGenerated\": false}}"
+ },
+ {
+  "lang": "zh",
+  "blogId": "8008367",
+  "date": "2026-12-14T20:00:00+09:00",
+  "kind": "REEL",
+  "theme": "C",
+  "file": "r-12-14-zh.mp4",
+  "text": "星星的神明，就在千葉⛩\n\n千葉市的「千葉神社」，是妙見大人（星星的神明）的本宮，以「厄除開運・八方除」聞名。境內還有供奉學問之神的「千葉天神」。\n\n✔ JR千葉站步行約10分鐘\n✔ 從東京出發，也可以安排半日遊\n✔ 照片是我們的嚮導 Akki @nigihayahi03 2024年11月參拜時拍的\n\n📌 先收藏，安排東京近郊行程時用得到\n💬 你想祈求什麼？開運、考試還是平安？\n\n找到適合你的能量景點 👉 個人檔案連結\n\n#千葉 #千葉神社 #日本神社 #日本旅遊 #能量景點",
+  "info": "{\"autoPublish\": true, \"draft\": false, \"providers\": [{\"network\": \"instagram\"}], \"publicationDate\": {\"dateTime\": \"2026-12-14T20:00:00\", \"timezone\": \"Asia/Tokyo\"}, \"text\": \"星星的神明，就在千葉⛩\\n\\n千葉市的「千葉神社」，是妙見大人（星星的神明）的本宮，以「厄除開運・八方除」聞名。境內還有供奉學問之神的「千葉天神」。\\n\\n✔ JR千葉站步行約10分鐘\\n✔ 從東京出發，也可以安排半日遊\\n✔ 照片是我們的嚮導 Akki @nigihayahi03 2024年11月參拜時拍的\\n\\n📌 先收藏，安排東京近郊行程時用得到\\n💬 你想祈求什麼？開運、考試還是平安？\\n\\n找到適合你的能量景點 👉 個人檔案連結\\n\\n#千葉 #千葉神社 #日本神社 #日本旅遊 #能量景點\", \"media\": [\"https://raw.githubusercontent.com/motonory-a/japan-power-spots/main/ig/w5/out/r-12-14-zh.mp4\"], \"mediaAltText\": [], \"firstCommentText\": \"\", \"shortener\": false, \"smartLinkData\": {\"ids\": []}, \"descendants\": [], \"hasNotReadNotes\": false, \"instagramData\": {\"type\": \"REEL\", \"showReelOnFeed\": true, \"isAiGenerated\": false}}"
+ },
+ {
+  "lang": "ko",
+  "blogId": "8023628",
+  "date": "2026-12-14T20:30:00+09:00",
+  "kind": "REEL",
+  "theme": "A",
+  "file": "r-12-14-ko.mp4",
+  "text": "일본의 연말 행운 시장, 들어 보셨나요? 🎋\n\n도쿄 신주쿠 하나조노 신사의 ‘도리노이치(酉の市)’. 11월 ‘닭의 날(酉の日)’에만 열리는 축제로, 경내에 노점이 빼곡히 들어서요.\n\n✔ 대나무 갈퀴 모양의 ‘구마데(熊手)’를 사요. 복을 ‘긁어모은다’는 의미로, 장사 번창의 행운 장식이에요\n✔ 신주쿠산초메역 E2 출구에서 가까워요\n✔ 영상은 저희 가이드 Akki @nigihayahi03 가 올해 11월에 찍었어요. 올해는 끝났고, 다음은 내년 11월이에요\n\n📌 저장해 두고 내년 11월 도쿄 여행 때 보세요\n💬 구마데, 하나 사 보고 싶나요?\n\n도쿄의 파워스폿 👉 프로필 링크 → 도쿄 페이지\n\n#도쿄여행 #신주쿠 #하나조노신사 #일본여행 #파워스폿",
+  "info": "{\"autoPublish\": true, \"draft\": false, \"providers\": [{\"network\": \"instagram\"}], \"publicationDate\": {\"dateTime\": \"2026-12-14T20:30:00\", \"timezone\": \"Asia/Tokyo\"}, \"text\": \"일본의 연말 행운 시장, 들어 보셨나요? 🎋\\n\\n도쿄 신주쿠 하나조노 신사의 ‘도리노이치(酉の市)’. 11월 ‘닭의 날(酉の日)’에만 열리는 축제로, 경내에 노점이 빼곡히 들어서요.\\n\\n✔ 대나무 갈퀴 모양의 ‘구마데(熊手)’를 사요. 복을 ‘긁어모은다’는 의미로, 장사 번창의 행운 장식이에요\\n✔ 신주쿠산초메역 E2 출구에서 가까워요\\n✔ 영상은 저희 가이드 Akki @nigihayahi03 가 올해 11월에 찍었어요. 올해는 끝났고, 다음은 내년 11월이에요\\n\\n📌 저장해 두고 내년 11월 도쿄 여행 때 보세요\\n💬 구마데, 하나 사 보고 싶나요?\\n\\n도쿄의 파워스폿 👉 프로필 링크 → 도쿄 페이지\\n\\n#도쿄여행 #신주쿠 #하나조노신사 #일본여행 #파워스폿\", \"media\": [\"https://raw.githubusercontent.com/motonory-a/japan-power-spots/main/ig/w5/out/r-12-14-ko.mp4\"], \"mediaAltText\": [], \"firstCommentText\": \"\", \"shortener\": false, \"smartLinkData\": {\"ids\": []}, \"descendants\": [], \"hasNotReadNotes\": false, \"instagramData\": {\"type\": \"REEL\", \"showReelOnFeed\": true, \"isAiGenerated\": false}}"
+ },
+ {
+  "lang": "st",
+  "blogId": "7861854",
+  "date": "2026-12-14T21:00:00+09:00",
+  "kind": "REEL",
+  "theme": "S1",
+  "file": "r-12-14-st.mp4",
+  "text": "水晶玉を、ひとつ置いてみませんか💎\n\n透明な水晶玉は、のぞきこむと向こうの景色が逆さまに映ります。透明な石ならではの楽しみです。\n\n水晶は、昔から浄化の石として親しまれてきたと言われています。\n玄関、机の上、枕もと。目に入るたびに、気持ちを整えるきっかけになりますよ。\n\n📌 保存して、石を飾る場所を決めるときに\n💬 あなたなら、どこに置きますか？\n\n━━━━━━━━━━\n🔮 魂の系統鑑定(無料)\n生年月日を入れるだけで、全94種の「魂の系統」と今年の運勢がわかります。\nあなたにピッタリの天然石ブレスレットもご提案します。\nプロフィールのリンクからどうぞ。\n━━━━━━━━━━\n\n#天然石 #パワーストーン #水晶 #水晶玉 #魂の系統鑑定",
+  "info": "{\"autoPublish\": true, \"draft\": false, \"providers\": [{\"network\": \"instagram\"}], \"publicationDate\": {\"dateTime\": \"2026-12-14T21:00:00\", \"timezone\": \"Asia/Tokyo\"}, \"text\": \"水晶玉を、ひとつ置いてみませんか💎\\n\\n透明な水晶玉は、のぞきこむと向こうの景色が逆さまに映ります。透明な石ならではの楽しみです。\\n\\n水晶は、昔から浄化の石として親しまれてきたと言われています。\\n玄関、机の上、枕もと。目に入るたびに、気持ちを整えるきっかけになりますよ。\\n\\n📌 保存して、石を飾る場所を決めるときに\\n💬 あなたなら、どこに置きますか？\\n\\n━━━━━━━━━━\\n🔮 魂の系統鑑定(無料)\\n生年月日を入れるだけで、全94種の「魂の系統」と今年の運勢がわかります。\\nあなたにピッタリの天然石ブレスレットもご提案します。\\nプロフィールのリンクからどうぞ。\\n━━━━━━━━━━\\n\\n#天然石 #パワーストーン #水晶 #水晶玉 #魂の系統鑑定\", \"media\": [\"https://raw.githubusercontent.com/motonory-a/japan-power-spots/main/ig/w5/out/r-12-14-st.mp4\"], \"mediaAltText\": [], \"firstCommentText\": \"\", \"shortener\": false, \"smartLinkData\": {\"ids\": []}, \"descendants\": [], \"hasNotReadNotes\": false, \"instagramData\": {\"type\": \"REEL\", \"showReelOnFeed\": true, \"isAiGenerated\": false}}"
+ },
+ {
+  "lang": "en",
+  "blogId": "8007581",
+  "date": "2026-12-15T12:30:00+09:00",
+  "kind": "STORY",
+  "file": "s-12-15-en.jpg",
+  "info": "{\"autoPublish\": true, \"draft\": false, \"providers\": [{\"network\": \"instagram\"}], \"publicationDate\": {\"dateTime\": \"2026-12-15T12:30:00\", \"timezone\": \"Asia/Tokyo\"}, \"media\": [\"https://raw.githubusercontent.com/motonory-a/japan-power-spots/main/ig/w5/out/s-12-15-en.jpg\"], \"mediaAltText\": [], \"firstCommentText\": \"\", \"shortener\": false, \"smartLinkData\": {\"ids\": []}, \"descendants\": [], \"hasNotReadNotes\": false, \"instagramData\": {\"type\": \"STORY\", \"isAiGenerated\": false}}"
+ },
+ {
+  "lang": "es",
+  "blogId": "8050134",
+  "date": "2026-12-15T12:30:00+09:00",
+  "kind": "STORY",
+  "file": "s-12-15-es.jpg",
+  "info": "{\"autoPublish\": true, \"draft\": false, \"providers\": [{\"network\": \"instagram\"}], \"publicationDate\": {\"dateTime\": \"2026-12-15T12:30:00\", \"timezone\": \"Asia/Tokyo\"}, \"media\": [\"https://raw.githubusercontent.com/motonory-a/japan-power-spots/main/ig/w5/out/s-12-15-es.jpg\"], \"mediaAltText\": [], \"firstCommentText\": \"\", \"shortener\": false, \"smartLinkData\": {\"ids\": []}, \"descendants\": [], \"hasNotReadNotes\": false, \"instagramData\": {\"type\": \"STORY\", \"isAiGenerated\": false}}"
+ },
+ {
+  "lang": "fr",
+  "blogId": "8023857",
+  "date": "2026-12-15T12:30:00+09:00",
+  "kind": "STORY",
+  "file": "s-12-15-fr.jpg",
+  "info": "{\"autoPublish\": true, \"draft\": false, \"providers\": [{\"network\": \"instagram\"}], \"publicationDate\": {\"dateTime\": \"2026-12-15T12:30:00\", \"timezone\": \"Asia/Tokyo\"}, \"media\": [\"https://raw.githubusercontent.com/motonory-a/japan-power-spots/main/ig/w5/out/s-12-15-fr.jpg\"], \"mediaAltText\": [], \"firstCommentText\": \"\", \"shortener\": false, \"smartLinkData\": {\"ids\": []}, \"descendants\": [], \"hasNotReadNotes\": false, \"instagramData\": {\"type\": \"STORY\", \"isAiGenerated\": false}}"
+ },
+ {
+  "lang": "jp",
+  "blogId": "8050350",
+  "date": "2026-12-15T12:30:00+09:00",
+  "kind": "STORY",
+  "file": "s-12-15-jp.jpg",
+  "info": "{\"autoPublish\": true, \"draft\": false, \"providers\": [{\"network\": \"instagram\"}], \"publicationDate\": {\"dateTime\": \"2026-12-15T12:30:00\", \"timezone\": \"Asia/Tokyo\"}, \"media\": [\"https://raw.githubusercontent.com/motonory-a/japan-power-spots/main/ig/w5/out/s-12-15-jp.jpg\"], \"mediaAltText\": [], \"firstCommentText\": \"\", \"shortener\": false, \"smartLinkData\": {\"ids\": []}, \"descendants\": [], \"hasNotReadNotes\": false, \"instagramData\": {\"type\": \"STORY\", \"isAiGenerated\": false}}"
+ },
+ {
+  "lang": "ko",
+  "blogId": "8023628",
+  "date": "2026-12-15T12:30:00+09:00",
+  "kind": "STORY",
+  "file": "s-12-15-ko.jpg",
+  "info": "{\"autoPublish\": true, \"draft\": false, \"providers\": [{\"network\": \"instagram\"}], \"publicationDate\": {\"dateTime\": \"2026-12-15T12:30:00\", \"timezone\": \"Asia/Tokyo\"}, \"media\": [\"https://raw.githubusercontent.com/motonory-a/japan-power-spots/main/ig/w5/out/s-12-15-ko.jpg\"], \"mediaAltText\": [], \"firstCommentText\": \"\", \"shortener\": false, \"smartLinkData\": {\"ids\": []}, \"descendants\": [], \"hasNotReadNotes\": false, \"instagramData\": {\"type\": \"STORY\", \"isAiGenerated\": false}}"
+ },
+ {
+  "lang": "st",
+  "blogId": "7861854",
+  "date": "2026-12-15T12:30:00+09:00",
+  "kind": "STORY",
+  "file": "s-12-15-st.jpg",
+  "info": "{\"autoPublish\": true, \"draft\": false, \"providers\": [{\"network\": \"instagram\"}], \"publicationDate\": {\"dateTime\": \"2026-12-15T12:30:00\", \"timezone\": \"Asia/Tokyo\"}, \"media\": [\"https://raw.githubusercontent.com/motonory-a/japan-power-spots/main/ig/w5/out/s-12-15-st.jpg\"], \"mediaAltText\": [], \"firstCommentText\": \"\", \"shortener\": false, \"smartLinkData\": {\"ids\": []}, \"descendants\": [], \"hasNotReadNotes\": false, \"instagramData\": {\"type\": \"STORY\", \"isAiGenerated\": false}}"
+ },
+ {
+  "lang": "zh",
+  "blogId": "8008367",
+  "date": "2026-12-15T12:30:00+09:00",
+  "kind": "STORY",
+  "file": "s-12-15-zh.jpg",
+  "info": "{\"autoPublish\": true, \"draft\": false, \"providers\": [{\"network\": \"instagram\"}], \"publicationDate\": {\"dateTime\": \"2026-12-15T12:30:00\", \"timezone\": \"Asia/Tokyo\"}, \"media\": [\"https://raw.githubusercontent.com/motonory-a/japan-power-spots/main/ig/w5/out/s-12-15-zh.jpg\"], \"mediaAltText\": [], \"firstCommentText\": \"\", \"shortener\": false, \"smartLinkData\": {\"ids\": []}, \"descendants\": [], \"hasNotReadNotes\": false, \"instagramData\": {\"type\": \"STORY\", \"isAiGenerated\": false}}"
+ },
+ {
+  "lang": "fr",
+  "blogId": "8023857",
+  "date": "2026-12-15T18:00:00+09:00",
+  "kind": "REEL",
+  "theme": "G",
+  "file": "r-12-15-fr.mp4",
+  "text": "Au Japon, le solstice d’hiver se fête… dans le bain 🍋\n\nLe mardi 22 décembre 2026, c’est le solstice d’hiver (Observatoire astronomique national du Japon). Beaucoup de Japonais prennent ce jour-là un « yuzu-yu », un bain où flottent des yuzu, et mangent du potiron (kabocha), pour passer l’hiver en bonne santé, dit-on.\n\n✔ Le yuzu est un agrume japonais très parfumé\n✔ Le kabocha se mange souvent mijoté (nimono)\n✔ Le jour du solstice, certains bains publics proposent des yuzu-yu : renseignez-vous sur place\n\n📌 Enregistrez-le pour votre hiver au Japon\n💬 Vous essaieriez le bain au yuzu ?\n\nTrouvez votre lieu sacré 👉 lien dans la bio\n\n📷 yuzu: Nori Norisa / CC BY 2.0 · Nagarazoku from TOKYO, Japan / CC BY-SA 2.0 · kabocha: Kentin / CC BY-SA 4.0, Wikimedia Commons\n\n#solstice #yuzu #culturejaponaise #voyagejapon #japon",
+  "info": "{\"autoPublish\": true, \"draft\": false, \"providers\": [{\"network\": \"instagram\"}], \"publicationDate\": {\"dateTime\": \"2026-12-15T18:00:00\", \"timezone\": \"Asia/Tokyo\"}, \"text\": \"Au Japon, le solstice d’hiver se fête… dans le bain 🍋\\n\\nLe mardi 22 décembre 2026, c’est le solstice d’hiver (Observatoire astronomique national du Japon). Beaucoup de Japonais prennent ce jour-là un « yuzu-yu », un bain où flottent des yuzu, et mangent du potiron (kabocha), pour passer l’hiver en bonne santé, dit-on.\\n\\n✔ Le yuzu est un agrume japonais très parfumé\\n✔ Le kabocha se mange souvent mijoté (nimono)\\n✔ Le jour du solstice, certains bains publics proposent des yuzu-yu : renseignez-vous sur place\\n\\n📌 Enregistrez-le pour votre hiver au Japon\\n💬 Vous essaieriez le bain au yuzu ?\\n\\nTrouvez votre lieu sacré 👉 lien dans la bio\\n\\n📷 yuzu: Nori Norisa / CC BY 2.0 · Nagarazoku from TOKYO, Japan / CC BY-SA 2.0 · kabocha: Kentin / CC BY-SA 4.0, Wikimedia Commons\\n\\n#solstice #yuzu #culturejaponaise #voyagejapon #japon\", \"media\": [\"https://raw.githubusercontent.com/motonory-a/japan-power-spots/main/ig/w5/out/r-12-15-fr.mp4\"], \"mediaAltText\": [], \"firstCommentText\": \"\", \"shortener\": false, \"smartLinkData\": {\"ids\": []}, \"descendants\": [], \"hasNotReadNotes\": false, \"instagramData\": {\"type\": \"REEL\", \"showReelOnFeed\": true, \"isAiGenerated\": false}}"
+ },
+ {
+  "lang": "es",
+  "blogId": "8050134",
+  "date": "2026-12-15T18:30:00+09:00",
+  "kind": "REEL",
+  "theme": "E",
+  "file": "r-12-15-es.mp4",
+  "text": "¿Momotaro, el niño del melocotón, existió de verdad? 🍑\n\nEl santuario Kibitsuhiko, en Okayama, está dedicado a Kibitsuhiko-no-Mikoto, el príncipe legendario que, según se dice, inspiró el famoso cuento de Momotaro. También lo llaman «santuario del sol naciente»: en el solsticio de verano, el sol sale justo frente al torii.\n\n✔ A unos 3 minutos a pie de la estación JR Bizen-Ichinomiya\n✔ Un plan perfecto si viajas con niños que conocen el cuento\n✔ Fotos de nuestro guía Akki @nigihayahi03, diciembre de 2024\n\n📌 Guárdalo para tu viaje a Okayama\n💬 ¿Conocías el cuento de Momotaro?\n\nDescubre tu lugar sagrado 👉 enlace en la bio\n\n#Okayama #Momotaro #santuario #viajarajapon #japon",
+  "info": "{\"autoPublish\": true, \"draft\": false, \"providers\": [{\"network\": \"instagram\"}], \"publicationDate\": {\"dateTime\": \"2026-12-15T18:30:00\", \"timezone\": \"Asia/Tokyo\"}, \"text\": \"¿Momotaro, el niño del melocotón, existió de verdad? 🍑\\n\\nEl santuario Kibitsuhiko, en Okayama, está dedicado a Kibitsuhiko-no-Mikoto, el príncipe legendario que, según se dice, inspiró el famoso cuento de Momotaro. También lo llaman «santuario del sol naciente»: en el solsticio de verano, el sol sale justo frente al torii.\\n\\n✔ A unos 3 minutos a pie de la estación JR Bizen-Ichinomiya\\n✔ Un plan perfecto si viajas con niños que conocen el cuento\\n✔ Fotos de nuestro guía Akki @nigihayahi03, diciembre de 2024\\n\\n📌 Guárdalo para tu viaje a Okayama\\n💬 ¿Conocías el cuento de Momotaro?\\n\\nDescubre tu lugar sagrado 👉 enlace en la bio\\n\\n#Okayama #Momotaro #santuario #viajarajapon #japon\", \"media\": [\"https://raw.githubusercontent.com/motonory-a/japan-power-spots/main/ig/w5/out/r-12-15-es.mp4\"], \"mediaAltText\": [], \"firstCommentText\": \"\", \"shortener\": false, \"smartLinkData\": {\"ids\": []}, \"descendants\": [], \"hasNotReadNotes\": false, \"instagramData\": {\"type\": \"REEL\", \"showReelOnFeed\": true, \"isAiGenerated\": false}}"
+ },
+ {
+  "lang": "zh",
+  "blogId": "8008367",
+  "date": "2026-12-15T20:00:00+09:00",
+  "kind": "REEL",
+  "theme": "A",
+  "file": "r-12-15-zh.mp4",
+  "text": "在新宿看過「酉之市」嗎？🎋\n\n東京新宿・花園神社的「酉之市」，只在每年11月的「酉日」舉行，境內擠滿了攤位。\n\n✔ 大家來買竹製的「熊手」，寓意把福氣「耙」進來，是祈求生意興隆的吉祥物\n✔ 從新宿三丁目站E2出口步行很快就到，逛街時順路就能去\n✔ 影片是我們的嚮導 Akki @nigihayahi03 今年11月拍的。今年已經結束，下一次是明年11月\n\n📌 先收藏，明年11月來東京時用得到\n💬 你會想買一個熊手回家嗎？\n\n東京的能量景點 👉 個人檔案連結 → 東京頁面\n\n#東京旅遊 #新宿 #花園神社 #日本旅遊 #能量景點",
+  "info": "{\"autoPublish\": true, \"draft\": false, \"providers\": [{\"network\": \"instagram\"}], \"publicationDate\": {\"dateTime\": \"2026-12-15T20:00:00\", \"timezone\": \"Asia/Tokyo\"}, \"text\": \"在新宿看過「酉之市」嗎？🎋\\n\\n東京新宿・花園神社的「酉之市」，只在每年11月的「酉日」舉行，境內擠滿了攤位。\\n\\n✔ 大家來買竹製的「熊手」，寓意把福氣「耙」進來，是祈求生意興隆的吉祥物\\n✔ 從新宿三丁目站E2出口步行很快就到，逛街時順路就能去\\n✔ 影片是我們的嚮導 Akki @nigihayahi03 今年11月拍的。今年已經結束，下一次是明年11月\\n\\n📌 先收藏，明年11月來東京時用得到\\n💬 你會想買一個熊手回家嗎？\\n\\n東京的能量景點 👉 個人檔案連結 → 東京頁面\\n\\n#東京旅遊 #新宿 #花園神社 #日本旅遊 #能量景點\", \"media\": [\"https://raw.githubusercontent.com/motonory-a/japan-power-spots/main/ig/w5/out/r-12-15-zh.mp4\"], \"mediaAltText\": [], \"firstCommentText\": \"\", \"shortener\": false, \"smartLinkData\": {\"ids\": []}, \"descendants\": [], \"hasNotReadNotes\": false, \"instagramData\": {\"type\": \"REEL\", \"showReelOnFeed\": true, \"isAiGenerated\": false}}"
+ },
+ {
+  "lang": "ko",
+  "blogId": "8023628",
+  "date": "2026-12-15T20:30:00+09:00",
+  "kind": "REEL",
+  "theme": "B",
+  "file": "r-12-15-ko.mp4",
+  "text": "연예인들이 찾는다는 작은 신사 ⛩\n\n도쿄 신주쿠 하나조노 신사 경내에 있는 ‘게이노 센겐 신사(芸能浅間神社)’. 작은 ‘후지즈카(후지산을 본뜬 언덕)’ 위에 고노하나사쿠야히메를 모시고, 예능의 신으로 알려져 많은 연예인이 참배해요.\n\n✔ 신주쿠산초메역 E2 출구에서 가까워요\n✔ 쇼핑하다가 잠깐 들르기 좋아요\n✔ 사진은 저희 가이드 Akki @nigihayahi03 가 찍었어요\n\n📌 저장해 두고 신주쿠 갈 때 보세요\n💬 어떤 재능을 빌고 싶나요?\n\n도쿄의 파워스폿 👉 프로필 링크 → 도쿄 페이지\n\n#신주쿠 #하나조노신사 #도쿄여행 #일본신사 #파워스폿",
+  "info": "{\"autoPublish\": true, \"draft\": false, \"providers\": [{\"network\": \"instagram\"}], \"publicationDate\": {\"dateTime\": \"2026-12-15T20:30:00\", \"timezone\": \"Asia/Tokyo\"}, \"text\": \"연예인들이 찾는다는 작은 신사 ⛩\\n\\n도쿄 신주쿠 하나조노 신사 경내에 있는 ‘게이노 센겐 신사(芸能浅間神社)’. 작은 ‘후지즈카(후지산을 본뜬 언덕)’ 위에 고노하나사쿠야히메를 모시고, 예능의 신으로 알려져 많은 연예인이 참배해요.\\n\\n✔ 신주쿠산초메역 E2 출구에서 가까워요\\n✔ 쇼핑하다가 잠깐 들르기 좋아요\\n✔ 사진은 저희 가이드 Akki @nigihayahi03 가 찍었어요\\n\\n📌 저장해 두고 신주쿠 갈 때 보세요\\n💬 어떤 재능을 빌고 싶나요?\\n\\n도쿄의 파워스폿 👉 프로필 링크 → 도쿄 페이지\\n\\n#신주쿠 #하나조노신사 #도쿄여행 #일본신사 #파워스폿\", \"media\": [\"https://raw.githubusercontent.com/motonory-a/japan-power-spots/main/ig/w5/out/r-12-15-ko.mp4\"], \"mediaAltText\": [], \"firstCommentText\": \"\", \"shortener\": false, \"smartLinkData\": {\"ids\": []}, \"descendants\": [], \"hasNotReadNotes\": false, \"instagramData\": {\"type\": \"REEL\", \"showReelOnFeed\": true, \"isAiGenerated\": false}}"
+ },
+ {
+  "lang": "st",
+  "blogId": "7861854",
+  "date": "2026-12-15T21:00:00+09:00",
+  "kind": "REEL",
+  "theme": "S2",
+  "file": "r-12-15-st.mp4",
+  "text": "天然石の豆知識 No.10「満月と天然石」🌕\n\n今年最後の満月は、12月24日（木）の日本時間 午前10時28分です。\n\n満月の前の晩から、窓辺に石を置いて月の光にあてる「月光浴」。石をリセットする方法のひとつと言われています。\n\n・日差しで色があせやすい石にも、やさしい方法です\n・夜は冷えるので、結露しにくい場所に\n・クリスマスイブの夜空と一緒に、石との時間を\n\n📌 保存して、満月の前の晩に見返してね\n💬 月光浴、やったことはありますか？\n\n━━━━━━━━━━\n🔮 魂の系統鑑定(無料)\n生年月日を入れるだけで、全94種の「魂の系統」と今年の運勢がわかります。\nあなたにピッタリの天然石ブレスレットもご提案します。\nプロフィールのリンクからどうぞ。\n━━━━━━━━━━\n\n#天然石 #パワーストーン #満月 #月光浴 #魂の系統鑑定",
+  "info": "{\"autoPublish\": true, \"draft\": false, \"providers\": [{\"network\": \"instagram\"}], \"publicationDate\": {\"dateTime\": \"2026-12-15T21:00:00\", \"timezone\": \"Asia/Tokyo\"}, \"text\": \"天然石の豆知識 No.10「満月と天然石」🌕\\n\\n今年最後の満月は、12月24日（木）の日本時間 午前10時28分です。\\n\\n満月の前の晩から、窓辺に石を置いて月の光にあてる「月光浴」。石をリセットする方法のひとつと言われています。\\n\\n・日差しで色があせやすい石にも、やさしい方法です\\n・夜は冷えるので、結露しにくい場所に\\n・クリスマスイブの夜空と一緒に、石との時間を\\n\\n📌 保存して、満月の前の晩に見返してね\\n💬 月光浴、やったことはありますか？\\n\\n━━━━━━━━━━\\n🔮 魂の系統鑑定(無料)\\n生年月日を入れるだけで、全94種の「魂の系統」と今年の運勢がわかります。\\nあなたにピッタリの天然石ブレスレットもご提案します。\\nプロフィールのリンクからどうぞ。\\n━━━━━━━━━━\\n\\n#天然石 #パワーストーン #満月 #月光浴 #魂の系統鑑定\", \"media\": [\"https://raw.githubusercontent.com/motonory-a/japan-power-spots/main/ig/w5/out/r-12-15-st.mp4\"], \"mediaAltText\": [], \"firstCommentText\": \"\", \"shortener\": false, \"smartLinkData\": {\"ids\": []}, \"descendants\": [], \"hasNotReadNotes\": false, \"instagramData\": {\"type\": \"REEL\", \"showReelOnFeed\": true, \"isAiGenerated\": false}}"
+ },
+ {
+  "lang": "st",
+  "blogId": "7861854",
+  "date": "2026-12-16T07:00:00+09:00",
+  "kind": "REEL",
+  "theme": "F",
+  "file": "r-12-16-st.mp4",
+  "text": "今日12月16日（水）は、今年最後の天赦日です🌟\n\n天赦日は、暦の上で最上の吉日とされる日。今日は一粒万倍日とも重なっていて、始めたことが大きく実るとされています。\n\n新しい石をお迎えしたり、ずっと考えていたことを始めたり。\n小さな一歩でも、今日踏み出してみませんか。\n\n📌 保存して、来年の天赦日の前に見返してね\n💬 あなたは今日、何を始めますか？\n\n━━━━━━━━━━\n🔮 魂の系統鑑定(無料)\n生年月日を入れるだけで、全94種の「魂の系統」と今年の運勢がわかります。\nあなたにピッタリの天然石ブレスレットもご提案します。\nプロフィールのリンクからどうぞ。\n━━━━━━━━━━\n\n#天赦日 #一粒万倍日 #天然石 #パワーストーン #魂の系統鑑定",
+  "info": "{\"autoPublish\": true, \"draft\": false, \"providers\": [{\"network\": \"instagram\"}], \"publicationDate\": {\"dateTime\": \"2026-12-16T07:00:00\", \"timezone\": \"Asia/Tokyo\"}, \"text\": \"今日12月16日（水）は、今年最後の天赦日です🌟\\n\\n天赦日は、暦の上で最上の吉日とされる日。今日は一粒万倍日とも重なっていて、始めたことが大きく実るとされています。\\n\\n新しい石をお迎えしたり、ずっと考えていたことを始めたり。\\n小さな一歩でも、今日踏み出してみませんか。\\n\\n📌 保存して、来年の天赦日の前に見返してね\\n💬 あなたは今日、何を始めますか？\\n\\n━━━━━━━━━━\\n🔮 魂の系統鑑定(無料)\\n生年月日を入れるだけで、全94種の「魂の系統」と今年の運勢がわかります。\\nあなたにピッタリの天然石ブレスレットもご提案します。\\nプロフィールのリンクからどうぞ。\\n━━━━━━━━━━\\n\\n#天赦日 #一粒万倍日 #天然石 #パワーストーン #魂の系統鑑定\", \"media\": [\"https://raw.githubusercontent.com/motonory-a/japan-power-spots/main/ig/w5/out/r-12-16-st.mp4\"], \"mediaAltText\": [], \"firstCommentText\": \"\", \"shortener\": false, \"smartLinkData\": {\"ids\": []}, \"descendants\": [], \"hasNotReadNotes\": false, \"instagramData\": {\"type\": \"REEL\", \"showReelOnFeed\": true, \"isAiGenerated\": false}}"
+ },
+ {
+  "lang": "jp",
+  "blogId": "8050350",
+  "date": "2026-12-16T07:30:00+09:00",
+  "kind": "REEL",
+  "theme": "F",
+  "file": "r-12-16-jp.mp4",
+  "text": "今日12月16日（水）は、今年最後の天赦日です🌟\n\n天赦日は、暦の上で最上の吉日とされる日。しかも今日は、始めたことが大きく実るとされる「一粒万倍日」とも重なります。\n\n🌟 新しいことを始める\n🌟 お財布の使い始め\n🌟 お参りに行く\n\n小さなことでも、今日はじめてみませんか。\n\n📌 保存して、来年の天赦日の前にも見返してね\n💬 今日、何を始めますか？コメントで教えてね\n\n案内人：高次元ネゴシエイター アッキー @nigihayahi03\n\n#天赦日 #一粒万倍日 #開運 #吉日 #パワースポット",
+  "info": "{\"autoPublish\": true, \"draft\": false, \"providers\": [{\"network\": \"instagram\"}], \"publicationDate\": {\"dateTime\": \"2026-12-16T07:30:00\", \"timezone\": \"Asia/Tokyo\"}, \"text\": \"今日12月16日（水）は、今年最後の天赦日です🌟\\n\\n天赦日は、暦の上で最上の吉日とされる日。しかも今日は、始めたことが大きく実るとされる「一粒万倍日」とも重なります。\\n\\n🌟 新しいことを始める\\n🌟 お財布の使い始め\\n🌟 お参りに行く\\n\\n小さなことでも、今日はじめてみませんか。\\n\\n📌 保存して、来年の天赦日の前にも見返してね\\n💬 今日、何を始めますか？コメントで教えてね\\n\\n案内人：高次元ネゴシエイター アッキー @nigihayahi03\\n\\n#天赦日 #一粒万倍日 #開運 #吉日 #パワースポット\", \"media\": [\"https://raw.githubusercontent.com/motonory-a/japan-power-spots/main/ig/w5/out/r-12-16-jp.mp4\"], \"mediaAltText\": [], \"firstCommentText\": \"\", \"shortener\": false, \"smartLinkData\": {\"ids\": []}, \"descendants\": [], \"hasNotReadNotes\": false, \"instagramData\": {\"type\": \"REEL\", \"showReelOnFeed\": true, \"isAiGenerated\": false}}"
+ },
+ {
+  "lang": "en",
+  "blogId": "8007581",
+  "date": "2026-12-16T12:30:00+09:00",
+  "kind": "STORY",
+  "file": "s-12-16-en.jpg",
+  "info": "{\"autoPublish\": true, \"draft\": false, \"providers\": [{\"network\": \"instagram\"}], \"publicationDate\": {\"dateTime\": \"2026-12-16T12:30:00\", \"timezone\": \"Asia/Tokyo\"}, \"media\": [\"https://raw.githubusercontent.com/motonory-a/japan-power-spots/main/ig/w5/out/s-12-16-en.jpg\"], \"mediaAltText\": [], \"firstCommentText\": \"\", \"shortener\": false, \"smartLinkData\": {\"ids\": []}, \"descendants\": [], \"hasNotReadNotes\": false, \"instagramData\": {\"type\": \"STORY\", \"isAiGenerated\": false}}"
+ },
+ {
+  "lang": "es",
+  "blogId": "8050134",
+  "date": "2026-12-16T12:30:00+09:00",
+  "kind": "STORY",
+  "file": "s-12-16-es.jpg",
+  "info": "{\"autoPublish\": true, \"draft\": false, \"providers\": [{\"network\": \"instagram\"}], \"publicationDate\": {\"dateTime\": \"2026-12-16T12:30:00\", \"timezone\": \"Asia/Tokyo\"}, \"media\": [\"https://raw.githubusercontent.com/motonory-a/japan-power-spots/main/ig/w5/out/s-12-16-es.jpg\"], \"mediaAltText\": [], \"firstCommentText\": \"\", \"shortener\": false, \"smartLinkData\": {\"ids\": []}, \"descendants\": [], \"hasNotReadNotes\": false, \"instagramData\": {\"type\": \"STORY\", \"isAiGenerated\": false}}"
+ },
+ {
+  "lang": "fr",
+  "blogId": "8023857",
+  "date": "2026-12-16T12:30:00+09:00",
+  "kind": "STORY",
+  "file": "s-12-16-fr.jpg",
+  "info": "{\"autoPublish\": true, \"draft\": false, \"providers\": [{\"network\": \"instagram\"}], \"publicationDate\": {\"dateTime\": \"2026-12-16T12:30:00\", \"timezone\": \"Asia/Tokyo\"}, \"media\": [\"https://raw.githubusercontent.com/motonory-a/japan-power-spots/main/ig/w5/out/s-12-16-fr.jpg\"], \"mediaAltText\": [], \"firstCommentText\": \"\", \"shortener\": false, \"smartLinkData\": {\"ids\": []}, \"descendants\": [], \"hasNotReadNotes\": false, \"instagramData\": {\"type\": \"STORY\", \"isAiGenerated\": false}}"
+ },
+ {
+  "lang": "jp",
+  "blogId": "8050350",
+  "date": "2026-12-16T12:30:00+09:00",
+  "kind": "STORY",
+  "file": "s-12-16-jp.jpg",
+  "info": "{\"autoPublish\": true, \"draft\": false, \"providers\": [{\"network\": \"instagram\"}], \"publicationDate\": {\"dateTime\": \"2026-12-16T12:30:00\", \"timezone\": \"Asia/Tokyo\"}, \"media\": [\"https://raw.githubusercontent.com/motonory-a/japan-power-spots/main/ig/w5/out/s-12-16-jp.jpg\"], \"mediaAltText\": [], \"firstCommentText\": \"\", \"shortener\": false, \"smartLinkData\": {\"ids\": []}, \"descendants\": [], \"hasNotReadNotes\": false, \"instagramData\": {\"type\": \"STORY\", \"isAiGenerated\": false}}"
+ },
+ {
+  "lang": "ko",
+  "blogId": "8023628",
+  "date": "2026-12-16T12:30:00+09:00",
+  "kind": "STORY",
+  "file": "s-12-16-ko.jpg",
+  "info": "{\"autoPublish\": true, \"draft\": false, \"providers\": [{\"network\": \"instagram\"}], \"publicationDate\": {\"dateTime\": \"2026-12-16T12:30:00\", \"timezone\": \"Asia/Tokyo\"}, \"media\": [\"https://raw.githubusercontent.com/motonory-a/japan-power-spots/main/ig/w5/out/s-12-16-ko.jpg\"], \"mediaAltText\": [], \"firstCommentText\": \"\", \"shortener\": false, \"smartLinkData\": {\"ids\": []}, \"descendants\": [], \"hasNotReadNotes\": false, \"instagramData\": {\"type\": \"STORY\", \"isAiGenerated\": false}}"
+ },
+ {
+  "lang": "st",
+  "blogId": "7861854",
+  "date": "2026-12-16T12:30:00+09:00",
+  "kind": "STORY",
+  "file": "s-12-16-st.jpg",
+  "info": "{\"autoPublish\": true, \"draft\": false, \"providers\": [{\"network\": \"instagram\"}], \"publicationDate\": {\"dateTime\": \"2026-12-16T12:30:00\", \"timezone\": \"Asia/Tokyo\"}, \"media\": [\"https://raw.githubusercontent.com/motonory-a/japan-power-spots/main/ig/w5/out/s-12-16-st.jpg\"], \"mediaAltText\": [], \"firstCommentText\": \"\", \"shortener\": false, \"smartLinkData\": {\"ids\": []}, \"descendants\": [], \"hasNotReadNotes\": false, \"instagramData\": {\"type\": \"STORY\", \"isAiGenerated\": false}}"
+ },
+ {
+  "lang": "zh",
+  "blogId": "8008367",
+  "date": "2026-12-16T12:30:00+09:00",
+  "kind": "STORY",
+  "file": "s-12-16-zh.jpg",
+  "info": "{\"autoPublish\": true, \"draft\": false, \"providers\": [{\"network\": \"instagram\"}], \"publicationDate\": {\"dateTime\": \"2026-12-16T12:30:00\", \"timezone\": \"Asia/Tokyo\"}, \"media\": [\"https://raw.githubusercontent.com/motonory-a/japan-power-spots/main/ig/w5/out/s-12-16-zh.jpg\"], \"mediaAltText\": [], \"firstCommentText\": \"\", \"shortener\": false, \"smartLinkData\": {\"ids\": []}, \"descendants\": [], \"hasNotReadNotes\": false, \"instagramData\": {\"type\": \"STORY\", \"isAiGenerated\": false}}"
+ },
+ {
+  "lang": "fr",
+  "blogId": "8023857",
+  "date": "2026-12-16T18:00:00+09:00",
+  "kind": "REEL",
+  "theme": "I",
+  "file": "r-12-16-fr.mp4",
+  "text": "Hatsumōde : 5 règles pour votre première visite de l’année ⛩\n\n1. Saluez devant le torii. Le centre de l’allée est réservé aux kami : marchez sur le côté\n2. Purifiez mains et bouche au temizuya (main gauche, puis main droite)\n3. Au sanctuaire : deux saluts, deux claps, un salut. Au temple : mains jointes, sans frapper\n4. Du 1er au 3 janvier, c’est la foule : allez-y tôt le matin ou quelques jours plus tard\n5. Rapportez l’omamori de l’an dernier au sanctuaire\n\nLes règles varient selon les lieux : suivez les indications sur place.\n\n📌 Enregistrez-le pour le Nouvel An au Japon\n💬 Où feriez-vous votre premier Hatsumōde ?\n\nTrouvez votre lieu sacré 👉 lien dans la bio\n\n#hatsumode #nouvelanjapon #sanctuaire #voyagejapon #japon",
+  "info": "{\"autoPublish\": true, \"draft\": false, \"providers\": [{\"network\": \"instagram\"}], \"publicationDate\": {\"dateTime\": \"2026-12-16T18:00:00\", \"timezone\": \"Asia/Tokyo\"}, \"text\": \"Hatsumōde : 5 règles pour votre première visite de l’année ⛩\\n\\n1. Saluez devant le torii. Le centre de l’allée est réservé aux kami : marchez sur le côté\\n2. Purifiez mains et bouche au temizuya (main gauche, puis main droite)\\n3. Au sanctuaire : deux saluts, deux claps, un salut. Au temple : mains jointes, sans frapper\\n4. Du 1er au 3 janvier, c’est la foule : allez-y tôt le matin ou quelques jours plus tard\\n5. Rapportez l’omamori de l’an dernier au sanctuaire\\n\\nLes règles varient selon les lieux : suivez les indications sur place.\\n\\n📌 Enregistrez-le pour le Nouvel An au Japon\\n💬 Où feriez-vous votre premier Hatsumōde ?\\n\\nTrouvez votre lieu sacré 👉 lien dans la bio\\n\\n#hatsumode #nouvelanjapon #sanctuaire #voyagejapon #japon\", \"media\": [\"https://raw.githubusercontent.com/motonory-a/japan-power-spots/main/ig/w5/out/r-12-16-fr.mp4\"], \"mediaAltText\": [], \"firstCommentText\": \"\", \"shortener\": false, \"smartLinkData\": {\"ids\": []}, \"descendants\": [], \"hasNotReadNotes\": false, \"instagramData\": {\"type\": \"REEL\", \"showReelOnFeed\": true, \"isAiGenerated\": false}}"
+ },
+ {
+  "lang": "es",
+  "blogId": "8050134",
+  "date": "2026-12-16T18:30:00+09:00",
+  "kind": "REEL",
+  "theme": "G",
+  "file": "r-12-16-es.mp4",
+  "text": "En Japón, el solsticio de invierno se celebra… en la bañera 🍋\n\nEl martes 22 de diciembre de 2026 es el solsticio de invierno (Observatorio Astronómico Nacional de Japón). Ese día muchas familias japonesas se dan un «yuzu-yu», un baño con yuzu flotando, y comen calabaza (kabocha) para pasar el invierno con salud, según la tradición.\n\n✔ El yuzu es un cítrico japonés muy aromático\n✔ La kabocha se suele comer guisada (nimono)\n✔ Algunos baños públicos preparan yuzu-yu ese día: pregunta en el lugar\n\n📌 Guárdalo para tu invierno en Japón\n💬 ¿Probarías el baño de yuzu?\n\nDescubre tu lugar sagrado 👉 enlace en la bio\n\n📷 yuzu: Nori Norisa / CC BY 2.0 · Nagarazoku from TOKYO, Japan / CC BY-SA 2.0 · kabocha: Kentin / CC BY-SA 4.0, Wikimedia Commons\n\n#solsticio #yuzu #culturajaponesa #viajarajapon #japon",
+  "info": "{\"autoPublish\": true, \"draft\": false, \"providers\": [{\"network\": \"instagram\"}], \"publicationDate\": {\"dateTime\": \"2026-12-16T18:30:00\", \"timezone\": \"Asia/Tokyo\"}, \"text\": \"En Japón, el solsticio de invierno se celebra… en la bañera 🍋\\n\\nEl martes 22 de diciembre de 2026 es el solsticio de invierno (Observatorio Astronómico Nacional de Japón). Ese día muchas familias japonesas se dan un «yuzu-yu», un baño con yuzu flotando, y comen calabaza (kabocha) para pasar el invierno con salud, según la tradición.\\n\\n✔ El yuzu es un cítrico japonés muy aromático\\n✔ La kabocha se suele comer guisada (nimono)\\n✔ Algunos baños públicos preparan yuzu-yu ese día: pregunta en el lugar\\n\\n📌 Guárdalo para tu invierno en Japón\\n💬 ¿Probarías el baño de yuzu?\\n\\nDescubre tu lugar sagrado 👉 enlace en la bio\\n\\n📷 yuzu: Nori Norisa / CC BY 2.0 · Nagarazoku from TOKYO, Japan / CC BY-SA 2.0 · kabocha: Kentin / CC BY-SA 4.0, Wikimedia Commons\\n\\n#solsticio #yuzu #culturajaponesa #viajarajapon #japon\", \"media\": [\"https://raw.githubusercontent.com/motonory-a/japan-power-spots/main/ig/w5/out/r-12-16-es.mp4\"], \"mediaAltText\": [], \"firstCommentText\": \"\", \"shortener\": false, \"smartLinkData\": {\"ids\": []}, \"descendants\": [], \"hasNotReadNotes\": false, \"instagramData\": {\"type\": \"REEL\", \"showReelOnFeed\": true, \"isAiGenerated\": false}}"
+ },
+ {
+  "lang": "zh",
+  "blogId": "8008367",
+  "date": "2026-12-16T20:00:00+09:00",
+  "kind": "REEL",
+  "theme": "B",
+  "file": "r-12-16-zh.mp4",
+  "text": "新宿有一座「藝能之神」的小神社⛩\n\n在新宿・花園神社的境內，有一座「芸能浅間神社」。它建在小小的富士塚上，供奉木花之佐久夜毘賣，被當作藝能之神信仰，很多藝人都會來參拜。\n\n✔ 在花園神社境內，新宿三丁目站E2出口步行很快就到\n✔ 逛新宿時順路就能參拜\n✔ 照片是我們的嚮導 Akki @nigihayahi03 拍的\n\n📌 先收藏，去新宿逛街時用得到\n💬 你有想實現的「才藝」願望嗎？\n\n東京的能量景點 👉 個人檔案連結 → 東京頁面\n\n#新宿 #花園神社 #東京旅遊 #日本神社 #能量景點",
+  "info": "{\"autoPublish\": true, \"draft\": false, \"providers\": [{\"network\": \"instagram\"}], \"publicationDate\": {\"dateTime\": \"2026-12-16T20:00:00\", \"timezone\": \"Asia/Tokyo\"}, \"text\": \"新宿有一座「藝能之神」的小神社⛩\\n\\n在新宿・花園神社的境內，有一座「芸能浅間神社」。它建在小小的富士塚上，供奉木花之佐久夜毘賣，被當作藝能之神信仰，很多藝人都會來參拜。\\n\\n✔ 在花園神社境內，新宿三丁目站E2出口步行很快就到\\n✔ 逛新宿時順路就能參拜\\n✔ 照片是我們的嚮導 Akki @nigihayahi03 拍的\\n\\n📌 先收藏，去新宿逛街時用得到\\n💬 你有想實現的「才藝」願望嗎？\\n\\n東京的能量景點 👉 個人檔案連結 → 東京頁面\\n\\n#新宿 #花園神社 #東京旅遊 #日本神社 #能量景點\", \"media\": [\"https://raw.githubusercontent.com/motonory-a/japan-power-spots/main/ig/w5/out/r-12-16-zh.mp4\"], \"mediaAltText\": [], \"firstCommentText\": \"\", \"shortener\": false, \"smartLinkData\": {\"ids\": []}, \"descendants\": [], \"hasNotReadNotes\": false, \"instagramData\": {\"type\": \"REEL\", \"showReelOnFeed\": true, \"isAiGenerated\": false}}"
+ },
+ {
+  "lang": "ko",
+  "blogId": "8023628",
+  "date": "2026-12-16T20:30:00+09:00",
+  "kind": "REEL",
+  "theme": "D",
+  "file": "r-12-16-ko.mp4",
+  "text": "밤 12시 정각에 벽에 붙이는 부적? 🎍\n\n도쿄 와세다 ‘아나하치만구’의 ‘이치요라이후쿠(一陽来復) 부적’은 동지부터 2월 세쓰분까지만 받을 수 있어요. 신사 안내에 따르면 동지・섣달그믐(12월 31일)・세쓰분 중 하루, 날짜가 바뀌는 밤 12시 정각에 벽이나 기둥에 직접 붙여요.\n\n✔ 2026년 동지: 12월 22일 (일본 국립천문대)\n✔ 가장 가까운 역: 도쿄메트로 도자이선 와세다역\n✔ 사진은 저희 가이드 Akki @nigihayahi03\n\n📌 저장해 두고 겨울 도쿄 여행 때 보세요\n💬 이 부적, 받아 보고 싶나요?\n\n도쿄의 파워스폿 👉 프로필 링크 → 도쿄 페이지\n\n#도쿄여행 #와세다 #오마모리 #일본여행 #파워스폿",
+  "info": "{\"autoPublish\": true, \"draft\": false, \"providers\": [{\"network\": \"instagram\"}], \"publicationDate\": {\"dateTime\": \"2026-12-16T20:30:00\", \"timezone\": \"Asia/Tokyo\"}, \"text\": \"밤 12시 정각에 벽에 붙이는 부적? 🎍\\n\\n도쿄 와세다 ‘아나하치만구’의 ‘이치요라이후쿠(一陽来復) 부적’은 동지부터 2월 세쓰분까지만 받을 수 있어요. 신사 안내에 따르면 동지・섣달그믐(12월 31일)・세쓰분 중 하루, 날짜가 바뀌는 밤 12시 정각에 벽이나 기둥에 직접 붙여요.\\n\\n✔ 2026년 동지: 12월 22일 (일본 국립천문대)\\n✔ 가장 가까운 역: 도쿄메트로 도자이선 와세다역\\n✔ 사진은 저희 가이드 Akki @nigihayahi03\\n\\n📌 저장해 두고 겨울 도쿄 여행 때 보세요\\n💬 이 부적, 받아 보고 싶나요?\\n\\n도쿄의 파워스폿 👉 프로필 링크 → 도쿄 페이지\\n\\n#도쿄여행 #와세다 #오마모리 #일본여행 #파워스폿\", \"media\": [\"https://raw.githubusercontent.com/motonory-a/japan-power-spots/main/ig/w5/out/r-12-16-ko.mp4\"], \"mediaAltText\": [], \"firstCommentText\": \"\", \"shortener\": false, \"smartLinkData\": {\"ids\": []}, \"descendants\": [], \"hasNotReadNotes\": false, \"instagramData\": {\"type\": \"REEL\", \"showReelOnFeed\": true, \"isAiGenerated\": false}}"
+ },
+ {
+  "lang": "en",
+  "blogId": "8007581",
+  "date": "2026-12-16T22:00:00+09:00",
+  "kind": "REEL",
+  "theme": "A",
+  "file": "r-12-16-en.mp4",
+  "text": "A fair where you buy a rake to \"rake in\" luck 🎋\n\nThis is Tori-no-Ichi at Hanazono Shrine in Shinjuku, Tokyo. It's held only on the Days of the Rooster in November, and the shrine grounds fill with stalls.\n\n✔ People buy kumade, decorated bamboo rakes said to bring business success for the coming year\n✔ The shrine is a short walk from Exit E2 of Shinjuku-sanchome Station\n✔ Filmed by our guide Akki @nigihayahi03 this November. This year's fair is over, so plan for next November\n\n📌 Save it for a November trip to Tokyo\n💬 Would you take a kumade home? Yes or no?\n\nTokyo's sacred places 👉 link in bio → Tokyo page\n\n#Tokyo #Shinjuku #japantravel #japaneseculture #powerspot",
+  "info": "{\"autoPublish\": true, \"draft\": false, \"providers\": [{\"network\": \"instagram\"}], \"publicationDate\": {\"dateTime\": \"2026-12-16T22:00:00\", \"timezone\": \"Asia/Tokyo\"}, \"text\": \"A fair where you buy a rake to \\\"rake in\\\" luck 🎋\\n\\nThis is Tori-no-Ichi at Hanazono Shrine in Shinjuku, Tokyo. It's held only on the Days of the Rooster in November, and the shrine grounds fill with stalls.\\n\\n✔ People buy kumade, decorated bamboo rakes said to bring business success for the coming year\\n✔ The shrine is a short walk from Exit E2 of Shinjuku-sanchome Station\\n✔ Filmed by our guide Akki @nigihayahi03 this November. This year's fair is over, so plan for next November\\n\\n📌 Save it for a November trip to Tokyo\\n💬 Would you take a kumade home? Yes or no?\\n\\nTokyo's sacred places 👉 link in bio → Tokyo page\\n\\n#Tokyo #Shinjuku #japantravel #japaneseculture #powerspot\", \"media\": [\"https://raw.githubusercontent.com/motonory-a/japan-power-spots/main/ig/w5/out/r-12-16-en.mp4\"], \"mediaAltText\": [], \"firstCommentText\": \"\", \"shortener\": false, \"smartLinkData\": {\"ids\": []}, \"descendants\": [], \"hasNotReadNotes\": false, \"instagramData\": {\"type\": \"REEL\", \"showReelOnFeed\": true, \"isAiGenerated\": false}}"
+ },
+ {
+  "lang": "en",
+  "blogId": "8007581",
+  "date": "2026-12-17T12:30:00+09:00",
+  "kind": "STORY",
+  "file": "s-12-17-en.jpg",
+  "info": "{\"autoPublish\": true, \"draft\": false, \"providers\": [{\"network\": \"instagram\"}], \"publicationDate\": {\"dateTime\": \"2026-12-17T12:30:00\", \"timezone\": \"Asia/Tokyo\"}, \"media\": [\"https://raw.githubusercontent.com/motonory-a/japan-power-spots/main/ig/w5/out/s-12-17-en.jpg\"], \"mediaAltText\": [], \"firstCommentText\": \"\", \"shortener\": false, \"smartLinkData\": {\"ids\": []}, \"descendants\": [], \"hasNotReadNotes\": false, \"instagramData\": {\"type\": \"STORY\", \"isAiGenerated\": false}}"
+ },
+ {
+  "lang": "es",
+  "blogId": "8050134",
+  "date": "2026-12-17T12:30:00+09:00",
+  "kind": "STORY",
+  "file": "s-12-17-es.jpg",
+  "info": "{\"autoPublish\": true, \"draft\": false, \"providers\": [{\"network\": \"instagram\"}], \"publicationDate\": {\"dateTime\": \"2026-12-17T12:30:00\", \"timezone\": \"Asia/Tokyo\"}, \"media\": [\"https://raw.githubusercontent.com/motonory-a/japan-power-spots/main/ig/w5/out/s-12-17-es.jpg\"], \"mediaAltText\": [], \"firstCommentText\": \"\", \"shortener\": false, \"smartLinkData\": {\"ids\": []}, \"descendants\": [], \"hasNotReadNotes\": false, \"instagramData\": {\"type\": \"STORY\", \"isAiGenerated\": false}}"
+ },
+ {
+  "lang": "fr",
+  "blogId": "8023857",
+  "date": "2026-12-17T12:30:00+09:00",
+  "kind": "STORY",
+  "file": "s-12-17-fr.jpg",
+  "info": "{\"autoPublish\": true, \"draft\": false, \"providers\": [{\"network\": \"instagram\"}], \"publicationDate\": {\"dateTime\": \"2026-12-17T12:30:00\", \"timezone\": \"Asia/Tokyo\"}, \"media\": [\"https://raw.githubusercontent.com/motonory-a/japan-power-spots/main/ig/w5/out/s-12-17-fr.jpg\"], \"mediaAltText\": [], \"firstCommentText\": \"\", \"shortener\": false, \"smartLinkData\": {\"ids\": []}, \"descendants\": [], \"hasNotReadNotes\": false, \"instagramData\": {\"type\": \"STORY\", \"isAiGenerated\": false}}"
+ },
+ {
+  "lang": "jp",
+  "blogId": "8050350",
+  "date": "2026-12-17T12:30:00+09:00",
+  "kind": "STORY",
+  "file": "s-12-17-jp.jpg",
+  "info": "{\"autoPublish\": true, \"draft\": false, \"providers\": [{\"network\": \"instagram\"}], \"publicationDate\": {\"dateTime\": \"2026-12-17T12:30:00\", \"timezone\": \"Asia/Tokyo\"}, \"media\": [\"https://raw.githubusercontent.com/motonory-a/japan-power-spots/main/ig/w5/out/s-12-17-jp.jpg\"], \"mediaAltText\": [], \"firstCommentText\": \"\", \"shortener\": false, \"smartLinkData\": {\"ids\": []}, \"descendants\": [], \"hasNotReadNotes\": false, \"instagramData\": {\"type\": \"STORY\", \"isAiGenerated\": false}}"
+ },
+ {
+  "lang": "ko",
+  "blogId": "8023628",
+  "date": "2026-12-17T12:30:00+09:00",
+  "kind": "STORY",
+  "file": "s-12-17-ko.jpg",
+  "info": "{\"autoPublish\": true, \"draft\": false, \"providers\": [{\"network\": \"instagram\"}], \"publicationDate\": {\"dateTime\": \"2026-12-17T12:30:00\", \"timezone\": \"Asia/Tokyo\"}, \"media\": [\"https://raw.githubusercontent.com/motonory-a/japan-power-spots/main/ig/w5/out/s-12-17-ko.jpg\"], \"mediaAltText\": [], \"firstCommentText\": \"\", \"shortener\": false, \"smartLinkData\": {\"ids\": []}, \"descendants\": [], \"hasNotReadNotes\": false, \"instagramData\": {\"type\": \"STORY\", \"isAiGenerated\": false}}"
+ },
+ {
+  "lang": "st",
+  "blogId": "7861854",
+  "date": "2026-12-17T12:30:00+09:00",
+  "kind": "STORY",
+  "file": "s-12-17-st.jpg",
+  "info": "{\"autoPublish\": true, \"draft\": false, \"providers\": [{\"network\": \"instagram\"}], \"publicationDate\": {\"dateTime\": \"2026-12-17T12:30:00\", \"timezone\": \"Asia/Tokyo\"}, \"media\": [\"https://raw.githubusercontent.com/motonory-a/japan-power-spots/main/ig/w5/out/s-12-17-st.jpg\"], \"mediaAltText\": [], \"firstCommentText\": \"\", \"shortener\": false, \"smartLinkData\": {\"ids\": []}, \"descendants\": [], \"hasNotReadNotes\": false, \"instagramData\": {\"type\": \"STORY\", \"isAiGenerated\": false}}"
+ },
+ {
+  "lang": "zh",
+  "blogId": "8008367",
+  "date": "2026-12-17T12:30:00+09:00",
+  "kind": "STORY",
+  "file": "s-12-17-zh.jpg",
+  "info": "{\"autoPublish\": true, \"draft\": false, \"providers\": [{\"network\": \"instagram\"}], \"publicationDate\": {\"dateTime\": \"2026-12-17T12:30:00\", \"timezone\": \"Asia/Tokyo\"}, \"media\": [\"https://raw.githubusercontent.com/motonory-a/japan-power-spots/main/ig/w5/out/s-12-17-zh.jpg\"], \"mediaAltText\": [], \"firstCommentText\": \"\", \"shortener\": false, \"smartLinkData\": {\"ids\": []}, \"descendants\": [], \"hasNotReadNotes\": false, \"instagramData\": {\"type\": \"STORY\", \"isAiGenerated\": false}}"
+ },
+ {
+  "lang": "fr",
+  "blogId": "8023857",
+  "date": "2026-12-17T18:00:00+09:00",
+  "kind": "REEL",
+  "theme": "E",
+  "file": "r-12-17-fr.mp4",
+  "text": "Momotarō, le « garçon de la pêche », a-t-il existé ? 🍑\n\nLe sanctuaire Kibitsuhiko, à Okayama, honore Kibitsuhiko-no-Mikoto, prince légendaire qui aurait inspiré le célèbre conte de Momotarō. On l’appelle aussi le « sanctuaire du soleil levant » : au solstice d’été, le soleil se lève face au torii.\n\n✔ À environ 3 minutes à pied de la gare JR Bizen-Ichinomiya\n✔ Entre mythe et histoire, une étape pour les amateurs de légendes\n✔ Photos de notre guide Akki @nigihayahi03, décembre 2024\n\n📌 Enregistrez-le pour votre voyage à Okayama\n💬 Connaissiez-vous le conte de Momotarō ?\n\nTrouvez votre lieu sacré 👉 lien dans la bio\n\n#Okayama #Momotaro #sanctuaire #voyagejapon #japon",
+  "info": "{\"autoPublish\": true, \"draft\": false, \"providers\": [{\"network\": \"instagram\"}], \"publicationDate\": {\"dateTime\": \"2026-12-17T18:00:00\", \"timezone\": \"Asia/Tokyo\"}, \"text\": \"Momotarō, le « garçon de la pêche », a-t-il existé ? 🍑\\n\\nLe sanctuaire Kibitsuhiko, à Okayama, honore Kibitsuhiko-no-Mikoto, prince légendaire qui aurait inspiré le célèbre conte de Momotarō. On l’appelle aussi le « sanctuaire du soleil levant » : au solstice d’été, le soleil se lève face au torii.\\n\\n✔ À environ 3 minutes à pied de la gare JR Bizen-Ichinomiya\\n✔ Entre mythe et histoire, une étape pour les amateurs de légendes\\n✔ Photos de notre guide Akki @nigihayahi03, décembre 2024\\n\\n📌 Enregistrez-le pour votre voyage à Okayama\\n💬 Connaissiez-vous le conte de Momotarō ?\\n\\nTrouvez votre lieu sacré 👉 lien dans la bio\\n\\n#Okayama #Momotaro #sanctuaire #voyagejapon #japon\", \"media\": [\"https://raw.githubusercontent.com/motonory-a/japan-power-spots/main/ig/w5/out/r-12-17-fr.mp4\"], \"mediaAltText\": [], \"firstCommentText\": \"\", \"shortener\": false, \"smartLinkData\": {\"ids\": []}, \"descendants\": [], \"hasNotReadNotes\": false, \"instagramData\": {\"type\": \"REEL\", \"showReelOnFeed\": true, \"isAiGenerated\": false}}"
+ },
+ {
+  "lang": "es",
+  "blogId": "8050134",
+  "date": "2026-12-17T18:30:00+09:00",
+  "kind": "REEL",
+  "theme": "C",
+  "file": "r-12-17-es.mp4",
+  "text": "Un santuario dedicado a una deidad de las estrellas ⛩\n\nEl Chiba-jinja, en la ciudad de Chiba, es el santuario principal de Myoken, deidad de las estrellas. Es conocido por proteger de la mala suerte «en las ocho direcciones», y dentro también está el Chiba Tenjin, dios de los estudios.\n\n✔ A unos 10 minutos a pie de la estación JR Chiba\n✔ Una excursión de medio día desde Tokio, buena para ir en familia\n✔ Fotos de nuestro guía Akki @nigihayahi03, noviembre de 2024\n\n📌 Guárdalo para una escapada desde Tokio\n💬 ¿Qué pedirías: suerte, estudios o protección?\n\nDescubre tu lugar sagrado 👉 enlace en la bio\n\n#Chiba #santuario #viajarajapon #japon #lugaressagrados",
+  "info": "{\"autoPublish\": true, \"draft\": false, \"providers\": [{\"network\": \"instagram\"}], \"publicationDate\": {\"dateTime\": \"2026-12-17T18:30:00\", \"timezone\": \"Asia/Tokyo\"}, \"text\": \"Un santuario dedicado a una deidad de las estrellas ⛩\\n\\nEl Chiba-jinja, en la ciudad de Chiba, es el santuario principal de Myoken, deidad de las estrellas. Es conocido por proteger de la mala suerte «en las ocho direcciones», y dentro también está el Chiba Tenjin, dios de los estudios.\\n\\n✔ A unos 10 minutos a pie de la estación JR Chiba\\n✔ Una excursión de medio día desde Tokio, buena para ir en familia\\n✔ Fotos de nuestro guía Akki @nigihayahi03, noviembre de 2024\\n\\n📌 Guárdalo para una escapada desde Tokio\\n💬 ¿Qué pedirías: suerte, estudios o protección?\\n\\nDescubre tu lugar sagrado 👉 enlace en la bio\\n\\n#Chiba #santuario #viajarajapon #japon #lugaressagrados\", \"media\": [\"https://raw.githubusercontent.com/motonory-a/japan-power-spots/main/ig/w5/out/r-12-17-es.mp4\"], \"mediaAltText\": [], \"firstCommentText\": \"\", \"shortener\": false, \"smartLinkData\": {\"ids\": []}, \"descendants\": [], \"hasNotReadNotes\": false, \"instagramData\": {\"type\": \"REEL\", \"showReelOnFeed\": true, \"isAiGenerated\": false}}"
+ },
+ {
+  "lang": "zh",
+  "blogId": "8008367",
+  "date": "2026-12-17T20:00:00+09:00",
+  "kind": "REEL",
+  "theme": "I",
+  "file": "r-12-17-zh.mp4",
+  "text": "新年第一次參拜「初詣」，先記住這5點⛩\n\n1. 走進鳥居前輕輕一鞠躬。參道中央是神明走的路，走兩側\n2. 在手水舍洗手、漱口（先左手，再右手）\n3. 神社：二拜、二拍手、一拜。寺院：雙手合十，不拍手\n4. 元旦前三天人最多，清晨或幾天後去比較輕鬆\n5. 去年的御守，可以帶去神社歸還\n\n各神社的規矩不同，現場有說明就照著做。\n\n📌 先收藏，過年去日本時用得到\n💬 你今年想去哪裡初詣？\n\n找到適合你的能量景點 👉 個人檔案連結\n\n#初詣 #日本新年 #日本神社 #日本旅遊 #能量景點",
+  "info": "{\"autoPublish\": true, \"draft\": false, \"providers\": [{\"network\": \"instagram\"}], \"publicationDate\": {\"dateTime\": \"2026-12-17T20:00:00\", \"timezone\": \"Asia/Tokyo\"}, \"text\": \"新年第一次參拜「初詣」，先記住這5點⛩\\n\\n1. 走進鳥居前輕輕一鞠躬。參道中央是神明走的路，走兩側\\n2. 在手水舍洗手、漱口（先左手，再右手）\\n3. 神社：二拜、二拍手、一拜。寺院：雙手合十，不拍手\\n4. 元旦前三天人最多，清晨或幾天後去比較輕鬆\\n5. 去年的御守，可以帶去神社歸還\\n\\n各神社的規矩不同，現場有說明就照著做。\\n\\n📌 先收藏，過年去日本時用得到\\n💬 你今年想去哪裡初詣？\\n\\n找到適合你的能量景點 👉 個人檔案連結\\n\\n#初詣 #日本新年 #日本神社 #日本旅遊 #能量景點\", \"media\": [\"https://raw.githubusercontent.com/motonory-a/japan-power-spots/main/ig/w5/out/r-12-17-zh.mp4\"], \"mediaAltText\": [], \"firstCommentText\": \"\", \"shortener\": false, \"smartLinkData\": {\"ids\": []}, \"descendants\": [], \"hasNotReadNotes\": false, \"instagramData\": {\"type\": \"REEL\", \"showReelOnFeed\": true, \"isAiGenerated\": false}}"
+ },
+ {
+  "lang": "ko",
+  "blogId": "8023628",
+  "date": "2026-12-17T20:30:00+09:00",
+  "kind": "REEL",
+  "theme": "G",
+  "file": "r-12-17-ko.mp4",
+  "text": "한국은 동지에 팥죽, 일본은? 🎃\n\n2026년 동지는 12월 22일(화)이에요 (일본 국립천문대). 일본에서는 이날 단호박 ‘가보차’를 먹고, 유자를 띄운 목욕 ‘유즈유’를 하는 집이 많아요. 겨울을 건강하게 보내길 바라는 풍습이라고 해요.\n\n✔ 가보차는 달콤하게 조린 ‘니모노’로 먹는 경우가 많아요\n✔ 이날 유즈유를 준비하는 대중목욕탕도 있어요. 현지에서 확인해 보세요\n✔ 일본에서는 동지를 ‘이치요라이후쿠(一陽来復)’, 다시 해가 길어지기 시작하는 날로 여겨요\n\n📌 저장해 두고 겨울 일본 여행 때 보세요\n💬 팥죽파? 단호박파?\n\n나와 맞는 파워스폿 👉 프로필 링크\n\n📷 yuzu: Nori Norisa / CC BY 2.0 · Nagarazoku from TOKYO, Japan / CC BY-SA 2.0 · kabocha: Kentin / CC BY-SA 4.0, Wikimedia Commons\n\n#동지 #유자 #일본문화 #일본여행 #파워스폿",
+  "info": "{\"autoPublish\": true, \"draft\": false, \"providers\": [{\"network\": \"instagram\"}], \"publicationDate\": {\"dateTime\": \"2026-12-17T20:30:00\", \"timezone\": \"Asia/Tokyo\"}, \"text\": \"한국은 동지에 팥죽, 일본은? 🎃\\n\\n2026년 동지는 12월 22일(화)이에요 (일본 국립천문대). 일본에서는 이날 단호박 ‘가보차’를 먹고, 유자를 띄운 목욕 ‘유즈유’를 하는 집이 많아요. 겨울을 건강하게 보내길 바라는 풍습이라고 해요.\\n\\n✔ 가보차는 달콤하게 조린 ‘니모노’로 먹는 경우가 많아요\\n✔ 이날 유즈유를 준비하는 대중목욕탕도 있어요. 현지에서 확인해 보세요\\n✔ 일본에서는 동지를 ‘이치요라이후쿠(一陽来復)’, 다시 해가 길어지기 시작하는 날로 여겨요\\n\\n📌 저장해 두고 겨울 일본 여행 때 보세요\\n💬 팥죽파? 단호박파?\\n\\n나와 맞는 파워스폿 👉 프로필 링크\\n\\n📷 yuzu: Nori Norisa / CC BY 2.0 · Nagarazoku from TOKYO, Japan / CC BY-SA 2.0 · kabocha: Kentin / CC BY-SA 4.0, Wikimedia Commons\\n\\n#동지 #유자 #일본문화 #일본여행 #파워스폿\", \"media\": [\"https://raw.githubusercontent.com/motonory-a/japan-power-spots/main/ig/w5/out/r-12-17-ko.mp4\"], \"mediaAltText\": [], \"firstCommentText\": \"\", \"shortener\": false, \"smartLinkData\": {\"ids\": []}, \"descendants\": [], \"hasNotReadNotes\": false, \"instagramData\": {\"type\": \"REEL\", \"showReelOnFeed\": true, \"isAiGenerated\": false}}"
+ },
+ {
+  "lang": "st",
+  "blogId": "7861854",
+  "date": "2026-12-17T21:00:00+09:00",
+  "kind": "REEL",
+  "theme": "S3",
+  "file": "r-12-17-st.mp4",
+  "text": "水色の石と、斑点模様の石💎\n\n落ち着いた色の玉に、ひとつだけ入った水色。それだけで、全体がぱっと明るく見えます。\n\n斑点模様の石は、一粒ずつ表情がちがうのも天然石ならでは。同じブレスレットは、ふたつとありません。\n\nあなたは、ひと粒の差し色が好き？全部同じ色が好き？\n\n📌 保存して、石選びの参考に\n💬 差し色派？同じ色派？\n\n━━━━━━━━━━\n🔮 魂の系統鑑定(無料)\n生年月日を入れるだけで、全94種の「魂の系統」と今年の運勢がわかります。\nあなたにピッタリの天然石ブレスレットもご提案します。\nプロフィールのリンクからどうぞ。\n━━━━━━━━━━\n\n#天然石 #パワーストーン #天然石ブレスレット #差し色 #魂の系統鑑定",
+  "info": "{\"autoPublish\": true, \"draft\": false, \"providers\": [{\"network\": \"instagram\"}], \"publicationDate\": {\"dateTime\": \"2026-12-17T21:00:00\", \"timezone\": \"Asia/Tokyo\"}, \"text\": \"水色の石と、斑点模様の石💎\\n\\n落ち着いた色の玉に、ひとつだけ入った水色。それだけで、全体がぱっと明るく見えます。\\n\\n斑点模様の石は、一粒ずつ表情がちがうのも天然石ならでは。同じブレスレットは、ふたつとありません。\\n\\nあなたは、ひと粒の差し色が好き？全部同じ色が好き？\\n\\n📌 保存して、石選びの参考に\\n💬 差し色派？同じ色派？\\n\\n━━━━━━━━━━\\n🔮 魂の系統鑑定(無料)\\n生年月日を入れるだけで、全94種の「魂の系統」と今年の運勢がわかります。\\nあなたにピッタリの天然石ブレスレットもご提案します。\\nプロフィールのリンクからどうぞ。\\n━━━━━━━━━━\\n\\n#天然石 #パワーストーン #天然石ブレスレット #差し色 #魂の系統鑑定\", \"media\": [\"https://raw.githubusercontent.com/motonory-a/japan-power-spots/main/ig/w5/out/r-12-17-st.mp4\"], \"mediaAltText\": [], \"firstCommentText\": \"\", \"shortener\": false, \"smartLinkData\": {\"ids\": []}, \"descendants\": [], \"hasNotReadNotes\": false, \"instagramData\": {\"type\": \"REEL\", \"showReelOnFeed\": true, \"isAiGenerated\": false}}"
+ },
+ {
+  "lang": "jp",
+  "blogId": "8050350",
+  "date": "2026-12-17T21:30:00+09:00",
+  "kind": "REEL",
+  "theme": "D",
+  "file": "r-12-17-jp.mp4",
+  "text": "冬至からしか、いただけないお守りがあります🎍\n\n早稲田・穴八幡宮の「一陽来復御守」。頒布は毎年、冬至から節分まで。今年の冬至は12月22日（火）です（国立天文台の暦より）。\n\n⛩ お祀りは、冬至・大晦日・節分のいずれかの「夜中の12時ちょうど」（神社の案内より）\n⛩ 壁や柱に直接お祀りします\n⛩ 最寄りは東京メトロ東西線の早稲田駅\n⛩ 写真は、アッキーが撮った一陽来復のお守りです\n\n📌 保存して、冬至の前に見返してね\n💬 一陽来復のお守り、お祀りしたことはありますか？\n\n案内人：高次元ネゴシエイター アッキー @nigihayahi03\n\n#一陽来復 #穴八幡宮 #冬至 #金運 #パワースポット",
+  "info": "{\"autoPublish\": true, \"draft\": false, \"providers\": [{\"network\": \"instagram\"}], \"publicationDate\": {\"dateTime\": \"2026-12-17T21:30:00\", \"timezone\": \"Asia/Tokyo\"}, \"text\": \"冬至からしか、いただけないお守りがあります🎍\\n\\n早稲田・穴八幡宮の「一陽来復御守」。頒布は毎年、冬至から節分まで。今年の冬至は12月22日（火）です（国立天文台の暦より）。\\n\\n⛩ お祀りは、冬至・大晦日・節分のいずれかの「夜中の12時ちょうど」（神社の案内より）\\n⛩ 壁や柱に直接お祀りします\\n⛩ 最寄りは東京メトロ東西線の早稲田駅\\n⛩ 写真は、アッキーが撮った一陽来復のお守りです\\n\\n📌 保存して、冬至の前に見返してね\\n💬 一陽来復のお守り、お祀りしたことはありますか？\\n\\n案内人：高次元ネゴシエイター アッキー @nigihayahi03\\n\\n#一陽来復 #穴八幡宮 #冬至 #金運 #パワースポット\", \"media\": [\"https://raw.githubusercontent.com/motonory-a/japan-power-spots/main/ig/w5/out/r-12-17-jp.mp4\"], \"mediaAltText\": [], \"firstCommentText\": \"\", \"shortener\": false, \"smartLinkData\": {\"ids\": []}, \"descendants\": [], \"hasNotReadNotes\": false, \"instagramData\": {\"type\": \"REEL\", \"showReelOnFeed\": true, \"isAiGenerated\": false, \"collaborators\": [{\"username\": \"nigihayahi03\", \"deleted\": false}]}}"
+ },
+ {
+  "lang": "en",
+  "blogId": "8007581",
+  "date": "2026-12-17T22:00:00+09:00",
+  "kind": "REEL",
+  "theme": "B",
+  "file": "r-12-17-en.mp4",
+  "text": "The tiny Tokyo shrine where performers pray ⛩\n\nInside Hanazono Shrine in Shinjuku stands Geino Sengen Shrine. It sits on a small fujizuka, a mound built to imitate Mt. Fuji, enshrines Konohanasakuya-hime, and is worshipped as a god of the performing arts. Many entertainers come here to pray.\n\n✔ A short walk from Exit E2 of Shinjuku-sanchome Station\n✔ Easy to add to a Shinjuku shopping day\n✔ Photos by our guide Akki @nigihayahi03\n\n📌 Save it for your Shinjuku walk\n💬 What talent would you pray for?\n\nTokyo's sacred places 👉 link in bio → Tokyo page\n\n#Tokyo #Shinjuku #japaneseshrine #japantravel #powerspot",
+  "info": "{\"autoPublish\": true, \"draft\": false, \"providers\": [{\"network\": \"instagram\"}], \"publicationDate\": {\"dateTime\": \"2026-12-17T22:00:00\", \"timezone\": \"Asia/Tokyo\"}, \"text\": \"The tiny Tokyo shrine where performers pray ⛩\\n\\nInside Hanazono Shrine in Shinjuku stands Geino Sengen Shrine. It sits on a small fujizuka, a mound built to imitate Mt. Fuji, enshrines Konohanasakuya-hime, and is worshipped as a god of the performing arts. Many entertainers come here to pray.\\n\\n✔ A short walk from Exit E2 of Shinjuku-sanchome Station\\n✔ Easy to add to a Shinjuku shopping day\\n✔ Photos by our guide Akki @nigihayahi03\\n\\n📌 Save it for your Shinjuku walk\\n💬 What talent would you pray for?\\n\\nTokyo's sacred places 👉 link in bio → Tokyo page\\n\\n#Tokyo #Shinjuku #japaneseshrine #japantravel #powerspot\", \"media\": [\"https://raw.githubusercontent.com/motonory-a/japan-power-spots/main/ig/w5/out/r-12-17-en.mp4\"], \"mediaAltText\": [], \"firstCommentText\": \"\", \"shortener\": false, \"smartLinkData\": {\"ids\": []}, \"descendants\": [], \"hasNotReadNotes\": false, \"instagramData\": {\"type\": \"REEL\", \"showReelOnFeed\": true, \"isAiGenerated\": false}}"
+ },
+ {
+  "lang": "en",
+  "blogId": "8007581",
+  "date": "2026-12-18T12:30:00+09:00",
+  "kind": "STORY",
+  "file": "s-12-18-en.jpg",
+  "info": "{\"autoPublish\": true, \"draft\": false, \"providers\": [{\"network\": \"instagram\"}], \"publicationDate\": {\"dateTime\": \"2026-12-18T12:30:00\", \"timezone\": \"Asia/Tokyo\"}, \"media\": [\"https://raw.githubusercontent.com/motonory-a/japan-power-spots/main/ig/w5/out/s-12-18-en.jpg\"], \"mediaAltText\": [], \"firstCommentText\": \"\", \"shortener\": false, \"smartLinkData\": {\"ids\": []}, \"descendants\": [], \"hasNotReadNotes\": false, \"instagramData\": {\"type\": \"STORY\", \"isAiGenerated\": false}}"
+ },
+ {
+  "lang": "es",
+  "blogId": "8050134",
+  "date": "2026-12-18T12:30:00+09:00",
+  "kind": "STORY",
+  "file": "s-12-18-es.jpg",
+  "info": "{\"autoPublish\": true, \"draft\": false, \"providers\": [{\"network\": \"instagram\"}], \"publicationDate\": {\"dateTime\": \"2026-12-18T12:30:00\", \"timezone\": \"Asia/Tokyo\"}, \"media\": [\"https://raw.githubusercontent.com/motonory-a/japan-power-spots/main/ig/w5/out/s-12-18-es.jpg\"], \"mediaAltText\": [], \"firstCommentText\": \"\", \"shortener\": false, \"smartLinkData\": {\"ids\": []}, \"descendants\": [], \"hasNotReadNotes\": false, \"instagramData\": {\"type\": \"STORY\", \"isAiGenerated\": false}}"
+ },
+ {
+  "lang": "fr",
+  "blogId": "8023857",
+  "date": "2026-12-18T12:30:00+09:00",
+  "kind": "STORY",
+  "file": "s-12-18-fr.jpg",
+  "info": "{\"autoPublish\": true, \"draft\": false, \"providers\": [{\"network\": \"instagram\"}], \"publicationDate\": {\"dateTime\": \"2026-12-18T12:30:00\", \"timezone\": \"Asia/Tokyo\"}, \"media\": [\"https://raw.githubusercontent.com/motonory-a/japan-power-spots/main/ig/w5/out/s-12-18-fr.jpg\"], \"mediaAltText\": [], \"firstCommentText\": \"\", \"shortener\": false, \"smartLinkData\": {\"ids\": []}, \"descendants\": [], \"hasNotReadNotes\": false, \"instagramData\": {\"type\": \"STORY\", \"isAiGenerated\": false}}"
+ },
+ {
+  "lang": "jp",
+  "blogId": "8050350",
+  "date": "2026-12-18T12:30:00+09:00",
+  "kind": "STORY",
+  "file": "s-12-18-jp.jpg",
+  "info": "{\"autoPublish\": true, \"draft\": false, \"providers\": [{\"network\": \"instagram\"}], \"publicationDate\": {\"dateTime\": \"2026-12-18T12:30:00\", \"timezone\": \"Asia/Tokyo\"}, \"media\": [\"https://raw.githubusercontent.com/motonory-a/japan-power-spots/main/ig/w5/out/s-12-18-jp.jpg\"], \"mediaAltText\": [], \"firstCommentText\": \"\", \"shortener\": false, \"smartLinkData\": {\"ids\": []}, \"descendants\": [], \"hasNotReadNotes\": false, \"instagramData\": {\"type\": \"STORY\", \"isAiGenerated\": false}}"
+ },
+ {
+  "lang": "ko",
+  "blogId": "8023628",
+  "date": "2026-12-18T12:30:00+09:00",
+  "kind": "STORY",
+  "file": "s-12-18-ko.jpg",
+  "info": "{\"autoPublish\": true, \"draft\": false, \"providers\": [{\"network\": \"instagram\"}], \"publicationDate\": {\"dateTime\": \"2026-12-18T12:30:00\", \"timezone\": \"Asia/Tokyo\"}, \"media\": [\"https://raw.githubusercontent.com/motonory-a/japan-power-spots/main/ig/w5/out/s-12-18-ko.jpg\"], \"mediaAltText\": [], \"firstCommentText\": \"\", \"shortener\": false, \"smartLinkData\": {\"ids\": []}, \"descendants\": [], \"hasNotReadNotes\": false, \"instagramData\": {\"type\": \"STORY\", \"isAiGenerated\": false}}"
+ },
+ {
+  "lang": "st",
+  "blogId": "7861854",
+  "date": "2026-12-18T12:30:00+09:00",
+  "kind": "STORY",
+  "file": "s-12-18-st.jpg",
+  "info": "{\"autoPublish\": true, \"draft\": false, \"providers\": [{\"network\": \"instagram\"}], \"publicationDate\": {\"dateTime\": \"2026-12-18T12:30:00\", \"timezone\": \"Asia/Tokyo\"}, \"media\": [\"https://raw.githubusercontent.com/motonory-a/japan-power-spots/main/ig/w5/out/s-12-18-st.jpg\"], \"mediaAltText\": [], \"firstCommentText\": \"\", \"shortener\": false, \"smartLinkData\": {\"ids\": []}, \"descendants\": [], \"hasNotReadNotes\": false, \"instagramData\": {\"type\": \"STORY\", \"isAiGenerated\": false}}"
+ },
+ {
+  "lang": "zh",
+  "blogId": "8008367",
+  "date": "2026-12-18T12:30:00+09:00",
+  "kind": "STORY",
+  "file": "s-12-18-zh.jpg",
+  "info": "{\"autoPublish\": true, \"draft\": false, \"providers\": [{\"network\": \"instagram\"}], \"publicationDate\": {\"dateTime\": \"2026-12-18T12:30:00\", \"timezone\": \"Asia/Tokyo\"}, \"media\": [\"https://raw.githubusercontent.com/motonory-a/japan-power-spots/main/ig/w5/out/s-12-18-zh.jpg\"], \"mediaAltText\": [], \"firstCommentText\": \"\", \"shortener\": false, \"smartLinkData\": {\"ids\": []}, \"descendants\": [], \"hasNotReadNotes\": false, \"instagramData\": {\"type\": \"STORY\", \"isAiGenerated\": false}}"
+ },
+ {
+  "lang": "fr",
+  "blogId": "8023857",
+  "date": "2026-12-18T18:00:00+09:00",
+  "kind": "REEL",
+  "theme": "C",
+  "file": "r-12-18-fr.mp4",
+  "text": "Un sanctuaire dédié à une divinité des étoiles ⛩\n\nLe Chiba-jinja, dans la ville de Chiba, est le sanctuaire principal de Myōken, divinité des étoiles. On vient y demander protection contre le malheur « dans les huit directions ». Dans l’enceinte, le Chiba Tenjin honore aussi le dieu des études.\n\n✔ À environ 10 minutes à pied de la gare JR de Chiba\n✔ Une demi-journée facile depuis Tokyo\n✔ Photos de notre guide Akki @nigihayahi03, novembre 2024\n\n📌 Enregistrez-le pour une excursion depuis Tokyo\n💬 Les étoiles vous guident-elles ? Oui ou non ?\n\nTrouvez votre lieu sacré 👉 lien dans la bio\n\n#Chiba #sanctuaire #voyagejapon #japon #lieusacre",
+  "info": "{\"autoPublish\": true, \"draft\": false, \"providers\": [{\"network\": \"instagram\"}], \"publicationDate\": {\"dateTime\": \"2026-12-18T18:00:00\", \"timezone\": \"Asia/Tokyo\"}, \"text\": \"Un sanctuaire dédié à une divinité des étoiles ⛩\\n\\nLe Chiba-jinja, dans la ville de Chiba, est le sanctuaire principal de Myōken, divinité des étoiles. On vient y demander protection contre le malheur « dans les huit directions ». Dans l’enceinte, le Chiba Tenjin honore aussi le dieu des études.\\n\\n✔ À environ 10 minutes à pied de la gare JR de Chiba\\n✔ Une demi-journée facile depuis Tokyo\\n✔ Photos de notre guide Akki @nigihayahi03, novembre 2024\\n\\n📌 Enregistrez-le pour une excursion depuis Tokyo\\n💬 Les étoiles vous guident-elles ? Oui ou non ?\\n\\nTrouvez votre lieu sacré 👉 lien dans la bio\\n\\n#Chiba #sanctuaire #voyagejapon #japon #lieusacre\", \"media\": [\"https://raw.githubusercontent.com/motonory-a/japan-power-spots/main/ig/w5/out/r-12-18-fr.mp4\"], \"mediaAltText\": [], \"firstCommentText\": \"\", \"shortener\": false, \"smartLinkData\": {\"ids\": []}, \"descendants\": [], \"hasNotReadNotes\": false, \"instagramData\": {\"type\": \"REEL\", \"showReelOnFeed\": true, \"isAiGenerated\": false}}"
+ },
+ {
+  "lang": "es",
+  "blogId": "8050134",
+  "date": "2026-12-18T18:30:00+09:00",
+  "kind": "REEL",
+  "theme": "A",
+  "file": "r-12-18-es.mp4",
+  "text": "Una feria donde se compra un rastrillo para «recoger» la suerte 🎋\n\nEs el Tori-no-Ichi del santuario Hanazono, en Shinjuku (Tokio). Solo se celebra los «días del Gallo» de noviembre, y el recinto se llena de puestos.\n\n✔ Se compra un kumade, un rastrillo de bambú decorado que, según se cree, trae éxito en los negocios\n✔ El santuario está a pocos pasos de la salida E2 de la estación Shinjuku-sanchome\n✔ Vídeo de nuestro guía Akki @nigihayahi03, este noviembre. La feria de este año ya terminó: la próxima, en noviembre\n\n📌 Guárdalo para un viaje a Tokio en noviembre\n💬 ¿Te llevarías un kumade a casa?\n\nTokio sagrado 👉 enlace en la bio → página de Tokio\n\n#Tokio #Shinjuku #culturajaponesa #viajarajapon #japon",
+  "info": "{\"autoPublish\": true, \"draft\": false, \"providers\": [{\"network\": \"instagram\"}], \"publicationDate\": {\"dateTime\": \"2026-12-18T18:30:00\", \"timezone\": \"Asia/Tokyo\"}, \"text\": \"Una feria donde se compra un rastrillo para «recoger» la suerte 🎋\\n\\nEs el Tori-no-Ichi del santuario Hanazono, en Shinjuku (Tokio). Solo se celebra los «días del Gallo» de noviembre, y el recinto se llena de puestos.\\n\\n✔ Se compra un kumade, un rastrillo de bambú decorado que, según se cree, trae éxito en los negocios\\n✔ El santuario está a pocos pasos de la salida E2 de la estación Shinjuku-sanchome\\n✔ Vídeo de nuestro guía Akki @nigihayahi03, este noviembre. La feria de este año ya terminó: la próxima, en noviembre\\n\\n📌 Guárdalo para un viaje a Tokio en noviembre\\n💬 ¿Te llevarías un kumade a casa?\\n\\nTokio sagrado 👉 enlace en la bio → página de Tokio\\n\\n#Tokio #Shinjuku #culturajaponesa #viajarajapon #japon\", \"media\": [\"https://raw.githubusercontent.com/motonory-a/japan-power-spots/main/ig/w5/out/r-12-18-es.mp4\"], \"mediaAltText\": [], \"firstCommentText\": \"\", \"shortener\": false, \"smartLinkData\": {\"ids\": []}, \"descendants\": [], \"hasNotReadNotes\": false, \"instagramData\": {\"type\": \"REEL\", \"showReelOnFeed\": true, \"isAiGenerated\": false}}"
+ },
+ {
+  "lang": "zh",
+  "blogId": "8008367",
+  "date": "2026-12-18T20:00:00+09:00",
+  "kind": "REEL",
+  "theme": "G",
+  "file": "r-12-18-zh.mp4",
+  "text": "日本人冬至泡什麼澡？答案是「柚子湯」🍋\n\n2026年的冬至是12月22日（二）（日本國立天文台）。這天很多日本家庭會在浴缸裡放柚子泡「柚子湯」，還會吃南瓜，據說是為了健康過冬。\n\n✔ 日本的南瓜常做成甜甜的燉菜（煮物）\n✔ 有些錢湯（大眾澡堂）冬至會準備柚子湯，可以到當地問問\n✔ 冬至也叫「一陽來復」，是白天開始變長的日子\n\n📌 先收藏，冬天去日本時用得到\n💬 你想試試柚子湯嗎？\n\n找到適合你的能量景點 👉 個人檔案連結\n\n📷 yuzu: Nori Norisa / CC BY 2.0 · Nagarazoku from TOKYO, Japan / CC BY-SA 2.0 · kabocha: Kentin / CC BY-SA 4.0, Wikimedia Commons\n\n#冬至 #柚子湯 #日本文化 #日本旅遊 #能量景點",
+  "info": "{\"autoPublish\": true, \"draft\": false, \"providers\": [{\"network\": \"instagram\"}], \"publicationDate\": {\"dateTime\": \"2026-12-18T20:00:00\", \"timezone\": \"Asia/Tokyo\"}, \"text\": \"日本人冬至泡什麼澡？答案是「柚子湯」🍋\\n\\n2026年的冬至是12月22日（二）（日本國立天文台）。這天很多日本家庭會在浴缸裡放柚子泡「柚子湯」，還會吃南瓜，據說是為了健康過冬。\\n\\n✔ 日本的南瓜常做成甜甜的燉菜（煮物）\\n✔ 有些錢湯（大眾澡堂）冬至會準備柚子湯，可以到當地問問\\n✔ 冬至也叫「一陽來復」，是白天開始變長的日子\\n\\n📌 先收藏，冬天去日本時用得到\\n💬 你想試試柚子湯嗎？\\n\\n找到適合你的能量景點 👉 個人檔案連結\\n\\n📷 yuzu: Nori Norisa / CC BY 2.0 · Nagarazoku from TOKYO, Japan / CC BY-SA 2.0 · kabocha: Kentin / CC BY-SA 4.0, Wikimedia Commons\\n\\n#冬至 #柚子湯 #日本文化 #日本旅遊 #能量景點\", \"media\": [\"https://raw.githubusercontent.com/motonory-a/japan-power-spots/main/ig/w5/out/r-12-18-zh.mp4\"], \"mediaAltText\": [], \"firstCommentText\": \"\", \"shortener\": false, \"smartLinkData\": {\"ids\": []}, \"descendants\": [], \"hasNotReadNotes\": false, \"instagramData\": {\"type\": \"REEL\", \"showReelOnFeed\": true, \"isAiGenerated\": false}}"
+ },
+ {
+  "lang": "ko",
+  "blogId": "8023628",
+  "date": "2026-12-18T20:30:00+09:00",
+  "kind": "REEL",
+  "theme": "E",
+  "file": "r-12-18-ko.mp4",
+  "text": "모모타로는 실존 인물이었을까? 🍑\n\n오카야마의 ‘기비쓰히코 신사(吉備津彦神社)’는 모모타로 이야기의 모델로 알려진 기비쓰히코노미코토를 모셔요. 하짓날 아침 해가 도리이 정면에서 떠올라 ‘아사히노미야(아침 해의 궁)’라고도 불려요.\n\n✔ JR 비젠이치노미야역에서 걸어서 약 3분\n✔ 오카야마역에서 주말 여행 코스로 넣기 좋아요\n✔ 사진은 저희 가이드 Akki @nigihayahi03 가 2024년 12월에 찍었어요\n\n📌 저장해 두고 오카야마 여행 때 보세요\n💬 모모타로 이야기, 알고 있었나요?\n\n나와 맞는 파워스폿 👉 프로필 링크\n\n#오카야마 #모모타로 #일본신사 #일본여행 #파워스폿",
+  "info": "{\"autoPublish\": true, \"draft\": false, \"providers\": [{\"network\": \"instagram\"}], \"publicationDate\": {\"dateTime\": \"2026-12-18T20:30:00\", \"timezone\": \"Asia/Tokyo\"}, \"text\": \"모모타로는 실존 인물이었을까? 🍑\\n\\n오카야마의 ‘기비쓰히코 신사(吉備津彦神社)’는 모모타로 이야기의 모델로 알려진 기비쓰히코노미코토를 모셔요. 하짓날 아침 해가 도리이 정면에서 떠올라 ‘아사히노미야(아침 해의 궁)’라고도 불려요.\\n\\n✔ JR 비젠이치노미야역에서 걸어서 약 3분\\n✔ 오카야마역에서 주말 여행 코스로 넣기 좋아요\\n✔ 사진은 저희 가이드 Akki @nigihayahi03 가 2024년 12월에 찍었어요\\n\\n📌 저장해 두고 오카야마 여행 때 보세요\\n💬 모모타로 이야기, 알고 있었나요?\\n\\n나와 맞는 파워스폿 👉 프로필 링크\\n\\n#오카야마 #모모타로 #일본신사 #일본여행 #파워스폿\", \"media\": [\"https://raw.githubusercontent.com/motonory-a/japan-power-spots/main/ig/w5/out/r-12-18-ko.mp4\"], \"mediaAltText\": [], \"firstCommentText\": \"\", \"shortener\": false, \"smartLinkData\": {\"ids\": []}, \"descendants\": [], \"hasNotReadNotes\": false, \"instagramData\": {\"type\": \"REEL\", \"showReelOnFeed\": true, \"isAiGenerated\": false}}"
+ },
+ {
+  "lang": "st",
+  "blogId": "7861854",
+  "date": "2026-12-18T21:00:00+09:00",
+  "kind": "REEL",
+  "theme": "S4",
+  "file": "r-12-18-st.mp4",
+  "text": "透明な水晶に、やさしいピンク💎\n\n冬の装いにもなじむ、やわらかな色の組み合わせ。龍を彫った玉も、ひとつ入っています。\n\n石の色で迷ったら、まずは透明な水晶から。どの色の石とも合わせやすく、毎日つけやすい石です。\n\n📌 保存して、次の石選びのときに\n💬 あなたの好きな色は何色ですか？\n\n━━━━━━━━━━\n🔮 魂の系統鑑定(無料)\n生年月日を入れるだけで、全94種の「魂の系統」と今年の運勢がわかります。\nあなたにピッタリの天然石ブレスレットもご提案します。\nプロフィールのリンクからどうぞ。\n━━━━━━━━━━\n\n#天然石 #パワーストーン #天然石ブレスレット #水晶 #魂の系統鑑定",
+  "info": "{\"autoPublish\": true, \"draft\": false, \"providers\": [{\"network\": \"instagram\"}], \"publicationDate\": {\"dateTime\": \"2026-12-18T21:00:00\", \"timezone\": \"Asia/Tokyo\"}, \"text\": \"透明な水晶に、やさしいピンク💎\\n\\n冬の装いにもなじむ、やわらかな色の組み合わせ。龍を彫った玉も、ひとつ入っています。\\n\\n石の色で迷ったら、まずは透明な水晶から。どの色の石とも合わせやすく、毎日つけやすい石です。\\n\\n📌 保存して、次の石選びのときに\\n💬 あなたの好きな色は何色ですか？\\n\\n━━━━━━━━━━\\n🔮 魂の系統鑑定(無料)\\n生年月日を入れるだけで、全94種の「魂の系統」と今年の運勢がわかります。\\nあなたにピッタリの天然石ブレスレットもご提案します。\\nプロフィールのリンクからどうぞ。\\n━━━━━━━━━━\\n\\n#天然石 #パワーストーン #天然石ブレスレット #水晶 #魂の系統鑑定\", \"media\": [\"https://raw.githubusercontent.com/motonory-a/japan-power-spots/main/ig/w5/out/r-12-18-st.mp4\"], \"mediaAltText\": [], \"firstCommentText\": \"\", \"shortener\": false, \"smartLinkData\": {\"ids\": []}, \"descendants\": [], \"hasNotReadNotes\": false, \"instagramData\": {\"type\": \"REEL\", \"showReelOnFeed\": true, \"isAiGenerated\": false}}"
+ },
+ {
+  "lang": "jp",
+  "blogId": "8050350",
+  "date": "2026-12-18T21:30:00+09:00",
+  "kind": "REEL",
+  "theme": "B",
+  "file": "r-12-18-jp.mp4",
+  "text": "芸能人がお参りする、新宿の小さな神社⛩\n\n新宿・花園神社の境内にある「芸能浅間神社」。小さな富士塚の上に木花之佐久夜毘売（このはなさくやひめ）をまつり、芸能の神さまとして多くの芸能人がお参りしています。\n\n⛩ 花園神社の境内社。新宿三丁目駅E2出口からすぐ\n⛩ 舞台・歌・人前で話す仕事の上達を願う人にも\n⛩ 写真は、アッキーがお参りしたときのものです\n\n📌 保存して、新宿に行く日に\n💬 あなたが上達したいことは何ですか？\n\n案内人：高次元ネゴシエイター アッキー @nigihayahi03\n\n#芸能浅間神社 #花園神社 #新宿 #芸能上達 #パワースポット",
+  "info": "{\"autoPublish\": true, \"draft\": false, \"providers\": [{\"network\": \"instagram\"}], \"publicationDate\": {\"dateTime\": \"2026-12-18T21:30:00\", \"timezone\": \"Asia/Tokyo\"}, \"text\": \"芸能人がお参りする、新宿の小さな神社⛩\\n\\n新宿・花園神社の境内にある「芸能浅間神社」。小さな富士塚の上に木花之佐久夜毘売（このはなさくやひめ）をまつり、芸能の神さまとして多くの芸能人がお参りしています。\\n\\n⛩ 花園神社の境内社。新宿三丁目駅E2出口からすぐ\\n⛩ 舞台・歌・人前で話す仕事の上達を願う人にも\\n⛩ 写真は、アッキーがお参りしたときのものです\\n\\n📌 保存して、新宿に行く日に\\n💬 あなたが上達したいことは何ですか？\\n\\n案内人：高次元ネゴシエイター アッキー @nigihayahi03\\n\\n#芸能浅間神社 #花園神社 #新宿 #芸能上達 #パワースポット\", \"media\": [\"https://raw.githubusercontent.com/motonory-a/japan-power-spots/main/ig/w5/out/r-12-18-jp.mp4\"], \"mediaAltText\": [], \"firstCommentText\": \"\", \"shortener\": false, \"smartLinkData\": {\"ids\": []}, \"descendants\": [], \"hasNotReadNotes\": false, \"instagramData\": {\"type\": \"REEL\", \"showReelOnFeed\": true, \"isAiGenerated\": false, \"collaborators\": [{\"username\": \"nigihayahi03\", \"deleted\": false}]}}"
+ },
+ {
+  "lang": "en",
+  "blogId": "8007581",
+  "date": "2026-12-18T22:00:00+09:00",
+  "kind": "REEL",
+  "theme": "D",
+  "file": "r-12-18-en.mp4",
+  "text": "An amulet you stick on the wall at exactly midnight 🎍\n\nThe \"Ichiyo Raifuku\" amulet of Anahachimangu Shrine in Waseda, Tokyo, is only given out from the winter solstice until Setsubun in early February. According to the shrine, you put it directly on a wall or pillar at the exact moment the date changes at midnight: on the solstice, on December 31, or on Setsubun.\n\n✔ Winter solstice 2026: December 22 (National Astronomical Observatory of Japan)\n✔ Nearest station: Waseda (Tokyo Metro Tozai Line)\n✔ Photos by our guide Akki @nigihayahi03\n\n📌 Save it if you're in Tokyo this winter\n💬 Would you stay up until midnight for it?\n\nTokyo's sacred places 👉 link in bio → Tokyo page\n\n#Tokyo #omamori #japaneseshrine #japantravel #powerspot",
+  "info": "{\"autoPublish\": true, \"draft\": false, \"providers\": [{\"network\": \"instagram\"}], \"publicationDate\": {\"dateTime\": \"2026-12-18T22:00:00\", \"timezone\": \"Asia/Tokyo\"}, \"text\": \"An amulet you stick on the wall at exactly midnight 🎍\\n\\nThe \\\"Ichiyo Raifuku\\\" amulet of Anahachimangu Shrine in Waseda, Tokyo, is only given out from the winter solstice until Setsubun in early February. According to the shrine, you put it directly on a wall or pillar at the exact moment the date changes at midnight: on the solstice, on December 31, or on Setsubun.\\n\\n✔ Winter solstice 2026: December 22 (National Astronomical Observatory of Japan)\\n✔ Nearest station: Waseda (Tokyo Metro Tozai Line)\\n✔ Photos by our guide Akki @nigihayahi03\\n\\n📌 Save it if you're in Tokyo this winter\\n💬 Would you stay up until midnight for it?\\n\\nTokyo's sacred places 👉 link in bio → Tokyo page\\n\\n#Tokyo #omamori #japaneseshrine #japantravel #powerspot\", \"media\": [\"https://raw.githubusercontent.com/motonory-a/japan-power-spots/main/ig/w5/out/r-12-18-en.mp4\"], \"mediaAltText\": [], \"firstCommentText\": \"\", \"shortener\": false, \"smartLinkData\": {\"ids\": []}, \"descendants\": [], \"hasNotReadNotes\": false, \"instagramData\": {\"type\": \"REEL\", \"showReelOnFeed\": true, \"isAiGenerated\": false}}"
+ },
+ {
+  "lang": "en",
+  "blogId": "8007581",
+  "date": "2026-12-19T12:30:00+09:00",
+  "kind": "STORY",
+  "file": "s-12-19-en.jpg",
+  "info": "{\"autoPublish\": true, \"draft\": false, \"providers\": [{\"network\": \"instagram\"}], \"publicationDate\": {\"dateTime\": \"2026-12-19T12:30:00\", \"timezone\": \"Asia/Tokyo\"}, \"media\": [\"https://raw.githubusercontent.com/motonory-a/japan-power-spots/main/ig/w5/out/s-12-19-en.jpg\"], \"mediaAltText\": [], \"firstCommentText\": \"\", \"shortener\": false, \"smartLinkData\": {\"ids\": []}, \"descendants\": [], \"hasNotReadNotes\": false, \"instagramData\": {\"type\": \"STORY\", \"isAiGenerated\": false}}"
+ },
+ {
+  "lang": "es",
+  "blogId": "8050134",
+  "date": "2026-12-19T12:30:00+09:00",
+  "kind": "STORY",
+  "file": "s-12-19-es.jpg",
+  "info": "{\"autoPublish\": true, \"draft\": false, \"providers\": [{\"network\": \"instagram\"}], \"publicationDate\": {\"dateTime\": \"2026-12-19T12:30:00\", \"timezone\": \"Asia/Tokyo\"}, \"media\": [\"https://raw.githubusercontent.com/motonory-a/japan-power-spots/main/ig/w5/out/s-12-19-es.jpg\"], \"mediaAltText\": [], \"firstCommentText\": \"\", \"shortener\": false, \"smartLinkData\": {\"ids\": []}, \"descendants\": [], \"hasNotReadNotes\": false, \"instagramData\": {\"type\": \"STORY\", \"isAiGenerated\": false}}"
+ },
+ {
+  "lang": "fr",
+  "blogId": "8023857",
+  "date": "2026-12-19T12:30:00+09:00",
+  "kind": "STORY",
+  "file": "s-12-19-fr.jpg",
+  "info": "{\"autoPublish\": true, \"draft\": false, \"providers\": [{\"network\": \"instagram\"}], \"publicationDate\": {\"dateTime\": \"2026-12-19T12:30:00\", \"timezone\": \"Asia/Tokyo\"}, \"media\": [\"https://raw.githubusercontent.com/motonory-a/japan-power-spots/main/ig/w5/out/s-12-19-fr.jpg\"], \"mediaAltText\": [], \"firstCommentText\": \"\", \"shortener\": false, \"smartLinkData\": {\"ids\": []}, \"descendants\": [], \"hasNotReadNotes\": false, \"instagramData\": {\"type\": \"STORY\", \"isAiGenerated\": false}}"
+ },
+ {
+  "lang": "jp",
+  "blogId": "8050350",
+  "date": "2026-12-19T12:30:00+09:00",
+  "kind": "STORY",
+  "file": "s-12-19-jp.jpg",
+  "info": "{\"autoPublish\": true, \"draft\": false, \"providers\": [{\"network\": \"instagram\"}], \"publicationDate\": {\"dateTime\": \"2026-12-19T12:30:00\", \"timezone\": \"Asia/Tokyo\"}, \"media\": [\"https://raw.githubusercontent.com/motonory-a/japan-power-spots/main/ig/w5/out/s-12-19-jp.jpg\"], \"mediaAltText\": [], \"firstCommentText\": \"\", \"shortener\": false, \"smartLinkData\": {\"ids\": []}, \"descendants\": [], \"hasNotReadNotes\": false, \"instagramData\": {\"type\": \"STORY\", \"isAiGenerated\": false}}"
+ },
+ {
+  "lang": "ko",
+  "blogId": "8023628",
+  "date": "2026-12-19T12:30:00+09:00",
+  "kind": "STORY",
+  "file": "s-12-19-ko.jpg",
+  "info": "{\"autoPublish\": true, \"draft\": false, \"providers\": [{\"network\": \"instagram\"}], \"publicationDate\": {\"dateTime\": \"2026-12-19T12:30:00\", \"timezone\": \"Asia/Tokyo\"}, \"media\": [\"https://raw.githubusercontent.com/motonory-a/japan-power-spots/main/ig/w5/out/s-12-19-ko.jpg\"], \"mediaAltText\": [], \"firstCommentText\": \"\", \"shortener\": false, \"smartLinkData\": {\"ids\": []}, \"descendants\": [], \"hasNotReadNotes\": false, \"instagramData\": {\"type\": \"STORY\", \"isAiGenerated\": false}}"
+ },
+ {
+  "lang": "st",
+  "blogId": "7861854",
+  "date": "2026-12-19T12:30:00+09:00",
+  "kind": "STORY",
+  "file": "s-12-19-st.jpg",
+  "info": "{\"autoPublish\": true, \"draft\": false, \"providers\": [{\"network\": \"instagram\"}], \"publicationDate\": {\"dateTime\": \"2026-12-19T12:30:00\", \"timezone\": \"Asia/Tokyo\"}, \"media\": [\"https://raw.githubusercontent.com/motonory-a/japan-power-spots/main/ig/w5/out/s-12-19-st.jpg\"], \"mediaAltText\": [], \"firstCommentText\": \"\", \"shortener\": false, \"smartLinkData\": {\"ids\": []}, \"descendants\": [], \"hasNotReadNotes\": false, \"instagramData\": {\"type\": \"STORY\", \"isAiGenerated\": false}}"
+ },
+ {
+  "lang": "zh",
+  "blogId": "8008367",
+  "date": "2026-12-19T12:30:00+09:00",
+  "kind": "STORY",
+  "file": "s-12-19-zh.jpg",
+  "info": "{\"autoPublish\": true, \"draft\": false, \"providers\": [{\"network\": \"instagram\"}], \"publicationDate\": {\"dateTime\": \"2026-12-19T12:30:00\", \"timezone\": \"Asia/Tokyo\"}, \"media\": [\"https://raw.githubusercontent.com/motonory-a/japan-power-spots/main/ig/w5/out/s-12-19-zh.jpg\"], \"mediaAltText\": [], \"firstCommentText\": \"\", \"shortener\": false, \"smartLinkData\": {\"ids\": []}, \"descendants\": [], \"hasNotReadNotes\": false, \"instagramData\": {\"type\": \"STORY\", \"isAiGenerated\": false}}"
+ },
+ {
+  "lang": "fr",
+  "blogId": "8023857",
+  "date": "2026-12-19T18:00:00+09:00",
+  "kind": "REEL",
+  "theme": "A",
+  "file": "r-12-19-fr.mp4",
+  "text": "Une foire porte-bonheur en plein Shinjuku 🎋\n\nLe Tori-no-Ichi du sanctuaire Hanazono (Tokyo) n’a lieu que les « jours du Coq » de novembre. L’enceinte se remplit alors d’échoppes.\n\n✔ On y achète un kumade, un râteau de bambou décoré : il sert à « ramasser » la chance, et on le dit propice aux affaires\n✔ Le sanctuaire est à deux pas de la sortie E2 de la station Shinjuku-sanchōme\n✔ Vidéo de notre guide Akki @nigihayahi03, en novembre. La foire est terminée pour cette année : rendez-vous en novembre prochain\n\n📌 Enregistrez-le pour un voyage à Tokyo en novembre\n💬 Vous rapporteriez un kumade chez vous ?\n\nTokyo sacré 👉 lien dans la bio → page Tokyo\n\n#Tokyo #Shinjuku #voyagejapon #culturejaponaise #japon",
+  "info": "{\"autoPublish\": true, \"draft\": false, \"providers\": [{\"network\": \"instagram\"}], \"publicationDate\": {\"dateTime\": \"2026-12-19T18:00:00\", \"timezone\": \"Asia/Tokyo\"}, \"text\": \"Une foire porte-bonheur en plein Shinjuku 🎋\\n\\nLe Tori-no-Ichi du sanctuaire Hanazono (Tokyo) n’a lieu que les « jours du Coq » de novembre. L’enceinte se remplit alors d’échoppes.\\n\\n✔ On y achète un kumade, un râteau de bambou décoré : il sert à « ramasser » la chance, et on le dit propice aux affaires\\n✔ Le sanctuaire est à deux pas de la sortie E2 de la station Shinjuku-sanchōme\\n✔ Vidéo de notre guide Akki @nigihayahi03, en novembre. La foire est terminée pour cette année : rendez-vous en novembre prochain\\n\\n📌 Enregistrez-le pour un voyage à Tokyo en novembre\\n💬 Vous rapporteriez un kumade chez vous ?\\n\\nTokyo sacré 👉 lien dans la bio → page Tokyo\\n\\n#Tokyo #Shinjuku #voyagejapon #culturejaponaise #japon\", \"media\": [\"https://raw.githubusercontent.com/motonory-a/japan-power-spots/main/ig/w5/out/r-12-19-fr.mp4\"], \"mediaAltText\": [], \"firstCommentText\": \"\", \"shortener\": false, \"smartLinkData\": {\"ids\": []}, \"descendants\": [], \"hasNotReadNotes\": false, \"instagramData\": {\"type\": \"REEL\", \"showReelOnFeed\": true, \"isAiGenerated\": false}}"
+ },
+ {
+  "lang": "es",
+  "blogId": "8050134",
+  "date": "2026-12-19T18:30:00+09:00",
+  "kind": "REEL",
+  "theme": "B",
+  "file": "r-12-19-es.mp4",
+  "text": "El pequeño santuario donde rezan los artistas ⛩\n\nDentro del santuario Hanazono, en Shinjuku (Tokio), está el Geino Sengen-jinja. Se alza sobre un pequeño «fujizuka», un montículo que imita al monte Fuji, está dedicado a Konohanasakuya-hime y se venera como dios de las artes escénicas: muchos artistas vienen a rezar.\n\n✔ A pocos pasos de la salida E2 de la estación Shinjuku-sanchome\n✔ Ideal para una parada en familia entre compras\n✔ Fotos de nuestro guía Akki @nigihayahi03\n\n📌 Guárdalo para tu paseo por Shinjuku\n💬 ¿Qué talento le pedirías?\n\nTokio sagrado 👉 enlace en la bio → página de Tokio\n\n#Tokio #Shinjuku #santuario #viajarajapon #japon",
+  "info": "{\"autoPublish\": true, \"draft\": false, \"providers\": [{\"network\": \"instagram\"}], \"publicationDate\": {\"dateTime\": \"2026-12-19T18:30:00\", \"timezone\": \"Asia/Tokyo\"}, \"text\": \"El pequeño santuario donde rezan los artistas ⛩\\n\\nDentro del santuario Hanazono, en Shinjuku (Tokio), está el Geino Sengen-jinja. Se alza sobre un pequeño «fujizuka», un montículo que imita al monte Fuji, está dedicado a Konohanasakuya-hime y se venera como dios de las artes escénicas: muchos artistas vienen a rezar.\\n\\n✔ A pocos pasos de la salida E2 de la estación Shinjuku-sanchome\\n✔ Ideal para una parada en familia entre compras\\n✔ Fotos de nuestro guía Akki @nigihayahi03\\n\\n📌 Guárdalo para tu paseo por Shinjuku\\n💬 ¿Qué talento le pedirías?\\n\\nTokio sagrado 👉 enlace en la bio → página de Tokio\\n\\n#Tokio #Shinjuku #santuario #viajarajapon #japon\", \"media\": [\"https://raw.githubusercontent.com/motonory-a/japan-power-spots/main/ig/w5/out/r-12-19-es.mp4\"], \"mediaAltText\": [], \"firstCommentText\": \"\", \"shortener\": false, \"smartLinkData\": {\"ids\": []}, \"descendants\": [], \"hasNotReadNotes\": false, \"instagramData\": {\"type\": \"REEL\", \"showReelOnFeed\": true, \"isAiGenerated\": false}}"
+ },
+ {
+  "lang": "zh",
+  "blogId": "8008367",
+  "date": "2026-12-19T20:00:00+09:00",
+  "kind": "REEL",
+  "theme": "D",
+  "file": "r-12-19-zh.mp4",
+  "text": "要在半夜12點整貼上的御守？🎍\n\n東京早稻田「穴八幡宮」的「一陽來復御守」，只在冬至到2月節分之間頒發。根據神社的說明，要在冬至、除夕（12月31日）或節分其中一天，日期交替的半夜12點整，直接貼在牆上或柱子上。\n\n✔ 2026年冬至：12月22日（日本國立天文台）\n✔ 最近的車站：東京Metro東西線「早稻田站」\n✔ 照片是我們的嚮導 Akki @nigihayahi03 拍的\n\n📌 先收藏，冬天去東京時用得到\n💬 你會為了它等到半夜12點嗎？\n\n東京的能量景點 👉 個人檔案連結 → 東京頁面\n\n#東京旅遊 #早稻田 #御守 #日本旅遊 #能量景點",
+  "info": "{\"autoPublish\": true, \"draft\": false, \"providers\": [{\"network\": \"instagram\"}], \"publicationDate\": {\"dateTime\": \"2026-12-19T20:00:00\", \"timezone\": \"Asia/Tokyo\"}, \"text\": \"要在半夜12點整貼上的御守？🎍\\n\\n東京早稻田「穴八幡宮」的「一陽來復御守」，只在冬至到2月節分之間頒發。根據神社的說明，要在冬至、除夕（12月31日）或節分其中一天，日期交替的半夜12點整，直接貼在牆上或柱子上。\\n\\n✔ 2026年冬至：12月22日（日本國立天文台）\\n✔ 最近的車站：東京Metro東西線「早稻田站」\\n✔ 照片是我們的嚮導 Akki @nigihayahi03 拍的\\n\\n📌 先收藏，冬天去東京時用得到\\n💬 你會為了它等到半夜12點嗎？\\n\\n東京的能量景點 👉 個人檔案連結 → 東京頁面\\n\\n#東京旅遊 #早稻田 #御守 #日本旅遊 #能量景點\", \"media\": [\"https://raw.githubusercontent.com/motonory-a/japan-power-spots/main/ig/w5/out/r-12-19-zh.mp4\"], \"mediaAltText\": [], \"firstCommentText\": \"\", \"shortener\": false, \"smartLinkData\": {\"ids\": []}, \"descendants\": [], \"hasNotReadNotes\": false, \"instagramData\": {\"type\": \"REEL\", \"showReelOnFeed\": true, \"isAiGenerated\": false}}"
+ },
+ {
+  "lang": "ko",
+  "blogId": "8023628",
+  "date": "2026-12-19T20:30:00+09:00",
+  "kind": "REEL",
+  "theme": "C",
+  "file": "r-12-19-ko.mp4",
+  "text": "별의 신을 모신 신사, 지바에 있어요 ⛩\n\n지바시의 ‘지바 신사(千葉神社)’는 별의 신 ‘묘켄’ 님의 본궁으로, ‘액막이・개운・팔방 액막이’로 알려져 있어요. 경내에는 학문의 신을 모신 ‘지바 덴진’도 있어요.\n\n✔ JR 지바역에서 걸어서 약 10분\n✔ 도쿄에서 반나절 코스로도 좋아요\n✔ 사진은 저희 가이드 Akki @nigihayahi03 가 2024년 11월에 찍었어요\n\n📌 저장해 두고 도쿄 근교 여행 때 보세요\n💬 개운 vs 합격 기원, 무엇을 빌고 싶나요?\n\n나와 맞는 파워스폿 👉 프로필 링크\n\n#지바 #지바신사 #일본신사 #일본여행 #파워스폿",
+  "info": "{\"autoPublish\": true, \"draft\": false, \"providers\": [{\"network\": \"instagram\"}], \"publicationDate\": {\"dateTime\": \"2026-12-19T20:30:00\", \"timezone\": \"Asia/Tokyo\"}, \"text\": \"별의 신을 모신 신사, 지바에 있어요 ⛩\\n\\n지바시의 ‘지바 신사(千葉神社)’는 별의 신 ‘묘켄’ 님의 본궁으로, ‘액막이・개운・팔방 액막이’로 알려져 있어요. 경내에는 학문의 신을 모신 ‘지바 덴진’도 있어요.\\n\\n✔ JR 지바역에서 걸어서 약 10분\\n✔ 도쿄에서 반나절 코스로도 좋아요\\n✔ 사진은 저희 가이드 Akki @nigihayahi03 가 2024년 11월에 찍었어요\\n\\n📌 저장해 두고 도쿄 근교 여행 때 보세요\\n💬 개운 vs 합격 기원, 무엇을 빌고 싶나요?\\n\\n나와 맞는 파워스폿 👉 프로필 링크\\n\\n#지바 #지바신사 #일본신사 #일본여행 #파워스폿\", \"media\": [\"https://raw.githubusercontent.com/motonory-a/japan-power-spots/main/ig/w5/out/r-12-19-ko.mp4\"], \"mediaAltText\": [], \"firstCommentText\": \"\", \"shortener\": false, \"smartLinkData\": {\"ids\": []}, \"descendants\": [], \"hasNotReadNotes\": false, \"instagramData\": {\"type\": \"REEL\", \"showReelOnFeed\": true, \"isAiGenerated\": false}}"
+ },
+ {
+  "lang": "st",
+  "blogId": "7861854",
+  "date": "2026-12-19T21:00:00+09:00",
+  "kind": "REEL",
+  "theme": "S5",
+  "file": "r-12-19-st.mp4",
+  "text": "天然石の豆知識 No.11「誕生石と魂の系統、どう違う？」💎\n\n・誕生石：生まれた「月」で決まる石\n・魂の系統鑑定：生年月日から、全94種の「魂の系統」を出して、あなたに合う石を選びます\n\n同じ月に生まれても、生年月日がちがえば、魂の系統も、合う石もちがってきます。\n\n誕生石を大切にしながら、もうひとつ「自分の石」を知ってみると、石選びがもっと楽しくなりますよ。\n\n📌 保存して、石を選ぶときに\n💬 あなたの誕生石、知っていますか？\n\n━━━━━━━━━━\n🔮 魂の系統鑑定(無料)\n生年月日を入れるだけで、全94種の「魂の系統」と今年の運勢がわかります。\nあなたにピッタリの天然石ブレスレットもご提案します。\nプロフィールのリンクからどうぞ。\n━━━━━━━━━━\n\n#天然石 #パワーストーン #誕生石 #天然石ブレスレット #魂の系統鑑定",
+  "info": "{\"autoPublish\": true, \"draft\": false, \"providers\": [{\"network\": \"instagram\"}], \"publicationDate\": {\"dateTime\": \"2026-12-19T21:00:00\", \"timezone\": \"Asia/Tokyo\"}, \"text\": \"天然石の豆知識 No.11「誕生石と魂の系統、どう違う？」💎\\n\\n・誕生石：生まれた「月」で決まる石\\n・魂の系統鑑定：生年月日から、全94種の「魂の系統」を出して、あなたに合う石を選びます\\n\\n同じ月に生まれても、生年月日がちがえば、魂の系統も、合う石もちがってきます。\\n\\n誕生石を大切にしながら、もうひとつ「自分の石」を知ってみると、石選びがもっと楽しくなりますよ。\\n\\n📌 保存して、石を選ぶときに\\n💬 あなたの誕生石、知っていますか？\\n\\n━━━━━━━━━━\\n🔮 魂の系統鑑定(無料)\\n生年月日を入れるだけで、全94種の「魂の系統」と今年の運勢がわかります。\\nあなたにピッタリの天然石ブレスレットもご提案します。\\nプロフィールのリンクからどうぞ。\\n━━━━━━━━━━\\n\\n#天然石 #パワーストーン #誕生石 #天然石ブレスレット #魂の系統鑑定\", \"media\": [\"https://raw.githubusercontent.com/motonory-a/japan-power-spots/main/ig/w5/out/r-12-19-st.mp4\"], \"mediaAltText\": [], \"firstCommentText\": \"\", \"shortener\": false, \"smartLinkData\": {\"ids\": []}, \"descendants\": [], \"hasNotReadNotes\": false, \"instagramData\": {\"type\": \"REEL\", \"showReelOnFeed\": true, \"isAiGenerated\": false}}"
+ },
+ {
+  "lang": "jp",
+  "blogId": "8050350",
+  "date": "2026-12-19T21:30:00+09:00",
+  "kind": "REEL",
+  "theme": "G",
+  "file": "r-12-19-jp.mp4",
+  "text": "今年の冬至は、12月22日（火）です🍋\n\n国立天文台の暦では、2026年の冬至は12月22日。この日を境に、昼が少しずつ長くなっていきます。\n\n🍋 お風呂にゆずを浮かべる「ゆず湯」\n🎃 かぼちゃを食べて、冬を元気に\n🌞 冬至は「一陽来復」。陽がよみがえる日とされています\n\n早稲田・穴八幡宮の「一陽来復御守」の頒布も、冬至から始まります。\n\n📌 保存して、冬至の日に見返してね\n💬 あなたの家は、ゆず湯派？かぼちゃ派？\n\n案内人：高次元ネゴシエイター アッキー @nigihayahi03\n\n📷 yuzu: Nori Norisa / CC BY 2.0 · Nagarazoku from TOKYO, Japan / CC BY-SA 2.0 · kabocha: Kentin / CC BY-SA 4.0, Wikimedia Commons\n\n#冬至 #ゆず湯 #一陽来復 #開運 #パワースポット",
+  "info": "{\"autoPublish\": true, \"draft\": false, \"providers\": [{\"network\": \"instagram\"}], \"publicationDate\": {\"dateTime\": \"2026-12-19T21:30:00\", \"timezone\": \"Asia/Tokyo\"}, \"text\": \"今年の冬至は、12月22日（火）です🍋\\n\\n国立天文台の暦では、2026年の冬至は12月22日。この日を境に、昼が少しずつ長くなっていきます。\\n\\n🍋 お風呂にゆずを浮かべる「ゆず湯」\\n🎃 かぼちゃを食べて、冬を元気に\\n🌞 冬至は「一陽来復」。陽がよみがえる日とされています\\n\\n早稲田・穴八幡宮の「一陽来復御守」の頒布も、冬至から始まります。\\n\\n📌 保存して、冬至の日に見返してね\\n💬 あなたの家は、ゆず湯派？かぼちゃ派？\\n\\n案内人：高次元ネゴシエイター アッキー @nigihayahi03\\n\\n📷 yuzu: Nori Norisa / CC BY 2.0 · Nagarazoku from TOKYO, Japan / CC BY-SA 2.0 · kabocha: Kentin / CC BY-SA 4.0, Wikimedia Commons\\n\\n#冬至 #ゆず湯 #一陽来復 #開運 #パワースポット\", \"media\": [\"https://raw.githubusercontent.com/motonory-a/japan-power-spots/main/ig/w5/out/r-12-19-jp.mp4\"], \"mediaAltText\": [], \"firstCommentText\": \"\", \"shortener\": false, \"smartLinkData\": {\"ids\": []}, \"descendants\": [], \"hasNotReadNotes\": false, \"instagramData\": {\"type\": \"REEL\", \"showReelOnFeed\": true, \"isAiGenerated\": false}}"
+ },
+ {
+  "lang": "en",
+  "blogId": "8007581",
+  "date": "2026-12-19T22:00:00+09:00",
+  "kind": "REEL",
+  "theme": "E",
+  "file": "r-12-19-en.mp4",
+  "text": "Was Momotaro, the Peach Boy, a real person? 🍑\n\nKibitsuhiko Shrine in Okayama enshrines Kibitsuhiko-no-Mikoto, the legendary prince said to be the model for Japan's favorite folk tale, Momotaro. It's also called \"the Shrine of the Morning Sun\": on the summer solstice, the sun rises right in front of its torii.\n\n✔ About a 3-minute walk from JR Bizen-Ichinomiya Station\n✔ Easy to pair with a visit to Okayama city\n✔ Photos by our guide Akki @nigihayahi03, December 2024\n\n📌 Save it for your Okayama trip\n💬 Did you know the Momotaro story? Yes or no?\n\nFind your power spot 👉 link in bio\n\n#Okayama #Momotaro #japaneseshrine #japantravel #powerspot",
+  "info": "{\"autoPublish\": true, \"draft\": false, \"providers\": [{\"network\": \"instagram\"}], \"publicationDate\": {\"dateTime\": \"2026-12-19T22:00:00\", \"timezone\": \"Asia/Tokyo\"}, \"text\": \"Was Momotaro, the Peach Boy, a real person? 🍑\\n\\nKibitsuhiko Shrine in Okayama enshrines Kibitsuhiko-no-Mikoto, the legendary prince said to be the model for Japan's favorite folk tale, Momotaro. It's also called \\\"the Shrine of the Morning Sun\\\": on the summer solstice, the sun rises right in front of its torii.\\n\\n✔ About a 3-minute walk from JR Bizen-Ichinomiya Station\\n✔ Easy to pair with a visit to Okayama city\\n✔ Photos by our guide Akki @nigihayahi03, December 2024\\n\\n📌 Save it for your Okayama trip\\n💬 Did you know the Momotaro story? Yes or no?\\n\\nFind your power spot 👉 link in bio\\n\\n#Okayama #Momotaro #japaneseshrine #japantravel #powerspot\", \"media\": [\"https://raw.githubusercontent.com/motonory-a/japan-power-spots/main/ig/w5/out/r-12-19-en.mp4\"], \"mediaAltText\": [], \"firstCommentText\": \"\", \"shortener\": false, \"smartLinkData\": {\"ids\": []}, \"descendants\": [], \"hasNotReadNotes\": false, \"instagramData\": {\"type\": \"REEL\", \"showReelOnFeed\": true, \"isAiGenerated\": false}}"
+ },
+ {
+  "lang": "en",
+  "blogId": "8007581",
+  "date": "2026-12-20T12:30:00+09:00",
+  "kind": "STORY",
+  "file": "s-12-20-en.jpg",
+  "info": "{\"autoPublish\": true, \"draft\": false, \"providers\": [{\"network\": \"instagram\"}], \"publicationDate\": {\"dateTime\": \"2026-12-20T12:30:00\", \"timezone\": \"Asia/Tokyo\"}, \"media\": [\"https://raw.githubusercontent.com/motonory-a/japan-power-spots/main/ig/w5/out/s-12-20-en.jpg\"], \"mediaAltText\": [], \"firstCommentText\": \"\", \"shortener\": false, \"smartLinkData\": {\"ids\": []}, \"descendants\": [], \"hasNotReadNotes\": false, \"instagramData\": {\"type\": \"STORY\", \"isAiGenerated\": false}}"
+ },
+ {
+  "lang": "es",
+  "blogId": "8050134",
+  "date": "2026-12-20T12:30:00+09:00",
+  "kind": "STORY",
+  "file": "s-12-20-es.jpg",
+  "info": "{\"autoPublish\": true, \"draft\": false, \"providers\": [{\"network\": \"instagram\"}], \"publicationDate\": {\"dateTime\": \"2026-12-20T12:30:00\", \"timezone\": \"Asia/Tokyo\"}, \"media\": [\"https://raw.githubusercontent.com/motonory-a/japan-power-spots/main/ig/w5/out/s-12-20-es.jpg\"], \"mediaAltText\": [], \"firstCommentText\": \"\", \"shortener\": false, \"smartLinkData\": {\"ids\": []}, \"descendants\": [], \"hasNotReadNotes\": false, \"instagramData\": {\"type\": \"STORY\", \"isAiGenerated\": false}}"
+ },
+ {
+  "lang": "fr",
+  "blogId": "8023857",
+  "date": "2026-12-20T12:30:00+09:00",
+  "kind": "STORY",
+  "file": "s-12-20-fr.jpg",
+  "info": "{\"autoPublish\": true, \"draft\": false, \"providers\": [{\"network\": \"instagram\"}], \"publicationDate\": {\"dateTime\": \"2026-12-20T12:30:00\", \"timezone\": \"Asia/Tokyo\"}, \"media\": [\"https://raw.githubusercontent.com/motonory-a/japan-power-spots/main/ig/w5/out/s-12-20-fr.jpg\"], \"mediaAltText\": [], \"firstCommentText\": \"\", \"shortener\": false, \"smartLinkData\": {\"ids\": []}, \"descendants\": [], \"hasNotReadNotes\": false, \"instagramData\": {\"type\": \"STORY\", \"isAiGenerated\": false}}"
+ },
+ {
+  "lang": "jp",
+  "blogId": "8050350",
+  "date": "2026-12-20T12:30:00+09:00",
+  "kind": "STORY",
+  "file": "s-12-20-jp.jpg",
+  "info": "{\"autoPublish\": true, \"draft\": false, \"providers\": [{\"network\": \"instagram\"}], \"publicationDate\": {\"dateTime\": \"2026-12-20T12:30:00\", \"timezone\": \"Asia/Tokyo\"}, \"media\": [\"https://raw.githubusercontent.com/motonory-a/japan-power-spots/main/ig/w5/out/s-12-20-jp.jpg\"], \"mediaAltText\": [], \"firstCommentText\": \"\", \"shortener\": false, \"smartLinkData\": {\"ids\": []}, \"descendants\": [], \"hasNotReadNotes\": false, \"instagramData\": {\"type\": \"STORY\", \"isAiGenerated\": false}}"
+ },
+ {
+  "lang": "ko",
+  "blogId": "8023628",
+  "date": "2026-12-20T12:30:00+09:00",
+  "kind": "STORY",
+  "file": "s-12-20-ko.jpg",
+  "info": "{\"autoPublish\": true, \"draft\": false, \"providers\": [{\"network\": \"instagram\"}], \"publicationDate\": {\"dateTime\": \"2026-12-20T12:30:00\", \"timezone\": \"Asia/Tokyo\"}, \"media\": [\"https://raw.githubusercontent.com/motonory-a/japan-power-spots/main/ig/w5/out/s-12-20-ko.jpg\"], \"mediaAltText\": [], \"firstCommentText\": \"\", \"shortener\": false, \"smartLinkData\": {\"ids\": []}, \"descendants\": [], \"hasNotReadNotes\": false, \"instagramData\": {\"type\": \"STORY\", \"isAiGenerated\": false}}"
+ },
+ {
+  "lang": "st",
+  "blogId": "7861854",
+  "date": "2026-12-20T12:30:00+09:00",
+  "kind": "STORY",
+  "file": "s-12-20-st.jpg",
+  "info": "{\"autoPublish\": true, \"draft\": false, \"providers\": [{\"network\": \"instagram\"}], \"publicationDate\": {\"dateTime\": \"2026-12-20T12:30:00\", \"timezone\": \"Asia/Tokyo\"}, \"media\": [\"https://raw.githubusercontent.com/motonory-a/japan-power-spots/main/ig/w5/out/s-12-20-st.jpg\"], \"mediaAltText\": [], \"firstCommentText\": \"\", \"shortener\": false, \"smartLinkData\": {\"ids\": []}, \"descendants\": [], \"hasNotReadNotes\": false, \"instagramData\": {\"type\": \"STORY\", \"isAiGenerated\": false}}"
+ },
+ {
+  "lang": "zh",
+  "blogId": "8008367",
+  "date": "2026-12-20T12:30:00+09:00",
+  "kind": "STORY",
+  "file": "s-12-20-zh.jpg",
+  "info": "{\"autoPublish\": true, \"draft\": false, \"providers\": [{\"network\": \"instagram\"}], \"publicationDate\": {\"dateTime\": \"2026-12-20T12:30:00\", \"timezone\": \"Asia/Tokyo\"}, \"media\": [\"https://raw.githubusercontent.com/motonory-a/japan-power-spots/main/ig/w5/out/s-12-20-zh.jpg\"], \"mediaAltText\": [], \"firstCommentText\": \"\", \"shortener\": false, \"smartLinkData\": {\"ids\": []}, \"descendants\": [], \"hasNotReadNotes\": false, \"instagramData\": {\"type\": \"STORY\", \"isAiGenerated\": false}}"
+ },
+ {
+  "lang": "fr",
+  "blogId": "8023857",
+  "date": "2026-12-20T18:00:00+09:00",
+  "kind": "REEL",
+  "theme": "B",
+  "file": "r-12-20-fr.mp4",
+  "text": "Le petit sanctuaire où prient les artistes ⛩\n\nDans l’enceinte du sanctuaire Hanazono, à Shinjuku, se cache le Geinō Sengen-jinja. Posé sur un petit « fujizuka », une butte qui imite le mont Fuji, il est dédié à Konohanasakuya-hime et vénéré comme protecteur des arts de la scène : de nombreux artistes viennent y prier.\n\n✔ À deux pas de la sortie E2 de la station Shinjuku-sanchōme\n✔ Le culte du Fuji se pratiquait aussi en ville, grâce à ces petites buttes\n✔ Photos de notre guide Akki @nigihayahi03\n\n📌 Enregistrez-le pour votre balade à Shinjuku\n💬 Quel talent aimeriez-vous demander ?\n\nTokyo sacré 👉 lien dans la bio → page Tokyo\n\n#Tokyo #Shinjuku #sanctuaire #voyagejapon #japon",
+  "info": "{\"autoPublish\": true, \"draft\": false, \"providers\": [{\"network\": \"instagram\"}], \"publicationDate\": {\"dateTime\": \"2026-12-20T18:00:00\", \"timezone\": \"Asia/Tokyo\"}, \"text\": \"Le petit sanctuaire où prient les artistes ⛩\\n\\nDans l’enceinte du sanctuaire Hanazono, à Shinjuku, se cache le Geinō Sengen-jinja. Posé sur un petit « fujizuka », une butte qui imite le mont Fuji, il est dédié à Konohanasakuya-hime et vénéré comme protecteur des arts de la scène : de nombreux artistes viennent y prier.\\n\\n✔ À deux pas de la sortie E2 de la station Shinjuku-sanchōme\\n✔ Le culte du Fuji se pratiquait aussi en ville, grâce à ces petites buttes\\n✔ Photos de notre guide Akki @nigihayahi03\\n\\n📌 Enregistrez-le pour votre balade à Shinjuku\\n💬 Quel talent aimeriez-vous demander ?\\n\\nTokyo sacré 👉 lien dans la bio → page Tokyo\\n\\n#Tokyo #Shinjuku #sanctuaire #voyagejapon #japon\", \"media\": [\"https://raw.githubusercontent.com/motonory-a/japan-power-spots/main/ig/w5/out/r-12-20-fr.mp4\"], \"mediaAltText\": [], \"firstCommentText\": \"\", \"shortener\": false, \"smartLinkData\": {\"ids\": []}, \"descendants\": [], \"hasNotReadNotes\": false, \"instagramData\": {\"type\": \"REEL\", \"showReelOnFeed\": true, \"isAiGenerated\": false}}"
+ },
+ {
+  "lang": "es",
+  "blogId": "8050134",
+  "date": "2026-12-20T18:30:00+09:00",
+  "kind": "REEL",
+  "theme": "D",
+  "file": "r-12-20-es.mp4",
+  "text": "Un amuleto que se pega en la pared… justo a medianoche 🎍\n\nEl «Ichiyo Raifuku» del santuario Anahachimangu (Waseda, Tokio) solo se entrega desde el solsticio de invierno hasta Setsubun, a principios de febrero. Según el santuario, se pega directamente en una pared o columna en el momento exacto de la medianoche del solsticio, de Nochevieja o de Setsubun.\n\n✔ Solsticio de invierno 2026: 22 de diciembre (Observatorio Astronómico Nacional de Japón)\n✔ Estación más cercana: Waseda (línea Tozai)\n✔ Fotos de nuestro guía Akki @nigihayahi03\n\n📌 Guárdalo si visitas Tokio este invierno\n💬 ¿Esperarías hasta medianoche para pegarlo?\n\nTokio sagrado 👉 enlace en la bio → página de Tokio\n\n#Tokio #omamori #santuario #viajarajapon #japon",
+  "info": "{\"autoPublish\": true, \"draft\": false, \"providers\": [{\"network\": \"instagram\"}], \"publicationDate\": {\"dateTime\": \"2026-12-20T18:30:00\", \"timezone\": \"Asia/Tokyo\"}, \"text\": \"Un amuleto que se pega en la pared… justo a medianoche 🎍\\n\\nEl «Ichiyo Raifuku» del santuario Anahachimangu (Waseda, Tokio) solo se entrega desde el solsticio de invierno hasta Setsubun, a principios de febrero. Según el santuario, se pega directamente en una pared o columna en el momento exacto de la medianoche del solsticio, de Nochevieja o de Setsubun.\\n\\n✔ Solsticio de invierno 2026: 22 de diciembre (Observatorio Astronómico Nacional de Japón)\\n✔ Estación más cercana: Waseda (línea Tozai)\\n✔ Fotos de nuestro guía Akki @nigihayahi03\\n\\n📌 Guárdalo si visitas Tokio este invierno\\n💬 ¿Esperarías hasta medianoche para pegarlo?\\n\\nTokio sagrado 👉 enlace en la bio → página de Tokio\\n\\n#Tokio #omamori #santuario #viajarajapon #japon\", \"media\": [\"https://raw.githubusercontent.com/motonory-a/japan-power-spots/main/ig/w5/out/r-12-20-es.mp4\"], \"mediaAltText\": [], \"firstCommentText\": \"\", \"shortener\": false, \"smartLinkData\": {\"ids\": []}, \"descendants\": [], \"hasNotReadNotes\": false, \"instagramData\": {\"type\": \"REEL\", \"showReelOnFeed\": true, \"isAiGenerated\": false}}"
+ },
+ {
+  "lang": "zh",
+  "blogId": "8008367",
+  "date": "2026-12-20T20:00:00+09:00",
+  "kind": "REEL",
+  "theme": "E",
+  "file": "r-12-20-zh.mp4",
+  "text": "桃太郎真的存在嗎？🍑\n\n岡山的「吉備津彥神社」供奉吉備津彥命，據說他就是桃太郎故事的原型。這裡又被稱為「朝日之宮」，因為夏至那天，朝陽會從鳥居正面升起。\n\n✔ JR備前一宮站步行約3分鐘\n✔ 從岡山站出發也很方便，可以和岡山美食一起安排\n✔ 照片是我們的嚮導 Akki @nigihayahi03 2024年12月參拜時拍的\n\n📌 先收藏，去岡山時用得到\n💬 小時候聽過桃太郎的故事嗎？\n\n找到適合你的能量景點 👉 個人檔案連結\n\n#岡山 #桃太郎 #吉備津彥神社 #日本旅遊 #能量景點",
+  "info": "{\"autoPublish\": true, \"draft\": false, \"providers\": [{\"network\": \"instagram\"}], \"publicationDate\": {\"dateTime\": \"2026-12-20T20:00:00\", \"timezone\": \"Asia/Tokyo\"}, \"text\": \"桃太郎真的存在嗎？🍑\\n\\n岡山的「吉備津彥神社」供奉吉備津彥命，據說他就是桃太郎故事的原型。這裡又被稱為「朝日之宮」，因為夏至那天，朝陽會從鳥居正面升起。\\n\\n✔ JR備前一宮站步行約3分鐘\\n✔ 從岡山站出發也很方便，可以和岡山美食一起安排\\n✔ 照片是我們的嚮導 Akki @nigihayahi03 2024年12月參拜時拍的\\n\\n📌 先收藏，去岡山時用得到\\n💬 小時候聽過桃太郎的故事嗎？\\n\\n找到適合你的能量景點 👉 個人檔案連結\\n\\n#岡山 #桃太郎 #吉備津彥神社 #日本旅遊 #能量景點\", \"media\": [\"https://raw.githubusercontent.com/motonory-a/japan-power-spots/main/ig/w5/out/r-12-20-zh.mp4\"], \"mediaAltText\": [], \"firstCommentText\": \"\", \"shortener\": false, \"smartLinkData\": {\"ids\": []}, \"descendants\": [], \"hasNotReadNotes\": false, \"instagramData\": {\"type\": \"REEL\", \"showReelOnFeed\": true, \"isAiGenerated\": false}}"
+ },
+ {
+  "lang": "ko",
+  "blogId": "8023628",
+  "date": "2026-12-20T20:30:00+09:00",
+  "kind": "REEL",
+  "theme": "I",
+  "file": "r-12-20-ko.mp4",
+  "text": "일본에서 새해 첫 참배 ‘하쓰모데’, 이것만 알고 가세요 ⛩\n\n1. 도리이 앞에서 가볍게 인사. 참배길 가운데는 신이 지나는 길이라 가장자리로 걸어요\n2. 데미즈야에서 손과 입을 헹궈요 (왼손 → 오른손)\n3. 신사: 두 번 절, 두 번 박수, 한 번 절. 절: 조용히 합장, 박수는 치지 않아요\n4. 1월 1~3일이 가장 붐벼요. 이른 아침이나 며칠 뒤가 여유로워요\n5. 작년 오마모리는 신사에 돌려드릴 수 있어요\n\n신사마다 규칙이 다르니 현장 안내를 따라 주세요.\n\n📌 저장해 두고 새해 일본 여행 때 보세요\n💬 올해 첫 참배, 어디로 가고 싶나요?\n\n나와 맞는 파워스폿 👉 프로필 링크\n\n#하쓰모데 #일본새해 #일본신사 #일본여행 #파워스폿",
+  "info": "{\"autoPublish\": true, \"draft\": false, \"providers\": [{\"network\": \"instagram\"}], \"publicationDate\": {\"dateTime\": \"2026-12-20T20:30:00\", \"timezone\": \"Asia/Tokyo\"}, \"text\": \"일본에서 새해 첫 참배 ‘하쓰모데’, 이것만 알고 가세요 ⛩\\n\\n1. 도리이 앞에서 가볍게 인사. 참배길 가운데는 신이 지나는 길이라 가장자리로 걸어요\\n2. 데미즈야에서 손과 입을 헹궈요 (왼손 → 오른손)\\n3. 신사: 두 번 절, 두 번 박수, 한 번 절. 절: 조용히 합장, 박수는 치지 않아요\\n4. 1월 1~3일이 가장 붐벼요. 이른 아침이나 며칠 뒤가 여유로워요\\n5. 작년 오마모리는 신사에 돌려드릴 수 있어요\\n\\n신사마다 규칙이 다르니 현장 안내를 따라 주세요.\\n\\n📌 저장해 두고 새해 일본 여행 때 보세요\\n💬 올해 첫 참배, 어디로 가고 싶나요?\\n\\n나와 맞는 파워스폿 👉 프로필 링크\\n\\n#하쓰모데 #일본새해 #일본신사 #일본여행 #파워스폿\", \"media\": [\"https://raw.githubusercontent.com/motonory-a/japan-power-spots/main/ig/w5/out/r-12-20-ko.mp4\"], \"mediaAltText\": [], \"firstCommentText\": \"\", \"shortener\": false, \"smartLinkData\": {\"ids\": []}, \"descendants\": [], \"hasNotReadNotes\": false, \"instagramData\": {\"type\": \"REEL\", \"showReelOnFeed\": true, \"isAiGenerated\": false}}"
+ },
+ {
+  "lang": "st",
+  "blogId": "7861854",
+  "date": "2026-12-20T21:00:00+09:00",
+  "kind": "REEL",
+  "theme": "S6",
+  "file": "r-12-20-st.mp4",
+  "text": "ブレスレットのサイズ、どう選んでいますか？💎\n\n・まず手首にメジャーを巻いて、手首まわりを測る\n・きつすぎると、ゴムがのびやすくなります\n・同じ長さでも、玉が大きいほど内側がせまくなり、きつく感じやすくなります\n\n迷ったときは、お店に手首まわりのサイズを伝えて相談してみてくださいね。\n\n📌 保存して、ブレスレットを買う前に\n💬 あなたの手首まわり、測ったことはありますか？\n\n━━━━━━━━━━\n🔮 魂の系統鑑定(無料)\n生年月日を入れるだけで、全94種の「魂の系統」と今年の運勢がわかります。\nあなたにピッタリの天然石ブレスレットもご提案します。\nプロフィールのリンクからどうぞ。\n━━━━━━━━━━\n\n#天然石 #パワーストーン #天然石ブレスレット #サイズの選び方 #魂の系統鑑定",
+  "info": "{\"autoPublish\": true, \"draft\": false, \"providers\": [{\"network\": \"instagram\"}], \"publicationDate\": {\"dateTime\": \"2026-12-20T21:00:00\", \"timezone\": \"Asia/Tokyo\"}, \"text\": \"ブレスレットのサイズ、どう選んでいますか？💎\\n\\n・まず手首にメジャーを巻いて、手首まわりを測る\\n・きつすぎると、ゴムがのびやすくなります\\n・同じ長さでも、玉が大きいほど内側がせまくなり、きつく感じやすくなります\\n\\n迷ったときは、お店に手首まわりのサイズを伝えて相談してみてくださいね。\\n\\n📌 保存して、ブレスレットを買う前に\\n💬 あなたの手首まわり、測ったことはありますか？\\n\\n━━━━━━━━━━\\n🔮 魂の系統鑑定(無料)\\n生年月日を入れるだけで、全94種の「魂の系統」と今年の運勢がわかります。\\nあなたにピッタリの天然石ブレスレットもご提案します。\\nプロフィールのリンクからどうぞ。\\n━━━━━━━━━━\\n\\n#天然石 #パワーストーン #天然石ブレスレット #サイズの選び方 #魂の系統鑑定\", \"media\": [\"https://raw.githubusercontent.com/motonory-a/japan-power-spots/main/ig/w5/out/r-12-20-st.mp4\"], \"mediaAltText\": [], \"firstCommentText\": \"\", \"shortener\": false, \"smartLinkData\": {\"ids\": []}, \"descendants\": [], \"hasNotReadNotes\": false, \"instagramData\": {\"type\": \"REEL\", \"showReelOnFeed\": true, \"isAiGenerated\": false}}"
+ },
+ {
+  "lang": "jp",
+  "blogId": "8050350",
+  "date": "2026-12-20T21:30:00+09:00",
+  "kind": "REEL",
+  "theme": "A",
+  "file": "r-12-20-jp.mp4",
+  "text": "今年の酉の市、行けましたか？🎋\n\n新宿・花園神社の酉の市。11月の「酉の日」だけに立つ市で、境内には露店がずらりと並びます。\n\n🎋 福をかき込む「熊手」は、商売繁盛の縁起物\n🎋 新宿三丁目駅のE2出口からすぐ\n🎋 動画は、アッキーが今年11月に撮ったものです\n\n今年の酉の市は終わりました。来年は11月の酉の日に、ぜひ。\n\n📌 保存して、来年の11月に見返してね\n💬 熊手、買ったことはありますか？\n\n案内人：高次元ネゴシエイター アッキー @nigihayahi03\n\n#酉の市 #花園神社 #新宿 #熊手 #パワースポット",
+  "info": "{\"autoPublish\": true, \"draft\": false, \"providers\": [{\"network\": \"instagram\"}], \"publicationDate\": {\"dateTime\": \"2026-12-20T21:30:00\", \"timezone\": \"Asia/Tokyo\"}, \"text\": \"今年の酉の市、行けましたか？🎋\\n\\n新宿・花園神社の酉の市。11月の「酉の日」だけに立つ市で、境内には露店がずらりと並びます。\\n\\n🎋 福をかき込む「熊手」は、商売繁盛の縁起物\\n🎋 新宿三丁目駅のE2出口からすぐ\\n🎋 動画は、アッキーが今年11月に撮ったものです\\n\\n今年の酉の市は終わりました。来年は11月の酉の日に、ぜひ。\\n\\n📌 保存して、来年の11月に見返してね\\n💬 熊手、買ったことはありますか？\\n\\n案内人：高次元ネゴシエイター アッキー @nigihayahi03\\n\\n#酉の市 #花園神社 #新宿 #熊手 #パワースポット\", \"media\": [\"https://raw.githubusercontent.com/motonory-a/japan-power-spots/main/ig/w5/out/r-12-20-jp.mp4\"], \"mediaAltText\": [], \"firstCommentText\": \"\", \"shortener\": false, \"smartLinkData\": {\"ids\": []}, \"descendants\": [], \"hasNotReadNotes\": false, \"instagramData\": {\"type\": \"REEL\", \"showReelOnFeed\": true, \"isAiGenerated\": false, \"collaborators\": [{\"username\": \"nigihayahi03\", \"deleted\": false}]}}"
+ },
+ {
+  "lang": "en",
+  "blogId": "8007581",
+  "date": "2026-12-20T22:00:00+09:00",
+  "kind": "REEL",
+  "theme": "C",
+  "file": "r-12-20-en.mp4",
+  "text": "A shrine for the god of the stars, near Tokyo ⛩\n\nChiba Shrine in Chiba City is the head shrine of Myoken, a deity of the stars. It's known for protection from bad luck \"from all eight directions\". Inside the grounds, Chiba Tenjin honors the god of learning, popular with students before exams.\n\n✔ About a 10-minute walk from JR Chiba Station\n✔ An easy half-day trip from Tokyo\n✔ Photos by our guide Akki @nigihayahi03, November 2024\n\n📌 Save it for a day trip from Tokyo\n💬 Luck, exams or protection: what would you pray for?\n\nFind your power spot 👉 link in bio\n\n#Chiba #japaneseshrine #japantravel #tokyotrip #powerspot",
+  "info": "{\"autoPublish\": true, \"draft\": false, \"providers\": [{\"network\": \"instagram\"}], \"publicationDate\": {\"dateTime\": \"2026-12-20T22:00:00\", \"timezone\": \"Asia/Tokyo\"}, \"text\": \"A shrine for the god of the stars, near Tokyo ⛩\\n\\nChiba Shrine in Chiba City is the head shrine of Myoken, a deity of the stars. It's known for protection from bad luck \\\"from all eight directions\\\". Inside the grounds, Chiba Tenjin honors the god of learning, popular with students before exams.\\n\\n✔ About a 10-minute walk from JR Chiba Station\\n✔ An easy half-day trip from Tokyo\\n✔ Photos by our guide Akki @nigihayahi03, November 2024\\n\\n📌 Save it for a day trip from Tokyo\\n💬 Luck, exams or protection: what would you pray for?\\n\\nFind your power spot 👉 link in bio\\n\\n#Chiba #japaneseshrine #japantravel #tokyotrip #powerspot\", \"media\": [\"https://raw.githubusercontent.com/motonory-a/japan-power-spots/main/ig/w5/out/r-12-20-en.mp4\"], \"mediaAltText\": [], \"firstCommentText\": \"\", \"shortener\": false, \"smartLinkData\": {\"ids\": []}, \"descendants\": [], \"hasNotReadNotes\": false, \"instagramData\": {\"type\": \"REEL\", \"showReelOnFeed\": true, \"isAiGenerated\": false}}"
+ }
+]
