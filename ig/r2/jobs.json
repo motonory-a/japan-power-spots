@@ -1,0 +1,556 @@
+[
+ {
+  "key": "12-03-en",
+  "out": "r2/out/v-12-03-en.mp4",
+  "files": [
+   "w3/out/ps-12-03-en.jpg",
+   "w3/out/ps-12-03-en-c1.jpg",
+   "w3/out/ps-12-03-en-c2.jpg",
+   "w3/out/ps-12-03-en-c3.jpg",
+   "w3/out/ps-12-03-en-c4.jpg",
+   "w3/out/ps-12-03-en-csave.jpg"
+  ]
+ },
+ {
+  "key": "12-04-en",
+  "out": "r2/out/v-12-04-en.mp4",
+  "files": [
+   "w3/out/ps-12-04-en.jpg"
+  ],
+  "src": "/home/claude/japan-power-spots/ig/src/w3-fri-x1.jpg"
+ },
+ {
+  "key": "12-05-en",
+  "out": "r2/out/v-12-05-en.mp4",
+  "files": [
+   "w3/out/ps-12-05-en.jpg"
+  ],
+  "src": "/home/claude/japan-power-spots/ig/w3/own/momiji1c.jpg"
+ },
+ {
+  "key": "12-06-en",
+  "out": "r2/out/v-12-06-en.mp4",
+  "files": [
+   "w3/out/ps-12-06-en.jpg"
+  ],
+  "src": "/home/claude/japan-power-spots/ig/src/w3-sun-1.jpg"
+ },
+ {
+  "key": "12-03-zh",
+  "out": "r2/out/v-12-03-zh.mp4",
+  "files": [
+   "w3/out/ps-12-03-zh.jpg",
+   "w3/out/ps-12-03-zh-c1.jpg",
+   "w3/out/ps-12-03-zh-c2.jpg",
+   "w3/out/ps-12-03-zh-c3.jpg",
+   "w3/out/ps-12-03-zh-c4.jpg",
+   "w3/out/ps-12-03-zh-csave.jpg"
+  ]
+ },
+ {
+  "key": "12-04-zh",
+  "out": "r2/out/v-12-04-zh.mp4",
+  "files": [
+   "w3/out/ps-12-04-zh.jpg"
+  ],
+  "src": "/home/claude/japan-power-spots/ig/src/w3-fri-3.jpg"
+ },
+ {
+  "key": "12-05-zh",
+  "out": "r2/out/v-12-05-zh.mp4",
+  "files": [
+   "w3/out/ps-12-05-zh.jpg"
+  ],
+  "src": "/home/claude/japan-power-spots/ig/own/kinugawa-momiji-street.jpg"
+ },
+ {
+  "key": "12-06-zh",
+  "out": "r2/out/v-12-06-zh.mp4",
+  "files": [
+   "w3/out/ps-12-06-zh.jpg"
+  ],
+  "src": "/home/claude/japan-power-spots/ig/src/w3-sun-2.jpg"
+ },
+ {
+  "key": "12-03-ko",
+  "out": "r2/out/v-12-03-ko.mp4",
+  "files": [
+   "w3/out/ps-12-03-ko.jpg",
+   "w3/out/ps-12-03-ko-c1.jpg",
+   "w3/out/ps-12-03-ko-c2.jpg",
+   "w3/out/ps-12-03-ko-c3.jpg",
+   "w3/out/ps-12-03-ko-c4.jpg",
+   "w3/out/ps-12-03-ko-csave.jpg"
+  ]
+ },
+ {
+  "key": "12-04-ko",
+  "out": "r2/out/v-12-04-ko.mp4",
+  "files": [
+   "w3/out/ps-12-04-ko.jpg"
+  ],
+  "src": "/home/claude/japan-power-spots/ig/src/w3-fri-4.jpg"
+ },
+ {
+  "key": "12-05-ko",
+  "out": "r2/out/v-12-05-ko.mp4",
+  "files": [
+   "w3/out/ps-12-05-ko.jpg"
+  ],
+  "src": "/home/claude/japan-power-spots/ig/w3/own/vid-14.jpg"
+ },
+ {
+  "key": "12-06-ko",
+  "out": "r2/out/v-12-06-ko.mp4",
+  "files": [
+   "w3/out/ps-12-06-ko.jpg"
+  ],
+  "src": "/home/claude/japan-power-spots/ig/src/w3-sun-4.jpg"
+ },
+ {
+  "key": "12-03-fr",
+  "out": "r2/out/v-12-03-fr.mp4",
+  "files": [
+   "w3/out/ps-12-03-fr.jpg",
+   "w3/out/ps-12-03-fr-c1.jpg",
+   "w3/out/ps-12-03-fr-c2.jpg",
+   "w3/out/ps-12-03-fr-c3.jpg",
+   "w3/out/ps-12-03-fr-c4.jpg",
+   "w3/out/ps-12-03-fr-csave.jpg"
+  ]
+ },
+ {
+  "key": "12-04-fr",
+  "out": "r2/out/v-12-04-fr.mp4",
+  "files": [
+   "w3/out/ps-12-04-fr.jpg"
+  ],
+  "src": "/home/claude/japan-power-spots/ig/src/w3-fri-1.jpg"
+ },
+ {
+  "key": "12-05-fr",
+  "out": "r2/out/v-12-05-fr.mp4",
+  "files": [
+   "w3/out/ps-12-05-fr.jpg"
+  ],
+  "src": "/home/claude/japan-power-spots/ig/own/kinugawa-sakuranamiki-stone.jpg"
+ },
+ {
+  "key": "12-06-fr",
+  "out": "r2/out/v-12-06-fr.mp4",
+  "files": [
+   "w3/out/ps-12-06-fr.jpg"
+  ],
+  "src": "/home/claude/japan-power-spots/ig/src/w3-sun-6.jpg"
+ },
+ {
+  "key": "12-03-es",
+  "out": "r2/out/v-12-03-es.mp4",
+  "files": [
+   "w3/out/ps-12-03-es.jpg",
+   "w3/out/ps-12-03-es-c1.jpg",
+   "w3/out/ps-12-03-es-c2.jpg",
+   "w3/out/ps-12-03-es-c3.jpg",
+   "w3/out/ps-12-03-es-c4.jpg",
+   "w3/out/ps-12-03-es-csave.jpg"
+  ]
+ },
+ {
+  "key": "12-04-es",
+  "out": "r2/out/v-12-04-es.mp4",
+  "files": [
+   "w3/out/ps-12-04-es.jpg"
+  ],
+  "src": "/home/claude/japan-power-spots/ig/src/w3-fri-8.jpg"
+ },
+ {
+  "key": "12-05-es",
+  "out": "r2/out/v-12-05-es.mp4",
+  "files": [
+   "w3/out/ps-12-05-es.jpg"
+  ],
+  "src": "/home/claude/japan-power-spots/ig/w3/own/vid-8.jpg"
+ },
+ {
+  "key": "12-06-es",
+  "out": "r2/out/v-12-06-es.mp4",
+  "files": [
+   "w3/out/ps-12-06-es.jpg"
+  ],
+  "src": "/home/claude/japan-power-spots/ig/src/w3-thu-3.jpg"
+ },
+ {
+  "key": "12-03-jp",
+  "out": "r2/out/v-12-03-jp.mp4",
+  "files": [
+   "w3/out/ps-12-03-jp.jpg",
+   "w3/out/ps-12-03-jp-c1.jpg",
+   "w3/out/ps-12-03-jp-c2.jpg",
+   "w3/out/ps-12-03-jp-c3.jpg",
+   "w3/out/ps-12-03-jp-c4.jpg",
+   "w3/out/ps-12-03-jp-csave.jpg"
+  ]
+ },
+ {
+  "key": "12-04-jp",
+  "out": "r2/out/v-12-04-jp.mp4",
+  "files": [
+   "w3/out/ps-12-04-jp.jpg"
+  ],
+  "src": "/home/claude/japan-power-spots/ig/src/fx-hikawa-jp.jpg"
+ },
+ {
+  "key": "12-05-jp",
+  "out": "r2/out/v-12-05-jp.mp4",
+  "files": [
+   "w3/out/ps-12-05-jp.jpg"
+  ],
+  "src": "/home/claude/japan-power-spots/ig/w3/own/momiji2c.jpg"
+ },
+ {
+  "key": "12-06-jp",
+  "out": "r2/out/v-12-06-jp.mp4",
+  "files": [
+   "w3/out/ps-12-06-jp.jpg"
+  ],
+  "src": "/home/claude/japan-power-spots/ig/src/w3-sun-5.jpg"
+ },
+ {
+  "key": "12-03-st",
+  "out": "r2/out/v-12-03-st.mp4",
+  "files": [
+   "w3/out/st-12-03.jpg"
+  ],
+  "src": "stones/lib/IMG_9835.jpg"
+ },
+ {
+  "key": "12-04-st",
+  "out": "r2/out/v-12-04-st.mp4",
+  "files": [
+   "w3/out/st-12-04.jpg"
+  ],
+  "src": "stones/lib/IMG_9858.jpg"
+ },
+ {
+  "key": "12-05-st",
+  "out": "r2/out/v-12-05-st.mp4",
+  "files": [
+   "w3/out/st-12-05.jpg"
+  ],
+  "src": "stones/lib/IMG_9905.jpg"
+ },
+ {
+  "key": "12-06-st",
+  "out": "r2/out/v-12-06-st.mp4",
+  "files": [
+   "w3/out/st-12-06.jpg"
+  ],
+  "src": "stones/lib/IMG_9815.jpg"
+ },
+ {
+  "key": "12-03-en-am",
+  "out": "r2/out/v-12-03-en-am.mp4",
+  "files": [
+   "w3/out/am-12-03-en.jpg"
+  ],
+  "src": "src/w3-am03-en.jpg"
+ },
+ {
+  "key": "12-04-en-am",
+  "out": "r2/out/v-12-04-en-am.mp4",
+  "files": [
+   "w3/out/am-12-04-en.jpg"
+  ],
+  "src": "src/w3-am04-en2.jpg"
+ },
+ {
+  "key": "12-05-en-am",
+  "out": "r2/out/v-12-05-en-am.mp4",
+  "files": [
+   "w3/out/am-12-05-en.jpg"
+  ],
+  "src": "src/w3-am05-en-x.jpg",
+  "x": 0.92
+ },
+ {
+  "key": "12-06-en-am",
+  "out": "r2/out/v-12-06-en-am.mp4",
+  "files": [
+   "w3/out/am-12-06-en.jpg"
+  ],
+  "src": "src/w3-am06-en.jpg"
+ },
+ {
+  "key": "12-08-en",
+  "out": "r2/out/v-12-08-en.mp4",
+  "files": [
+   "w4/out/c-12-08-en-0.jpg",
+   "w4/out/c-12-08-en-1.jpg",
+   "w4/out/c-12-08-en-2.jpg",
+   "w4/out/c-12-08-en-3.jpg",
+   "w4/out/c-12-08-en-4.jpg",
+   "w4/out/c-12-08-en-5.jpg",
+   "w4/out/c-12-08-en-s.jpg"
+  ]
+ },
+ {
+  "key": "12-08-es",
+  "out": "r2/out/v-12-08-es.mp4",
+  "files": [
+   "w4/out/c-12-08-es-0.jpg",
+   "w4/out/c-12-08-es-1.jpg",
+   "w4/out/c-12-08-es-2.jpg",
+   "w4/out/c-12-08-es-3.jpg",
+   "w4/out/c-12-08-es-4.jpg",
+   "w4/out/c-12-08-es-5.jpg",
+   "w4/out/c-12-08-es-s.jpg"
+  ]
+ },
+ {
+  "key": "12-08-fr",
+  "out": "r2/out/v-12-08-fr.mp4",
+  "files": [
+   "w4/out/c-12-08-fr-0.jpg",
+   "w4/out/c-12-08-fr-1.jpg",
+   "w4/out/c-12-08-fr-2.jpg",
+   "w4/out/c-12-08-fr-3.jpg",
+   "w4/out/c-12-08-fr-4.jpg",
+   "w4/out/c-12-08-fr-5.jpg",
+   "w4/out/c-12-08-fr-s.jpg"
+  ]
+ },
+ {
+  "key": "12-08-jp",
+  "out": "r2/out/v-12-08-jp.mp4",
+  "files": [
+   "w4/out/c-12-08-jp-0.jpg",
+   "w4/out/c-12-08-jp-1.jpg",
+   "w4/out/c-12-08-jp-2.jpg",
+   "w4/out/c-12-08-jp-3.jpg",
+   "w4/out/c-12-08-jp-4.jpg",
+   "w4/out/c-12-08-jp-5.jpg",
+   "w4/out/c-12-08-jp-s.jpg"
+  ]
+ },
+ {
+  "key": "12-08-ko",
+  "out": "r2/out/v-12-08-ko.mp4",
+  "files": [
+   "w4/out/c-12-08-ko-0.jpg",
+   "w4/out/c-12-08-ko-1.jpg",
+   "w4/out/c-12-08-ko-2.jpg",
+   "w4/out/c-12-08-ko-3.jpg",
+   "w4/out/c-12-08-ko-4.jpg",
+   "w4/out/c-12-08-ko-5.jpg",
+   "w4/out/c-12-08-ko-s.jpg"
+  ]
+ },
+ {
+  "key": "12-08-st",
+  "out": "r2/out/v-12-08-st.mp4",
+  "files": [
+   "w4/out/c-12-08-st-0.jpg",
+   "w4/out/c-12-08-st-1.jpg",
+   "w4/out/c-12-08-st-2.jpg",
+   "w4/out/c-12-08-st-3.jpg",
+   "w4/out/c-12-08-st-4.jpg",
+   "w4/out/c-12-08-st-5.jpg",
+   "w4/out/c-12-08-st-s.jpg"
+  ]
+ },
+ {
+  "key": "12-08-zh",
+  "out": "r2/out/v-12-08-zh.mp4",
+  "files": [
+   "w4/out/c-12-08-zh-0.jpg",
+   "w4/out/c-12-08-zh-1.jpg",
+   "w4/out/c-12-08-zh-2.jpg",
+   "w4/out/c-12-08-zh-3.jpg",
+   "w4/out/c-12-08-zh-4.jpg",
+   "w4/out/c-12-08-zh-5.jpg",
+   "w4/out/c-12-08-zh-s.jpg"
+  ]
+ },
+ {
+  "key": "12-10-en",
+  "out": "r2/out/v-12-10-en.mp4",
+  "files": [
+   "w4/out/c-12-10-en-0.jpg",
+   "w4/out/c-12-10-en-1.jpg",
+   "w4/out/c-12-10-en-2.jpg",
+   "w4/out/c-12-10-en-3.jpg",
+   "w4/out/c-12-10-en-4.jpg",
+   "w4/out/c-12-10-en-5.jpg",
+   "w4/out/c-12-10-en-s.jpg"
+  ]
+ },
+ {
+  "key": "12-10-es",
+  "out": "r2/out/v-12-10-es.mp4",
+  "files": [
+   "w4/out/c-12-10-es-0.jpg",
+   "w4/out/c-12-10-es-1.jpg",
+   "w4/out/c-12-10-es-2.jpg",
+   "w4/out/c-12-10-es-3.jpg",
+   "w4/out/c-12-10-es-4.jpg",
+   "w4/out/c-12-10-es-5.jpg",
+   "w4/out/c-12-10-es-s.jpg"
+  ]
+ },
+ {
+  "key": "12-10-fr",
+  "out": "r2/out/v-12-10-fr.mp4",
+  "files": [
+   "w4/out/c-12-10-fr-0.jpg",
+   "w4/out/c-12-10-fr-1.jpg",
+   "w4/out/c-12-10-fr-2.jpg",
+   "w4/out/c-12-10-fr-3.jpg",
+   "w4/out/c-12-10-fr-4.jpg",
+   "w4/out/c-12-10-fr-5.jpg",
+   "w4/out/c-12-10-fr-s.jpg"
+  ]
+ },
+ {
+  "key": "12-10-jp",
+  "out": "r2/out/v-12-10-jp.mp4",
+  "files": [
+   "w4/out/c-12-10-jp-0.jpg",
+   "w4/out/c-12-10-jp-1.jpg",
+   "w4/out/c-12-10-jp-2.jpg",
+   "w4/out/c-12-10-jp-3.jpg",
+   "w4/out/c-12-10-jp-4.jpg",
+   "w4/out/c-12-10-jp-5.jpg",
+   "w4/out/c-12-10-jp-s.jpg"
+  ]
+ },
+ {
+  "key": "12-10-ko",
+  "out": "r2/out/v-12-10-ko.mp4",
+  "files": [
+   "w4/out/c-12-10-ko-0.jpg",
+   "w4/out/c-12-10-ko-1.jpg",
+   "w4/out/c-12-10-ko-2.jpg",
+   "w4/out/c-12-10-ko-3.jpg",
+   "w4/out/c-12-10-ko-4.jpg",
+   "w4/out/c-12-10-ko-5.jpg",
+   "w4/out/c-12-10-ko-s.jpg"
+  ]
+ },
+ {
+  "key": "12-10-st",
+  "out": "r2/out/v-12-10-st.mp4",
+  "files": [
+   "w4/out/c-12-10-st-0.jpg",
+   "w4/out/c-12-10-st-1.jpg",
+   "w4/out/c-12-10-st-2.jpg",
+   "w4/out/c-12-10-st-3.jpg",
+   "w4/out/c-12-10-st-4.jpg",
+   "w4/out/c-12-10-st-5.jpg",
+   "w4/out/c-12-10-st-s.jpg"
+  ]
+ },
+ {
+  "key": "12-10-zh",
+  "out": "r2/out/v-12-10-zh.mp4",
+  "files": [
+   "w4/out/c-12-10-zh-0.jpg",
+   "w4/out/c-12-10-zh-1.jpg",
+   "w4/out/c-12-10-zh-2.jpg",
+   "w4/out/c-12-10-zh-3.jpg",
+   "w4/out/c-12-10-zh-4.jpg",
+   "w4/out/c-12-10-zh-5.jpg",
+   "w4/out/c-12-10-zh-s.jpg"
+  ]
+ },
+ {
+  "key": "12-13-en",
+  "out": "r2/out/v-12-13-en.mp4",
+  "files": [
+   "w4/out/c-12-13-en-0.jpg",
+   "w4/out/c-12-13-en-1.jpg",
+   "w4/out/c-12-13-en-2.jpg",
+   "w4/out/c-12-13-en-3.jpg",
+   "w4/out/c-12-13-en-4.jpg",
+   "w4/out/c-12-13-en-5.jpg",
+   "w4/out/c-12-13-en-s.jpg"
+  ]
+ },
+ {
+  "key": "12-13-es",
+  "out": "r2/out/v-12-13-es.mp4",
+  "files": [
+   "w4/out/c-12-13-es-0.jpg",
+   "w4/out/c-12-13-es-1.jpg",
+   "w4/out/c-12-13-es-2.jpg",
+   "w4/out/c-12-13-es-3.jpg",
+   "w4/out/c-12-13-es-4.jpg",
+   "w4/out/c-12-13-es-5.jpg",
+   "w4/out/c-12-13-es-s.jpg"
+  ]
+ },
+ {
+  "key": "12-13-fr",
+  "out": "r2/out/v-12-13-fr.mp4",
+  "files": [
+   "w4/out/c-12-13-fr-0.jpg",
+   "w4/out/c-12-13-fr-1.jpg",
+   "w4/out/c-12-13-fr-2.jpg",
+   "w4/out/c-12-13-fr-3.jpg",
+   "w4/out/c-12-13-fr-4.jpg",
+   "w4/out/c-12-13-fr-5.jpg",
+   "w4/out/c-12-13-fr-s.jpg"
+  ]
+ },
+ {
+  "key": "12-13-jp",
+  "out": "r2/out/v-12-13-jp.mp4",
+  "files": [
+   "w4/out/c-12-13-jp-0.jpg",
+   "w4/out/c-12-13-jp-1.jpg",
+   "w4/out/c-12-13-jp-2.jpg",
+   "w4/out/c-12-13-jp-3.jpg",
+   "w4/out/c-12-13-jp-4.jpg",
+   "w4/out/c-12-13-jp-5.jpg",
+   "w4/out/c-12-13-jp-s.jpg"
+  ]
+ },
+ {
+  "key": "12-13-ko",
+  "out": "r2/out/v-12-13-ko.mp4",
+  "files": [
+   "w4/out/c-12-13-ko-0.jpg",
+   "w4/out/c-12-13-ko-1.jpg",
+   "w4/out/c-12-13-ko-2.jpg",
+   "w4/out/c-12-13-ko-3.jpg",
+   "w4/out/c-12-13-ko-4.jpg",
+   "w4/out/c-12-13-ko-5.jpg",
+   "w4/out/c-12-13-ko-s.jpg"
+  ]
+ },
+ {
+  "key": "12-13-st",
+  "out": "r2/out/v-12-13-st.mp4",
+  "files": [
+   "w4/out/c-12-13-st-0.jpg",
+   "w4/out/c-12-13-st-1.jpg",
+   "w4/out/c-12-13-st-2.jpg",
+   "w4/out/c-12-13-st-3.jpg",
+   "w4/out/c-12-13-st-4.jpg",
+   "w4/out/c-12-13-st-5.jpg",
+   "w4/out/c-12-13-st-s.jpg"
+  ]
+ },
+ {
+  "key": "12-13-zh",
+  "out": "r2/out/v-12-13-zh.mp4",
+  "files": [
+   "w4/out/c-12-13-zh-0.jpg",
+   "w4/out/c-12-13-zh-1.jpg",
+   "w4/out/c-12-13-zh-2.jpg",
+   "w4/out/c-12-13-zh-3.jpg",
+   "w4/out/c-12-13-zh-4.jpg",
+   "w4/out/c-12-13-zh-5.jpg",
+   "w4/out/c-12-13-zh-s.jpg"
+  ]
+ }
+]
