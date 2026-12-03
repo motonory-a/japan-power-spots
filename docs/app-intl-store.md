@@ -32,7 +32,7 @@ Planning a trip to Japan and want more than the usual sights? Japan Power Spot J
 • Directions in one tap with Google Maps
 • Shrine manners in plain words: how to bow, wash your hands and make an offering
 
-Made in Japan by a small team who visit these places themselves. Free, no sign-up.
+Made in Japan. Free, no sign-up.
 
 ### 한국어 (ko-KR)
 - 제목: 일본 파워스폿 여행
@@ -46,7 +46,7 @@ Made in Japan by a small team who visit these places themselves. Free, no sign-u
 • 버튼 하나로 구글 지도 길안내
 • 참배 예절을 쉬운 말로: 인사하는 법, 손 씻는 법, 새전 넣는 법
 
-이곳들을 직접 다니는 일본의 작은 팀이 만들었습니다. 무료, 가입 필요 없음.
+일본에서 만들었습니다. 무료, 가입 필요 없음.
 
 ### 繁體中文 (zh-TW)
 - 標題:日本能量景點之旅
@@ -60,7 +60,7 @@ Made in Japan by a small team who visit these places themselves. Free, no sign-u
 • 一鍵開啟 Google 地圖導航
 • 用簡單的話說明參拜禮儀:鞠躬、洗手、投香油錢的方法
 
-由親自走訪這些地方的日本小團隊製作。免費,不需註冊。
+日本製作。免費,不需註冊。
 
 ### Français (fr-FR)
 - Titre : Voyage aux lieux sacrés du Japon
@@ -74,7 +74,7 @@ Vous préparez un voyage au Japon et cherchez autre chose que les incontournable
 • L'itinéraire en un geste avec Google Maps
 • Les gestes au sanctuaire expliqués simplement : saluer, se purifier les mains, faire une offrande
 
-Créée au Japon par une petite équipe qui visite ces lieux elle-même. Gratuite, sans inscription.
+Créée au Japon. Gratuite, sans inscription.
 
 ### Español (es-ES)
 - Título: Viaje a los lugares sagrados de Japón
@@ -88,7 +88,7 @@ Créée au Japon par une petite équipe qui visite ces lieux elle-même. Gratuit
 • Cómo llegar con un toque en Google Maps
 • Los modales del santuario explicados fácil: cómo saludar, lavarse las manos y hacer una ofrenda
 
-Hecha en Japón por un pequeño equipo que visita estos lugares en persona. Gratis y sin registro.
+Hecha en Japón. Gratis y sin registro.
 
 ## 確かめること(製品版の前)
 - 各言語の掲載文と最初の画面の文を「その国の人」に読んでもらう(アッキーの知り合い。いなければ別のAIで見直す)。
