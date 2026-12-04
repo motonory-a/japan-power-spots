@@ -63,8 +63,8 @@ Made in Japan. Free, no sign-up.
 日本製作。免費,不需註冊。
 
 ### Français (fr-FR)
-- Titre : Voyage aux lieux sacrés du Japon
-- Description courte : Les sanctuaires et temples du Japon, ville par ville — et la douceur locale après la prière.
+- Titre : Lieux sacrés du Japon(ストアは30字まで)
+- Description courte : Sanctuaires et temples du Japon, ville par ville, et la douceur locale d'après.
 - Description complète :
 Vous préparez un voyage au Japon et cherchez autre chose que les incontournables ? Cette application vous emmène vers les lieux sacrés du pays — sanctuaires, temples et coins de montagne paisibles — une ville à la fois.
 
@@ -77,8 +77,8 @@ Vous préparez un voyage au Japon et cherchez autre chose que les incontournable
 Créée au Japon. Gratuite, sans inscription.
 
 ### Español (es-ES)
-- Título: Viaje a los lugares sagrados de Japón
-- Descripción breve: Los santuarios y templos de Japón, ciudad por ciudad, y el bocado local después de rezar.
+- Título: Lugares sagrados de Japón(ストアは30字まで)
+- Descripción breve: Santuarios y templos de Japón, ciudad por ciudad, y el bocado local de después.
 - Descripción completa:
 ¿Preparas un viaje a Japón y quieres ver algo más que lo de siempre? Esta app te lleva a los lugares sagrados del país —santuarios, templos y rincones tranquilos de montaña—, ciudad por ciudad.
 
