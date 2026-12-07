@@ -1,8 +1,6 @@
 {
  "checked": "2026-12-07",
- "bad": [
-  "% ARABICA 京都東山"
- ],
+ "bad": [],
  "links": {
   "Vermillion - espresso bar & info.": {
    "url": "https://www.vermillioncafe.com/",
@@ -26,15 +24,15 @@
   },
   "梅園 浅草本店": {
    "url": "https://www.instagram.com/asakusa_umezono1854/",
-   "status": 429
+   "status": 200
   },
   "七味家本舗 清水本店": {
    "url": "https://www.shichimiya.co.jp/",
    "status": 200
   },
   "% ARABICA 京都東山": {
-   "url": "https://arabica.coffee/locations/japan/kyoto/",
-   "status": 404
+   "url": "https://arabica.com/en/location/arabica-kyoto-higashiyama/",
+   "status": 200
   },
   "梅園 清水店": {
    "url": "https://umezono-kyoto.com/",
