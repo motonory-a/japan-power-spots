@@ -34,7 +34,7 @@ N = {
        url='https://www.shichimiya.co.jp/', facts={}, src=['https://www.shichimiya.co.jp/company', 'https://www.shichimiya.co.jp/store']),
   dict(ja='% ARABICA 京都東山', osm='[Aa]rabica|アラビカ', pics=['nr-arabica', 'nr-arabica-latte'], en='% Arabica Kyoto Higashiyama', kind='cafe', walk=12,
        note_en="One of the first two shops of the Kyoto-born coffee brand, in the Higashiyama old town around the temple.",
-       url='https://arabica.coffee/locations/japan/kyoto/', facts={}, src=['https://arabica.coffee/locations/japan/kyoto/']),
+       url='https://arabica.com/en/location/arabica-kyoto-higashiyama/', facts={}, src=['https://arabica.com/en/location/arabica-kyoto-higashiyama/']),
   dict(ja='梅園 清水店', en='Umezono (Kiyomizu shop)', kind='sweets', walk=6, osm='梅園',
        note_en='A Kyoto sweets house founded in 1927, on Sannenzaka. Best known for mitarashi dango — small rice dumplings in a sweet soy glaze. Tables and tatami seating.',
        url='https://umezono-kyoto.com/', facts={'cards': 'Credit cards accepted'}, pics=['nr-umezono-kyoto', 'nr-mitarashi'], src=['https://www.gltjp.com/en/directory/item/14517/']),
