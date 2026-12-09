@@ -98,7 +98,7 @@ CAP[('jp', 'A')] = f'''大晦日の夜の明治神宮は、こうなります⛩
 # ---------- B 祓岩(カルーセル) ----------
 CAP[('en', 'B')] = f'''A rock where you smash your bad luck before the New Year 🪨 Send this to a friend who needs a fresh start.
 
-The Harai-iwa (“purifying rock”) is at Tsubaki Shrine, officially Iyozuhiko-no-mikoto Shrine, in Matsuyama, Ehime. You breathe into a small clay ball called a yakudama, then throw it at the rock to break away misfortune. The steps in this post follow the sign beside the rock, photographed by our guide {AK} in December 2024.
+The Harai-iwa (“purifying rock”) is at Tsubaki Shrine, officially Iyozuhiko-no-mikoto Shrine, in Matsuyama, Ehime. You breathe into a small ball called a yakudama, then throw it at the rock to break away misfortune. The steps in this post follow the sign beside the rock, photographed by our guide {AK} in December 2024.
 
 ✔ Get a yakudama at the shrine office
 ✔ The rock is near Kachiikusa Hachiman Shrine inside the grounds

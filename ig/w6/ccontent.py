@@ -4,7 +4,7 @@
 B = {
  'en': dict(label='YEAR-END LUCK RITUAL', title='Smash your bad luck on a rock?', sub='The Harai-iwa at Tsubaki Shrine, Matsuyama',
    items=[('Bow to the rock', 'Stand before the Harai-iwa, the “purifying rock”, and bow once.'),
-          ('Breathe into the yakudama', 'Breathe into the hole of a small clay “bad-luck ball” to pass your impurities into it.'),
+          ('Breathe into the yakudama', 'Breathe into the hole of a small “bad-luck ball” to pass your impurities into it.'),
           ('Make your wish', 'Silently ask for your misfortunes to be cleansed.'),
           ('Throw it at the rock', 'Smash the yakudama against the rock to break away the bad.'),
           ('Bow, then visit the shrine', 'Bow to the rock once more, then pray at Kachiikusa Hachiman Shrine nearby. Get a yakudama at the shrine office.')],
