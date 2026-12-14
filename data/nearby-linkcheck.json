@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-07",
+ "checked": "2026-12-14",
  "bad": [],
  "links": {
   "Vermillion - espresso bar & info.": {
@@ -24,7 +24,7 @@
   },
   "梅園 浅草本店": {
    "url": "https://www.instagram.com/asakusa_umezono1854/",
-   "status": 200
+   "status": 429
   },
   "七味家本舗 清水本店": {
    "url": "https://www.shichimiya.co.jp/",
