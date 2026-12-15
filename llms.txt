@@ -3,6 +3,7 @@
 > 生年月日とお住まいから、九星気学と数秘をもとに、あなたに合う日本全国のパワースポット（神社・寺・巨樹・滝・山など）を探せる無料のウェブサイトです。会員登録は不要で、入力内容はサーバーに送らず、使っている端末のブラウザの中だけに保存します。
 
 - 公開URL: https://motonory-a.github.io/japan-power-spots/
+- Androidアプリ(英語版・2026年12月16日公開): https://play.google.com/store/apps/details?id=jp.co.ryuride.powerspots
 - 運営: 高次元ネゴシエイター アッキー（Akki, the Higher-Dimensional Negotiator）。東京を拠点に、日本の聖地を案内しています
 - 料金: 無料
 - 対応言語: 日本語・英語・中国語（繁体字）・韓国語・フランス語・スペイン語
