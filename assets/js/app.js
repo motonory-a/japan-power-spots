@@ -574,7 +574,7 @@
     if (G && G.length > 4) {
       var gi = Object.keys(window.GOURMET).indexOf(s.prefecture) + 1;
       var more = el('a', 'food-more', s.prefecture + 'のご当地グルメをもっと見る（' + G.length + '品）');
-      more.href = 'gourmet.html#p-' + gi; more.setAttribute('data-track', 'gourmet_open');
+      more.href = (window.Nearby && Nearby.gourmetUrl ? Nearby.gourmetUrl('ja', '') : 'gourmet.html') + '#p-' + gi; more.setAttribute('data-track', 'gourmet_open');
       box.append(more);
     }
     if (credits.length) box.append(el('p', 'food-credit', '写真：Wikimedia Commons ／ ' + credits.join('、')));

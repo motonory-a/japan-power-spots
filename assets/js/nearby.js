@@ -90,6 +90,40 @@
     }).catch(function () {});
   }
 
+
+  // グルメ図鑑への道。ページがどの階層(en/finder/ など)にあっても、言語ごとの gourmet.html を正しく指す(2026-12-16 404修正)
+  var ROOT = (function () {
+    var cs = document.currentScript && document.currentScript.src;
+    if (cs && cs.indexOf('assets/js/') > 0) return cs.slice(0, cs.indexOf('assets/js/'));
+    return new URL('./', location.href).href;
+  })();
+  var GDIR = { en: 'en/', ko: 'ko/', zh: 'zh/', 'zh-cn': 'zh/', 'zh-Hant': 'zh/', 'zh-Hans': 'zh/', fr: 'fr/', es: 'es/' };
+  function gourmetUrl(lang, hash) {
+    var d = !lang || lang === 'ja' ? '' : (GDIR[lang] || 'en/');
+    return ROOT + d + 'gourmet.html' + (hash || '');
+  }
+
+  // スポットごとに料理の並びを変える。説明に市区町村名やスポット名が出てくる料理を先に、残りはスポットごとに順番をずらす
+  function pickDishes(list, spot, n, hasPhoto) {
+    n = n || 4;
+    var pool = list.filter(function (d) { return !hasPhoto || hasPhoto(d); });
+    if (!pool.length) return [];
+    var muni = String((spot && spot.municipality) || '').replace(/(市|区|町|村|郡)$/, '');
+    var nm = String((spot && spot.name) || '');
+    var local = [], rest = [];
+    pool.forEach(function (d) {
+      var txt = (d[0] || '') + (d[2] || '');
+      var hit = (muni.length >= 2 && txt.indexOf(muni) >= 0) || (nm.length >= 2 && txt.indexOf(nm.replace(/(神社|神宮|大社|寺|院|宮)$/, '')) >= 0);
+      (hit ? local : rest).push(d);
+    });
+    var key = String((spot && (spot.id || spot.name)) || ''), h = 0;
+    for (var i = 0; i < key.length; i++) h = (h * 31 + key.charCodeAt(i)) >>> 0;
+    // いちばんの名物(先頭)は残し、その後ろをスポットごとにずらす
+    var head = rest.length ? [rest[0]] : [], tail = rest.slice(1);
+    if (tail.length) { var off = h % tail.length; tail = tail.slice(off).concat(tail.slice(0, off)); }
+    return local.concat(head, tail).slice(0, n);
+  }
+
   // 食べ物の写真タイル。names は日本語名（写真データのキー）、labels は表示名。
   // 写真のあるものを最大3つタイルにし、写真のないものは下に名前だけ並べる
   function foodTiles(names, labels, lang, also, max) {
@@ -102,7 +136,7 @@
       if (!p || grid.children.length >= (max || 4)) { rest.push(label); return; }
       var tile = document.createElement('a');
       // 写真を押すと、同じ言語のグルメ図鑑でその料理を大きく表示する（Commons の英語ページへは飛ばさない）
-      tile.className = 'food-tile'; tile.href = 'gourmet.html#d=' + encodeURIComponent(n) + (label !== n ? '&l=' + encodeURIComponent(label) : ''); tile.setAttribute('data-track', 'gourmet_open');
+      tile.className = 'food-tile'; tile.href = gourmetUrl(lang, '#d=' + encodeURIComponent(n) + (label !== n ? '&l=' + encodeURIComponent(label) : '')); tile.setAttribute('data-track', 'gourmet_open');
       tile.title = (p[2] ? p[2] + ' / ' : '') + p[3] + ' (Wikimedia Commons)';
       var img = document.createElement('img');
       img.src = p[0]; if (p[0].indexOf('/250px-') > 0) { img.srcset = p[0] + ' 250w, ' + p[0].replace('/250px-', '/500px-') + ' 500w'; img.sizes = '(max-width: 560px) 46vw, 260px'; }
@@ -121,5 +155,5 @@
     return { el: wrap, credit: credits.join(en ? ', ' : '、') };
   }
 
-  root.Nearby = { station: station, foodTiles: foodTiles, nearest: nearest, loadStations: loadStations };
+  root.Nearby = { station: station, foodTiles: foodTiles, gourmetUrl: gourmetUrl, pickDishes: pickDishes, nearest: nearest, loadStations: loadStations };
 })(window);
