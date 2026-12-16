@@ -1,0 +1,38 @@
+# めし娘(motonory-a/meshimusume369)の料理の絵と名店10選を、パワスポのグルメに取り込む(週1回と手動)
+name: めし娘の取り込み
+on:
+  schedule:
+    - cron: "17 19 * * 0"   # 毎週月曜 4:17(日本時間)
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: repo-write
+  cancel-in-progress: false
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: motonory-a/meshimusume369
+          path: _meshi
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install pillow
+      - name: 取り込み
+        run: |
+          python3 scripts/build_meshi_photos.py _meshi
+          python3 scripts/build_food_photos.py
+          python3 scripts/build_meshi_shops.py _meshi
+          rm -rf _meshi
+      - name: 変わっていれば保存(ぶつかったら取り直してやり直す)
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A assets/img/food/meshi data/food-photos.js data/meshi-shops.js scripts/meshi_photos_map.json data/gourmet*.js
+          if git diff --cached --quiet; then echo "変わりなし"; exit 0; fi
+          git commit -m "めし娘から料理の絵・名店を取り込み(自動)"
+          for i in 1 2 3 4 5; do git pull --rebase -X theirs && git push && exit 0; sleep $((i*10)); done
+          exit 1

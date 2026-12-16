@@ -67,6 +67,32 @@
     var ms = r.m.split(',').map(function (g) { var a = g.split('-'); return a.length > 1 ? LX.mon(+a[0]) + LX.range + LX.mon(+a[1]) : LX.mon(+a[0]); }).join(', ');
     return names + '（' + ms + '）';
   }
+  // めし娘の「地元で評判の名店」(順位なし。data/meshi-shops.js)。open の日から表示
+  function shopsBlock(name) {
+    var m = (window.MESHI_SHOPS || {})[name]; if (!m || !m.shops || !m.shops.length) return null;
+    var now = new Date(), t = now.getFullYear() + '-' + ('0' + (now.getMonth() + 1)).slice(-2) + '-' + ('0' + now.getDate()).slice(-2);
+    if (m.open && t < m.open && !/[?&]preview=1/.test(location.search)) return null;
+    var box = el('div', 'gv-shops');
+    box.append(el('h3', 'gv-shops-t', ja ? '地元で評判のお店' : 'Local favorites'));
+    if (ja && m.lead) box.append(el('p', 'gv-shops-lead', m.lead));
+    if (!ja) box.append(el('p', 'gv-shops-lead', 'Shop names and details are in Japanese.'));
+    var ul = el('ul', 'gv-shop-list');
+    m.shops.forEach(function (s) {
+      var li = el('li', 'gv-shop');
+      var h = el('p', 'gv-shop-h'); h.append(el('b', null, s.name)); if (s.area) h.append(el('span', 'gv-shop-area', s.area)); li.append(h);
+      if (ja && s.note) li.append(el('p', 'gv-shop-note', s.note));
+      if (ja && (s.hours || s.tel)) li.append(el('p', 'gv-shop-meta', [s.hours, s.tel].filter(Boolean).join(' ／ ')));
+      var lk = el('p', 'gv-shop-links');
+      var mp = el('a', null, ja ? '地図' : 'Map'); mp.href = 'https://www.google.com/maps/search/' + encodeURIComponent(s.name + ' ' + (s.addr || s.area || '')); mp.rel = 'noopener noreferrer'; mp.setAttribute('data-track', 'meshi_shop_map'); lk.append(mp);
+      if (s.url) { var u = el('a', null, ja ? 'お店の紹介ページ' : 'Info page'); u.href = s.url; u.rel = 'noopener noreferrer'; lk.append(u); }
+      li.append(lk); ul.append(li);
+    });
+    box.append(ul);
+    var f = el('p', 'gv-shops-src', (ja ? (m.asof || '') + '時点の情報です。営業時間などは変わることがあります。出典：' : 'Info as of ' + (m.asof || '') + '. Source: '));
+    if (m.src && m.src.url) { var a = el('a', null, m.src.name || m.src.url); a.href = m.src.url; a.rel = 'noopener noreferrer'; f.append(a); }
+    box.append(f);
+    return box;
+  }
   function infoBlock(name) {
     var r = INFO[name]; if (!r) return null;
     var box = el('div', 'gv-info');
@@ -228,6 +254,7 @@
       if (dishSub(d)) vBody.append(el('p', 'gv-sub', dishSub(d)));
       vBody.append(el('p', 'gv-desc', dishDesc(d)));
       var ib = infoBlock(d[0]); if (ib) vBody.append(ib);
+      var sb = shopsBlock(d[0]); if (sb) vBody.append(sb);
       var row = el('div', 'gv-links');
       // 同じタブで開く：地図から「戻る」で、この料理の大きな画面に戻れるようにする
       var m = el('a', 'g-maps', L.maps); m.rel = 'noopener noreferrer'; m.setAttribute('data-track', 'food_search');
