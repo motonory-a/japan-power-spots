@@ -15,7 +15,7 @@ from gourmet_src import G
 # 名前が似ていても別の料理なので使わないもの(都道府県, パワスポの料理名)
 EXCLUDE = {('青森県', 'けの汁'), ('埼玉県', 'フライ'), ('静岡県', 'わさび漬け'), ('長崎県', '角煮'), ('愛媛県', '鯛めし')}
 
-def norm(s): return re.sub(r'[・ 　]', '', s)
+def norm(s): return re.sub(r'[・ 　の]', '', s)
 
 meshi = json.loads(re.sub(r'^window\.MESHI=', '', open(os.path.join(MESHI, 'data/meshi.js'), encoding='utf-8').read().strip().rstrip(';')))
 mp = {}
