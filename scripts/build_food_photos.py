@@ -11,9 +11,34 @@ def url(name, w=250):
     return base + f'{h[0]}/{h[:2]}/{q}' if n in SMALL else base + f'thumb/{h[0]}/{h[:2]}/{q}/{w}px-{q}'
 out = {k: [url(f), 'https://commons.wikimedia.org/wiki/File:' + urllib.parse.quote(f.replace(' ', '_')), a, l] for k, (f, a, l) in P.items()}
 root = os.path.join(os.path.dirname(__file__), '..')
+# めし娘の料理の絵(AIで作ったイメージ)があれば、そちらを使う。5番目の値 1 = イメージ(画面に「イメージ」と出す)
+_mp = os.path.join(os.path.dirname(__file__), 'meshi_photos_map.json')
+MESHI = json.load(open(_mp, encoding='utf-8')) if os.path.exists(_mp) else {}
+for k, n in MESHI.items():
+    _f = os.path.join(root, f'assets/img/food/meshi/m{n}.webp')
+    if not os.path.exists(_f): continue
+    _v = hashlib.md5(open(_f, 'rb').read()).hexdigest()[:8]  # 絵を作り直したら URL も変わり、古い絵が残らない
+    out[k] = [f'assets/img/food/meshi/m{n}.webp?v={_v}', 'https://motonory-a.github.io/meshimusume369/', 'めし娘 (Ryuride)', 'AI', 1]
+JS_AFTER = r'''
+/* 画像の場所はこのファイルの位置から決める(github.io でも独自ドメインでも、どの階層のページでも同じに動く) */
+(function () {
+  var s = document.currentScript && document.currentScript.src, b = s ? s.replace(/data\/food-photos\.js.*$/, '') : '';
+  for (var k in FOOD_PHOTOS) { var p = FOOD_PHOTOS[k]; if (p[0].indexOf('assets/') === 0) p[0] = b + p[0]; }
+  var st = document.createElement('style');
+  st.textContent = '.img-badge{position:absolute;top:6px;right:6px;z-index:2;background:rgba(0,0,0,.55);color:#fff;font-size:10px;line-height:1;padding:3px 6px;border-radius:9px;pointer-events:none;font-weight:600;letter-spacing:.02em}';
+  document.head.appendChild(st);
+  // AIのイメージ画像に付ける小さな札。lang が日本語なら「イメージ」
+  window.foodImgBadge = function (p, lang) {
+    if (!p || !p[4]) return null;
+    var e = document.createElement('span'); e.className = 'img-badge';
+    e.textContent = (!lang || lang === 'ja') ? 'イメージ' : 'AI image'; return e;
+  };
+})();
+'''
 with open(os.path.join(root, 'data/food-photos.js'), 'w', encoding='utf-8') as fp:
-    fp.write('/* 自動生成：scripts/build_food_photos.py（元データ scripts/food_photos_src.py）\n   食べ物の名前 → [写真URL, 出典ページ, 撮影者, ライセンス]（Wikimedia Commons） */\n')
+    fp.write('/* 自動生成：scripts/build_food_photos.py（元データ scripts/food_photos_src.py と scripts/meshi_photos_map.json）\n   食べ物の名前 → [写真URL, 出典ページ, 撮影者, ライセンス, (1=AIのイメージ画像)]（Wikimedia Commons / めし娘） */\n')
     fp.write('var FOOD_PHOTOS = ' + json.dumps(out, ensure_ascii=False, separators=(',', ':')) + ';\n')
+    fp.write(JS_AFTER)
 print(len(out), 'photos')
 # ご当地グルメ図鑑
 with open(os.path.join(root, 'data/gourmet.js'), 'w', encoding='utf-8') as fp:

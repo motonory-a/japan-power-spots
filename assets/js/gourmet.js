@@ -166,6 +166,7 @@
         img.sizes = '(max-width: 560px) 48vw, 270px'; img.alt = dishName(d); img.loading = 'lazy'; img.decoding = 'async';
         img.onerror = function () { img.remove(); card.classList.add('no-photo'); };
         a.append(img);
+        var bd = window.foodImgBadge && window.foodImgBadge(ph, lang); if (bd) a.append(bd);
       }
       var cap = el('span', 'g-cap');
       cap.append(el('span', 'g-name', dishName(d)));
@@ -237,7 +238,11 @@
       vBody.append(el('h2', 'gv-name', label || name));
       if (!ja && label && label !== name) vBody.append(el('p', 'gv-sub', name));
     }
-    if (ph) {
+    var ob = vImgWrap.querySelector('.img-badge'); if (ob) ob.remove();
+    if (ph && ph[4]) {
+      var bd = window.foodImgBadge && window.foodImgBadge(ph, lang); if (bd) { vImgWrap.style.position = 'relative'; vImgWrap.append(bd); }
+      vBody.append(el('p', 'gv-credit', ja ? 'AIで作ったイメージ画像です。実際の料理とは見た目が違うことがあります。' : 'AI-generated illustration. The real dish may look different.'));
+    } else if (ph) {
       var cr = el('p', 'gv-credit', L.credit + ': ' + (ph[2] || 'unknown') + ' / ' + ph[3] + ' ・ ');
       var o = el('a', null, L.orig); o.href = ph[1]; o.rel = 'noopener noreferrer';
       cr.append(o); vBody.append(cr);

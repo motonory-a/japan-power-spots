@@ -121,7 +121,7 @@
       var li = el('li', 'r-item r-' + (i + 1));
       var no = el('span', 'r-no', f(L.rank, { n: i + 1 }));
       var ph = P[d[0]], pic = el('span', 'r-photo');
-      if (ph) { var im = el('img'); im.src = ph[0]; im.alt = dishName(d); im.loading = 'lazy'; im.decoding = 'async'; pic.append(im); }
+      if (ph) { var im = el('img'); im.src = ph[0]; im.alt = dishName(d); im.loading = 'lazy'; im.decoding = 'async'; pic.append(im); var bd = window.foodImgBadge && window.foodImgBadge(ph, lang); if (bd) { pic.style.position = 'relative'; bd.style.fontSize = '9px'; bd.style.top = bd.style.right = '3px'; pic.append(bd); } }
       var body = el('div', 'r-body');
       body.append(el('b', 'r-name', dishName(d)));
       if (dishSub(d)) body.append(el('span', 'r-sub', dishSub(d)));

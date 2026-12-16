@@ -130,20 +130,21 @@
     var P = root.FOOD_PHOTOS || {}, en = lang && lang !== 'ja';
     var wrap = document.createElement('div'); wrap.className = 'food-tiles-wrap';
     var grid = document.createElement('div'); grid.className = 'food-tiles';
-    var credits = [], rest = [];
+    var credits = [], rest = [], ai = false;
     names.forEach(function (n, i) {
       var p = P[n], label = (labels && labels[i]) || n;
       if (!p || grid.children.length >= (max || 4)) { rest.push(label); return; }
       var tile = document.createElement('a');
       // 写真を押すと、同じ言語のグルメ図鑑でその料理を大きく表示する（Commons の英語ページへは飛ばさない）
       tile.className = 'food-tile'; tile.href = gourmetUrl(lang, '#d=' + encodeURIComponent(n) + (label !== n ? '&l=' + encodeURIComponent(label) : '')); tile.setAttribute('data-track', 'gourmet_open');
-      tile.title = (p[2] ? p[2] + ' / ' : '') + p[3] + ' (Wikimedia Commons)';
+      tile.title = p[4] ? (en ? 'AI-generated image' : 'AIで作ったイメージ画像') : (p[2] ? p[2] + ' / ' : '') + p[3] + ' (Wikimedia Commons)';
       var img = document.createElement('img');
       img.src = p[0]; if (p[0].indexOf('/250px-') > 0) { img.srcset = p[0] + ' 250w, ' + p[0].replace('/250px-', '/500px-') + ' 500w'; img.sizes = '(max-width: 560px) 46vw, 260px'; }
       img.alt = label; img.loading = 'lazy'; img.decoding = 'async';
       img.onerror = function () { img.remove(); tile.classList.add('no-photo'); };
       var cap = document.createElement('span'); cap.textContent = label;
-      tile.append(img, cap); grid.append(tile);
+      tile.append(img, cap); var bd = root.foodImgBadge && root.foodImgBadge(p, lang); if (bd) tile.append(bd); grid.append(tile);
+      if (p[4]) { ai = true; return; }
       credits.push(en ? (p[2] || 'unknown') + ' (' + p[3] + ')' : (p[2] || '作者不明') + '（' + p[3] + '）');
     });
     if (grid.children.length) wrap.append(grid);
@@ -152,6 +153,7 @@
       r.textContent = (grid.children.length ? (also || (en ? 'Also: ' : 'ほかに：')) : '') + rest.join(en ? ', ' : '・');
       wrap.append(r);
     }
+    if (ai) credits.push(en ? 'some images are AI-generated illustrations' : '「イメージ」はAIで作った画像');
     return { el: wrap, credit: credits.join(en ? ', ' : '、') };
   }
 
