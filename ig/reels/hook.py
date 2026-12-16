@@ -121,7 +121,10 @@ def make(out, shots, handle, fps=30):
             cmd = ['ffmpeg', '-v', 'error', '-y', '-ss', str(sh['t']), '-t', str(dur), '-i', sh['src'], '-i', ov,
                    '-filter_complex', vf, '-an', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '20', part]
         else:
-            fr = os.path.join(tmp, f'ph{i}.jpg'); _photo_frame(sh['src'], sh.get('x', 0.5), sh.get('z', 1.0)).save(fr, quality=95)
+            fr = os.path.join(tmp, f'ph{i}.jpg'); _im = _photo_frame(sh['src'], sh.get('x', 0.5), sh.get('z', 1.0))
+            if sh.get('dim'):
+                from PIL import ImageEnhance; _im = ImageEnhance.Brightness(_im).enhance(sh['dim'])
+            _im.save(fr, quality=95)
             n = int(dur * fps)
             # ゆっくり寄る(1.08→1.0倍に縮めて中央)
             vf = (f"[0:v]scale={int(W*1.08)}:{int(H*1.08)},zoompan=z='1+0.06*on/{n}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)'"
