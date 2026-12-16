@@ -267,7 +267,7 @@
     }
     var ob = vImgWrap.querySelector('.img-badge'); if (ob) ob.remove();
     if (ph && ph[4]) {
-      var bd = window.foodImgBadge && window.foodImgBadge(ph, lang); if (bd) { vImgWrap.style.position = 'relative'; vImgWrap.append(bd); }
+      var bd = window.foodImgBadge && window.foodImgBadge(ph, lang); if (bd) { vImgWrap.style.position = 'relative'; bd.style.right = 'auto'; bd.style.left = '10px'; bd.style.top = '10px'; vImgWrap.append(bd); }
       vBody.append(el('p', 'gv-credit', ja ? 'AIで作ったイメージ画像です。実際の料理とは見た目が違うことがあります。' : 'AI-generated illustration. The real dish may look different.'));
     } else if (ph) {
       var cr = el('p', 'gv-credit', L.credit + ': ' + (ph[2] || 'unknown') + ' / ' + ph[3] + ' ・ ');
