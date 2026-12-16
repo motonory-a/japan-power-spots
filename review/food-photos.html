@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>料理写真の見直し用一覧(社内用)</title>
+<style>
+body{font-family:system-ui,sans-serif;margin:12px;background:#faf7f2;color:#222}
+h1{font-size:18px}h2{font-size:16px;margin:22px 0 8px;border-bottom:2px solid #4B2D7E}
+.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}
+.c{background:#fff;border:1px solid #ddd;border-radius:8px;overflow:hidden;font-size:12px}
+.c img{width:100%;height:130px;object-fit:cover;display:block;background:#eee}
+.c p{margin:4px 6px}.n{font-weight:700}.id{color:#4B2D7E;font-weight:700}
+.none{height:130px;display:flex;align-items:center;justify-content:center;color:#999}
+</style></head><body>
+<h1>料理写真の見直し用一覧(社内用・検索に出さない)</h1>
+<p>番号は「都道府県番号-料理番号」。写真なしは灰色。評価は 1(まずそう)〜5(とても美味しそう)。</p>
+<div id="out"></div>
+<script src="../data/gourmet.js"></script><script src="../data/food-photos.js"></script>
+<script>
+var out=document.getElementById('out'),q=new URLSearchParams(location.search),only=q.get('pref');
+Object.keys(GOURMET).forEach(function(p,pi){
+  if(only&&only!==String(pi+1)&&only!==p)return;
+  var h=document.createElement('h2');h.textContent=(pi+1)+'. '+p;out.append(h);
+  var g=document.createElement('div');g.className='g';
+  GOURMET[p].forEach(function(d,di){
+    var c=document.createElement('div');c.className='c';var ph=FOOD_PHOTOS[d[0]];
+    c.innerHTML=(ph?'<img loading="lazy" src="'+ph[0]+'">':'<div class="none">写真なし</div>')+
+      '<p><span class="id">'+(pi+1)+'-'+(di+1)+'</span> <span class="n">'+d[0]+'</span></p><p>'+d[1]+'</p>';
+    g.append(c);
+  });
+  out.append(g);
+});
+</script></body></html>
