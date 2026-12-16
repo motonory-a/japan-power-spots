@@ -48,7 +48,7 @@ def overlay(big, small, handle, first):
     im = Image.new('RGBA', (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
     # 上:見出しの下に濃い影
     for y in range(0, 820):
-        d.line([(0, y), (W, y)], fill=(10, 6, 20, int((175 if first else 150) * (1 - y / 820))))
+        d.line([(0, y), (W, y)], fill=(10, 6, 20, int((205 if first else 195) * (1 - (y / 820) ** 1.6))))
     y = 230 if first else 250
     if big:
         size = 150 if first else 124
