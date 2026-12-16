@@ -1,0 +1,11 @@
+name: link-tests
+on:
+  push:
+    paths: ['assets/js/**', 'en/*.js', 'intl/*.js', 'tests/run-link-tests.js']
+  workflow_dispatch:
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: node tests/run-link-tests.js
