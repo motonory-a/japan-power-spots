@@ -229,3 +229,15 @@ r('es', 'A', [sh(V(12.8, 0.30), '¿Una feria de la suerte en Tokio?', 'Santuario
               sh(V(8.8, 0.22), 'El Tori-no-Ichi', 'solo los «días del Gallo» de noviembre'),
               sh(V(11.2, 0.44), 'Se compra un kumade', 'un rastrillo para «recoger» la suerte'),
               sh(V(9.8, 0.34), 'Noviembre de 2026', 'Vídeo: nuestro guía Akki')])
+
+# ---------- 12/17 空きスペース対策(アッキー指摘「空きの空間ばかり」)----------
+# 無地のカード(card-*)の背景をやめ、すべて写真にする。tools/space_check.py で検査。
+def _fix(lang, theme, i, base):
+    s = R[(lang, theme)][i]; R[(lang, theme)][i] = sh(base, s['big'], s['small'])
+for i, (k, x) in enumerate([('iz2051', 0.5), ('iz2020', 0.5), ('c6695', 0.5), ('c6698', 0.5), ('iz2036', 0.35)]):
+    _fix('zh', 'I', i, P(k, x))
+for i, (k, x) in enumerate([('iw7354', 0.5), ('iw7353', 0.5), ('c6701', 0.4), ('c6694', 0.3), ('iw7350', 0.5)]):
+    _fix('ko', 'I', i, P(k, x))
+_fix('jp', 'D', 1, P('a8394', 0.40)); _fix('en', 'D', 2, P('a8394', 0.70)); _fix('zh', 'D', 1, P('a8394', 0.62))
+_fix('es', 'D', 0, P('a8394', 0.55)); _fix('ko', 'G', 3, P('yz5', 0.50)); _fix('zh', 'G', 3, P('kb1', 0.30))
+_fix('jp', 'G', 3, P('kb1', 0.70)); _fix('st', 'S5', 1, P('s5777', 0.50)); _fix('st', 'S5', 2, P('s2883', 0.50))
