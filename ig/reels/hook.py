@@ -40,7 +40,39 @@ def _wrap(d, text, path, size, maxw):
     return [text[:h], text[h:]]
 
 
+LAYOUT = 2   # 2026-12-17 dot監修で改訂:見出し1.5倍・補足は下部の帯へ(画面の上中下に役割)
+
 def overlay(big, small, handle, first):
+    if LAYOUT == 1:
+        return _overlay_v1(big, small, handle, first)
+    im = Image.new('RGBA', (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    # 上:見出しの下に濃い影
+    for y in range(0, 820):
+        d.line([(0, y), (W, y)], fill=(10, 6, 20, int((175 if first else 150) * (1 - y / 820))))
+    y = 230 if first else 250
+    if big:
+        size = 150 if first else 124
+        one = '\n' not in big and d.textlength(big, font=_font(SERIF, int(size * 0.72))) <= W - 100
+        for ln in ([big] if one else _wrap(d, big, SERIF, size, W - 100)):
+            f = _fit(d, ln, SERIF, size, W - 100)
+            d.text((W // 2, y), ln, font=f, fill=(255, 255, 255), anchor='mt', stroke_width=9, stroke_fill=PLUM)
+            y += int(f.size * 1.22)
+    # 下:補足の帯(操作ボタンに重ならない高さ)
+    if small:
+        lines = _wrap(d, small, SANS, 64, W - 160)
+        fs = [_fit(d, ln, SANS, 64, W - 160) for ln in lines]
+        bh = sum(int(f.size * 1.35) for f in fs) + 60
+        top = H - 420 - bh
+        band = Image.new('RGBA', (W - 120, bh), (12, 8, 24, 170)); im.alpha_composite(band, (60, top))
+        yy = top + 30
+        for ln, f in zip(lines, fs):
+            d.text((W // 2, yy), ln, font=f, fill=GOLD, anchor='mt', stroke_width=4, stroke_fill=PLUM)
+            yy += int(f.size * 1.35)
+    d.text((W // 2, H - 380), handle, font=_font(SANS, 40), fill=(255, 255, 255), anchor='mt', stroke_width=4, stroke_fill=PLUM)
+    return im
+
+
+def _overlay_v1(big, small, handle, first):
     im = Image.new('RGBA', (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
     # 上下に薄い影(文字を読みやすく)
     for y in range(0, 760):
@@ -65,9 +97,9 @@ def overlay(big, small, handle, first):
     return im
 
 
-def _photo_frame(path, x):
+def _photo_frame(path, x, z=1.0):
     im = Image.open(path).convert('RGB')
-    s = max(W * 1.08 / im.width, H * 1.08 / im.height)
+    s = max(W * 1.08 / im.width, H * 1.08 / im.height) * z
     im = im.resize((round(im.width * s), round(im.height * s)), Image.LANCZOS)
     cx = int((im.width - W * 1.08) * x)
     cy = (im.height - int(H * 1.08)) // 2
@@ -89,7 +121,7 @@ def make(out, shots, handle, fps=30):
             cmd = ['ffmpeg', '-v', 'error', '-y', '-ss', str(sh['t']), '-t', str(dur), '-i', sh['src'], '-i', ov,
                    '-filter_complex', vf, '-an', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '20', part]
         else:
-            fr = os.path.join(tmp, f'ph{i}.jpg'); _photo_frame(sh['src'], sh.get('x', 0.5)).save(fr, quality=95)
+            fr = os.path.join(tmp, f'ph{i}.jpg'); _photo_frame(sh['src'], sh.get('x', 0.5), sh.get('z', 1.0)).save(fr, quality=95)
             n = int(dur * fps)
             # ゆっくり寄る(1.08→1.0倍に縮めて中央)
             vf = (f"[0:v]scale={int(W*1.08)}:{int(H*1.08)},zoompan=z='1+0.06*on/{n}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)'"
