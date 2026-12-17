@@ -26,7 +26,7 @@ def overlay(big, small, handle, first):
             d.text((CX, y), ln, font=f, fill=hook.GOLD, anchor='mt', stroke_width=5, stroke_fill=hook.PLUM); y += int(f.size * 1.35)
     d.text((CX, 190), handle, font=hook._font(hook.SANS, 36), fill=(255, 255, 255), anchor='mt', stroke_width=4, stroke_fill=hook.PLUM)
     return im
-hook.overlay = overlay
+# hook.overlay = overlay  (12/17 共通の LAYOUT=2 に統一。安全域は hook 側で守る)
 
 def build(lang, day):
     theme = C.PLAN[lang][day]

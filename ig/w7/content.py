@@ -173,3 +173,13 @@ r('st', 'SK', [sh(P('K06', .7), '夜の浅草寺へ', '東京・浅草'),
                sh(P('K03', .8), '宝蔵門の大わらじ', ''),
                sh(P('K07', .5), 'ライトアップされた\n五重塔', ''),
                sh(P('K01', .45), '保存して、\n浅草に行く日に', '')])
+
+# ---------- 12/17 空きスペース対策(初夢の回:同じ絵の4回くり返しをやめ、伊勢の夜明けの写真と組み合わせる)----------
+_SRC = '/home/claude/japan-power-spots/ig/w7/src/'
+for _l in ['en', 'zh', 'ko', 'fr', 'es', 'jp']:
+    _v = R[(_l, 'I')]
+    _ill = _v[0]['src']
+    _new = [{'src': _SRC + 'isd6383.jpg', 'x': 0.55}, {'src': _SRC + 'isd6412.jpg', 'x': 0.5},
+            {'src': _ill, 'x': 0.45, 'z': 1.9, 'y': 0.8}, {'src': _SRC + 'isd6416.jpg', 'x': 0.5}]
+    for _i, _s in enumerate(_v):
+        _n = dict(_new[_i]); _n['big'] = _s['big']; _n['small'] = _s['small']; _v[_i] = _n
