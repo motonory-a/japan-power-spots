@@ -183,3 +183,11 @@ for _l in ['en', 'zh', 'ko', 'fr', 'es', 'jp']:
             {'src': _ill, 'x': 0.45, 'z': 1.9, 'y': 0.8}, {'src': _SRC + 'isd6416.jpg', 'x': 0.5}]
     for _i, _s in enumerate(_v):
         _n = dict(_new[_i]); _n['big'] = _s['big']; _n['small'] = _s['small']; _v[_i] = _n
+
+# 12/17 dot監修: 白い余白が広い紫の石のリールは寄りで見せる
+for _s, _z in zip(R[('st', 'AM')], (1.9, 1.8, 2.0, 1.7)):
+    _s['z'] = _z
+    _s['y'] = 0.95
+for _s, (_x, _y, _z) in zip(R[('st', 'AM')], ((.1, .55, 2.2), (.9, .5, 2.2), (.5, .88, 2.0), (.1, .55, 2.0))):
+    _s['x'], _s['y'], _s['z'] = _x, _y, _z
+R[('st', 'AM')][2].update(x=.92, y=.55, z=2.2)
