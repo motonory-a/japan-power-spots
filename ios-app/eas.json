@@ -1,4 +1,21 @@
 {
-  "build": { "production": { "ios": { "simulator": false } } },
-  "submit": { "production": { "ios": { "ascAppId": "ASC_APP_ID_TBD" } } }
+  "cli": {
+    "version": ">= 16.0.0",
+    "appVersionSource": "remote"
+  },
+  "build": {
+    "production": {
+      "autoIncrement": true,
+      "ios": {
+        "simulator": false
+      }
+    }
+  },
+  "submit": {
+    "production": {
+      "ios": {
+        "ascAppId": "6848507736"
+      }
+    }
+  }
 }
