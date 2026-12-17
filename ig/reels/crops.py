@@ -7,7 +7,7 @@ from PIL import Image, ImageOps
 def prep(dst, src, box=None, lift=1.0, rot=0):
     im = ImageOps.exif_transpose(Image.open(src)).convert('RGB')
     if rot:
-        im = im.rotate(rot, resample=Image.BICUBIC, expand=False, fillcolor=(255, 255, 255))
+        im = im.rotate(rot, resample=Image.BICUBIC, expand=(rot % 90 == 0), fillcolor=(255, 255, 255))
     if box:
         x0, y0, w = box; h = round(w * 16 / 9)
         assert w <= im.width and h <= im.height, (src, box, im.size)
