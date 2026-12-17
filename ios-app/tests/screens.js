@@ -1,0 +1,72 @@
+const { chromium } = require("playwright");
+const assert = require("node:assert/strict");
+const labels = require("../labels");
+const { editions } = require("../content.json");
+async function run() {
+  const browser = await chromium.launch({
+    executablePath: process.env.CHROMIUM_PATH,
+    args: ["--no-sandbox"],
+  });
+  try {
+    for (const [lang, t] of Object.entries(labels)) {
+      const p = await browser.newPage({
+        locale: lang === "zh" ? "zh-TW" : lang,
+        viewport: { width: 390, height: 844 },
+      });
+      p.setDefaultTimeout(3500);
+      const errors = [];
+      p.on("pageerror", (e) => {
+        console.error(e);
+        errors.push(e);
+      });
+      await p.goto("http://127.0.0.1:8135");
+      const click = (text) =>
+        p.getByText(text, { exact: true }).first().click();
+      const shot = async (name) => {
+        if (process.env.SCREENSHOTS && lang === "en")
+          await p.screenshot({
+            path: process.env.SCREENSHOTS + "/" + name + ".png",
+          });
+      };
+      await p
+        .getByText(editions[lang].cities[0].name, { exact: true })
+        .first()
+        .waitFor();
+      await shot("cities");
+      await click(editions[lang].cities[0].name);
+      await click(t.bite + " ›");
+      await p.getByRole("button").nth(2).click();
+      await click("♡ " + t.save);
+      await shot("spot");
+      await p.reload();
+      await click(t.saved);
+      await p.getByText(/♥ /).first().click();
+      await click("♥ " + t.remove);
+      await click("‹ " + t.back);
+      await p.getByText(t.empty).waitFor();
+      await p.context().setOffline(true);
+      await click(t.guide);
+      await p.getByText(editions[lang].manners[0].title).waitFor();
+      await shot("guide");
+      await p.context().setOffline(false);
+      await click(t.spots);
+      await p.getByPlaceholder(t.search).fill("Kiyomizudera");
+      await click("Kiyomizudera Temple");
+      await p.getByText("清水寺", { exact: true }).waitFor();
+      await click(t.name + " ⌄");
+      const other = lang === "en" ? labels.ko : labels.en;
+      await click(other.name);
+      await p.reload();
+      await p.getByText(other.name + " ⌄").waitFor();
+      assert.deepEqual(errors, []);
+      console.log(lang, "OK");
+      await p.close();
+    }
+  } finally {
+    await browser.close();
+  }
+}
+run().catch((e) => {
+  console.error(e);
+  process.exitCode = 1;
+});

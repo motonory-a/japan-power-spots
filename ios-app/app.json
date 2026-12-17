@@ -1,0 +1,42 @@
+{
+  "expo": {
+    "name": "Japan Power Spot Journey",
+    "slug": "psj-ios",
+    "version": "1.0.0",
+    "platforms": [
+      "ios",
+      "web"
+    ],
+    "userInterfaceStyle": "light",
+    "plugins": [
+      [
+        "expo-localization",
+        {
+          "supportedLocales": [
+            "en",
+            "ko",
+            "zh-Hant",
+            "fr",
+            "es"
+          ]
+        }
+      ]
+    ],
+    "ios": {
+      "bundleIdentifier": "jp.co.ryuride.powerspots",
+      "supportsTablet": false,
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false,
+        "LSApplicationQueriesSchemes": [
+          "comgooglemaps"
+        ]
+      }
+    },
+    "owner": "ryuride",
+    "extra": {
+      "eas": {
+        "projectId": "9243dfe4-5029-4004-b726-5bed289dda7c"
+      }
+    }
+  }
+}
