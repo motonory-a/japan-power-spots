@@ -191,3 +191,67 @@ for _s, _z in zip(R[('st', 'AM')], (1.9, 1.8, 2.0, 1.7)):
 for _s, (_x, _y, _z) in zip(R[('st', 'AM')], ((.1, .55, 2.2), (.9, .5, 2.2), (.5, .88, 2.0), (.1, .55, 2.0))):
     _s['x'], _s['y'], _s['z'] = _x, _y, _z
 R[('st', 'AM')][2].update(x=.92, y=.55, z=2.2)
+# ---------- 12/17 dot監修(合格10本・要修正53本)の修正 = w67b ----------
+# 伊勢は明るい写真(灯りの鳥居・夜明けを明るく)/出雲は顔が下端で切れない社殿だけの切り出し/日本語版の3番も出雲大社にそろえる
+# おみくじは売場と札を大きく、「凶は約3割と言われる」/初夢は見出しを変更(富士・鷹・茄子の本人写真が無いので絵のまま=写真なし)
+import sys as _sys; _sys.path.insert(0, IG + 'reels'); import crops as _crops
+_A = L + 'asakusa-night-'
+X = {
+ 'ISA': (L + 'ise-dawn-6379.jpg', (240, 177, 700), 1.25), 'ISB': (L + 'ise-dawn-6379.jpg', (190, 150, 800), 1.25),
+ 'ISD': (L + 'ise-dawn-6379.jpg', (300, 330, 580), 1.25),
+ 'D12': (L + 'ise-dawn-6412.jpg', (150, 150, 800), 2.2), 'D16': (L + 'ise-dawn-6416.jpg', (150, 150, 800), 2.2),
+ 'D10': (L + 'ise-dawn-6410.jpg', (150, 150, 800), 2.2),
+ 'ZA': (L + 'izumo-1994.jpg', (180, 240, 540), 1.0), 'ZB': (L + 'izumo-2012.jpg', (500, 280, 500), 1.0),
+ 'ZC': (L + 'izumo-2036.jpg', (100, 560, 420), 1.0), 'ZD': (L + 'izumo-2012.jpg', (430, 150, 580), 1.0),
+ 'ZE': (L + 'izumo-2012.jpg', (550, 330, 450), 1.0), 'ZF': (L + 'izumo-1994.jpg', (100, 130, 600), 1.0),
+ 'K07L': (_A + '07.jpg', None, 1.7),
+ 'OM2': (_A + '02.jpg', (1520, 560, 496), 1.3), 'OM5': (_A + '02.jpg', (1600, 640, 416), 1.3),
+ 'OM3': (_A + '04.jpg', (0, 580, 500), 1.3), 'OM4': (_A + '04.jpg', (150, 650, 450), 1.3),
+ 'OM6': (_A + '04.jpg', (60, 700, 420), 1.3), 'OM7': (_A + '04.jpg', (250, 600, 480), 1.3),
+ 'AMa': (STL + 'IMG_6762.jpg', (0, 350, 480), 1.0), 'AMb': (STL + 'IMG_6762.jpg', (850, 300, 479), 1.0),
+ 'AMc': (IG + 'stones/lib/IMG_9858.jpg', (300, 0, 569), 1.0), 'AMd': (IG + 'stones/lib/IMG_9858.jpg', (700, 0, 569), 1.0),
+}
+XP = _crops.build(X, S)
+def Q(k, x=0.5): return {'src': XP[k], 'x': x}
+_K06L = _crops.prep(S + 'x-K06L.jpg', S + 'n-K06.jpg', None, 1.6)
+
+# A 浅草寺の夜
+R[('en', 'A')][0] = sh(Q('K07L'), 'Tokyo’s oldest temple, after dark', 'Senso-ji, Asakusa')      # 合格。0秒目を少し明るく
+R[('zh', 'A')][0] = sh(Q('K07L'), '東京最古老的寺院，\n夜晚是這樣', '淺草・淺草寺')
+R[('zh', 'A')][2] = sh({'src': _K06L, 'x': .7}, '五重塔約53公尺', '夜晚點燈')
+R[('ko', 'A')][3] = sh(P('K01', .5), '저장해 두고 도쿄 새해 여행에', '628년 창건')
+R[('ko', 'A')][0] = sh({'src': _K06L, 'x': .72}, R[('ko', 'A')][0]['big'], R[('ko', 'A')][0]['small'])
+R[('st', 'SK')][0] = sh({'src': _K06L, 'x': .7}, '夜の浅草寺へ', '東京・浅草')                    # 合格。0秒目を少し明るく
+
+# C 2027年に行きたい神社4選
+for _l, _i, _z in [('en', 'ISA', 'ZB'), ('es', 'D12', 'ZD'), ('fr', 'D16', 'ZC'), ('jp', 'ISD', 'ZF'), ('ko', 'D10', 'ZA'), ('zh', 'ISB', 'ZE')]:
+    _v = R[(_l, 'C')]
+    _v[0] = sh(Q(_i), _v[0]['big'], _v[0]['small'])
+    _v[2] = sh(Q(_z), _v[2]['big'], _v[2]['small'])
+R[('jp', 'C')][2] = sh(Q('ZF'), '3 出雲大社', '島根・縁結びで知られる')
+R[('ko', 'C')][1] = sh(P('H14', .8), '2 · 하코네 신사', '가나가와, 아시노코 호숫가')   # 本人の顔が下端で切れる写真をやめる
+
+# I 初夢(見出しを「何を見ると縁起がいい?」に。「一年が決まる」は使わない)
+for _l, _t in [('en', 'Which dreams\nare considered\nlucky in Japan?'), ('es', '¿Qué sueños se\nconsideran de buen\naugurio en Japón?'),
+               ('fr', 'Quels rêves sont\nde bon augure\nau Japon ?'), ('jp', '初夢、何を見ると\n縁起がいい？'),
+               ('ko', '일본에서 길몽으로\n여기는 새해 첫 꿈은?'), ('zh', '日本人認為\n哪些初夢最吉利？')]:
+    R[(_l, 'I')][0]['big'] = _t
+R[('jp', 'I')][0]['small'] = '昔からの言い伝え'
+
+# J 浅草寺のおみくじ(売場と札を大きく。凶は「約3割と言われる」)
+_J = {'en': ('OM2', 'About 30% of the\nomikuji are said\nto be “bad luck”?', 'about 30 of the 100 slips are said to be kyō'),
+      'es': ('OM5', '¿Se dice que un 30 %\nde los omikuji son\nde mala suerte?', 'se dice que unos 30 de 100 son kyō'),
+      'fr': ('OM3', 'Environ 30 % des\nomikuji annonceraient\nde la malchance ?', 'environ 30 papiers sur 100 seraient kyō'),
+      'jp': ('OM4', '浅草寺のおみくじ、\n凶は約3割と言われる', '100本のうち約30本が凶とされる'),
+      'ko': ('OM6', '여기 오미쿠지는\n약 30%가 ‘흉’이라고?', '100개 중 약 30개가 흉이라고 해요'),
+      'zh': ('OM7', '據說約三成的籤\n是「凶」？', '據說100支籤裡約有30支是凶')}
+for _l, (_k, _b, _s2) in _J.items():
+    _v = R[(_l, 'J')]
+    _v[0] = sh(Q(_k), _b, _v[0]['small'])
+    _v[1] = sh(_v[1], _v[1]['big'], _s2)
+
+# st アメジスト(粒・色・透明感をアップで)
+r('st', 'AM', [sh(Q('AMa'), '新しい年に、\n紫の石を', ''),
+               sh(Q('AMb'), 'アメジスト', '2月の誕生石'),
+               sh(Q('AMc'), '水晶の仲間', '紫色の水晶です'),
+               sh(Q('AMd'), '保存して、\n石選びのときに', '魂の系統鑑定はプロフィールから')])
