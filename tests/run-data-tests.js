@@ -201,5 +201,20 @@ test('Wikidataの番号で全国データのスポットに結びつき、ご利
   delete global.KNOWN_BENEFITS;
 });
 
+console.log('\n料理の絵(2026-12-18 追加:週1回のめし娘取り込みのあとも、パワスポの絵と「イメージ」札が残るか)');
+test('psj_photos_map.json の全品が food-photos.js でパワスポの絵になり、イメージ札(5番目=1)が付く', () => {
+  const fs = require('fs');
+  const map = JSON.parse(fs.readFileSync(path.join(__dirname, '../scripts/psj_photos_map.json'), 'utf8'));
+  const src = fs.readFileSync(path.join(__dirname, '../data/food-photos.js'), 'utf8');
+  const FP = JSON.parse(src.match(/var FOOD_PHOTOS = (\{.*?\});\n/)[1]);
+  assert.ok(Object.keys(map).length >= 156, String(Object.keys(map).length));
+  Object.keys(map).forEach((k) => {
+    const p = FP[k];
+    assert.ok(p && p[0].indexOf('assets/img/food/psj/p' + map[k] + '.webp') === 0, k + ' の絵が違う: ' + (p && p[0]));
+    assert.strictEqual(p[4], 1, k + ' にイメージ札がない');
+    assert.ok(fs.existsSync(path.join(__dirname, '../assets/img/food/psj/p' + map[k] + '.webp')), k + ' の絵のファイルがない');
+  });
+});
+
 console.log('\n結果：' + pass + '件成功 / ' + fail + '件失敗');
 process.exit(fail ? 1 : 0);

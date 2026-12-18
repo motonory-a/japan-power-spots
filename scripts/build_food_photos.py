@@ -19,6 +19,14 @@ for k, n in MESHI.items():
     if not os.path.exists(_f): continue
     _v = hashlib.md5(open(_f, 'rb').read()).hexdigest()[:8]  # 絵を作り直したら URL も変わり、古い絵が残らない
     out[k] = [f'assets/img/food/meshi/m{n}.webp?v={_v}', 'https://motonory-a.github.io/meshimusume369/', 'めし娘 (Ryuride)', 'AI', 1]
+# パワスポ専用に描いた料理の絵(scripts/build_psj_dish_photos.py が作る)。めし娘の絵より優先。これも「イメージ」札つき
+_pp = os.path.join(os.path.dirname(__file__), 'psj_photos_map.json')
+PSJ = json.load(open(_pp, encoding='utf-8')) if os.path.exists(_pp) else {}
+for k, n in PSJ.items():
+    _f = os.path.join(root, f'assets/img/food/psj/p{n}.webp')
+    if not os.path.exists(_f): continue
+    _v = hashlib.md5(open(_f, 'rb').read()).hexdigest()[:8]
+    out[k] = [f'assets/img/food/psj/p{n}.webp?v={_v}', 'https://motonory-a.github.io/japan-power-spots/', 'Japan Power Spot Journey (Ryuride)', 'AI', 1]
 JS_AFTER = r'''
 /* 画像の場所はこのファイルの位置から決める(github.io でも独自ドメインでも、どの階層のページでも同じに動く) */
 (function () {
