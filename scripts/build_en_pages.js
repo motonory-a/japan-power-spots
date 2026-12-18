@@ -36,6 +36,8 @@ if (process.argv.includes('--pool')) {
 // 参拝のあとの一品(data/monzen.js)と、食べ物の写真(data/food-photos.js)
 const MONZEN = require('../data/monzen.js');
 const FOOD_PHOTOS = (() => { const c = {}; vm.createContext(c); vm.runInContext(fs.readFileSync(r('data/food-photos.js'), 'utf8').replace(/^var (\w+)/mg, 'this.$1'), c); return c.FOOD_PHOTOS; })();
+const { entryCard } = require('./entry_card.js');
+const ENTRY_CARDS = JSON.parse(fs.readFileSync(r('data/en-entry-cards.json'), 'utf8'));
 const BITE_OF = {};
 MONZEN.items.forEach((m) => m.q.forEach((q) => { BITE_OF[q] = m; }));
 // --bite-preview <フォルダ>:一品のあるスポットだけ、確認用ページとして書き出す(本番の en/spots は変えない)
@@ -246,7 +248,7 @@ function spotPage(p) {
       <div id="save-slot"></div>
     </div>
     <div id="photo-slot" class="en-spot-photo"></div>
-    <section class="en-spot-sec">
+${ENTRY_CARDS[s.wikidata] ? '    ' + entryCard(ENTRY_CARDS[s.wikidata]) : ''}    <section class="en-spot-sec">
       <h2>About</h2>
       ${w.x ? `<p>${esc(w.x)}</p><p class="small">From <a href="${esc(w.u)}" target="_blank" rel="noopener">Wikipedia</a>, licensed under <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>.</p>` : `<p>${esc(intro)}</p>`}
       ${bless.length ? `<p><b>Traditionally visited for:</b></p><div class="en-tags">${bless.map((b) => `<span class="en-tag">${esc(b)}</span>`).join('')}</div>` : ''}

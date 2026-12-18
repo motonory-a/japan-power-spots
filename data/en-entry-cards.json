@@ -1,0 +1,20 @@
+{
+  "Q221716": {
+    "slug": "kiyomizudera-temple",
+    "name": "Kiyomizu-dera Temple",
+    "ja": "清水寺(音羽山 清水寺)",
+    "start": "Nio-mon Gate (仁王門), at the top of Kiyomizu-zaka (清水坂)",
+    "caution": "Some online map apps, such as Google Maps, may show a route that does not lead to the temple grounds. Head for Nio-mon Gate.",
+    "access": [
+      "Bus stop Gojozaka (City bus 206 / 100 from Kyoto Station): 10 min on foot, east",
+      "Bus stop Kiyomizu-michi (City bus 207): 10 min on foot",
+      "Keihan Kiyomizu-Gojo Station: about 25 min on foot"
+    ],
+    "hoursUrl": "https://www.kiyomizudera.or.jp/en/location/#OpenHours",
+    "slope": "The approach, Kiyomizu-zaka, is a hill.",
+    "wheelchairUrl": "https://www.kiyomizudera.or.jp/en/img/visit/map_for_wc.pdf",
+    "taxi": "清水寺 仁王門まで",
+    "source": "https://www.kiyomizudera.or.jp/en/location/",
+    "checked": "2026-12-19"
+  }
+}
