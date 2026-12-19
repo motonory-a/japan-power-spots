@@ -80,6 +80,8 @@ function fmtMin(m) {
 }
 // ページの深さに合わせた、サイトの一番上への道すじ(例:en/cities/kyoto/ → ../../../)
 const up = (depth) => '../'.repeat(depth);
+// data/food-photos.js の画像(assets/〜)はページの深さに合わせて ../ を付ける
+const fpSrc = (p, depth) => (p[0].indexOf('assets/') === 0 ? up(depth) : '') + p[0];
 const blessings = (s) => (s.wishesInferred || []).map((k) => LOC.wishes[k]).filter(Boolean).slice(0, 3);
 const spotHref = (s, depth) => up(depth) + 'en/spots/' + s.slug + '.html';
 const hours = (min) => Math.round(min / 60 * 10) / 10;
@@ -307,8 +309,8 @@ function foodSection(c, depth) {
   const items = list.map((jp) => {
     const [name, desc] = dish(jp);
     const ph = FOOD_PHOTOS[jp];
-    if (ph) credits.push(`<a href="${esc(ph[1])}" target="_blank" rel="noopener noreferrer">${esc(ph[2])} (${esc(ph[3])})</a>`);
-    return `<li class="ed-food"><span class="ed-food-pic"${ph ? ` style="background-image:url('${esc(ph[0])}')"` : ''} aria-hidden="true"></span><span><b>${esc(name)}</b><span class="ed-spot-ja" lang="ja">${esc(jp)}</span>${desc ? `<small>${esc(desc)}</small>` : ''}</span></li>`;
+    if (ph && !ph[4]) credits.push(`<a href="${esc(ph[1])}" target="_blank" rel="noopener noreferrer">${esc(ph[2])} (${esc(ph[3])})</a>`);
+    return `<li class="ed-food"><span class="ed-food-pic"${ph ? ` style="background-image:url('${esc(fpSrc(ph, depth))}')"` : ''} aria-hidden="true">${ph && ph[4] ? `<i class="ed-ai-badge">${esc(BT('biteAi', 'AI illustration'))}</i>` : ''}</span><span><b>${esc(name)}</b><span class="ed-spot-ja" lang="ja">${esc(jp)}</span>${desc ? `<small>${esc(desc)}</small>` : ''}</span></li>`;
   }).join('\n');
   const prefName = LOC.prefectures[Object.keys(EN.prefectures).find((k) => (ALL_PREF[k] || '') === c.pref)] || c.pref;
   return `<section class="ed-sec">
@@ -408,7 +410,7 @@ function bitePhotoSrc(m, depth) {
   const fp = m.photo && m.photo.startsWith('fp:') ? FOOD_PHOTOS[m.photo.slice(3)] : null;
   if (f && f.ai) return { src: up(depth) + f.f + '-480.jpg', ai: true };
   if (f) return { src: up(depth) + f.f + '-480.jpg', credit: [f.page, f.artist, f.license] };
-  if (fp) return { src: fp[0], credit: [fp[1], fp[2], fp[3]] };
+  if (fp) return fp[4] ? { src: fpSrc(fp, depth), ai: true } : { src: fpSrc(fp, depth), credit: [fp[1], fp[2], fp[3]] };
   return null;
 }
 function biteCardList(items, depth) {
