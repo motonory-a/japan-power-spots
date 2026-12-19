@@ -23,6 +23,8 @@ on:
       - 'scripts/i18n/**'
       - 'scripts/build_edition.js'
       - 'data/editions/**'
+      - 'data/food-photos.js'
+      - 'tests/run-node-load-tests.js'
 
 permissions:
   contents: write
@@ -42,6 +44,8 @@ jobs:
         with:
           node-version: '20'
 
+      - name: データファイルがNodeで読めるか確認
+        run: node tests/run-node-load-tests.js
       - name: 英語版で扱うスポットの一覧
         run: node scripts/build_en_pages.js --pool
 
