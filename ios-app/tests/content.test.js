@@ -25,6 +25,17 @@ test("privacy and supported languages", () => {
   page(links.privacy);
   assert.deepEqual(Object.keys(editions), ["en", "ko", "zh", "fr", "es"]);
 });
+// Apple審査対応(2026-12-19):ポリシーのページに iPhone版の説明があること(英語+アプリの5言語+日本語)
+test("privacy page describes the iPhone app in every language", () => {
+  const $ = load(fs.readFileSync("../privacy/index.html", "utf8"));
+  assert.match($(".date").text(), /iPhone app/);
+  const want = { en: "iPhone app", ko: "iPhone 앱", zh: "iPhone App", fr: "Application iPhone", es: "App para iPhone", ja: "iPhoneアプリ" };
+  for (const [id, word] of Object.entries(want)) {
+    const text = $("#" + id).text();
+    assert.ok(text.includes(word), id);
+    assert.ok(/Google Analytics|Google 애널리틱스|Googleアナリティクス/.test(text), id);
+  }
+});
 for (const [lang, d] of Object.entries(editions)) {
   test(lang + " screens", () => {
     for (const k of Object.keys(labels.en)) filled(labels[lang][k]);
