@@ -35,7 +35,7 @@ if (process.argv.includes('--pool')) {
 
 // 参拝のあとの一品(data/monzen.js)と、食べ物の写真(data/food-photos.js)
 const MONZEN = require('../data/monzen.js');
-const FOOD_PHOTOS = (() => { const c = {}; vm.createContext(c); vm.runInContext(fs.readFileSync(r('data/food-photos.js'), 'utf8').replace(/^var (\w+)/mg, 'this.$1'), c); return c.FOOD_PHOTOS; })();
+const FOOD_PHOTOS = (() => { const c = { document: { currentScript: null, createElement: () => ({ style: {} }), head: { appendChild: () => {} } } }; c.window = c; vm.createContext(c); vm.runInContext(fs.readFileSync(r('data/food-photos.js'), 'utf8').replace(/^var (\w+)/mg, 'this.$1'), c); return c.FOOD_PHOTOS; })();
 const { entryCard } = require('./entry_card.js');
 const ENTRY_CARDS = JSON.parse(fs.readFileSync(r('data/en-entry-cards.json'), 'utf8'));
 const BITE_OF = {};
@@ -45,7 +45,7 @@ const BITE_PREVIEW = (() => { const i = process.argv.indexOf('--bite-preview'); 
 const BITE_ON = !!BITE_PREVIEW || !!MONZEN.live;
 function bitePhoto(m, root) {
   if (!m.photo) return null;
-  if (m.photo.startsWith('fp:')) { const f = FOOD_PHOTOS[m.photo.slice(3)]; return f ? { src: f[0], page: f[1], artist: f[2], license: f[3] } : null; }
+  if (m.photo.startsWith('fp:')) { const f = FOOD_PHOTOS[m.photo.slice(3)]; return f ? { src: (f[0].indexOf('assets/') === 0 ? root : '') + f[0], page: f[1], artist: f[2], license: f[3], ai: !!f[4] } : null; }
   const f = MONZEN.photos[m.photo];
   return f ? { src: root + f.f + '-480.jpg', webp: root + f.f + '-480.webp', page: f.page, artist: f.artist, license: f.license, ai: !!f.ai } : null;
 }
