@@ -230,3 +230,7 @@
 .ed-near-pic .ed-ai-badge{top:6px;bottom:auto}
 .ed-near-spot{margin:18px 0 8px;font-size:17px}.ed-near-spot a{color:inherit}
 .ed-nearby .ed-near-btns a{margin:0 6px 6px 0;display:inline-flex}
+
+/* 料理の丸い写真に付けるAIイメージの札(2026-12-19) */
+.ed-food-pic{position:relative}
+.ed-food-pic .ed-ai-badge{top:auto;bottom:-7px;left:50%;transform:translateX(-50%);font-size:9px;padding:2px 5px;white-space:nowrap}

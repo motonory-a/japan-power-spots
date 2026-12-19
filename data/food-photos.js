@@ -4,6 +4,7 @@ var FOOD_PHOTOS = {"ジンギスカン":["assets/img/food/meshi/m222.webp?v=1a66
 
 /* 画像の場所はこのファイルの位置から決める(github.io でも独自ドメインでも、どの階層のページでも同じに動く) */
 (function () {
+  if (typeof document === 'undefined') return;  // Nodeで読むとき(ページ作成)は何もしない
   var s = document.currentScript && document.currentScript.src, b = s ? s.replace(/data\/food-photos\.js.*$/, '') : '';
   for (var k in FOOD_PHOTOS) { var p = FOOD_PHOTOS[k]; if (p[0].indexOf('assets/') === 0) p[0] = b + p[0]; }
   var st = document.createElement('style');
