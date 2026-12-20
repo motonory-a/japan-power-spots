@@ -9,7 +9,16 @@ const app = JSON.parse(fs.readFileSync(p("app.json"), "utf8")).expo;
 const eas = JSON.parse(fs.readFileSync(p("eas.json"), "utf8"));
 
 check("bundleIdentifier が jp.co.ryuride.onsen", app.ios?.bundleIdentifier === "jp.co.ryuride.onsen");
-check("アプリ名(仮)が入っている", typeof app.name === "string" && app.name.length > 0 && app.name.length <= 30);
+// 名前は決定済み:仮の名前の書き方が onsen/ に残っていないか(このファイル自身は除く)
+{
+  const pathm = await import("path"); const here = new URL(import.meta.url).pathname;
+  const root = pathm.default.resolve(p(""), ".."); const bad = [];
+  const OLD = [new RegExp("仮の" + "英語名"), new RegExp("working " + "title", "i"), new RegExp("NAME" + "_DECIDED"), new RegExp("仮: " + "Onsen"), new RegExp("仮の" + "名前です")];
+  const walk = (d) => { for (const f of fs.readdirSync(d)) { if (f === "node_modules" || f.startsWith(".")) continue; const x = pathm.default.join(d, f); if (fs.statSync(x).isDirectory()) walk(x); else if (/\.(js|mjs|json|html|md)$/.test(f) && x !== here) { const s = fs.readFileSync(x, "utf8"); for (const r of OLD) if (r.test(s)) bad.push(`${pathm.default.relative(root, x)}(${r.source})`); } } };
+  walk(root);
+  check("名前が仮のときの書き方(仮の英語名・working title・NAME_DECIDED など)が残っていない", bad.length === 0, bad.map((x) => `\n    ${x}`).join(""));
+}
+check("アプリ名は Onsen Ready(代表の決定 2026-12-20)", app.name === "Onsen Ready" && app.ios?.infoPlist?.CFBundleDisplayName === "Onsen Ready");
 check("ホーム画面の表示名が12字以内(長いと切れる)", (app.ios?.infoPlist?.CFBundleDisplayName || "").length > 0 && app.ios.infoPlist.CFBundleDisplayName.length <= 12);
 check("暗号化の申告(ITSAppUsesNonExemptEncryption=false)がある", app.ios?.infoPlist?.ITSAppUsesNonExemptEncryption === false);
 const perms = Object.keys(app.ios?.infoPlist || {}).filter((k) => /UsageDescription$/.test(k));

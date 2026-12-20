@@ -8,7 +8,7 @@ const r = validate(data);
 check("データの点検(scripts/check_data.mjs)に問題がない", r.errors.length === 0);
 for (const e of r.errors) console.log("NG  " + e);
 const F = data.facilities;
-check(`施設が20件以上ある(今 ${F.length} 件。無理に増やさない、上限100件)`, F.length >= 20 && F.length <= 100);
+check(`施設が50件以上ある(今 ${F.length} 件。無理に増やさない、上限100件)`, F.length >= 50 && F.length <= 100);
 check("全施設に公式の出典URL(https)がある", F.every((f) => /^https:\/\//.test(f.source)));
 check("全施設の出典が、公式の一覧(sources)に登録した場所", F.every((f) => data.sources[(f.source.match(/^https:\/\/([^/?#:]+)/) || [])[1]]));
 check("全施設に最終確認日(YYYY-MM-DD)がある", F.every((f) => /^\d{4}-\d{2}-\d{2}$/.test(f.checked)));
