@@ -17,7 +17,9 @@ import Storage from "@react-native-async-storage/async-storage";
 import { Landscape, Icon } from "./Art";
 import labels from "./labels";
 import links from "./links";
-import { editions, spots } from "./content.json";
+import { editions, spots, planner } from "./content.json";
+import { plan, wishesFor, LENGTHS } from "./planner";
+import etiquette from "./etiquette";
 
 const ink = "#173d38",
   red = "#a53b23",
@@ -28,6 +30,19 @@ const device =
     .map((l) => l.languageCode)
     .find((l) => editions[l]) || "en";
 const key = "psj.preferences.v1";
+const fill = (text, values) =>
+  text.replace(/\{(\w+)\}/g, (m, k) => (k in values ? values[k] : m));
+function Chips({ items, selected, onPress }) {
+  return (
+    <View style={s.chips}>
+      {items.map(([k, label]) => (
+        <Button key={k} primary={selected(k)} onPress={() => onPress(k)}>
+          {(selected(k) ? "✓ " : "") + label}
+        </Button>
+      ))}
+    </View>
+  );
+}
 const Body = ({ children, style }) => (
   <Text style={[s.body, style]}>{children}</Text>
 );
@@ -94,6 +109,8 @@ function Journey() {
   const [stack, setStack] = useState([{ page: "cities" }]);
   const [query, setQuery] = useState("");
   const [google, setGoogle] = useState(false);
+  // 巡る順番づくりの選択(都市は slug。端末には保存しない)
+  const [trip, setTrip] = useState({ city: null, length: "d1", wishes: [] });
   const writes = useRef(Promise.resolve());
   useEffect(() => {
     Storage.getItem(key)
@@ -185,6 +202,9 @@ function Journey() {
             <View style={{ borderRadius: 16, overflow: "hidden" }}>
               <Landscape />
             </View>
+            <Button primary onPress={() => push("plan")}>
+              {t.planOpen} ›
+            </Button>
             <Title>{t.cities}</Title>
             {data.cities.map((c, i) => (
               <Row
@@ -209,6 +229,14 @@ function Journey() {
             {!!city.routes.length && (
               <Button onPress={() => push("routes", id)}>{t.routes} ›</Button>
             )}
+            <Button
+              onPress={() => {
+                setTrip({ ...trip, city: id, wishes: [] });
+                push("plan");
+              }}
+            >
+              {t.planOpen} ›
+            </Button>
             {city.groups.map((g) => (
               <View key={g.title}>
                 <Text style={s.section}>{g.title}</Text>
@@ -335,22 +363,166 @@ function Journey() {
             </Button>
           </>
         );
+      case "plan": {
+        const area = data.cities.find((c) => c.slug === trip.city);
+        const choices = area ? wishesFor(area, spots, planner.wishKeys) : [];
+        const wishes = trip.wishes.filter((w) => choices.includes(w));
+        const result = area
+          ? plan({
+              city: area,
+              base: planner.bases[area.slug],
+              spots,
+              length: trip.length,
+              wishes,
+            })
+          : null;
+        const lengthName = (k) =>
+          k === "half"
+            ? t.half
+            : LENGTHS[k].days === 1
+              ? t.oneDay
+              : fill(t.nDays, { n: LENGTHS[k].days });
+        return (
+          <>
+            <Title>{t.planner}</Title>
+            <Body>{t.planIntro}</Body>
+            <Text style={s.section}>{t.planLength}</Text>
+            <Chips
+              items={Object.keys(LENGTHS).map((k) => [k, lengthName(k)])}
+              selected={(k) => trip.length === k}
+              onPress={(k) => setTrip({ ...trip, length: k })}
+            />
+            <Text style={s.section}>{t.area}</Text>
+            <Chips
+              items={data.cities.map((c) => [c.slug, c.name])}
+              selected={(k) => trip.city === k}
+              onPress={(k) => setTrip({ ...trip, city: k, wishes: [] })}
+            />
+            {area && (
+              <>
+                <Text style={s.section}>{t.wish}</Text>
+                <Chips
+                  items={[
+                    ["", t.anyWish],
+                    ...choices.map((w) => [w, data.wishes[w]]),
+                  ]}
+                  selected={(k) => (k ? wishes.includes(k) : !wishes.length)}
+                  onPress={(k) =>
+                    setTrip({
+                      ...trip,
+                      wishes: !k
+                        ? []
+                        : wishes.includes(k)
+                          ? wishes.filter((w) => w !== k)
+                          : [...wishes, k],
+                    })
+                  }
+                />
+              </>
+            )}
+            {result &&
+              result.days.map((day, d) => {
+                let from = planner.bases[area.slug];
+                return (
+                  <View key={d} style={s.card}>
+                    <Text style={s.kicker}>
+                      {trip.length === "half"
+                        ? t.half
+                        : fill(t.day, { n: d + 1 })}
+                    </Text>
+                    {day.stops.map((stop, i) => {
+                      const a = spots[stop.id];
+                      const start = from;
+                      from = a.coords;
+                      return (
+                        <View key={stop.id}>
+                          <Body>
+                            {fill(stop.mode === "walk" ? t.walk : t.train, {
+                              m: stop.minutes,
+                            })}
+                          </Body>
+                          <Row
+                            number={String(i + 1)}
+                            name={
+                              (prefs.saved.includes(stop.id) ? "♥ " : "") +
+                              a.name
+                            }
+                            note={[
+                              a.ja,
+                              a.wishes
+                                .filter((w) => wishes.includes(w))
+                                .map((w) => data.wishes[w])
+                                .join(" / ") || meta(stop.id),
+                            ].join("  ·  ")}
+                            onPress={() => push("detail", stop.id)}
+                          />
+                          <Button
+                            onPress={() =>
+                              open(links.appleLeg(start, a.coords, stop.mode))
+                            }
+                          >
+                            Apple Maps · {t.directions} ›
+                          </Button>
+                          {google && (
+                            <Button
+                              onPress={() =>
+                                open(
+                                  links.googleLeg(start, a.coords, stop.mode),
+                                )
+                              }
+                            >
+                              Google Maps · {t.directions} ›
+                            </Button>
+                          )}
+                        </View>
+                      );
+                    })}
+                    <Body>
+                      {fill(t.planReturn, {
+                        city: area.name,
+                        m: day.back.minutes,
+                      })}
+                    </Body>
+                  </View>
+                );
+              })}
+            {result && !result.days.length && <Body>{t.planNone}</Body>}
+            {result && result.days.length > 0 && result.left > 0 && (
+              <Body>{fill(t.left, { n: result.left })}</Body>
+            )}
+            {result && wishes.length > 0 && (
+              <>
+                <Body>{t.wishNote}</Body>
+                {result.noData > 0 && (
+                  <Body>{fill(t.noData, { n: result.noData })}</Body>
+                )}
+              </>
+            )}
+            {result && <Text style={s.kicker}>{t.planNote}</Text>}
+          </>
+        );
+      }
       case "guide":
         return (
           <>
             <Title>{t.guide}</Title>
             <Text style={s.kicker}>{t.offline}</Text>
-            {data.manners.map((m) => (
-              <View key={m.title} style={s.card}>
-                <Text style={s.name}>{m.title}</Text>
-                {m.steps.map((step, i) => (
-                  <View key={step} style={s.step}>
-                    <Text style={s.num}>{i + 1}</Text>
-                    <Body style={{ flex: 1 }}>{step}</Body>
-                  </View>
-                ))}
-              </View>
+            {etiquette.intro[lang].map((line) => (
+              <Body key={line}>{line}</Body>
             ))}
+            {etiquette.cards
+              .map((card) => card[lang])
+              .map((m) => (
+                <View key={m.title} style={s.card}>
+                  <Text style={s.name}>{m.title}</Text>
+                  {m.steps.map((step, i) => (
+                    <View key={step} style={s.step}>
+                      <Text style={s.num}>{i + 1}</Text>
+                      <Body style={{ flex: 1 }}>{step}</Body>
+                    </View>
+                  ))}
+                </View>
+              ))}
           </>
         );
     }
@@ -451,6 +623,7 @@ const s = StyleSheet.create({
     backgroundColor: "#f5ecdc",
     borderRadius: 12,
   },
+  chips: { flexDirection: "row", flexWrap: "wrap", gap: 8 },
   tabs: { flexDirection: "row", borderTopWidth: 1, borderColor: "#e1dacc" },
   tab: { flex: 1, alignItems: "center", paddingVertical: 10, gap: 5 },
 });

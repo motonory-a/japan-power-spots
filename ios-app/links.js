@@ -13,4 +13,19 @@ module.exports = {
     ).href,
   apple: (spot) => "https://maps.apple.com/?daddr=" + spot.coords.join(","),
   google: (spot) => "comgooglemaps://?daddr=" + spot.coords.join(","),
+  // 巡る順番づくり:ひとつ前の地点からの道順(徒歩 / 電車・バス)。地図アプリは外部で開く
+  appleLeg: (from, to, mode) =>
+    "https://maps.apple.com/?saddr=" +
+    from.join(",") +
+    "&daddr=" +
+    to.join(",") +
+    "&dirflg=" +
+    (mode === "walk" ? "w" : "r"),
+  googleLeg: (from, to, mode) =>
+    "comgooglemaps://?saddr=" +
+    from.join(",") +
+    "&daddr=" +
+    to.join(",") +
+    "&directionsmode=" +
+    (mode === "walk" ? "walking" : "transit"),
 };

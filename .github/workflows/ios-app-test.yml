@@ -1,0 +1,40 @@
+# iPhoneアプリ Japan Power Spot Journey(ios-app/)の自動テスト。ios-app/ に変更があったときだけ動く。
+# テストを走らせるだけで、何も書き込まない・公開しない。AIは使わない。
+name: iPhoneアプリ(ios-app)の自動テスト
+on:
+  push:
+    branches: [main]
+    paths: ['ios-app/**', '.github/workflows/ios-app-test.yml']
+  pull_request:
+    paths: ['ios-app/**', '.github/workflows/ios-app-test.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ios-app-test-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: ios-app
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: ios-app/package-lock.json
+      - run: npm ci --no-audit --no-fund
+      - name: content.json が今のサイトのデータと同じか(node generate.js で作り直して差がないこと)
+        run: node generate.js > /dev/null && git diff --exit-code -- content.json
+      - run: npm test
+      - name: iPhone と Web 用に組み立てられるか(Metro で書き出し)
+        run: npx expo export --platform all --output-dir dist
+      - name: 画面テスト(5言語・巡る順番づくり・作法カード)
+        run: |
+          python3 -m http.server 8135 --bind 127.0.0.1 -d dist > /dev/null 2>&1 &
+          sleep 2
+          CHROMIUM_PATH=$(command -v google-chrome || command -v chromium) node tests/screens.js
