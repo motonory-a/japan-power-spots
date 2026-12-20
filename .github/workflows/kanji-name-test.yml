@@ -1,6 +1,6 @@
-# Kanji Name Maker(kanji-name/)の自動テスト。kanji-name/ に変更があったときだけ動く。
+# Zen Name(kanji-name/)の自動テスト。kanji-name/ に変更があったときだけ動く。
 # テストを走らせるだけで、何も書き込まない・公開しない。AIは使わない。
-name: Kanji Name Maker の自動テスト
+name: Zen Name の自動テスト
 on:
   push:
     branches: [main]
