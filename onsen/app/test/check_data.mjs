@@ -1,0 +1,24 @@
+// 施設データの点検(scripts/check_data.mjs の決まり)を、テストとして確かめる。 node test/check_data.mjs
+import { p, imp, checker } from "./_root.mjs";
+const { check, done } = checker();
+const { validate, loadData, STATUSES } = await imp(p("scripts/check_data.mjs"));
+const { FREE_REGIONS } = await imp(p("src/config.js"));
+const data = loadData();
+const r = validate(data);
+check("データの点検(scripts/check_data.mjs)に問題がない", r.errors.length === 0);
+for (const e of r.errors) console.log("NG  " + e);
+const F = data.facilities;
+check(`施設が20件以上ある(今 ${F.length} 件。無理に増やさない、上限100件)`, F.length >= 20 && F.length <= 100);
+check("全施設に公式の出典URL(https)がある", F.every((f) => /^https:\/\//.test(f.source)));
+check("全施設の出典が、公式の一覧(sources)に登録した場所", F.every((f) => data.sources[(f.source.match(/^https:\/\/([^/?#:]+)/) || [])[1]]));
+check("全施設に最終確認日(YYYY-MM-DD)がある", F.every((f) => /^\d{4}-\d{2}-\d{2}$/.test(f.checked)));
+check("全施設のタトゥーの扱いが5種類(OK/カバー/貸切/NG/未確認)のどれか", F.every((f) => STATUSES.includes(f.tattoo)));
+check("「未確認」の施設が含まれている(確かめられないものを無理に埋めていない)", F.some((f) => f.tattoo === "unverified"));
+check("全地域に施設がある", data.regions.every((x) => F.some((f) => f.region === x.id)));
+check("無料の地域は、データにある地域", FREE_REGIONS.length > 0 && FREE_REGIONS.every((x) => data.regions.some((g) => g.id === x)));
+check("無料でない地域もある(買い切りの意味がある)", data.regions.some((g) => !FREE_REGIONS.includes(g.id)));
+check("施設の写真の項目が無い", F.every((f) => !Object.keys(f).some((k) => /photo|image|img|picture/i.test(k))));
+check("出典の種類は 施設・運営会社・市町村・公式観光サイト だけ", Object.values(data.sources).every((s) => ["facility", "operator", "municipal", "tourism_official"].includes(s.kind)));
+console.log("件数:", JSON.stringify(r.summary));
+for (const w of r.warnings) console.log("注意 " + w);
+done();

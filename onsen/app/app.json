@@ -1,0 +1,51 @@
+{
+  "expo": {
+    "name": "Onsen Ready",
+    "slug": "onsen-ready",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "platforms": [
+      "ios"
+    ],
+    "splash": {
+      "resizeMode": "contain",
+      "backgroundColor": "#F6F3EC"
+    },
+    "ios": {
+      "bundleIdentifier": "jp.co.ryuride.onsen",
+      "supportsTablet": false,
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false,
+        "CFBundleAllowMixedLocalizations": true,
+        "CFBundleDisplayName": "Onsen Ready"
+      }
+    },
+    "locales": {
+      "en": "./locales/en.json",
+      "ko": "./locales/ko.json",
+      "zh-Hant": "./locales/zh-Hant.json",
+      "zh-Hans": "./locales/zh-Hans.json",
+      "fr": "./locales/fr.json",
+      "es": "./locales/es.json",
+      "ja": "./locales/ja.json"
+    },
+    "owner": "ryuride",
+    "plugins": [
+      [
+        "expo-localization",
+        {
+          "supportedLocales": [
+            "en",
+            "ko",
+            "zh-Hant",
+            "zh-Hans",
+            "fr",
+            "es",
+            "ja"
+          ]
+        }
+      ]
+    ]
+  }
+}

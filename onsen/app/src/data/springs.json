@@ -1,0 +1,136 @@
+{
+ "about": "泉質の英語解説。適応症は環境省の通知(平成26年7月1日 環自総発第1407012号)の「泉質別適応症(浴用)」をそのまま英訳したものだけ。言い切らない。医療の助言ではない。",
+ "source": {
+  "url": "https://www.env.go.jp/nature/onsen/pdf/2-5_p_11.pdf",
+  "publisher": "Ministry of the Environment, Japan",
+  "title": "Notice on the posting of contraindications and precautions under Article 18(1) of the Hot Springs Act",
+  "date": "2014-07-01"
+ },
+ "general_listed_en": [
+  "Chronic muscle or joint pain or stiffness (chronic stage of rheumatoid arthritis, osteoarthritis, low back pain, neuralgia, frozen shoulder, bruises, sprains, etc.)",
+  "Muscle stiffness from motor paralysis",
+  "Feeling cold; poor peripheral circulation",
+  "Weak digestion (heavy stomach, gas)",
+  "Mild high blood pressure",
+  "Impaired glucose tolerance (diabetes)",
+  "Mild high cholesterol",
+  "Mild asthma or emphysema",
+  "Hemorrhoid pain",
+  "Autonomic imbalance; stress-related symptoms (poor sleep, low mood, etc.)",
+  "Recovery after illness",
+  "Recovery from tiredness; general health"
+ ],
+ "types": [
+  {
+   "id": "simple",
+   "name_en": "Simple spring",
+   "name_ja": "単純温泉",
+   "about_en": "Water of 25°C or warmer at the source with less than 1 g of dissolved minerals per kg. Usually clear and mild. An alkaline simple spring (pH 8.5 or higher) often feels smooth on the skin.",
+   "listed_en": [
+    "Autonomic imbalance",
+    "Insomnia",
+    "Low mood"
+   ]
+  },
+  {
+   "id": "chloride",
+   "name_en": "Chloride spring",
+   "name_ja": "塩化物泉",
+   "about_en": "Its main component is chloride, often sodium chloride. It tastes salty.",
+   "listed_en": [
+    "Cuts",
+    "Poor peripheral circulation",
+    "Feeling cold",
+    "Low mood",
+    "Dry skin"
+   ]
+  },
+  {
+   "id": "bicarbonate",
+   "name_en": "Hydrogen carbonate spring",
+   "name_ja": "炭酸水素塩泉",
+   "about_en": "Its main component is hydrogen carbonate. Many people describe the water as smooth.",
+   "listed_en": [
+    "Cuts",
+    "Poor peripheral circulation",
+    "Feeling cold",
+    "Dry skin"
+   ]
+  },
+  {
+   "id": "sulfate",
+   "name_en": "Sulfate spring",
+   "name_ja": "硫酸塩泉",
+   "about_en": "Its main component is sulfate, for example of sodium, calcium or magnesium.",
+   "listed_en": [
+    "Cuts",
+    "Poor peripheral circulation",
+    "Feeling cold",
+    "Low mood",
+    "Dry skin"
+   ]
+  },
+  {
+   "id": "co2",
+   "name_en": "Carbon dioxide spring",
+   "name_ja": "二酸化炭素泉",
+   "about_en": "Contains a lot of dissolved carbon dioxide. Small bubbles may cling to your skin.",
+   "listed_en": [
+    "Cuts",
+    "Poor peripheral circulation",
+    "Feeling cold",
+    "Autonomic imbalance"
+   ]
+  },
+  {
+   "id": "iron",
+   "name_en": "Iron spring",
+   "name_ja": "含鉄泉",
+   "about_en": "Contains iron. The water often turns reddish brown when it meets the air.",
+   "listed_en": []
+  },
+  {
+   "id": "acidic",
+   "name_en": "Acidic spring",
+   "name_ja": "酸性泉",
+   "about_en": "Strongly acidic water. It can sting cuts or sensitive skin; rinse with fresh water afterwards if your skin is sensitive.",
+   "listed_en": [
+    "Atopic dermatitis",
+    "Psoriasis vulgaris",
+    "Impaired glucose tolerance (diabetes)",
+    "Skin infections with pus (pyoderma)"
+   ]
+  },
+  {
+   "id": "iodine",
+   "name_en": "Iodine spring",
+   "name_ja": "含よう素泉",
+   "about_en": "Contains iodide. The water may look yellowish brown.",
+   "listed_en": []
+  },
+  {
+   "id": "sulfur",
+   "name_en": "Sulfur spring",
+   "name_ja": "硫黄泉",
+   "about_en": "Contains sulfur and often smells like boiled eggs. It can discolor silver and other metal jewelry, so take it off before bathing.",
+   "listed_en": [
+    "Atopic dermatitis",
+    "Psoriasis vulgaris",
+    "Chronic eczema",
+    "Skin infections with pus (pyoderma)",
+    "Poor peripheral circulation (hydrogen sulfide type only)"
+   ]
+  },
+  {
+   "id": "radioactive",
+   "name_en": "Radioactive (radon) spring",
+   "name_ja": "放射能泉",
+   "about_en": "Contains a small amount of radon.",
+   "listed_en": [
+    "High uric acid (gout)",
+    "Rheumatoid arthritis",
+    "Ankylosing spondylitis, etc."
+   ]
+  }
+ ]
+}
