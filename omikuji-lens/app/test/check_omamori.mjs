@@ -80,6 +80,52 @@ check("おかしい日付は計算しない", O.returnDay("2026/12/20") === null
   check("1年後がもう過ぎているときは、許可も聞かず予約もしない", r2.ok === false && r2.reason === "past" && nt2.asks === 0 && nt2.scheduled.length === 0);
 }
 
+// 3b. 2度押し・失敗・押し出し・壊れたデータ(品質テスト係 2026-12-20 追加)
+{
+  const slowAsk = (n) => { const a = n.ask; n.ask = async () => { await new Promise((r) => setTimeout(r, 5)); return a(); }; return n; };
+  const nt = slowAsk(fakeNotifier()); const book = O.makeBook(fakeStorage(), nt);
+  await book.add(O.entryFromResult(RES, { now: NOW, id: "d1" }));
+  await Promise.all([book.setReminder("d1", true, { now: NOW, texts }), book.setReminder("d1", true, { now: NOW, texts })]);
+  const live = nt.scheduled.map((x) => x.id).filter((id) => !nt.cancelled.includes(id));
+  check("2度押し(同時):お知らせは1件だけ残り、帳面の番号と同じ", live.length === 1 && (await book.list())[0].reminderId === live[0], ` (残り ${live})`);
+  await book.setReminder("d1", false, { now: NOW });
+  check("2度押しのあと「取り消し」で、残るお知らせは0件", nt.scheduled.every((x) => nt.cancelled.includes(x.id)));
+  const nt2 = fakeNotifier(); const b2 = O.makeBook(fakeStorage(), nt2);
+  await Promise.all([b2.add(O.entryFromResult(RES, { now: NOW, id: "p1" })), b2.add(O.entryFromResult(RES, { now: NOW, id: "p2" }))]);
+  check("同時に2件保存しても、両方残る(片方が消えない)", (await b2.list()).length === 2);
+}
+{
+  const nt = fakeNotifier(); nt.schedule = async () => { throw new Error("schedule failed"); };
+  const book = O.makeBook(fakeStorage(), nt);
+  await book.add(O.entryFromResult(RES, { now: NOW, id: "f1" }));
+  let r; try { r = await book.setReminder("f1", true, { now: NOW, texts }); } catch { r = "throw"; }
+  check("通知の予約に失敗しても落ちず「入れられなかった」と返す", r !== "throw" && r.ok === false && r.reason === "failed" && (await book.list())[0].reminderId === null);
+  const app = fs.readFileSync(p("App.js"), "utf8"); const { T } = await imp(p("src/i18n.js"));
+  check("「入れられなかった」の一言が全言語にあり、画面で使う", /failed: "omaRemindFailed"/.test(app) && Object.values(T).every((L) => typeof L.omaRemindFailed === "string" && L.omaRemindFailed.length > 3));
+}
+{
+  const nt = fakeNotifier(); const book = O.makeBook(fakeStorage(), nt);
+  await book.add(O.entryFromResult(RES, { now: NOW, id: "oldest" }));
+  await book.setReminder("oldest", true, { now: NOW, texts });
+  for (let i = 0; i < O.BOOK_MAX; i++) await book.add(O.entryFromResult(RES, { now: NOW, id: "y" + i }));
+  check(`${O.BOOK_MAX}件を超えて押し出された記録のお知らせも取り消す(帳面に無いのに鳴らない)`, !(await book.list()).some((x) => x.id === "oldest") && nt.cancelled.includes("n1"));
+}
+{
+  const nt = fakeNotifier(); const book = O.makeBook(fakeStorage(), nt);
+  await book.add(O.entryFromResult(RES, { now: NOW, id: "s1" }));
+  await book.setReminder("s1", true, { now: NOW, texts });
+  let r; for (let i = 0; i < 13; i++) r = await book.shiftReceived("s1", -1, { now: NOW, texts });
+  const e = (await book.list())[0];
+  check("受けた日を1年前までずらすと、お知らせは取り消され、理由(past)を返す", r.ok && r.reminder === "past" && e.receivedOn === "2025-11-20" && e.reminderId === null && nt.scheduled.every((x) => nt.cancelled.includes(x.id)));
+}
+{
+  const st = fakeStorage(); st.m.set(O.BOOK_KEY, JSON.stringify([1, null, "x", { id: "ok1", receivedOn: "2026-12-01" }, { noId: true }]));
+  check("保存データに記録でないものが混ざっていても、記録だけを出す(空の行を出さない)", (await O.makeBook(st, fakeNotifier()).list()).map((x) => x.id).join() === "ok1");
+  check("実在しない日付(2026-13-40・2026-02-30)は計算しない", O.returnDay("2026-13-40") === null && O.addMonths("2026-02-30", 1) === null && O.returnDay("2028-02-29") === "2029-02-28");
+  const app = fs.readFileSync(p("App.js"), "utf8");
+  check("「保存」の2度押しを受け付けない(保存中・保存済みは何もしない)", /if \(savingOma\.current \|\| omaSaved\) return/.test(app));
+}
+
 // 4. 通知の許可はアプリを開いただけでは聞かない(お知らせを選んだときだけ)
 const app = fs.readFileSync(p("App.js"), "utf8");
 const dev = fs.readFileSync(p("src/omamoriDevice.js"), "utf8");

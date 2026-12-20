@@ -55,7 +55,12 @@ export const REMIND_HOUR = 10; // 1年後の朝10時(端末の時刻)に知ら�
 
 const pad = (n) => String(n).padStart(2, "0");
 export const isoDay = (d) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
-const parseDay = (s) => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s || "")); return m ? new Date(+m[1], +m[2] - 1, +m[3]) : null; };
+// 実在しない日付(2026-13-40 など。壊れた保存データ)は null にする(勝手に繰り越さない)
+const parseDay = (s) => {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s || "")); if (!m) return null;
+  const d = new Date(+m[1], +m[2] - 1, +m[3]);
+  return d.getFullYear() === +m[1] && d.getMonth() === +m[2] - 1 && d.getDate() === +m[3] ? d : null;
+};
 
 // 月をずらす(1月31日の1か月後は2月の末日。2月29日の1年後は2月28日)
 export function addMonths(day, n) {
@@ -87,38 +92,56 @@ const tidy = (e) => Object.fromEntries(ENTRY_FIELDS.map((k) => [k, e?.[k] ?? (k 
 // storage:{ getItem(key), setItem(key, value) }(AsyncStorage と同じ形)
 // notifier:{ ask() → true/false, schedule(date, title, body) → id, cancel(id) }(expo-notifications を包んだもの)
 export function makeBook(storage, notifier) {
+  // 中身が「お守りの記録」の形でないもの(数字・null・文字だけ)は捨てる(壊れた保存データで空の行を出さない)
   const load = async () => {
-    try { const v = JSON.parse((await storage.getItem(BOOK_KEY)) || "[]"); return Array.isArray(v) ? v.map(tidy) : []; } catch { return []; }
+    try { const v = JSON.parse((await storage.getItem(BOOK_KEY)) || "[]"); return Array.isArray(v) ? v.filter((x) => x && typeof x === "object" && x.id).map(tidy) : []; } catch { return []; }
   };
-  const save = async (list) => { await storage.setItem(BOOK_KEY, JSON.stringify(list.slice(0, BOOK_MAX).map(tidy))); return list.slice(0, BOOK_MAX); };
   const cancel = async (e) => { if (e?.reminderId) { try { await notifier.cancel(e.reminderId); } catch {} } };
+  // 最大件数を超えて押し出される記録は、入れてあったお知らせも取り消す(帳面に無いのに1年後に鳴らないように)
+  const save = async (list) => {
+    for (const e of list.slice(BOOK_MAX)) await cancel(e);
+    const kept = list.slice(0, BOOK_MAX).map(tidy);
+    await storage.setItem(BOOK_KEY, JSON.stringify(kept)); return kept;
+  };
+  // 帳面の操作は1つずつ順に行う(ボタンの2度押しで、お知らせが二重に入って取り消せなくなるのを防ぐ)
+  let queue = Promise.resolve();
+  const one = (fn) => { const r = queue.then(fn, fn); queue = r.catch(() => {}); return r; };
+
+  const inner = { async setReminder(id, on, { now = new Date(), texts } = {}) {
+    const list = await load(); const e = list.find((x) => x.id === id); if (!e) return { ok: false, reason: "missing", list };
+    if (!on) { await cancel(e); e.reminderId = null; return { ok: true, list: await save(list) }; }
+    const at = remindAt(e.receivedOn);
+    if (!at || at.getTime() <= now.getTime()) return { ok: false, reason: "past", list };
+    if (!(await notifier.ask())) return { ok: false, reason: "denied", list };
+    await cancel(e); e.reminderId = null;
+    const t = typeof texts === "function" ? texts(e) : texts || {};
+    // 予約に失敗したら、落ちずに「入れられなかった」と返す(前のお知らせは取り消し済みなので、帳面も「なし」にそろえる)
+    try { e.reminderId = await notifier.schedule(at, t.title || "", t.body || ""); }
+    catch { return { ok: false, reason: "failed", list: await save(list) }; }
+    return { ok: true, at, list: await save(list) };
+  } };
+  const setReminder = (...a) => inner.setReminder(...a);
 
   return {
-    list: load,
-    async add(entry) { const list = await load(); return save([tidy(entry), ...list.filter((x) => x.id !== entry.id)]); },
+    list: () => one(load),
+    add: (entry) => one(async () => { const list = await load(); return save([tidy(entry), ...list.filter((x) => x.id !== entry.id)]); }),
     // 削除するときは、入れてあったお知らせも取り消す
-    async remove(id) { const list = await load(); await cancel(list.find((x) => x.id === id)); return save(list.filter((x) => x.id !== id)); },
+    remove: (id) => one(async () => { const list = await load(); await cancel(list.find((x) => x.id === id)); return save(list.filter((x) => x.id !== id)); }),
     // 受けた日を1か月ずつずらす(今日より先・3年より前にはしない)。お知らせが入っていれば入れ直す
-    async shiftReceived(id, months, { now = new Date(), texts } = {}) {
+    shiftReceived: (id, months, { now = new Date(), texts } = {}) => one(async () => {
       const list = await load(); const e = list.find((x) => x.id === id); if (!e) return { ok: false, list };
       const next = addMonths(e.receivedOn, months);
       if (!next || next > isoDay(now) || next < addMonths(isoDay(now), -36)) return { ok: false, list };
       e.receivedOn = next;
-      let res = { ok: true };
-      if (e.reminderId) { await cancel(e); e.reminderId = null; await save(list); res = await this.setReminder(id, true, { now, texts }); return { ...res, list: await load() }; }
-      return { ...res, list: await save(list) };
-    },
+      if (e.reminderId) {
+        await cancel(e); e.reminderId = null; await save(list);
+        const res = await setReminder(id, true, { now, texts });
+        // 日付は変わった。お知らせを入れ直せなかったとき(1年後がもう過ぎた等)は、その理由も返す
+        return { ok: true, reminder: res.ok ? "moved" : res.reason, list: await load() };
+      }
+      return { ok: true, list: await save(list) };
+    }),
     // お知らせ:ユーザーが選んだときだけ。通知の許可もこのときに初めて聞く
-    async setReminder(id, on, { now = new Date(), texts } = {}) {
-      const list = await load(); const e = list.find((x) => x.id === id); if (!e) return { ok: false, reason: "missing", list };
-      if (!on) { await cancel(e); e.reminderId = null; return { ok: true, list: await save(list) }; }
-      const at = remindAt(e.receivedOn);
-      if (!at || at.getTime() <= now.getTime()) return { ok: false, reason: "past", list };
-      if (!(await notifier.ask())) return { ok: false, reason: "denied", list };
-      await cancel(e);
-      const t = typeof texts === "function" ? texts(e) : texts || {};
-      e.reminderId = await notifier.schedule(at, t.title || "", t.body || "");
-      return { ok: true, at, list: await save(list) };
-    },
+    setReminder: (id, on, opts) => one(() => setReminder(id, on, opts)),
   };
 }
