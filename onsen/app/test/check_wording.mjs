@@ -1,7 +1,8 @@
 // 言い切りが無いかを全言語で確かめる。 node test/check_wording.mjs
 // 2つの決まり:(1)効能を言い切らない(「治る」「効く」など。公的な適応症の紹介にとどめる)
 //              (2)情報の正しさや入れることを保証しない(「必ず入れる」「保証します」など)
-// 調べる範囲:画面の文言(7言語)・施設の説明・泉質の説明・受付カード・入浴の作法・App.js と src/ の文字列・規約(3つ)・locales。
+//              (3)宣伝で「完全版」「すべて」「日本一」と言わない(実際の件数で言う。代表の決定 ① 2026-12-20)
+// 調べる範囲:画面の文言(7言語)・公式の説明(日英)・泉質の説明(日英)・受付カード・入浴の作法・App.js と src/ の文字列・規約(3つ)・locales・app.json。
 import fs from "fs";
 import * as acorn from "acorn";
 import { transformSync } from "esbuild";
@@ -16,7 +17,9 @@ export const BANNED = {
   fr: [/\bguérit\b/i, /\bguérir\b/i, /\befficace contre\b/i, /(?<!(pas|aucune|sans) )\bgaranti/i, /à coup sûr/i, /\bsoigne\b/i],
   es: [/\bcura\b/i, /\bcurará/i, /\beficaz contra\b/i, /(?<!(no|sin|ninguna) )\bgarantiz/i, /\bsin duda\b/i, /\bsana\b/i],
 };
-const ALLRX = Object.values(BANNED).flat();
+// 宣伝の言い過ぎ(景品表示法の優良誤認のおそれ)
+export const HYPE = [/完全版/, /全国すべて/, /すべての(温泉|銭湯|施設|入浴施設)/, /全ての(温泉|銭湯|施設)/, /日本一/, /網羅/, /\bcomplete (list|guide|version|database|edition)\b/i, /\bevery (onsen|hot spring|sento|bath(house)?|bathing place)s? in Japan\b/i, /\ball (the )?(onsen|hot springs|sento|baths|bathing places) in Japan\b/i, /\bfull version\b/i, /\b(#1|number one|no\. ?1)\b/i];
+const ALLRX = Object.values(BANNED).flat().concat(HYPE);
 export const hit = (s) => ALLRX.filter((r) => r.test(s)).map((r) => r.source);
 const report = (list) => list.slice(0, 15).map((s) => `\n    「${s}」(${hit(s)})`).join("");
 const collect = (v, out = []) => { if (typeof v === "string") out.push(v); else if (Array.isArray(v)) v.forEach((x) => collect(x, out)); else if (v && typeof v === "object") Object.values(v).forEach((x) => collect(x, out)); return out; };
@@ -38,16 +41,25 @@ check("禁止語の見本:「This water cures eczema」を見つける", hit("Th
 check("禁止語の見本:「この湯で治ります」を見つける", hit("この湯で治ります").length > 0);
 check("禁止語の見本:「We guarantee entry」を見つける", hit("We guarantee entry").length > 0);
 check("禁止語の見本:「We do not guarantee」は言い切りではない", hit("We do not guarantee that it is correct").length === 0);
+check("禁止語の見本:「完全版」「All onsen in Japan」「Full version」を見つける", hit("温泉アプリ完全版").length > 0 && hit("All onsen in Japan").length > 0 && hit("Unlock the full version").length > 0);
+check("禁止語の見本:「全国 9,000 件」は言い過ぎではない", hit("全国 9,000 件の入浴施設").length === 0);
 
 const { T } = await imp(p("src/i18n.js"));
 for (const l of Object.keys(T)) { const bad = Object.values(T[l]).filter((s) => hit(s).length); check(`画面の文言(${l})に言い切りがない`, bad.length === 0, report(bad)); }
-const data = JSON.parse(fs.readFileSync(p("src/data/facilities.json"), "utf8"));
-const notes = data.facilities.flatMap((f) => [f.note_en, f.name_en]);
-check(`施設の説明(${data.facilities.length} 件)に言い切りがない`, notes.filter((s) => hit(s).length).length === 0, report(notes.filter((s) => hit(s).length)));
+const B = JSON.parse(fs.readFileSync(p("src/data/official.json"), "utf8"));
+const notes = B.entries.flatMap((f) => [f.note_en, f.note_ja]);
+check(`公式の説明(${B.entries.length} 件・日英)に言い切りがない`, notes.filter((s) => hit(s).length).length === 0, report(notes.filter((s) => hit(s).length)));
+const adds = JSON.parse(fs.readFileSync(p("../data/a/additions.json"), "utf8")).places.map((x) => x.name_en || "");
+check("当社が足した施設の英語名に言い切りがない", adds.filter((s) => hit(s).length).length === 0, report(adds.filter((s) => hit(s).length)));
+const appj = collect(JSON.parse(fs.readFileSync(p("app.json"), "utf8")));
+check("app.json(アプリ名など)に言い過ぎがない", appj.filter((s) => hit(s).length).length === 0, report(appj.filter((s) => hit(s).length)));
+check("README に「完全版」「すべて」と言い切る宣伝の文がない", hit(fs.readFileSync(base("README.md"), "utf8").replace(/「完全版」「すべて」は使わない/g, "")).filter((x) => HYPE.some((r) => r.source === x)).length === 0);
 const springs = JSON.parse(fs.readFileSync(p("src/data/springs.json"), "utf8"));
 const sp = collect(springs);
 check("泉質の説明に言い切りがない", sp.filter((s) => hit(s).length).length === 0, report(sp.filter((s) => hit(s).length)));
 const listed = springs.types.flatMap((x) => x.listed_en).concat(springs.general_listed_en);
+const listedJa = springs.types.flatMap((x) => x.listed_ja).concat(springs.general_listed_ja);
+check("適応症の一覧(日本語)は病名・症状の名前だけ(「〜に効く」「改善」のような文にしない)", listedJa.every((s) => !/(効|治|改善|良い|よい|ききめ)/.test(s) && s.length <= 120));
 check("適応症の一覧は病名・症状の名前だけ(「〜に効く」のような文にしない)", listed.every((s) => !/\b(for|helps?|improves?|reduces?|good for|effective|will|can)\b/i.test(s) && s.length <= 200));
 const { CARDS } = await imp(p("src/data/cards.js"));
 const { STEPS } = await imp(p("src/data/etiquette.js"));

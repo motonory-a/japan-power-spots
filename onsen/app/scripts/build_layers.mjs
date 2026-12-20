@@ -21,6 +21,7 @@ const PREF_JA = Object.fromEntries(PREFS.map(([c, ja]) => [c, ja]));
 const PREF_BY_JA = Object.fromEntries(PREFS.map(([c, ja]) => [ja, c]));
 export const prefOfAddress = (a = "") => { const m = String(a).match(/^(北海道|東京都|大阪府|京都府|.{2,3}県)/); return m ? PREF_BY_JA[m[1]] || null : null; };
 const DEDUPE_M = 100;
+export const ORIGINS = ["osm", "ryuride", "osm+ryuride"];
 
 function addressOf(t) {
   if (t["addr:full"]) return t["addr:full"];
@@ -87,7 +88,7 @@ export function build(roots = ROOTS(), { today = new Date().toISOString().slice(
       name_ja: o.name_ja || keep.name_ja, name_en: o.name_en || t["name:en"] || "", kana: t["name:ja-Hira"] || t["name:ja_kana"] || t["name:ja-Kana"] || "",
       kind: o.kind || keep.kind, kind_from: o.kind ? "ryuride" : keep.kind_from,
       lat: keep.lat, lon: keep.lon, pref: keep.pref, city: o.city || t["addr:city"] || "",
-      address_ja: o.address_ja || addressOf(t), address_from: o.address_ja ? "official" : addressOf(t) ? "osm" : "",
+      address_ja: o.address_ja || addressOf(t), address_from: o.address_ja ? o.address_from || "official" : addressOf(t) ? "osm" : "",
       website: o.website || web(t), origin: Object.keys(o).length ? "osm+ryuride" : "osm", adopt: o.adopt || null,
     });
   }
@@ -126,9 +127,9 @@ export function build(roots = ROOTS(), { today = new Date().toISOString().slice(
   };
   // 6) アプリ用(小さくした A と、B・C の写し)
   const app = {
-    v: 1, osm_base: extract.osm_base || null, total: A.length, kinds: KINDS, prefs: PREFS.map(([c, ja, en]) => [c, ja, en]),
-    // 並び: [番号, 名前(日), 名前(英), 種類の番号, 都道府県, 緯度, 経度, 市町村, 住所, 公式サイト]
-    places: A.map((p) => [p.id, p.name_ja, p.name_en, KINDS.indexOf(p.kind), p.pref, p.lat, p.lon, p.city, p.address_ja, p.website]),
+    v: 1, origins: ORIGINS, osm_base: extract.osm_base || null, total: A.length, kinds: KINDS, prefs: PREFS.map(([c, ja, en]) => [c, ja, en]),
+    // 並び: [番号, 名前(日), 名前(英), 種類の番号, 都道府県, 緯度, 経度, 市町村, 住所, ウェブサイト, 出どころ(0=OSM 1=自社 2=OSM+自社で直した)]
+    places: A.map((p) => [p.id, p.name_ja, p.name_en, KINDS.indexOf(p.kind), p.pref, p.lat, p.lon, p.city, p.address_ja, p.website, ORIGINS.indexOf(p.origin)]),
   };
   const out = {
     "a/places_a.json": placesA,

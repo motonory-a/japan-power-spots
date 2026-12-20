@@ -9,19 +9,19 @@ const tok = fs.readFileSync(base("legal/tokushoho.html"), "utf8");
 const cfg = await imp(p("src/config.js"));
 const sec = (html, id) => (html.match(new RegExp(`<section id="${id}" lang="${id}">([\\s\\S]*?)</section>`)) || [])[1] || "";
 const MUST = {
-  en: ["not sent to us", "no tracking", "does not use your location", "built-in text-to-speech", "Nothing is sent unless you send it yourself", "RevenueCat"],
-  ja: ["送ることはありません", "追跡はなく", "位置情報も使いません", "読み上げ機能", "ご自身で送信しない限り何も送られません", "RevenueCat"],
-  ko: ["전송되지 않습니다", "추적이 없으며", "위치 정보도 사용하지 않습니다", "음성 읽기 기능", "직접 보내지 않으면", "RevenueCat"],
-  "zh-Hant": ["不會傳送給本公司", "追蹤", "不使用位置資訊", "朗讀功能", "除非你自己寄出", "RevenueCat"],
-  "zh-Hans": ["不会发送给本公司", "跟踪", "不使用位置信息", "朗读功能", "除非你自己发送", "RevenueCat"],
-  fr: ["ne nous est pas envoyé", "ni de pistage", "n'utilise pas votre position", "synthèse vocale intégrée", "Rien n'est envoyé si vous ne l'envoyez pas vous-même", "RevenueCat"],
-  es: ["no se nos envía", "ni seguimiento", "no usa tu ubicación", "lectura de texto integrada", "No se envía nada si no lo envías tú", "RevenueCat"],
+  en: ["not sent to us", "no tracking", "does not use your location", "built-in text-to-speech", "Nothing is sent unless you send it yourself", "RevenueCat", "MapKit"],
+  ja: ["送ることはありません", "追跡はなく", "位置情報も使いません", "読み上げ機能", "ご自身で送信しない限り何も送られません", "RevenueCat", "MapKit"],
+  ko: ["전송되지 않습니다", "추적이 없으며", "위치 정보도 사용하지 않습니다", "음성 읽기 기능", "직접 보내지 않으면", "RevenueCat", "MapKit"],
+  "zh-Hant": ["不會傳送給本公司", "追蹤", "不使用位置資訊", "朗讀功能", "除非你自己寄出", "RevenueCat", "MapKit"],
+  "zh-Hans": ["不会发送给本公司", "跟踪", "不使用位置信息", "朗读功能", "除非你自己发送", "RevenueCat", "MapKit"],
+  fr: ["ne nous est pas envoyé", "ni de pistage", "n'utilise pas votre position", "synthèse vocale intégrée", "Rien n'est envoyé si vous ne l'envoyez pas vous-même", "RevenueCat", "MapKit"],
+  es: ["no se nos envía", "ni seguimiento", "no usa tu ubicación", "lectura de texto integrada", "No se envía nada si no lo envías tú", "RevenueCat", "MapKit"],
 };
 for (const [l, words] of Object.entries(MUST)) {
   const s = sec(priv, l);
   check(`プライバシーポリシー:${l} の節がある`, s.length > 300);
   const miss = words.filter((w) => !s.includes(w));
-  check(`プライバシーポリシー:${l} に大事なこと(送らない・追跡しない・位置を使わない・読み上げ・メール・購入)が書いてある`, miss.length === 0, ` 抜け: ${miss.join(" / ")}`);
+  check(`プライバシーポリシー:${l} に大事なこと(送らない・追跡しない・位置を使わない・読み上げ・メール・購入・地図の画面(MapKit))が書いてある`, miss.length === 0, ` 抜け: ${miss.join(" / ")}`);
   check(`プライバシーポリシー:${l} の問い合わせ先は info@ryuride.co.jp`, s.includes("mailto:info@ryuride.co.jp"));
 }
 check("プライバシーポリシーの節はちょうど7言語", (priv.match(/<section id="/g) || []).length === 7);
@@ -46,4 +46,5 @@ walk(base(""));
 const old = files.filter((f) => { const s = fs.readFileSync(f, "utf8"); return s.includes(OLD) || s.includes(OLD2); });
 check(`代表個人の宛先をどこにも使っていない(${files.length} ファイル)`, old.length === 0, ` (${old.join(", ")})`);
 check("アプリのポリシー・規約の場所が legal/ の公開場所", cfg.PRIVACY_URL === "https://motonory-a.github.io/japan-power-spots/onsen/legal/privacy.html" && cfg.TERMS_URL.endsWith("/onsen/legal/terms.html"));
+check("プライバシーポリシー:地図の画面の説明(英・日)がある", /<h2>Map screen<\/h2>/.test(priv) && /<h2>地図の画面<\/h2>/.test(priv));
 done();

@@ -19,7 +19,7 @@ check("日本語は丁寧な文(です・ます・か)で終わる", CARDS.every
 check("無料のカードは「タトゥー」と「タオル」の2枚、ほかは買い切り", JSON.stringify(CARDS.filter((c) => c.free).map((c) => c.id)) === JSON.stringify(["tattoo", "towel"]));
 check("読み上げは日本語(ja-JP)", SPEECH_LANG === "ja-JP");
 check("読み上げは端末の機能(expo-speech)で日本語の文を読む", pkg.dependencies["expo-speech"] && /Speech\.speak\(c\.ja, \{ language: SPEECH_LANG/.test(app));
-check("買っていない人は、無料でないカードを見られない", /const ok = c\.free \|\| pur\.own;/.test(app));
+check("買っていない人は、無料でないカードを見られない", /const ok = c\.free \|\| canUse\("allCards", pur\.own\);/.test(app));
 const audio = [];
 const walk = (d) => { for (const f of fs.readdirSync(d)) { if (f === "node_modules" || f.startsWith(".")) continue; const x = path.join(d, f); if (fs.statSync(x).isDirectory()) walk(x); else if (/\.(mp3|wav|m4a|aac|caf|ogg)$/i.test(f)) audio.push(x); } };
 walk(base(""));
@@ -46,6 +46,12 @@ check("泉質ごとの適応症の数が環境省の表と同じ", SP.types.ever
 check("硫酸塩泉は塩化物泉と同じ(表の「塩化物泉に同じ」)", JSON.stringify(SP.types.find((x) => x.id === "sulfate").listed_en) === JSON.stringify(SP.types.find((x) => x.id === "chloride").listed_en));
 check("一般的適応症(浴用)は12項目", SP.general_listed_en.length === 12);
 check("泉質の説明は英語", SP.types.every((x) => /^[\x20-\x7E°]+$/.test(x.about_en)));
+check("泉質の説明に日本語がある(日本語の画面も完全対応)", SP.types.every((x) => /[\u3040-\u30FF]/.test(x.about_ja || "")));
+check("泉質ごとの適応症(日本語)の数が英語と同じ", SP.types.every((x) => Array.isArray(x.listed_ja) && x.listed_ja.length === x.listed_en.length));
+check("硫酸塩泉は塩化物泉と同じ(日本語)", JSON.stringify(SP.types.find((x) => x.id === "sulfate").listed_ja) === JSON.stringify(SP.types.find((x) => x.id === "chloride").listed_ja));
+check("一般的適応症(浴用)の日本語も12項目", (SP.general_listed_ja || []).length === 12);
+check("単純温泉の適応症(日本語)は環境省の表の言葉", JSON.stringify(SP.types.find((x) => x.id === "simple").listed_ja) === JSON.stringify(["自律神経不安定症", "不眠症", "うつ状態"]));
+check("日本語の画面では泉質の説明・適応症を日本語で出す", /ja \? x\.about_ja : x\.about_en/.test(app) && /ja \? x\.listed_ja : x\.listed_en/.test(app) && /SPRINGS\.general_listed_ja/.test(app));
 check("泉質の画面に「医療の助言ではない」を出す", /t\(lang, "notMedical"\)/.test(app));
 check("泉質の画面に出典(環境省)へのリンクを出す", /open\(SPRINGS\.source\.url\)/.test(app));
 done();

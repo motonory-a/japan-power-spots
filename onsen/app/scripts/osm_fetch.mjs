@@ -3,7 +3,7 @@
 //   node scripts/osm_fetch.mjs            … 47都道府県を順に取得 → ../data/osm/extract.json と counts.json
 //   ONSEN_OSM_PREFS=13,14 node ...        … 一部の都道府県だけ(試し用。結果は保存しない)
 // Overpass に負担をかけない決まり:1回に1都道府県・次の問い合わせまで 20 秒あける・混んでいたら待って(最大4回)やり直す・
-// 失敗した都道府県があれば保存しない(中途半端なデータを入れない)。同時に2つ以上は投げない。
+// 失敗した都道府県は最後にもう一度だけ回す。それでも失敗があれば保存しない(中途半端なデータを入れない)。同時に2つ以上は投げない。
 // タトゥーの情報は取らない(osm_lib.mjs の keepTags が項目をしぼる)。
 import fs from "fs";
 import path from "path";
@@ -12,7 +12,7 @@ import { PREFS, keepTags, kindOf, excluded } from "./osm_lib.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const OUT = path.resolve(HERE, "../../data/osm");
-const ENDPOINTS = ["https://overpass-api.de/api/interpreter", "https://overpass.private.coffee/api/interpreter"];
+const ENDPOINTS = ["https://overpass-api.de/api/interpreter", "https://overpass.private.coffee/api/interpreter", "https://maps.mail.ru/osm/tools/overpass/api/interpreter"];
 const PAUSE = Number(process.env.ONSEN_OSM_PAUSE_MS || 20000);
 const UA = "osm-onsen-extract/1.0 (small batch, one request at a time)";
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -31,20 +31,23 @@ nwr["abandoned:amenity"="public_bath"](area.a); out count;`;
 
 async function ask(q, label) {
   let last;
-  for (let i = 0; i < 4; i++) {
+  const TRIES = 5;
+  for (let i = 0; i < TRIES; i++) {
     const url = ENDPOINTS[i % ENDPOINTS.length];
     try {
       const r = await fetch(url, { method: "POST", headers: { "User-Agent": UA, "Content-Type": "application/x-www-form-urlencoded" }, body: "data=" + encodeURIComponent(q), signal: AbortSignal.timeout(660000) });
       if (r.status === 429 || r.status === 504 || r.status >= 500) throw new Error(`HTTP ${r.status}`);
-      if (!r.ok) throw new Error(`HTTP ${r.status}: ${(await r.text()).slice(0, 200)}`);
-      const j = await r.json();
+      const text = await r.text();
+      if (!r.ok) throw new Error(`HTTP ${r.status}: ${text.slice(0, 200)}`);
+      let j;
+      try { j = JSON.parse(text); } catch { throw new Error(`JSON でない返事: ${text.replace(/\s+/g, " ").slice(0, 300)}`); }
       if (j.remark && /error|timed out|runtime/i.test(j.remark)) throw new Error(`Overpass remark: ${j.remark}`);
       return j;
     } catch (e) {
       last = e;
-      const wait = 60000 * (i + 1);
-      console.log(`  ${label}: ${e.message} → ${wait / 1000}秒待ってやり直し (${i + 1}/4)`);
-      await sleep(wait);
+      const wait = 90000 * (i + 1);
+      console.log(`  ${label}: ${url.split("/")[2]} ${e.message} → ${wait / 1000}秒待ってやり直し (${i + 1}/${TRIES})`);
+      if (i < TRIES - 1) await sleep(wait);
     }
   }
   throw new Error(`${label}: 取得できなかった (${last?.message})`);
@@ -55,8 +58,8 @@ const list = only.length ? PREFS.filter(([c]) => only.includes(c)) : PREFS;
 const items = new Map();
 const counts = { by_pref: {}, osm_base: null };
 let n = 0;
-for (const [code, ja] of list) {
-  if (n++) await sleep(PAUSE);
+const failed = [];
+async function one(code, ja) {
   const j = await ask(query(code), `${code} ${ja}`);
   counts.osm_base ||= j.osm3s?.timestamp_osm_base || null;
   const c = { elements: 0, kept: 0, kinds: {}, excluded: {}, unnamed: 0, hot_spring_points: 0, disused_public_bath: 0, abandoned_public_bath: 0 };
@@ -80,6 +83,15 @@ for (const [code, ja] of list) {
   }
   counts.by_pref[code] = c;
   console.log(`${code} ${ja}: 取得 ${c.elements} / 使う ${c.kept} ${JSON.stringify(c.kinds)} 源泉 ${c.hot_spring_points}`);
+}
+for (const [code, ja] of list) {
+  if (n++) await sleep(PAUSE);
+  try { await one(code, ja); } catch (e) { console.log(`  ${e.message} → 最後にもう一度`); failed.push([code, ja]); }
+}
+if (failed.length) {
+  console.log(`\nもう一度: ${failed.map(([c]) => c).join(",")}(5分待ってから)`);
+  await sleep(300000);
+  for (const [code, ja] of failed) { await sleep(PAUSE); await one(code, ja); }
 }
 if (only.length) { console.log("(一部だけの試しなので保存しない)"); process.exit(0); }
 const sum = (f) => Object.values(counts.by_pref).reduce((a, c) => a + f(c), 0);

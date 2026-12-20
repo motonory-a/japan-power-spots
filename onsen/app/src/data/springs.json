@@ -1,10 +1,11 @@
 {
- "about": "泉質の英語解説。適応症は環境省の通知(平成26年7月1日 環自総発第1407012号)の「泉質別適応症(浴用)」をそのまま英訳したものだけ。言い切らない。医療の助言ではない。",
+ "about": "泉質の解説(英語と日本語)。適応症は環境省の通知(平成26年7月1日 環自総発第1407012号)の「泉質別適応症(浴用)」「一般的適応症(浴用)」の一覧の紹介だけ(英語は英訳)。言い切らない。医療の助言ではない。",
  "source": {
   "url": "https://www.env.go.jp/nature/onsen/pdf/2-5_p_11.pdf",
   "publisher": "Ministry of the Environment, Japan",
   "title": "Notice on the posting of contraindications and precautions under Article 18(1) of the Hot Springs Act",
-  "date": "2014-07-01"
+  "date": "2014-07-01",
+  "publisher_ja": "環境省"
  },
  "general_listed_en": [
   "Chronic muscle or joint pain or stiffness (chronic stage of rheumatoid arthritis, osteoarthritis, low back pain, neuralgia, frozen shoulder, bruises, sprains, etc.)",
@@ -30,6 +31,12 @@
     "Autonomic imbalance",
     "Insomnia",
     "Low mood"
+   ],
+   "about_ja": "源泉で25℃以上、溶けている成分が1kgあたり1g未満の温泉。透明でやわらかいことが多い湯です。pH8.5以上のアルカリ性単純温泉は、肌がすべすべした感じになることがよくあります。",
+   "listed_ja": [
+    "自律神経不安定症",
+    "不眠症",
+    "うつ状態"
    ]
   },
   {
@@ -43,6 +50,14 @@
     "Feeling cold",
     "Low mood",
     "Dry skin"
+   ],
+   "about_ja": "主な成分は塩化物で、塩化ナトリウムが多いものがよくあります。しょっぱい味がします。",
+   "listed_ja": [
+    "きりきず",
+    "末梢循環障害",
+    "冷え性",
+    "うつ状態",
+    "皮膚乾燥症"
    ]
   },
   {
@@ -55,6 +70,13 @@
     "Poor peripheral circulation",
     "Feeling cold",
     "Dry skin"
+   ],
+   "about_ja": "主な成分は炭酸水素塩です。湯ざわりがなめらかだと言う人が多い湯です。",
+   "listed_ja": [
+    "きりきず",
+    "末梢循環障害",
+    "冷え性",
+    "皮膚乾燥症"
    ]
   },
   {
@@ -68,6 +90,14 @@
     "Feeling cold",
     "Low mood",
     "Dry skin"
+   ],
+   "about_ja": "主な成分は硫酸塩(ナトリウム・カルシウム・マグネシウムなど)です。",
+   "listed_ja": [
+    "きりきず",
+    "末梢循環障害",
+    "冷え性",
+    "うつ状態",
+    "皮膚乾燥症"
    ]
   },
   {
@@ -80,6 +110,13 @@
     "Poor peripheral circulation",
     "Feeling cold",
     "Autonomic imbalance"
+   ],
+   "about_ja": "二酸化炭素が多く溶けている湯です。肌に小さな泡が付くことがあります。",
+   "listed_ja": [
+    "きりきず",
+    "末梢循環障害",
+    "冷え性",
+    "自律神経不安定症"
    ]
   },
   {
@@ -87,7 +124,9 @@
    "name_en": "Iron spring",
    "name_ja": "含鉄泉",
    "about_en": "Contains iron. The water often turns reddish brown when it meets the air.",
-   "listed_en": []
+   "listed_en": [],
+   "about_ja": "鉄分を含む湯です。空気にふれると赤茶色になることがよくあります。",
+   "listed_ja": []
   },
   {
    "id": "acidic",
@@ -99,6 +138,13 @@
     "Psoriasis vulgaris",
     "Impaired glucose tolerance (diabetes)",
     "Skin infections with pus (pyoderma)"
+   ],
+   "about_ja": "強い酸性の湯です。きずや敏感な肌にしみることがあります。肌が敏感な人は、上がるときに真水で流してください。",
+   "listed_ja": [
+    "アトピー性皮膚炎",
+    "尋常性乾癬",
+    "耐糖能異常(糖尿病)",
+    "表皮化膿症"
    ]
   },
   {
@@ -106,7 +152,9 @@
    "name_en": "Iodine spring",
    "name_ja": "含よう素泉",
    "about_en": "Contains iodide. The water may look yellowish brown.",
-   "listed_en": []
+   "listed_en": [],
+   "about_ja": "よう化物を含む湯です。黄褐色に見えることがあります。",
+   "listed_ja": []
   },
   {
    "id": "sulfur",
@@ -119,6 +167,14 @@
     "Chronic eczema",
     "Skin infections with pus (pyoderma)",
     "Poor peripheral circulation (hydrogen sulfide type only)"
+   ],
+   "about_ja": "硫黄を含み、ゆで卵のようなにおいがすることがよくあります。銀などの金属のアクセサリーが変色することがあるので、外してから入ってください。",
+   "listed_ja": [
+    "アトピー性皮膚炎",
+    "尋常性乾癬",
+    "慢性湿疹",
+    "表皮化膿症",
+    "末梢循環障害(硫化水素型のみ)"
    ]
   },
   {
@@ -130,7 +186,27 @@
     "High uric acid (gout)",
     "Rheumatoid arthritis",
     "Ankylosing spondylitis, etc."
+   ],
+   "about_ja": "ラドンを少し含む湯です。",
+   "listed_ja": [
+    "高尿酸血症(痛風)",
+    "関節リウマチ",
+    "強直性脊椎炎など"
    ]
   }
+ ],
+ "general_listed_ja": [
+  "筋肉や関節の慢性的な痛み・こわばり(関節リウマチ、変形性関節症、腰痛症、神経痛、五十肩、打撲、捻挫などの慢性期)",
+  "運動麻痺における筋肉のこわばり",
+  "冷え性、末梢循環障害",
+  "胃腸機能の低下(胃がもたれる、腸にガスがたまるなど)",
+  "軽症高血圧",
+  "耐糖能異常(糖尿病)",
+  "軽い高コレステロール血症",
+  "軽い喘息または肺気腫",
+  "痔の痛み",
+  "自律神経不安定症、ストレスによる諸症状(睡眠障害、うつ状態など)",
+  "病後回復期",
+  "疲労回復、健康増進"
  ]
 }
