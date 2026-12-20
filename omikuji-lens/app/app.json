@@ -1,0 +1,45 @@
+{
+  "expo": {
+    "name": "Omikuji Lens",
+    "slug": "omikuji-lens",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "platforms": ["ios"],
+    "splash": {
+      "image": "./assets/splash-icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#B7282E"
+    },
+    "ios": {
+      "bundleIdentifier": "jp.co.ryuride.omikujilens",
+      "supportsTablet": false,
+      "icon": "./assets/icon.png",
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false,
+        "CFBundleDisplayName": "Omikuji Lens",
+        "NSCameraUsageDescription": "Used to photograph your omikuji so the app can read it.",
+        "NSPhotoLibraryUsageDescription": "Used to choose a photo of your omikuji so the app can read it."
+      }
+    },
+    "owner": "ryuride",
+    "plugins": [
+      [
+        "expo-localization",
+        {
+          "supportedLocales": ["en", "ko", "zh-Hant", "zh-Hans", "fr", "es", "ja"]
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "cameraPermission": "Used to photograph your omikuji so the app can read it.",
+          "photosPermission": "Used to choose a photo of your omikuji so the app can read it.",
+          "microphonePermission": false
+        }
+      ],
+      "expo-secure-store"
+    ]
+  }
+}

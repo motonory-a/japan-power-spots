@@ -1,0 +1,33 @@
+# Omikuji Lens(omikuji-lens/)の自動テスト。omikuji-lens/ に変更があったときだけ動く。
+# テストを走らせるだけで、何も書き込まない・公開しない。本物のAIは呼ばない(偽物の答えで確かめる)。
+name: Omikuji Lens の自動テスト
+on:
+  push:
+    branches: [main]
+    paths: ['omikuji-lens/**', '.github/workflows/omikuji-lens-test.yml']
+  pull_request:
+    paths: ['omikuji-lens/**', '.github/workflows/omikuji-lens-test.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: omikuji-lens-test-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: omikuji-lens/app
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: omikuji-lens/app/package-lock.json
+      - run: npm ci --no-audit --no-fund
+      - run: npm test
+      - name: iPhone 用に組み立てられるか(Metro で書き出し)
+        run: npx expo export --platform ios --output-dir /tmp/ol-export

@@ -1,0 +1,30 @@
+# Omikuji Lens の中継サーバー(Cloudflare Workers)
+# 公開(npx wrangler deploy)・記録置き場(KV)の作成・鍵の登録は、総合担当が行う。このファイルには鍵を書かない。
+name = "omikuji-lens-api"
+main = "src/worker.js"
+compatibility_date = "2026-11-01"
+
+# 回数を数える記録置き場。作ったあとで id をここに書き込む(npx wrangler kv namespace create OMIKUJI_KV)
+# 写真は保存しない。ここに入るのは回数だけ。
+[[kv_namespaces]]
+binding = "KV"
+id = "REPLACE_WITH_KV_NAMESPACE_ID"
+
+# 秘密の値はファイルに書かず、次のコマンドで登録する(総合担当が実行)
+#   npx wrangler secret put ANTHROPIC_API_KEY    (写真を読むAIの鍵)
+#   npx wrangler secret put REVENUECAT_SECRET    (買い切りの確認。RevenueCat の秘密キー sk_...)
+# 鍵が無いあいだは、サーバーはAIを呼ばずに「準備中」を返し、アプリは「自分で選ぶ」画面へ案内する。
+
+[vars]
+# 読み取りに使うモデル(設計書 3-2:一番安い Haiku 5.5)
+MODEL = "claude-haiku-5-5"
+# 無料は1台につき合計3枚、買った人は1日30枚まで
+FREE_TOTAL = "3"
+PAID_PER_DAY = "30"
+# 全体の安全弁:無料の読み取りが1日に合計これを超えたら、その日の無料を止める
+FREE_GLOBAL_PER_DAY = "3000"
+# 同じ所からの連続アクセスは1分にこの回数まで
+RATE_PER_MIN = "6"
+# 写真1枚の大きさの上限(1.5MB)
+MAX_IMAGE_BYTES = "1572864"
+AI_TIMEOUT_MS = "25000"
