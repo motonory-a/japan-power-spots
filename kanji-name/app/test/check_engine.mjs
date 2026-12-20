@@ -88,7 +88,11 @@ for (const bad of ["", "   ", "123", "!!!", "😀"]) {
 }
 const t0 = Date.now(); const long = X.makeKanjiNames("Wolfeschlegelsteinhausenbergerdorff", { max: FULL_COUNT });
 check(`とても長い名前でも2秒以内に答える(${Date.now() - t0}ms)`, Date.now() - t0 < 2000 && long.ok);
-check("よくない字の並びの一覧に、大事なものが入っている(馬鹿・愛人・亜流)", ["馬鹿", "愛人", "亜流"].every((x) => G.BANNED_PAIRS.includes(x)));
+check("よくない字の並びの一覧に、大事なものが入っている(馬鹿・愛人・亜流・水子・童貞・家出)", ["馬鹿", "愛人", "亜流", "水子", "童貞", "家出"].every((x) => G.BANNED_PAIRS.includes(x)));
+// 一覧の言葉は「辞書の字だけで作れる」ものが中心。作れる言葉が実際に候補から外れることを確かめる
+const byKana = (k) => G.candidatesFor(k, { style: "any", max: 50 }).map((c) => c.kanji);
+check("「水子」(みずこ)は候補に出ない", !byKana("ミズコ").some((s) => s.includes("水子")));
+check("「童貞」(どうてい)は候補に出ない", !byKana("ドウテイ").some((s) => s.includes("童貞")));
 const { toRomaji } = await imp(p("src/engine/kana.js"));
 check("ローマ字:最後の「ん」は n(けん→ken、まくしみりあん→makushimirian)、間の「ん+母音」は n'", toRomaji("けん") === "ken" && toRomaji("まくしみりあん") === "makushimirian" && toRomaji("けんいち") === "ken'ichi");
 errs = [];
