@@ -1,9 +1,11 @@
 // Omikuji Lens(おみくじレンズ)
 // 撮る → 読む → 結果(吉凶・項目ごとの意味・結ぶ/持ち帰る)。読めないときは「自分で選ぶ」(電波なしで動く)。
+// お守り(2026-12-20 追加):撮る → 読む(種類・文字・寺社名は信頼度つき)→ 持ち方・避けること・返納の案内 → マイお守り帳(端末の中だけ)。
+//   回数はおみくじと合算(サーバーが数える)。1年後のお知らせはユーザーが選んだときだけ。
 // 当社は占わない。紙に書いてあることを訳して説明するだけ。
 // 写真を外のAIに送るのは、同意の画面で「同意する」を押した後だけ(Apple の決まり 5.1.2)。
 import React, { useEffect, useState, useCallback } from "react";
-import { SafeAreaView, ScrollView, View, Text, Pressable, StyleSheet, ActivityIndicator, Linking } from "react-native";
+import { SafeAreaView, ScrollView, View, Text, Pressable, ActivityIndicator, Linking } from "react-native";
 import * as Localization from "expo-localization";
 import * as ImagePicker from "expo-image-picker";
 import * as SecureStore from "expo-secure-store";
@@ -11,24 +13,20 @@ import { LANGS, LANG_LABEL, t, pickLang } from "./src/i18n.js";
 import { FORTUNES, SECTIONS, PHRASES, fortuneByKey, sectionByKey } from "./src/dict.js";
 import { PRIVACY_URL, TERMS_URL, PAID_PER_DAY } from "./src/config.js";
 import { getDeviceId, loadConsent, saveConsent } from "./src/device.js";
-import { preparePhoto, readOmikuji, fetchStatus } from "./src/api.js";
+import { preparePhoto, readPhoto, fetchStatus } from "./src/api.js";
 import { usePurchases } from "./src/purchases.js";
+import { C, Btn, s } from "./src/ui.js";
+import { OmamoriResult, OmamoriManual, OmamoriBook } from "./src/OmamoriScreens.js";
+import { entryFromResult, omamoriByKey } from "./src/omamori.js";
+import { book } from "./src/omamoriDevice.js";
 
-const C = { red: "#B7282E", paper: "#F7F1E3", ink: "#222222", sub: "#6B5E4B", gold: "#C9A227", line: "#E2D6BF" };
 const LANG_KEY = "omikujiLang";
 const ASKED_KEY = "omikujiConsentAsked";
 
 // サーバーの答えを、画面の文言キーにする
 const REASON_TEXT = { low_confidence: "lowConfidence", not_omikuji: "notOmikuji", not_ready: "notReady", offline: "offline", free_used_up: "freeUsedUp", free_paused: "notReady", day_limit: "dayLimit", too_large: "lowConfidence" };
-
-function Btn({ label, onPress, kind = "main", disabled }) {
-  return (
-    <Pressable accessibilityRole="button" onPress={onPress} disabled={disabled}
-      style={[s.btn, kind === "main" ? s.btnMain : s.btnSub, disabled && { opacity: 0.4 }]}>
-      <Text style={kind === "main" ? s.btnMainText : s.btnSubText}>{label}</Text>
-    </Pressable>
-  );
-}
+// お守りのときだけ言い方を変えるもの(ほかはおみくじと同じ)
+const REASON_TEXT_OMAMORI = { ...REASON_TEXT, low_confidence: "omaLowConfidence", not_omamori: "omaNotOmamori", too_large: "omaLowConfidence" };
 
 function Ladder({ lang, current }) {
   return (
@@ -199,6 +197,12 @@ export default function App() {
   const [message, setMessage] = useState("");
   const [after, setAfter] = useState(null); // 同意・作法のあとに開くもの("camera" / "library")
   const [mannersSeen, setMannersSeen] = useState(false);
+  const [omaMannersSeen, setOmaMannersSeen] = useState(false);
+  const [target, setTarget] = useState("omikuji"); // 読むもの("omikuji" / "omamori")
+  const [omaResult, setOmaResult] = useState(null);
+  const [omaSaved, setOmaSaved] = useState(false);
+  const [bookList, setBookList] = useState([]);
+  const [bookMsg, setBookMsg] = useState("");
   const pur = usePurchases(deviceId);
 
   useEffect(() => { (async () => {
@@ -214,7 +218,7 @@ export default function App() {
   const setLang = useCallback((l) => { setLangState(l); SecureStore.setItemAsync(LANG_KEY, l).catch(() => {}); }, []);
   const markAsked = () => SecureStore.setItemAsync(ASKED_KEY, "1").catch(() => {});
 
-  const openPicker = useCallback(async (kind) => {
+  const openPicker = useCallback(async (kind, what = "omikuji") => {
     const perm = kind === "camera" ? await ImagePicker.requestCameraPermissionsAsync() : await ImagePicker.requestMediaLibraryPermissionsAsync();
     if (!perm.granted) { setScreen("home"); return; }
     const opts = { mediaTypes: ["images"], quality: 1, exif: false };
@@ -223,22 +227,41 @@ export default function App() {
     const a = r.assets[0];
     setScreen("reading");
     let out;
-    try { out = await readOmikuji({ consent, deviceId, lang, base64: await preparePhoto(a.uri, a.width, a.height) }); }
+    try { out = await readPhoto({ consent, deviceId, lang, kind: what, base64: await preparePhoto(a.uri, a.width, a.height) }); }
     catch { out = { ok: false, reason: "low_confidence" }; }
     if (out.status) setStatus(out.status);
+    if (out.ok && what === "omamori") { setOmaResult(out.result); setOmaSaved(false); setScreen("omamoriResult"); return; }
     if (out.ok) { setResult(out.result); setScreen("result"); return; }
-    const key = REASON_TEXT[out.reason] || "notReady";
+    const key = (what === "omamori" ? REASON_TEXT_OMAMORI : REASON_TEXT)[out.reason] || "notReady";
     setMessage(t(lang, key, { n: PAID_PER_DAY }));
-    setScreen("manual");
+    setScreen(what === "omamori" ? "omamoriManual" : "manual");
   }, [consent, deviceId, lang]);
 
   // 撮る/選ぶ:同意が無ければ同意の画面へ。初回は作法の一言を出してから開く
-  const start = (kind) => {
-    setAfter(kind);
+  const start = (kind, what = "omikuji") => {
+    setAfter(kind); setTarget(what);
     if (!consent) { setScreen("consent"); return; }
+    if (what === "omamori") {
+      // お守りは「受けたあと、自分の手元で撮る」の案内を先に出す
+      if (!omaMannersSeen) { setScreen("omamoriManners"); return; }
+      openPicker(kind, "omamori"); return;
+    }
     if (!mannersSeen) { setScreen("manners"); return; }
     openPicker(kind);
   };
+
+  // マイお守り帳(端末の中だけ)
+  const reminderTexts = (e) => ({ title: t(lang, "reminderTitle"), body: t(lang, "reminderBody", { type: omamoriByKey(e.typeKey).name[lang] }) });
+  const REMIND_MSG = { denied: "omaRemindDenied", past: "omaRemindPast" };
+  const openBook = async () => { setBookMsg(""); setBookList(await book.list()); setScreen("omamoriBook"); };
+  const saveOmamori = async () => { await book.add(entryFromResult(omaResult, { lang })); setOmaSaved(true); };
+  const onRemind = async (id, on) => {
+    const r = await book.setReminder(id, on, { texts: reminderTexts });
+    setBookList(r.list || (await book.list()));
+    setBookMsg(r.ok ? (on ? t(lang, "omaRemindSet", { date: r.at ? r.at.toLocaleDateString() : "" }) : "") : t(lang, REMIND_MSG[r.reason] || "omaRemindPast"));
+  };
+  const onShift = async (id, months) => { const r = await book.shiftReceived(id, months, { texts: reminderTexts }); setBookList(r.list || (await book.list())); };
+  const onDelete = async (id) => { setBookList(await book.remove(id)); setBookMsg(""); };
 
   if (screen === "loading") return <SafeAreaView style={s.root}><ActivityIndicator style={{ marginTop: 80 }} color={C.red} /></SafeAreaView>;
 
@@ -248,7 +271,7 @@ export default function App() {
     <SafeAreaView style={s.root}>
       {screen === "consent" && (
         <Consent lang={lang}
-          onAgree={async () => { await saveConsent(true); setConsent(true); markAsked(); setScreen(after ? "manners" : "home"); }}
+          onAgree={async () => { await saveConsent(true); setConsent(true); markAsked(); setScreen(after ? (target === "omamori" ? "omamoriManners" : "manners") : "home"); }}
           onLater={() => { markAsked(); setAfter(null); setScreen("home"); }} />
       )}
       {screen === "home" && (
@@ -259,6 +282,8 @@ export default function App() {
           {!!left && <Text style={s.note}>{left}</Text>}
           <Btn label={t(lang, "scan")} onPress={() => start("camera")} />
           <Btn kind="sub" label={t(lang, "pickPhoto")} onPress={() => start("library")} />
+          <Btn label={t(lang, "omaScan")} onPress={() => start("camera", "omamori")} />
+          <Btn kind="sub" label={t(lang, "omaBook")} onPress={openBook} />
           <Btn kind="sub" label={t(lang, "manual")} onPress={() => { setMessage(""); setScreen("manual"); }} />
           <Btn kind="sub" label={t(lang, "settings")} onPress={() => setScreen("settings")} />
           <Links lang={lang} />
@@ -272,11 +297,22 @@ export default function App() {
           <Btn kind="sub" label={t(lang, "back")} onPress={() => setScreen("home")} />
         </ScrollView>
       )}
+      {screen === "omamoriManners" && (
+        <ScrollView contentContainerStyle={s.page}>
+          <Text style={s.h1}>{t(lang, "omaMannersTitle")}</Text>
+          {["omaManners1", "omaManners2", "omaManners3"].map((k) => <View key={k} style={s.card}><Text style={s.body}>{t(lang, k)}</Text></View>)}
+          <Btn label={t(lang, "mannersOk")} onPress={() => { setOmaMannersSeen(true); openPicker(after || "camera", "omamori"); }} />
+          <Btn kind="sub" label={t(lang, "back")} onPress={() => setScreen("home")} />
+        </ScrollView>
+      )}
       {screen === "reading" && (
-        <View style={[s.page, { alignItems: "center" }]}><ActivityIndicator size="large" color={C.red} /><Text style={s.body}>{t(lang, "reading")}</Text></View>
+        <View style={[s.page, { alignItems: "center" }]}><ActivityIndicator size="large" color={C.red} /><Text style={s.body}>{t(lang, target === "omamori" ? "omaReading" : "reading")}</Text></View>
       )}
       {screen === "result" && result && <Result lang={lang} result={result} onBack={() => setScreen("home")} />}
       {screen === "manual" && <Manual lang={lang} message={message} onBack={() => setScreen("home")} />}
+      {screen === "omamoriResult" && omaResult && <OmamoriResult lang={lang} result={omaResult} saved={omaSaved} onSave={saveOmamori} onBack={() => setScreen("home")} />}
+      {screen === "omamoriManual" && <OmamoriManual lang={lang} message={message} onBack={() => setScreen("home")} />}
+      {screen === "omamoriBook" && <OmamoriBook lang={lang} list={bookList} msg={bookMsg} onShift={onShift} onRemind={onRemind} onDelete={onDelete} onBack={() => setScreen("home")} />}
       {screen === "settings" && (
         <Settings lang={lang} setLang={setLang} consent={consent} pur={pur}
           onWithdraw={async () => { await saveConsent(false); setConsent(false); }}
@@ -285,33 +321,3 @@ export default function App() {
     </SafeAreaView>
   );
 }
-
-const s = StyleSheet.create({
-  root: { flex: 1, backgroundColor: C.paper },
-  page: { padding: 20, paddingBottom: 48, gap: 12 },
-  title: { fontSize: 30, fontWeight: "800", color: C.red, marginTop: 8 },
-  h1: { fontSize: 24, fontWeight: "800", color: C.ink },
-  h2: { fontSize: 18, fontWeight: "700", color: C.ink, marginTop: 4 },
-  h3: { fontSize: 16, fontWeight: "700", color: C.red },
-  label: { fontSize: 13, color: C.sub },
-  big: { fontSize: 56, fontWeight: "800", color: C.red },
-  body: { fontSize: 16, lineHeight: 24, color: C.ink },
-  note: { fontSize: 13, lineHeight: 19, color: C.sub },
-  card: { backgroundColor: "#fff", borderRadius: 12, padding: 16, gap: 6, borderWidth: 1, borderColor: C.line },
-  notice: { backgroundColor: "#FFF4D6", borderRadius: 12, padding: 14, borderWidth: 1, borderColor: C.gold },
-  btn: { borderRadius: 12, paddingVertical: 15, paddingHorizontal: 16, alignItems: "center" },
-  btnMain: { backgroundColor: C.red },
-  btnSub: { backgroundColor: "#fff", borderWidth: 1, borderColor: C.red },
-  btnMainText: { color: "#fff", fontSize: 17, fontWeight: "700" },
-  btnSubText: { color: C.red, fontSize: 16, fontWeight: "600" },
-  rung: { flexDirection: "row", alignItems: "center", gap: 10, paddingVertical: 6, paddingHorizontal: 10, borderRadius: 8 },
-  rungOn: { backgroundColor: C.red },
-  rungKanji: { fontSize: 18, fontWeight: "700", width: 64, color: C.ink },
-  rungName: { fontSize: 14, color: C.sub, flex: 1 },
-  grid: { flexDirection: "row", flexWrap: "wrap", gap: 8 },
-  chip: { borderWidth: 1, borderColor: C.red, borderRadius: 20, paddingVertical: 8, paddingHorizontal: 14, backgroundColor: "#fff" },
-  chipOn: { backgroundColor: C.red },
-  chipText: { fontSize: 16, color: C.red },
-  links: { flexDirection: "row", gap: 20, justifyContent: "center", marginTop: 8 },
-  link: { color: C.sub, textDecorationLine: "underline", fontSize: 14 },
-});

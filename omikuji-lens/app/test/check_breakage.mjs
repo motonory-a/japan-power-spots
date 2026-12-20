@@ -11,7 +11,7 @@ const HERE = path.dirname(new URL(import.meta.url).pathname);
 
 const copy = () => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "omikuji-break-"));
-  for (const d of ["legal", "server"]) fs.cpSync(path.join(BASE, d), path.join(dir, d), { recursive: true, filter: (s) => !s.includes("node_modules") });
+  for (const d of ["legal", "server", "store"]) fs.cpSync(path.join(BASE, d), path.join(dir, d), { recursive: true, filter: (s) => !s.includes("node_modules") });
   fs.cpSync(APP, path.join(dir, "app"), { recursive: true, filter: (s) => !s.includes("node_modules") });
   // Expo の最終設定を読む点検(check_locales)のため、部品(node_modules)は本物を指すだけにする(写さない・壊さない)
   if (fs.existsSync(path.join(APP, "node_modules"))) fs.symlinkSync(path.join(APP, "node_modules"), path.join(dir, "app/node_modules"), "dir");
@@ -59,6 +59,25 @@ const CASES = [
   ["ポリシー:日本語の「保存しません」を消すと不合格", "check_privacy.mjs", (d) => edit(path.join(d, "legal/privacy.html"), (s) => s.replace("当社は写真を保存しません。", "")), 1],
   ["言い切り:日本語の許可の説明文に「必ず」を入れると不合格", "check_wording.mjs", (d) => edit(path.join(d, "app/locales/ja.json"), (s) => s.replace("おみくじを撮影して", "必ずおみくじを撮影して")), 1],
   ["App.js の書き方を壊すと不合格", "check_syntax.mjs", (d) => edit(path.join(d, "app/App.js"), (s) => s.replace("export default function App() {", "export default function App() {{")), 1],
+  // お守り(2026-12-20 追加)
+  ["お守り:韓国語の返納の案内を消すと不合格", "check_i18n.mjs", (d) => edit(path.join(d, "app/src/i18n.js"), (s) => s.replace(/    omaReturnBody: "받은[^\n]*\n/, "")), 1],
+  ["お守り:辞書のフランス語を英語のまま残すと不合格", "check_i18n.mjs", (d) => edit(path.join(d, "app/src/omamori.js"), (s) => s.replace('"Une amulette traditionnellement reçue pour prier pour la sécurité sur la route et en voyage."', '"A charm traditionally received when praying for safety on the road and while traveling."')), 1],
+  ["お守り:日本語に「ご利益があります」を入れると不合格", "check_wording.mjs", (d) => edit(path.join(d, "app/src/i18n.js"), (s) => s.replace('omaCulture: "日本の文化の案内です。', 'omaCulture: "ご利益があります。')), 1],
+  ["お守り:辞書の英語に「will protect you」を入れると不合格", "check_wording.mjs", (d) => edit(path.join(d, "app/src/omamori.js"), (s) => s.replace('"Many people keep it in their car or bag."', '"It will protect you in your car."')), 1],
+  ["お守り:ストアの下書きに「porte-bonheur」を入れると不合格", "check_wording.mjs", (d) => edit(path.join(d, "store/listing.md"), (s) => s.replace("NOUVEAU : les omamori (amulettes)", "NOUVEAU : les omamori (porte-bonheur)")), 1],
+  ["お守り:壊していない写しは合格する(基準)", "check_omamori.mjs", () => {}, 0],
+  ["お守り:撮る前の「手元で撮る」案内を飛ばすと不合格", "check_omamori.mjs", (d) => edit(path.join(d, "app/App.js"), (s) => s.replace('if (!omaMannersSeen) { setScreen("omamoriManners"); return; }', "")), 1],
+  ["お守り:削除のときにお知らせを取り消さないと不合格", "check_omamori.mjs", (d) => edit(path.join(d, "app/src/omamori.js"), (s) => s.replace("await cancel(list.find((x) => x.id === id)); ", "")), 1],
+  ["お守り:許可を聞かずにお知らせを入れると不合格", "check_omamori.mjs", (d) => edit(path.join(d, "app/src/omamori.js"), (s) => s.replace('if (!(await notifier.ask())) return { ok: false, reason: "denied", list };', "")), 1],
+  ["お守り:帳面に写真などの余分な欄を残すと不合格", "check_omamori.mjs", (d) => edit(path.join(d, "app/src/omamori.js"), (s) => s.replace('const tidy = (e) => Object.fromEntries(ENTRY_FIELDS.map((k) => [k, e?.[k] ?? (k === "reminderId" ? null : "")]));', "const tidy = (e) => ({ ...e });").replace("lang: cut(lang, 8), reminderId: null,", "lang: cut(lang, 8), reminderId: null, raw: r,")), 1],
+  ["お守り:起動時に帳面やお知らせを触ると不合格", "check_omamori.mjs", (d) => edit(path.join(d, "app/App.js"), (s) => s.replace("const id = await getDeviceId(); setDeviceId(id);", "const id = await getDeviceId(); setDeviceId(id); book.list();")), 1],
+  ["お守り:寺社名を「分からない」と出さないようにすると不合格", "check_omamori.mjs", (d) => edit(path.join(d, "app/src/OmamoriScreens.js"), (s) => s.replace('if (!name) return t(lang, "omaShrineUnknown");', 'if (!name) return "";')), 1],
+  ["お守り:種類(kind)をつけずに送ると不合格", "check_features.mjs", (d) => edit(path.join(d, "app/src/api.js"), (s) => s.replace("body: JSON.stringify({ deviceId, lang, kind, image: base64,", "body: JSON.stringify({ deviceId, lang, image: base64,")), 1],
+  ["ポリシー:韓国語の「マイお守り帳は端末の中だけ」を消すと不合格", "check_privacy.mjs", (d) => edit(path.join(d, "legal/privacy.html"), (s) => s.replace("나의 오마모리 수첩은 사용자의 기기 안에만 저장됩니다.", "")), 1],
+  ["ストア:壊していない写しは合格する(基準)", "check_store.mjs", () => {}, 0],
+  ["ストア:簡体字の説明から「我的御守手帐」を消すと不合格", "check_store.mjs", (d) => edit(path.join(d, "store/listing.md"), (s) => s.replace("可以存入「我的御守手帐」", "可以存入手帐")), 1],
+  ["ストア:問い合わせ先を別の宛先にすると不合格", "check_store.mjs", (d) => edit(path.join(d, "store/listing.md"), (s) => s.replace("Contacto: info@ryuride.co.jp", "Contacto: hola@example.com")), 1],
+  ["ストア:サブタイトルを30文字より長くすると不合格", "check_store.mjs", (d) => edit(path.join(d, "store/listing.md"), (s) => s.replace("- Subtitle: Omikuji & omamori translator", "- Subtitle: Omikuji & omamori translator for travelers")), 1],
 ];
 for (const [name, script, breakIt, want] of CASES) {
   const dir = copy();
@@ -74,6 +93,12 @@ const SERVER = [
   ["サーバー:読めなかった回を「AIを呼んだ回数」に数えないようにすると不合格", (d) => edit(path.join(d, "server/src/index.js"), (s) => s.replace("[kTry]: String(c.tries + 1), ", "")), 1],
   ["サーバー:全員合わせた1日の上限を外すと不合格", (d) => edit(path.join(d, "server/src/index.js"), (s) => s.replace("if (c.gAll >= L.AI_GLOBAL_PER_DAY)", "if (false)")), 1],
   ["サーバー:読めなかったときに枚数を戻さないと不合格", (d) => edit(path.join(d, "server/src/index.js"), (s) => s.replace("if (n > 0) await this.storage.put(k, String(n - 1));", "")), 1],
+  // お守り(2026-12-20 追加)
+  ["サーバー:お守りだけ別の回数で数えると不合格(合算が外れる)", (d) => edit(path.join(d, "server/src/index.js"), (s) => s.replace('const g = await gate(env, "begin", { deviceId, paid, who: await who(request) });', 'const g = await gate(env, "begin", { deviceId: kind === "omamori" ? "om" + deviceId : deviceId, paid, who: await who(request) });')), 1],
+  ["サーバー:お守りの返事の上限を増やすと不合格(費用の上限が増える)", (d) => edit(path.join(d, "server/src/index.js"), (s) => s.replace("max_tokens: MAX_TOKENS,", 'max_tokens: kind === "omamori" ? MAX_TOKENS * 2 : MAX_TOKENS,')), 1],
+  ["サーバー:お守りの言い切りの点検を外すと不合格", (d) => edit(path.join(d, "server/src/index.js"), (s) => s.replace("said: (r) => [r.text.meaning, ...r.notes] },", "said: () => [] },")), 1],
+  ["サーバー:寺社名を空でも「確か」とすると不合格", (d) => edit(path.join(d, "server/src/index.js"), (s) => s.replace('shrine: { name: shrineName, confidence: shrineName ? conf(r.shrine?.confidence) : "low" },', 'shrine: { name: shrineName, confidence: "high" },')), 1],
+  ["サーバー:お守りの指示文を長くすると不合格(1回の費用がおみくじを超える)", (d) => edit(path.join(d, "server/src/index.js"), (s) => s.replace("This is a cultural guide.", "This is a cultural guide. " + "Please be careful and thorough. ".repeat(30))), 1],
   ["サーバー:CORS の許可を付けると不合格", (d) => edit(path.join(d, "server/src/index.js"), (s) => s.replace('"x-content-type-options": "nosniff" };', '"x-content-type-options": "nosniff", "access-control-allow-origin": "*" };')), 1],
 ];
 for (const [name, breakIt, want] of SERVER) {
