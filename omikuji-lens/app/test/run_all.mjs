@@ -11,6 +11,8 @@ const runs = [
   ["占いの言い切りの禁止(各言語)", path.join(dir, "check_wording.mjs")],
   ["構文チェック", path.join(dir, "check_syntax.mjs")],
   ["同意・鍵・代替・作法・リンク", path.join(dir, "check_features.mjs")],
+  ["本番の住所の差し替え・本番ビルド前の点検", path.join(dir, "check_release.mjs")],
+  ["精度テストの道具(AIは呼ばない)", path.join(dir, "check_accuracy.mjs")],
   ["サーバー(上限・鍵なし・写真を保存しない)", path.join(dir, "../../server/test/run.mjs")],
   ["わざと壊して不合格になるか", path.join(dir, "check_breakage.mjs")],
 ];

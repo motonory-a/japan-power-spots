@@ -1,5 +1,9 @@
 // 置き場所の設定。鍵はここに書かない。
-// API_URL:中継サーバーの住所。サーバーを公開したあとで総合担当が入れる(空のあいだは「自分で選ぶ」だけ動く)。
+// API_URL:中継サーバーの住所。アプリ全体でここ1か所だけ(ほかのファイルに住所を書かない。テストで確かめている)。
+//   今は仮の値(空)。空のあいだは写真を送らず「自分で選ぶ」だけ動く。
+//   差し替えは手で書かずに次のコマンドで行う(https か・最後に / が無いかを確かめてから書き換える):
+//     node scripts/set_api_url.mjs https://omikuji-lens-api.<workers.dev 名>.workers.dev
+//   本番ビルド(EAS production)は、ここが空のままだと scripts/check_release.mjs が止める。
 export const API_URL = "";
 // プライバシーポリシーと利用規約(GitHub Pages で公開される場所)
 export const SITE = "https://motonory-a.github.io/japan-power-spots/omikuji-lens/legal/";
