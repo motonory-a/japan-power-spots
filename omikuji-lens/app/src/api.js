@@ -1,4 +1,5 @@
-// 中継サーバーとのやりとり。写真を送るのは readOmikuji だけ。同意が無いときは送らない。
+// 中継サーバーとのやりとり。写真を送るのは readPhoto だけ。同意が無いときは送らない。
+// kind:読むものの種類("omikuji" / "omamori")。回数はサーバーで合算して数える。
 import * as ImageManipulator from "expo-image-manipulator";
 import { API_URL, MAX_EDGE } from "./config.js";
 
@@ -10,13 +11,15 @@ export async function preparePhoto(uri, width, height) {
   return out.base64;
 }
 
-export async function readOmikuji({ consent, deviceId, lang, base64 }) {
+export const KINDS = ["omikuji", "omamori"];
+export async function readPhoto({ consent, deviceId, lang, kind = "omikuji", base64 }) {
   if (!consent) return { ok: false, reason: "no_consent", fallback: "manual" };
+  if (!KINDS.includes(kind)) return { ok: false, reason: "bad_kind", fallback: "manual" };
   if (!API_URL) return { ok: false, reason: "not_ready", fallback: "manual" };
   try {
     const r = await fetch(`${API_URL}/read`, {
       method: "POST", headers: { "content-type": "application/json" },
-      body: JSON.stringify({ deviceId, lang, image: base64, mime: "image/jpeg" }),
+      body: JSON.stringify({ deviceId, lang, kind, image: base64, mime: "image/jpeg" }),
     });
     const d = await r.json().catch(() => ({}));
     if (r.ok && d.ok) return d;

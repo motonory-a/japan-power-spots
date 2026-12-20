@@ -36,6 +36,21 @@ for (const l of WANT) {
   check(`${l}:問い合わせ先が ${MAIL}`, s.includes(`href="mailto:${MAIL}"`));
   check(`${l}:最終更新の日付がある`, /2026/.test(text));
 }
+// お守り(2026-12-20 追加):写真はおみくじと同じ扱い・マイお守り帳は端末の中だけ・お知らせは選んだときだけ・回数は合算
+const OMA = {
+  en: [/Photos of omamori \(charms\) are handled in the same way as omikuji photos/, /My Omamori Book is saved only on your device/, /no photo is saved/, /Return reminders are set only if you turn them on/, /counted together/],
+  ja: [/お守りの写真も、おみくじの写真と同じ扱い/, /マイお守り帳は、お使いの端末の中だけに保存/, /写真も保存しません/, /ご自身でオンにしたときだけ/, /おみくじとお守りを合わせて数えます/],
+  ko: [/오마모리\(부적\) 사진도 오미쿠지 사진과 똑같이/, /기기 안에만 저장/, /사진도 저장하지 않습니다/, /켰을 때만 설정/, /합쳐서 셉니다/],
+  "zh-Hant": [/御守的照片與御神籤的照片處理方式相同/, /只保存在您的裝置中/, /也不保存照片/, /只在您開啟時才會設定/, /合併計算/],
+  "zh-Hans": [/御守的照片与签纸的照片处理方式相同/, /只保存在您的设备中/, /也不保存照片/, /只在您开启时才会设定/, /合并计算/],
+  fr: [/Les photos d’omamori \(amulettes\) sont traitées comme les photos d’omikuji/, /enregistré uniquement sur votre appareil/, /aucune photo n’est enregistrée/, /que si vous les activez/, /comptées ensemble/],
+  es: [/Las fotos de omamori \(amuletos\) se tratan igual que las fotos de omikuji/, /se guarda solo en tu dispositivo/, /no se guarda ninguna foto/, /solo se programan si los activas/, /se cuentan juntas/],
+};
+for (const l of WANT) {
+  const text = (sections[l] || "").replace(/<[^>]+>/g, " ");
+  const miss = OMA[l].filter((r) => !r.test(text)).map((r) => r.source);
+  check(`${l}:お守り(写真の扱い・帳面は端末の中だけ・お知らせは選んだときだけ・回数の合算)`, miss.length === 0, `\n    抜け: ${miss.join(" / ")}`);
+}
 const mails = [...html.matchAll(/mailto:([^"]+)"/g)].map((m) => m[1]);
 check(`問い合わせ先は ${MAIL} だけ(ほかの宛先が無い)`, mails.length >= 7 && mails.every((m) => m === MAIL), `(${[...new Set(mails)].join(",")})`);
 // 利用規約の問い合わせ先も同じ。古い宛先(akimoto@)が omikuji-lens/ の中に残っていないこと

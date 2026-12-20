@@ -10,12 +10,13 @@ const api = fs.readFileSync(p("src/api.js"), "utf8");
 const cfg = fs.readFileSync(p("src/config.js"), "utf8");
 const pur = fs.readFileSync(p("src/purchases.js"), "utf8");
 const toml = fs.readFileSync(base("server/wrangler.toml"), "utf8");
-const allApp = [app, api, cfg, pur, fs.readFileSync(p("src/device.js"), "utf8")].join("\n");
+const allApp = [app, api, cfg, pur, ...["device.js", "omamori.js", "omamoriDevice.js", "OmamoriScreens.js", "ui.js"].map((f) => fs.readFileSync(p("src", f), "utf8"))].join("\n");
 
 // 1. 同意(写真を外のAIに送る前)
 const body = (name) => { const i = app.indexOf(`function ${name}(`); const j = app.indexOf("\nfunction ", i + 10); return app.slice(i, j < 0 ? undefined : j); };
-check("写真を送る処理(readOmikuji)を呼ぶのは1か所だけ", (app.match(/readOmikuji\(/g) || []).length === 1);
-check("その1か所は同意の状態(consent)を渡している", /readOmikuji\(\{ consent, deviceId, lang,/.test(app));
+const allScreens = app + fs.readFileSync(p("src/OmamoriScreens.js"), "utf8");
+check("写真を送る処理(readPhoto)を呼ぶのは1か所だけ(おみくじ・お守り共通)", (allScreens.match(/readPhoto\(/g) || []).length === 1);
+check("その1か所は同意の状態(consent)と読むものの種類(kind)を渡している", /readPhoto\(\{ consent, deviceId, lang, kind: what,/.test(app));
 check("撮る/選ぶは、同意が無ければ同意の画面へ行く", /if \(!consent\) \{ setScreen\("consent"\); return; \}/.test(app));
 check("初めて開いたとき(まだ答えていない)は同意の画面から始まる", /setScreen\(!agreed && !asked \? "consent" : "home"\)/.test(app));
 check("同意の画面に「占わない」と「送る先・保存しない」が出る", /t\(lang, "notFortune"\)/.test(body("Consent")) && /t\(lang, "consentBody"\)/.test(body("Consent")));
@@ -31,12 +32,19 @@ const stub = { name: "stub", setup(b) {
 const out = await build({ entryPoints: [p("src/api.js")], bundle: true, write: false, format: "esm", platform: "neutral", plugins: [stub], logLevel: "silent" });
 const mod = await import("data:text/javascript;base64," + Buffer.from(out.outputFiles[0].text).toString("base64"));
 const sent = []; globalThis.fetch = async (u, o) => { sent.push({ u, o }); return new Response(JSON.stringify({ ok: true, result: {} }), { status: 200 }); };
-let r = await mod.readOmikuji({ consent: false, deviceId: "x".repeat(20), lang: "en", base64: "QUJD" });
+let r = await mod.readPhoto({ consent: false, deviceId: "x".repeat(20), lang: "en", base64: "QUJD" });
 check("同意が無いと、写真はどこにも送られない(動かして確認)", sent.length === 0 && r.fallback === "manual");
-r = await mod.readOmikuji({ consent: true, deviceId: "x".repeat(20), lang: "en", base64: "QUJD" });
+r = await mod.readPhoto({ consent: false, deviceId: "x".repeat(20), lang: "en", kind: "omamori", base64: "QUJD" });
+check("お守りも、同意が無いと写真はどこにも送られない", sent.length === 0 && r.fallback === "manual");
+r = await mod.readPhoto({ consent: true, deviceId: "x".repeat(20), lang: "en", base64: "QUJD" });
 check("同意があれば、当社のサーバー(/read)にだけ送る", sent.length === 1 && String(sent[0].u) === "https://api.example.test/read" && r.ok === true);
+check("種類を書かなければ「おみくじ」として送る", JSON.parse(sent[0].o.body).kind === "omikuji");
+r = await mod.readPhoto({ consent: true, deviceId: "x".repeat(20), lang: "ko", kind: "omamori", base64: "QUJD" });
+check("お守りは kind:\"omamori\" をつけて同じ /read に送る", sent.length === 2 && String(sent[1].u) === "https://api.example.test/read" && JSON.parse(sent[1].o.body).kind === "omamori");
+r = await mod.readPhoto({ consent: true, deviceId: "x".repeat(20), lang: "en", kind: "tarot", base64: "QUJD" });
+check("知らない種類は送らない", sent.length === 2 && r.ok === false);
 globalThis.fetch = async () => { throw new Error("offline"); };
-r = await mod.readOmikuji({ consent: true, deviceId: "x".repeat(20), lang: "en", base64: "QUJD" });
+r = await mod.readPhoto({ consent: true, deviceId: "x".repeat(20), lang: "en", base64: "QUJD" });
 check("つながらないときは「自分で選ぶ」へ案内する", r.ok === false && r.reason === "offline" && r.fallback === "manual");
 check("送る前に写真を縮めて作り直す(長い辺1568・位置などの付属情報を落とす)", /MAX_EDGE = 1568/.test(cfg) && /manipulateAsync\(/.test(api) && /exif: false/.test(app));
 

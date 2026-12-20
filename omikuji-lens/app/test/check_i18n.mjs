@@ -4,6 +4,7 @@ import { p, base, imp, checker } from "./_root.mjs";
 const { check, done } = checker();
 const { LANGS, LANG_LABEL, T, pickLang, t } = await imp(p("src/i18n.js"));
 const D = await imp(p("src/dict.js"));
+const O = await imp(p("src/omamori.js"));
 const S = await imp(base("server/src/index.js"));
 
 const WANT = ["en", "ko", "zh-Hant", "zh-Hans", "fr", "es", "ja"];
@@ -30,6 +31,13 @@ const bad = [];
 for (const f of D.FORTUNES) if (!full(f.name)) bad.push(`吉凶 ${f.key}`);
 for (const s of [...D.SECTIONS, D.OTHER_SECTION]) { if (!full(s.name)) bad.push(`項目名 ${s.key}`); if (!full(s.about)) bad.push(`項目の説明 ${s.key}`); }
 for (const ph of D.PHRASES) if (!full(ph.mean)) bad.push(`言葉 ${ph.jp}`);
+const badO = [];
+for (const x of [...O.OMAMORI_TYPES, O.OTHER_OMAMORI]) for (const f of ["name", "about", "keep"]) if (!full(x[f])) badO.push(`お守り ${x.key} の ${f}`);
+check(`お守りの辞書(種類${O.OMAMORI_TYPES.length}+そのほか・名前/説明/持ち方)が全言語そろっている`, badO.length === 0, `\n    抜け: ${badO.join(", ")}`);
+const sameO = [...O.OMAMORI_TYPES, O.OTHER_OMAMORI].flatMap((x) => ["about", "keep"].flatMap((f) => WANT.filter((l) => l !== "en" && x[f][l] === x[f].en).map((l) => `${x.key}.${f}.${l}`)));
+check("お守りの辞書に英語のまま残った文がない", sameO.length === 0, `\n    英語のまま: ${sameO.join(", ")}`);
+check("お守りの種類はサーバーの一覧と同じ(「その他」を含む)", JSON.stringify([...O.OMAMORI_TYPES.map((x) => x.key), "other"]) === JSON.stringify(S.OMAMORI_TYPE_KEYS));
+check("お知らせの文({type} 入り)が7言語そろっている", WANT.every((l) => /\{type\}/.test(T[l].reminderBody) && T[l].reminderTitle));
 check(`辞書(吉凶${D.FORTUNES.length}・項目${D.SECTIONS.length}・言葉${D.PHRASES.length})が全言語そろっている`, bad.length === 0, `\n    抜け: ${bad.join(", ")}`);
 check("辞書の吉凶はサーバーの吉凶の一覧と同じ", JSON.stringify(D.FORTUNES.map((f) => f.key)) === JSON.stringify(S.FORTUNE_KEYS));
 check("辞書の項目はサーバーの項目の一覧と同じ(「その他」を除く)", JSON.stringify([...D.SECTIONS.map((s) => s.key), "other"]) === JSON.stringify(S.SECTION_KEYS));
