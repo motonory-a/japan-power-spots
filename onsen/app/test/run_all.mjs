@@ -12,6 +12,7 @@ const runs = [
   ["ホーム画面の名前の7言語(Expo の最終設定)", "check_locales.mjs"],
   ["プライバシーポリシー・利用規約・特定商取引法の表記(下書き)", "check_legal.mjs"],
   ["買い切り・鍵なし・通信なし・AIなし・地図とメールは外のアプリ", "check_features.mjs"],
+  ["見た目の決まり(DESIGN.md)とコードの色", "check_design.mjs"],
   ["構文チェック", "check_syntax.mjs"],
   ["本番ビルド前の点検", "check_release.mjs"],
   ["わざと壊して不合格になるか", "check_breakage.mjs"],
