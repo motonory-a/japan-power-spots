@@ -1,0 +1,45 @@
+{
+  "expo": {
+    "name": "Kanji Name Maker",
+    "slug": "kanji-name-maker",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "platforms": ["ios"],
+    "splash": {
+      "image": "./assets/splash-icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#B7282E"
+    },
+    "ios": {
+      "bundleIdentifier": "jp.co.ryuride.kanjiname",
+      "supportsTablet": false,
+      "icon": "./assets/icon.png",
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false,
+        "CFBundleAllowMixedLocalizations": true,
+        "CFBundleDisplayName": "Kanji Name",
+        "NSPhotoLibraryAddUsageDescription": "Used only when you choose to save your name card image to your photos."
+      }
+    },
+    "locales": {
+      "en": "./locales/en.json",
+      "ja": "./locales/ja.json",
+      "es": "./locales/es.json",
+      "fr": "./locales/fr.json",
+      "zh-Hant": "./locales/zh-Hant.json",
+      "ko": "./locales/ko.json",
+      "de": "./locales/de.json"
+    },
+    "owner": "ryuride",
+    "plugins": [
+      [
+        "expo-localization",
+        {
+          "supportedLocales": ["en", "ja", "es", "fr", "zh-Hant", "ko", "de"]
+        }
+      ]
+    ]
+  }
+}

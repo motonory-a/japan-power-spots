@@ -1,0 +1,6 @@
+{
+  "ios": {
+    "CFBundleDisplayName": "Kanji Name",
+    "NSPhotoLibraryAddUsageDescription": "只在你選擇把名字卡片的圖片儲存到照片時使用。"
+  }
+}

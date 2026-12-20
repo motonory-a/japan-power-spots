@@ -1,0 +1,33 @@
+# Kanji Name Maker(kanji-name/)の自動テスト。kanji-name/ に変更があったときだけ動く。
+# テストを走らせるだけで、何も書き込まない・公開しない。AIは使わない。
+name: Kanji Name Maker の自動テスト
+on:
+  push:
+    branches: [main]
+    paths: ['kanji-name/**', '.github/workflows/kanji-name-test.yml']
+  pull_request:
+    paths: ['kanji-name/**', '.github/workflows/kanji-name-test.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: kanji-name-test-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: kanji-name/app
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: kanji-name/app/package-lock.json
+      - run: npm ci --no-audit --no-fund
+      - run: npm test
+      - name: iPhone 用に組み立てられるか(Metro で書き出し)
+        run: npx expo export --platform ios --output-dir /tmp/kn-export
