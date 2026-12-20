@@ -32,6 +32,7 @@ async function route(page, { blockCdn = false } = {}) {
       return r.fulfill({ status: 200, contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: JSON.stringify(body) });
     }
     if (u.includes('wikidata.org/w/api.php') || u.includes('commons.wikimedia.org/w/api.php')) return r.fulfill({ status: 200, contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: '{"entities":{}}' });
+    if (u.includes('googletagmanager.com')) return r.fulfill({ status: 200, contentType: 'application/javascript', body: '' }); // Googleアナリティクス(2026-11-18 追加)はテストでは空で返す
     if (u.includes('fonts.googleapis.com')) return r.fulfill({ status: 200, contentType: 'text/css', body: '' });
     if (u.includes('tile.openstreetmap.org')) return r.fulfill({ status: 200, contentType: 'image/png', body: fs.readFileSync(path.join(__dirname, 'fixtures/tile.png')) });
     if (u.startsWith('file://')) return r.continue();
