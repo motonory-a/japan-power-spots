@@ -1,0 +1,815 @@
+{
+ "about": "Onsen Ready の公式のタトゥー情報(層B)。施設・運営会社・市町村・公式観光サイトの公式ページで確かめたものだけ。OSM からは1件も取らない。施設とは施設番号(place)だけでつなぐ。点検: node scripts/check_data.mjs",
+ "license_note": "Ryuride Co., Ltd. own research from official pages. Not derived from OpenStreetMap; not covered by the ODbL.",
+ "derived_from_osm": false,
+ "version": 2,
+ "checked_by": "Claude (2026-12-20)",
+ "statuses": [
+  "ok",
+  "cover",
+  "private_only",
+  "ng",
+  "unverified"
+ ],
+ "source_kinds": [
+  "facility",
+  "operator",
+  "municipal",
+  "tourism_official"
+ ],
+ "sources": {
+  "www.daikokuyu.com": {
+   "publisher": "Daikokuyu (facility)",
+   "kind": "facility"
+  },
+  "koganeyu.com": {
+   "publisher": "Koganeyu (facility)",
+   "kind": "facility"
+  },
+  "www.sayanoyudokoro.co.jp": {
+   "publisher": "Saya no Yudokoro (facility)",
+   "kind": "facility"
+  },
+  "thermae-yu.jp": {
+   "publisher": "Thermae-yu (facility)",
+   "kind": "facility"
+  },
+  "tenzan.jp": {
+   "publisher": "Tenzan Tohji-kyo (facility)",
+   "kind": "facility"
+  },
+  "hakoneyuryo.jp": {
+   "publisher": "Hakone Yuryo (facility)",
+   "kind": "facility"
+  },
+  "www.yunessun.com": {
+   "publisher": "Hakone Kowakien Yunessun (facility)",
+   "kind": "facility"
+  },
+  "www.princehotels.co.jp": {
+   "publisher": "Prince Hotels (operator)",
+   "kind": "operator"
+  },
+  "www.hottarakashi-onsen.com": {
+   "publisher": "Hottarakashi Onsen (facility)",
+   "kind": "facility"
+  },
+  "www.fuji-yurari.jp": {
+   "publisher": "Fuji Chobo no Yu Yurari (facility)",
+   "kind": "facility"
+  },
+  "www.benifuji.co.jp": {
+   "publisher": "Benifuji no Yu (facility)",
+   "kind": "facility"
+  },
+  "onsen-kusatsu.com": {
+   "publisher": "Kusatsu Tourism Public Corporation (operator of the three public baths)",
+   "kind": "operator"
+  },
+  "visitkinosaki.com": {
+   "publisher": "Visit Kinosaki, official tourism site of Kinosaki Onsen (Toyooka City)",
+   "kind": "tourism_official"
+  },
+  "www3.city.toyooka.lg.jp": {
+   "publisher": "Toyooka City (ordinance on the public baths)",
+   "kind": "municipal"
+  },
+  "enjoyonsen.city.beppu.oita.jp": {
+   "publisher": "Beppu City, Enjoy Onsen site",
+   "kind": "municipal"
+  },
+  "www.city.beppu.oita.jp": {
+   "publisher": "Beppu City",
+   "kind": "municipal"
+  },
+  "www.yamanashi-kankou.jp": {
+   "publisher": "Yamanashi Prefecture official tourism site",
+   "kind": "tourism_official"
+  },
+  "www.hyotan-onsen.com": {
+   "publisher": "Hyotan Onsen (facility)",
+   "kind": "facility"
+  },
+  "hakuba-happo-onsen.jp": {
+   "publisher": "Hakuba Happo Onsen (operated by Happo-one Kaihatsu)",
+   "kind": "operator"
+  },
+  "www.hyatt.com": {
+   "publisher": "Park Hyatt Niseko Hanazono (Hyatt, operator)",
+   "kind": "operator"
+  },
+  "kanronomori.com": {
+   "publisher": "Hotel Kanronomori (facility)",
+   "kind": "facility"
+  },
+  "www.mokunosho.com": {
+   "publisher": "Tsuruga Bessou Moku no Sho (facility)",
+   "kind": "facility"
+  },
+  "kurama-spa.com": {
+   "publisher": "Kurama Onsen (facility)",
+   "kind": "facility"
+  },
+  "dormy-hotels.com": {
+   "publisher": "Dormy Hotels (operator of Fufu no Yu)",
+   "kind": "operator"
+  },
+  "hotelkuu.jp": {
+   "publisher": "HOTEL KUU KYOTO (facility)",
+   "kind": "facility"
+  },
+  "www.yokotekan.com": {
+   "publisher": "Ikaho Onsen Yokotekan (facility)",
+   "kind": "facility"
+  },
+  "www.tenbo.com": {
+   "publisher": "Ikaho Onsen Hotel Tenbo (facility)",
+   "kind": "facility"
+  },
+  "www.dogomiyu.jp": {
+   "publisher": "Dogo Miyu (facility)",
+   "kind": "facility"
+  },
+  "www.dogohakuro.jp": {
+   "publisher": "Dogo hakuro (facility)",
+   "kind": "facility"
+  },
+  "www.gero-ogawaya.net": {
+   "publisher": "Gero Onsen Ogawaya (facility)",
+   "kind": "facility"
+  },
+  "www.geroyamagataya.com": {
+   "publisher": "Gero Onsen Yamagataya (facility)",
+   "kind": "facility"
+  },
+  "www.suimeikan.co.jp": {
+   "publisher": "Gero Onsen Suimeikan (facility)",
+   "kind": "facility"
+  },
+  "www.kankou-gifu.jp": {
+   "publisher": "Gifu Prefectural Tourism Federation, official tourism site",
+   "kind": "tourism_official"
+  },
+  "relohotels.com": {
+   "publisher": "Relo Hotels & Resorts (operator of Atami Fuga)",
+   "kind": "operator"
+  },
+  "www.atami-fuga.com": {
+   "publisher": "Atami Fuga (facility)",
+   "kind": "facility"
+  },
+  "www.spaworld.co.jp": {
+   "publisher": "Spa World (facility)",
+   "kind": "facility"
+  },
+  "solaniwa.com": {
+   "publisher": "Solaniwa Onsen Osaka Bay Tower (facility)",
+   "kind": "facility"
+  },
+  "akebonoyu.jp": {
+   "publisher": "Akebonoyu (facility)",
+   "kind": "facility"
+  },
+  "www.gotokyo.org": {
+   "publisher": "GO TOKYO, official Tokyo travel guide (Tokyo Convention & Visitors Bureau)",
+   "kind": "tourism_official"
+  },
+  "www.asaya-hotel.co.jp": {
+   "publisher": "Kinugawa Onsen Asaya Hotel (facility)",
+   "kind": "facility"
+  },
+  "www.kinugawaonsenhotel.com": {
+   "publisher": "Kinugawa Onsen Hotel (facility)",
+   "kind": "facility"
+  }
+ },
+ "areas": [
+  {
+   "id": "tokyo",
+   "name_en": "Tokyo",
+   "name_ja": "東京"
+  },
+  {
+   "id": "hakone",
+   "name_en": "Hakone",
+   "name_ja": "箱根"
+  },
+  {
+   "id": "fuji",
+   "name_en": "Mt. Fuji area (Yamanashi)",
+   "name_ja": "富士山周辺(山梨)"
+  },
+  {
+   "id": "kusatsu",
+   "name_en": "Kusatsu",
+   "name_ja": "草津"
+  },
+  {
+   "id": "kinosaki",
+   "name_en": "Kinosaki",
+   "name_ja": "城崎"
+  },
+  {
+   "id": "beppu",
+   "name_en": "Beppu",
+   "name_ja": "別府"
+  },
+  {
+   "id": "kyoto",
+   "name_en": "Kyoto (incl. Arashiyama, Kurama)",
+   "name_ja": "京都(嵐山・鞍馬など)"
+  },
+  {
+   "id": "osaka",
+   "name_en": "Osaka",
+   "name_ja": "大阪"
+  },
+  {
+   "id": "niseko",
+   "name_en": "Niseko",
+   "name_ja": "ニセコ"
+  },
+  {
+   "id": "hakuba",
+   "name_en": "Hakuba",
+   "name_ja": "白馬"
+  },
+  {
+   "id": "nikko",
+   "name_en": "Nikko & Kinugawa",
+   "name_ja": "日光・鬼怒川"
+  },
+  {
+   "id": "ikaho",
+   "name_en": "Ikaho",
+   "name_ja": "伊香保"
+  },
+  {
+   "id": "atami",
+   "name_en": "Atami",
+   "name_ja": "熱海"
+  },
+  {
+   "id": "gero",
+   "name_en": "Gero",
+   "name_ja": "下呂"
+  },
+  {
+   "id": "dogo",
+   "name_en": "Dogo (Matsuyama)",
+   "name_ja": "道後(松山)"
+  }
+ ],
+ "entries": [
+  {
+   "place": "OR000046",
+   "legacy_id": "tokyo-daikokuyu",
+   "area": "tokyo",
+   "tattoo": "ok",
+   "day_use": null,
+   "note_en": "The official FAQ says guests with tattoos can bathe.",
+   "note_ja": "公式のよくある質問に、タトゥーがあっても入浴できると書かれています。",
+   "source": "https://www.daikokuyu.com/services.html",
+   "checked": "2026-12-20"
+  },
+  {
+   "place": "OR000047",
+   "legacy_id": "tokyo-koganeyu",
+   "area": "tokyo",
+   "tattoo": "ok",
+   "day_use": null,
+   "note_en": "The official Q&A says guests with tattoos can use the bath.",
+   "note_ja": "公式のQ&Aに、タトゥーがあっても入浴できると書かれています。",
+   "source": "https://koganeyu.com/posts/QandA",
+   "checked": "2026-12-20"
+  },
+  {
+   "place": "OR000049",
+   "legacy_id": "tokyo-sayanoyudokoro",
+   "area": "tokyo",
+   "tattoo": "cover",
+   "day_use": null,
+   "note_en": "Allowed only if the tattoo is fully covered with up to two of the facility's own cover seals (11 x 20 cm, sold there). Notice dated 25 Feb 2024.",
+   "note_ja": "施設で売っている専用のカバーシール(11×20cm)2枚までで全部隠せる場合だけ入浴できます。2024年2月25日付のお知らせです。",
+   "source": "https://www.sayanoyudokoro.co.jp/information/%E3%82%BF%E3%83%88%E3%82%A5%E3%83%BC%E3%83%BB%E5%88%BA%E9%9D%92%E3%81%8C%E3%81%82%E3%82%8B%E6%96%B9%E3%81%AE%E3%81%94%E5%85%A5%E9%A4%A8%E3%81%AB%E9%96%A2%E3%81%97%E3%81%A6/",
+   "checked": "2026-12-20"
+  },
+  {
+   "place": "OR000050",
+   "legacy_id": "tokyo-thermaeyu",
+   "area": "tokyo",
+   "tattoo": "cover",
+   "day_use": null,
+   "note_en": "For overseas tourists only: buy and wear one of the facility's tattoo stickers and show your passport or air ticket.",
+   "note_ja": "海外からの旅行者だけが対象です。施設のタトゥーシールを買って貼り、パスポートか航空券を見せる決まりです。",
+   "source": "https://thermae-yu.jp/user-guide/",
+   "checked": "2026-12-20"
+  },
+  {
+   "place": "OR000016",
+   "legacy_id": "hakone-tenzan",
+   "area": "hakone",
+   "tattoo": "ok",
+   "day_use": null,
+   "note_en": "The official Q&A says a guest with tattoos is not refused when visiting alone; groups of tattooed guests are refused. One small private bath in a suite is excluded.",
+   "note_ja": "公式のQ&Aでは、タトゥーのある人が一人で来る場合は断らないとしています。タトゥーのある人の団体は断られます。客室の小さな貸切風呂1か所は対象外です。",
+   "source": "https://tenzan.jp/qa/",
+   "checked": "2026-12-20"
+  },
+  {
+   "place": "OR000019",
+   "legacy_id": "hakone-yuryo",
+   "area": "hakone",
+   "tattoo": "ok",
+   "day_use": null,
+   "note_en": "The official site says the tattoo restriction was lifted on 1 April 2025.",
+   "note_ja": "公式サイトに、2025年4月1日でタトゥーの制限をなくしたと書かれています。",
+   "source": "https://hakoneyuryo.jp/",
+   "checked": "2026-12-20"
+  },
+  {
+   "place": "OR000017",
+   "legacy_id": "hakone-yunessun",
+   "area": "hakone",
+   "tattoo": "cover",
+   "day_use": null,
+   "note_en": "Mori no Yu (nude baths): only if fully covered with two of the facility's paid cover seals. Yunessun (swimsuit area): cover tattoos with a rash guard or similar.",
+   "note_ja": "森の湯(裸で入る風呂)は、施設の有料カバーシール2枚で全部隠せる場合だけ入れます。ユネッサン(水着エリア)はラッシュガードなどで隠す決まりです。",
+   "source": "https://www.yunessun.com/news/detail/?CN=413712",
+   "checked": "2026-12-20"
+  },
+  {
+   "place": "OR000015",
+   "legacy_id": "hakone-ryuguden",
+   "area": "hakone",
+   "tattoo": "unverified",
+   "day_use": null,
+   "note_en": "The official page only says use by guests with tattoos may be partly restricted, without details.",
+   "note_ja": "公式ページには、タトゥーのある人の利用を一部制限することがある、とだけ書かれていて、詳しい条件はありません。",
+   "source": "https://www.princehotels.co.jp/ryuguden/honkan/",
+   "checked": "2026-12-20"
+  },
+  {
+   "place": "OR000018",
+   "legacy_id": "hakone-yunohanazawa",
+   "area": "hakone",
+   "tattoo": "unverified",
+   "day_use": null,
+   "note_en": "The official page only says use by guests with tattoos may be partly restricted, without details.",
+   "note_ja": "公式ページには、タトゥーのある人の利用を一部制限することがある、とだけ書かれていて、詳しい条件はありません。",
+   "source": "https://www.princehotels.co.jp/yunohana/onsen/",
+   "checked": "2026-12-20"
+  },
+  {
+   "place": "OR000010",
+   "legacy_id": "fuji-hottarakashi",
+   "area": "fuji",
+   "tattoo": "ok",
+   "day_use": null,
+   "note_en": "The official FAQ says tattooed guests are welcome.",
+   "note_ja": "公式のよくある質問に、タトゥーのある人も入浴できると書かれています。",
+   "source": "https://www.hottarakashi-onsen.com/en/",
+   "checked": "2026-12-20"
+  },
+  {
+   "place": "OR000011",
+   "legacy_id": "fuji-yurari",
+   "area": "fuji",
+   "tattoo": "ng",
+   "day_use": null,
+   "note_en": "The official FAQ says guests with tattoos (including small ones) cannot bathe, even if covered with stickers. The restaurant and massage can still be used.",
+   "note_ja": "公式のよくある質問に、タトゥーのある人は小さくても、シールで隠しても入浴できないと書かれています。食事処やマッサージは使えます。",
+   "source": "https://www.fuji-yurari.jp/qa.html",
+   "checked": "2026-12-20"
+  },
+  {
+   "place": "OR000009",
+   "legacy_id": "fuji-benifuji",
+   "area": "fuji",
+   "tattoo": "ng",
+   "day_use": null,
+   "note_en": "An official notice (9 Oct 2023) refuses guests with tattoos of any size, including fake tattoos, stickers and body paint.",
+   "note_ja": "2023年10月9日付の公式のお知らせで、大きさに関係なくタトゥーのある人の入浴を断っています。タトゥーシールやボディペイントも同じです。",
+   "source": "https://www.benifuji.co.jp/news/info.php?new_id=584",
+   "checked": "2026-12-20"
+  },
+  {
+   "place": "OR000033",
+   "legacy_id": "kusatsu-otakinoyu",
+   "area": "kusatsu",
+   "tattoo": "ok",
+   "day_use": null,
+   "note_en": "The operator's official FAQ for its three public baths (Otakinoyu, Gozanoyu, Sainokawara) says guests with tattoos are not refused. Follow bath manners.",
+   "note_ja": "運営会社の公式のよくある質問(大滝乃湯・御座之湯・西の河原露天風呂の3か所)に、タトゥーのある人も断らないと書かれています。入浴の作法は守ってください。",
+   "source": "https://onsen-kusatsu.com/sainokawara/faq/",
+   "checked": "2026-12-20"
+  },
+  {
+   "place": "OR000034",
+   "legacy_id": "kusatsu-sainokawara",
+   "area": "kusatsu",
+   "tattoo": "ok",
+   "day_use": null,
+   "note_en": "The operator's official FAQ for its three public baths (Otakinoyu, Gozanoyu, Sainokawara) says guests with tattoos are not refused. Follow bath manners.",
+   "note_ja": "運営会社の公式のよくある質問(大滝乃湯・御座之湯・西の河原露天風呂の3か所)に、タトゥーのある人も断らないと書かれています。入浴の作法は守ってください。",
+   "source": "https://onsen-kusatsu.com/sainokawara/faq/",
+   "checked": "2026-12-20"
+  },
+  {
+   "place": "OR000032",
+   "legacy_id": "kusatsu-gozanoyu",
+   "area": "kusatsu",
+   "tattoo": "ok",
+   "day_use": null,
+   "note_en": "The operator's official FAQ for its three public baths (Otakinoyu, Gozanoyu, Sainokawara) says guests with tattoos are not refused. Follow bath manners.",
+   "note_ja": "運営会社の公式のよくある質問(大滝乃湯・御座之湯・西の河原露天風呂の3か所)に、タトゥーのある人も断らないと書かれています。入浴の作法は守ってください。",
+   "source": "https://onsen-kusatsu.com/gozanoyu/faq/",
+   "checked": "2026-12-20"
+  },
+  {
+   "place": "OR000027",
+   "legacy_id": "kinosaki-ichinoyu",
+   "area": "kinosaki",
+   "tattoo": "ok",
+   "day_use": null,
+   "note_en": "The official Kinosaki tourism site says all the town's public baths accept tattoos of any size, with no need to cover them. Baths inside hotels may have their own rules.",
+   "note_ja": "城崎の公式観光サイトに、町の外湯はすべて、大きさに関係なくタトゥーを隠さずに入れると書かれています。宿の中のお風呂は宿ごとの決まりがあります。",
+   "source": "https://visitkinosaki.com/?p=2666",
+   "checked": "2026-12-20"
+  },
+  {
+   "place": "OR000028",
+   "legacy_id": "kinosaki-jizoyu",
+   "area": "kinosaki",
+   "tattoo": "ok",
+   "day_use": null,
+   "note_en": "The official Kinosaki tourism site says all the town's public baths accept tattoos of any size, with no need to cover them. Baths inside hotels may have their own rules.",
+   "note_ja": "城崎の公式観光サイトに、町の外湯はすべて、大きさに関係なくタトゥーを隠さずに入れると書かれています。宿の中のお風呂は宿ごとの決まりがあります。",
+   "source": "https://visitkinosaki.com/?p=2666",
+   "checked": "2026-12-20"
+  },
+  {
+   "place": "OR000026",
+   "legacy_id": "kinosaki-goshonoyu",
+   "area": "kinosaki",
+   "tattoo": "ok",
+   "day_use": null,
+   "note_en": "The official Kinosaki tourism site says all the town's public baths accept tattoos of any size, with no need to cover them. Baths inside hotels may have their own rules.",
+   "note_ja": "城崎の公式観光サイトに、町の外湯はすべて、大きさに関係なくタトゥーを隠さずに入れると書かれています。宿の中のお風呂は宿ごとの決まりがあります。",
+   "source": "https://visitkinosaki.com/?p=2666",
+   "checked": "2026-12-20"
+  },
+  {
+   "place": "OR000029",
+   "legacy_id": "kinosaki-konoyu",
+   "area": "kinosaki",
+   "tattoo": "ok",
+   "day_use": null,
+   "note_en": "The official Kinosaki tourism site says all the town's public baths accept tattoos of any size, with no need to cover them. Baths inside hotels may have their own rules.",
+   "note_ja": "城崎の公式観光サイトに、町の外湯はすべて、大きさに関係なくタトゥーを隠さずに入れると書かれています。宿の中のお風呂は宿ごとの決まりがあります。",
+   "source": "https://visitkinosaki.com/?p=2666",
+   "checked": "2026-12-20"
+  },
+  {
+   "place": "OR000030",
+   "legacy_id": "kinosaki-mandarayu",
+   "area": "kinosaki",
+   "tattoo": "ok",
+   "day_use": null,
+   "note_en": "The official Kinosaki tourism site says all the town's public baths accept tattoos of any size, with no need to cover them. Baths inside hotels may have their own rules.",
+   "note_ja": "城崎の公式観光サイトに、町の外湯はすべて、大きさに関係なくタトゥーを隠さずに入れると書かれています。宿の中のお風呂は宿ごとの決まりがあります。",
+   "source": "https://visitkinosaki.com/?p=2666",
+   "checked": "2026-12-20"
+  },
+  {
+   "place": "OR000031",
+   "legacy_id": "kinosaki-yanagiyu",
+   "area": "kinosaki",
+   "tattoo": "ok",
+   "day_use": null,
+   "note_en": "The official Kinosaki tourism site says all the town's public baths accept tattoos of any size, with no need to cover them. Baths inside hotels may have their own rules.",
+   "note_ja": "城崎の公式観光サイトに、町の外湯はすべて、大きさに関係なくタトゥーを隠さずに入れると書かれています。宿の中のお風呂は宿ごとの決まりがあります。",
+   "source": "https://visitkinosaki.com/?p=2666",
+   "checked": "2026-12-20"
+  },
+  {
+   "place": "OR000003",
+   "legacy_id": "beppu-hyotan",
+   "area": "beppu",
+   "tattoo": "ok",
+   "day_use": null,
+   "note_en": "Listed as a tattoo-allowed public onsen on Beppu City's official Enjoy Onsen site.",
+   "note_ja": "別府市の公式サイト「Enjoy Onsen」で、タトゥーOKの温泉として紹介されています。",
+   "source": "https://enjoyonsen.city.beppu.oita.jp/100tattoo-friendly_beppuonsen_japan/",
+   "checked": "2026-12-20"
+  },
+  {
+   "place": "OR000004",
+   "legacy_id": "beppu-kannawamushiyu",
+   "area": "beppu",
+   "tattoo": "ok",
+   "day_use": null,
+   "note_en": "Listed as a tattoo-allowed public onsen on Beppu City's official Enjoy Onsen site.",
+   "note_ja": "別府市の公式サイト「Enjoy Onsen」で、タトゥーOKの温泉として紹介されています。",
+   "source": "https://enjoyonsen.city.beppu.oita.jp/100tattoo-friendly_beppuonsen_japan/",
+   "checked": "2026-12-20"
+  },
+  {
+   "place": "OR000005",
+   "legacy_id": "beppu-shibaseki",
+   "area": "beppu",
+   "tattoo": "ok",
+   "day_use": null,
+   "note_en": "Listed as a tattoo-allowed public onsen on Beppu City's official Enjoy Onsen site.",
+   "note_ja": "別府市の公式サイト「Enjoy Onsen」で、タトゥーOKの温泉として紹介されています。",
+   "source": "https://enjoyonsen.city.beppu.oita.jp/100tattoo-friendly_beppuonsen_japan/",
+   "checked": "2026-12-20"
+  },
+  {
+   "place": "OR000002",
+   "legacy_id": "beppu-horita",
+   "area": "beppu",
+   "tattoo": "ok",
+   "day_use": null,
+   "note_en": "Listed as a tattoo-allowed public onsen on Beppu City's official Enjoy Onsen site.",
+   "note_ja": "別府市の公式サイト「Enjoy Onsen」で、タトゥーOKの温泉として紹介されています。",
+   "source": "https://enjoyonsen.city.beppu.oita.jp/100tattoo-friendly_beppuonsen_japan/",
+   "checked": "2026-12-20"
+  },
+  {
+   "place": "OR000006",
+   "legacy_id": "beppu-takegawara",
+   "area": "beppu",
+   "tattoo": "unverified",
+   "day_use": null,
+   "note_en": "The city's official page for this bath does not state a tattoo policy.",
+   "note_ja": "市の公式ページには、タトゥーの扱いが書かれていません。",
+   "source": "https://www.city.beppu.oita.jp/seikatu/gaikokujinmuke/ei/detail7.html",
+   "checked": "2026-12-20"
+  },
+  {
+   "place": "OR000045",
+   "legacy_id": "tokyo-akebonoyu",
+   "area": "tokyo",
+   "tattoo": "ok",
+   "day_use": null,
+   "note_en": "The sento's official site says guests with tattoos can bathe.",
+   "note_ja": "銭湯の公式サイトに、タトゥーがあっても入浴できると書かれています。",
+   "source": "https://akebonoyu.jp/public_bath2/f7bc8b57-64d1-4469-8dbf-8b6179a894c6",
+   "checked": "2026-12-20"
+  },
+  {
+   "place": "OR000048",
+   "legacy_id": "tokyo-niwanoyu",
+   "area": "tokyo",
+   "tattoo": "ng",
+   "day_use": null,
+   "note_en": "Tokyo's official travel guide says people with tattoos, including tattoo stickers, cannot enter.",
+   "note_ja": "東京都の公式観光ガイドに、タトゥーのある人はタトゥーシールも含めて入れないと書かれています。",
+   "source": "https://www.gotokyo.org/jp/spot/590/index.html",
+   "checked": "2026-12-20"
+  },
+  {
+   "place": "OR000037",
+   "legacy_id": "kyoto-kurama",
+   "area": "kyoto",
+   "tattoo": "ok",
+   "day_use": null,
+   "note_en": "The official FAQ says guests with tattoos can use the baths. Members of organized crime groups are refused.",
+   "note_ja": "公式のよくある質問に、タトゥーがあっても入浴できると書かれています。暴力団などの関係者は断られます。",
+   "source": "https://kurama-spa.com/",
+   "checked": "2026-12-20"
+  },
+  {
+   "place": "OR000035",
+   "legacy_id": "kyoto-fufunoyu",
+   "area": "kyoto",
+   "tattoo": "ng",
+   "day_use": null,
+   "note_en": "The official FAQ says guests with tattoos cannot bathe. Tattoo stickers are also refused.",
+   "note_ja": "公式のよくある質問に、タトゥーのある人は入浴できないと書かれています。タトゥーシールも断られます。",
+   "source": "https://dormy-hotels.com/spa/fufu/faq.php",
+   "checked": "2026-12-20"
+  },
+  {
+   "place": "OR000036",
+   "legacy_id": "kyoto-hotelkuu",
+   "area": "kyoto",
+   "tattoo": "ng",
+   "day_use": null,
+   "note_en": "The day-use page says guests with tattoos, tattoo stickers or body paint cannot use the bath.",
+   "note_ja": "日帰り入浴のページに、タトゥー・タトゥーシール・ボディペイントのある人は入浴できないと書かれています。",
+   "source": "https://hotelkuu.jp/daytrip.html",
+   "checked": "2026-12-20"
+  },
+  {
+   "place": "OR000044",
+   "legacy_id": "osaka-spaworld",
+   "area": "osaka",
+   "tattoo": "ng",
+   "day_use": null,
+   "note_en": "The official English guide says tattoos are not allowed, including tattoo ink and stickers.",
+   "note_ja": "公式の英語ガイドに、タトゥーは不可で、タトゥーシールなども含むと書かれています。",
+   "source": "https://www.spaworld.co.jp/english/info/tebiki.pdf",
+   "checked": "2026-12-20"
+  },
+  {
+   "place": "OR000043",
+   "legacy_id": "osaka-solaniwa",
+   "area": "osaka",
+   "tattoo": "cover",
+   "day_use": null,
+   "note_en": "As a trial, guests may enter only if the facility's own stickers (sold at the front) fully hide the tattoo. Otherwise entry is refused.",
+   "note_ja": "試しの取り組みとして、受付で売っている施設のシールで全部隠せる場合だけ入れます。隠せない場合は断られます。",
+   "source": "https://solaniwa.com/news/tattoos/",
+   "checked": "2026-12-20"
+  },
+  {
+   "place": "OR000042",
+   "legacy_id": "niseko-parkhyatt",
+   "area": "niseko",
+   "tattoo": "ok",
+   "day_use": null,
+   "note_en": "The hotel's official spa page says it has no restrictions on tattoos in its onsen.",
+   "note_ja": "ホテルの公式スパのページに、温泉でのタトゥーの制限はないと書かれています。",
+   "source": "https://www.hyatt.com/park-hyatt/en-US/ctsph-park-hyatt-niseko-hanazono/spa",
+   "checked": "2026-12-20"
+  },
+  {
+   "place": "OR000040",
+   "legacy_id": "niseko-kanronomori",
+   "area": "niseko",
+   "tattoo": "ok",
+   "day_use": null,
+   "note_en": "The official FAQ says guests with tattoos can bathe if they keep to bathing manners. Cover stickers are sold and private baths are available.",
+   "note_ja": "公式のよくある質問に、入浴の作法を守ればタトゥーがあっても入浴できると書かれています。カバーシールの販売と貸切風呂があります。",
+   "source": "https://kanronomori.com/faq.html",
+   "checked": "2026-12-20"
+  },
+  {
+   "place": "OR000041",
+   "legacy_id": "niseko-mokunosho",
+   "area": "niseko",
+   "tattoo": "ng",
+   "day_use": null,
+   "note_en": "The official FAQ says guests with tattoos cannot use the shared hot springs or baths.",
+   "note_ja": "公式のよくある質問に、タトゥーのある人は共用の温泉・お風呂を使えないと書かれています。",
+   "source": "https://www.mokunosho.com/en/faq/",
+   "checked": "2026-12-20"
+  },
+  {
+   "place": "OR000020",
+   "legacy_id": "hakuba-happonoyu",
+   "area": "hakuba",
+   "tattoo": "ok",
+   "day_use": null,
+   "note_en": "The operator's official FAQ for the Hakuba Happo Onsen baths says guests with tattoos can use them.",
+   "note_ja": "運営会社の公式のよくある質問(白馬八方温泉の各浴場)に、タトゥーがあっても使えると書かれています。",
+   "source": "https://hakuba-happo-onsen.jp/inquiry/",
+   "checked": "2026-12-20"
+  },
+  {
+   "place": "OR000021",
+   "legacy_id": "hakuba-mimizukunoyu",
+   "area": "hakuba",
+   "tattoo": "ok",
+   "day_use": null,
+   "note_en": "The operator's official FAQ for the Hakuba Happo Onsen baths says guests with tattoos can use them.",
+   "note_ja": "運営会社の公式のよくある質問(白馬八方温泉の各浴場)に、タトゥーがあっても使えると書かれています。",
+   "source": "https://hakuba-happo-onsen.jp/inquiry/",
+   "checked": "2026-12-20"
+  },
+  {
+   "place": "OR000022",
+   "legacy_id": "hakuba-obinatanoyu",
+   "area": "hakuba",
+   "tattoo": "ok",
+   "day_use": null,
+   "note_en": "The operator's official FAQ for the Hakuba Happo Onsen baths says guests with tattoos can use them.",
+   "note_ja": "運営会社の公式のよくある質問(白馬八方温泉の各浴場)に、タトゥーがあっても使えると書かれています。",
+   "source": "https://hakuba-happo-onsen.jp/inquiry/",
+   "checked": "2026-12-20"
+  },
+  {
+   "place": "OR000023",
+   "legacy_id": "hakuba-satonoyu",
+   "area": "hakuba",
+   "tattoo": "ok",
+   "day_use": null,
+   "note_en": "The operator's official FAQ for the Hakuba Happo Onsen baths says guests with tattoos can use them.",
+   "note_ja": "運営会社の公式のよくある質問(白馬八方温泉の各浴場)に、タトゥーがあっても使えると書かれています。",
+   "source": "https://hakuba-happo-onsen.jp/inquiry/",
+   "checked": "2026-12-20"
+  },
+  {
+   "place": "OR000038",
+   "legacy_id": "nikko-asaya",
+   "area": "nikko",
+   "tattoo": "cover",
+   "day_use": false,
+   "note_en": "Hotel guests only (no day visitors). The official FAQ says the large baths are refused to tattooed guests unless a small tattoo can be covered with cover seals.",
+   "note_ja": "宿泊の人だけが入れます(日帰りなし)。公式のよくある質問では、大浴場はタトゥーのある人を断っていますが、小さなものでカバーシールで隠せる場合は別です。",
+   "source": "https://www.asaya-hotel.co.jp/faq/",
+   "checked": "2026-12-20"
+  },
+  {
+   "place": "OR000039",
+   "legacy_id": "nikko-kinugawaonsenhotel",
+   "area": "nikko",
+   "tattoo": "cover",
+   "day_use": null,
+   "note_en": "The official bath page says tattoos are refused, but guests can use the bath if the tattoo is hidden with a cover sticker. If not, use the in-room or private bath.",
+   "note_ja": "公式のお風呂のページでは、タトゥーは断るものの、カバーシールで隠せば大浴場を使えるとしています。隠せない場合は客室や貸切のお風呂を使う形です。",
+   "source": "https://www.kinugawaonsenhotel.com/spa/keikoku.php",
+   "checked": "2026-12-20"
+  },
+  {
+   "place": "OR000025",
+   "legacy_id": "ikaho-yokotekan",
+   "area": "ikaho",
+   "tattoo": "cover",
+   "day_use": null,
+   "note_en": "The official FAQ asks guests not to bathe with exposed tattoos and to use a tattoo cover.",
+   "note_ja": "公式のよくある質問で、タトゥーを出したまま入浴しないよう求め、タトゥーカバーを使うよう案内しています。",
+   "source": "https://www.yokotekan.com/faq/",
+   "checked": "2026-12-20"
+  },
+  {
+   "place": "OR000024",
+   "legacy_id": "ikaho-tenbo",
+   "area": "ikaho",
+   "tattoo": "ng",
+   "day_use": null,
+   "note_en": "The official bath page says guests with tattoos cannot bathe.",
+   "note_ja": "公式のお風呂のページに、タトゥーのある人は入浴できないと書かれています。",
+   "source": "https://www.tenbo.com/onsen/appare/",
+   "checked": "2026-12-20"
+  },
+  {
+   "place": "OR000001",
+   "legacy_id": "atami-fuga",
+   "area": "atami",
+   "tattoo": "cover",
+   "day_use": false,
+   "note_en": "Hotel guests only (no day visitors). The hotel's bath page links to the group rule: tattoos small enough for two of the hotel's cover stickers (10 x 15 cm, sold at the front) are allowed.",
+   "note_ja": "宿泊の人だけが入れます(日帰りなし)。お風呂のページからつながるグループの決まりでは、フロントで売っているシール(10×15cm)2枚で隠せる大きさなら入れます。",
+   "source": "https://relohotels.com/faq/%E9%A4%A8%E5%86%85%E6%96%BD%E8%A8%AD%E5%88%A9%E7%94%A8%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6/7086/",
+   "checked": "2026-12-20"
+  },
+  {
+   "place": "OR000012",
+   "legacy_id": "gero-ogawaya",
+   "area": "gero",
+   "tattoo": "ng",
+   "day_use": true,
+   "note_en": "The official bath page says guests with tattoos cannot bathe. Day-use bathing is offered.",
+   "note_ja": "公式のお風呂のページに、タトゥーのある人は入浴できないと書かれています。日帰り入浴はあります。",
+   "source": "https://www.gero-ogawaya.net/hotspring/public_bath/",
+   "checked": "2026-12-20"
+  },
+  {
+   "place": "OR000014",
+   "legacy_id": "gero-yamagataya",
+   "area": "gero",
+   "tattoo": "cover",
+   "day_use": null,
+   "note_en": "The official FAQ says tattooed guests cannot use the large or open-air baths, unless the tattoo can be fully hidden with a special sticker.",
+   "note_ja": "公式のよくある質問では、タトゥーのある人は大浴場・露天風呂を使えませんが、専用シールで全部隠せる場合は別です。",
+   "source": "https://www.geroyamagataya.com/faq/",
+   "checked": "2026-12-20"
+  },
+  {
+   "place": "OR000013",
+   "legacy_id": "gero-suimeikan",
+   "area": "gero",
+   "tattoo": "ng",
+   "day_use": true,
+   "note_en": "The official bath page refuses tattoos of any style, and also stickers and body paint. Day-use bathing is offered at two baths.",
+   "note_ja": "公式のお風呂のページで、どんな種類のタトゥーも断っており、シールやボディペイントも同じです。日帰り入浴は2つのお風呂であります。",
+   "source": "https://www.suimeikan.co.jp/hotspring/",
+   "checked": "2026-12-20"
+  },
+  {
+   "place": "OR000008",
+   "legacy_id": "dogo-miyu",
+   "area": "dogo",
+   "tattoo": "private_only",
+   "day_use": false,
+   "note_en": "Hotel guests only (no day visitors). The official FAQ says the shared view bath is refused to tattooed guests, but the open-air bath in your own room can be used.",
+   "note_ja": "宿泊の人だけが入れます(日帰りなし)。公式のよくある質問では、共用の展望風呂はタトゥーのある人を断っていますが、客室の露天風呂は使えます。",
+   "source": "https://www.dogomiyu.jp/faq/",
+   "checked": "2026-12-20"
+  },
+  {
+   "place": "OR000007",
+   "legacy_id": "dogo-hakuro",
+   "area": "dogo",
+   "tattoo": "ng",
+   "day_use": false,
+   "note_en": "Hotel guests only (no day visitors). The official FAQ says guests with tattoos cannot use the large bath.",
+   "note_ja": "宿泊の人だけが入れます(日帰りなし)。公式のよくある質問に、タトゥーのある人は大浴場を使えないと書かれています。",
+   "source": "https://www.dogohakuro.jp/faq/",
+   "checked": "2026-12-20"
+  }
+ ]
+}

@@ -1,0 +1,44 @@
+# Onsen Ready:OSM(Overpass)から温泉・銭湯・足湯を取り出し、件数を実測して、土台データ(層A)を作り直す。
+# ・通信が要る作業はここ(GitHub Actions)で行う。Overpass には1都道府県ずつ、20秒あけて問い合わせる(同時に投げない)。
+# ・onsen-osm-run ブランチに push したとき/Actions 画面から手動/3か月ごと(1・4・7・10月の1日)に動く。
+# ・結果(onsen/data/osm/ と onsen/data/a/、アプリ用の onsen/app/src/data/places.json)は、
+#   main 以外で動いたときはそのブランチへ、main で動いたとき(定期・手動)は onsen-osm-update ブランチへ保存する。
+#   main へは直接書かない。差分は AI 上司が見てからプルリクエストで取り込む(設計書 1-4)。
+# ・タトゥーの情報は OSM から取らない。AI は使わない。費用0円。
+name: Onsen Ready の OSM 取得(土台データ 層A)
+on:
+  push:
+    branches: [onsen-osm-run]
+  workflow_dispatch:
+  schedule:
+    - cron: "23 18 1 1,4,7,10 *"
+permissions:
+  contents: write
+concurrency:
+  group: onsen-osm
+  cancel-in-progress: false
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Overpass から都道府県ごとに取得して件数を数える
+        working-directory: onsen/app
+        run: node scripts/osm_fetch.mjs
+      - name: 土台データ(層A)とアプリ用データを作り直す(通信なし)
+        working-directory: onsen/app
+        run: node scripts/build_layers.mjs
+      - name: 結果を保存する(main には直接書かない)
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          BR="${GITHUB_REF_NAME}"
+          if [ "$BR" = "main" ]; then BR="onsen-osm-update"; git checkout -B "$BR"; fi
+          git add onsen/data onsen/app/src/data
+          if git diff --cached --quiet; then echo "変化なし"; exit 0; fi
+          git commit -qm "Onsen Ready:OSM の取得結果と土台データ(層A)を更新 $(date -u +%Y-%m-%d)"
+          git push -f origin "HEAD:$BR"

@@ -1,0 +1,11 @@
+{
+ "about": "重複をまとめた記録と、入れなかった件数(build_layers.mjs が作る)",
+ "merged": [],
+ "skipped": {
+  "unnamed": 0,
+  "excluded": 0,
+  "no_kind": 0,
+  "outside_japan": 0
+ },
+ "adopted": []
+}

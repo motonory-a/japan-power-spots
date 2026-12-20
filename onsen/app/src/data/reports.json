@@ -1,0 +1,13 @@
+{
+ "about": "Onsen Ready の報告の集計(層C)。運営(AI 上司)が確認した報告を、件数と月だけにしたもの。1件ずつの文章は入れない。OSM からは取らない。施設とは施設番号でつなぐ。今は0件(報告フォームは次の段階)。",
+ "license_note": "Ryuride Co., Ltd. own aggregate. Not derived from OpenStreetMap; not covered by the ODbL.",
+ "derived_from_osm": false,
+ "version": 1,
+ "aggregated_at": null,
+ "rules": {
+  "count_only_asked_at_desk": true,
+  "hide_older_than_months": 24,
+  "fade_older_than_months": 12
+ },
+ "facilities": {}
+}
