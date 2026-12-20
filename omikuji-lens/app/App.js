@@ -4,7 +4,7 @@
 //   回数はおみくじと合算(サーバーが数える)。1年後のお知らせはユーザーが選んだときだけ。
 // 当社は占わない。紙に書いてあることを訳して説明するだけ。
 // 写真を外のAIに送るのは、同意の画面で「同意する」を押した後だけ(Apple の決まり 5.1.2)。
-import React, { useEffect, useState, useCallback } from "react";
+import React, { useEffect, useState, useCallback, useRef } from "react";
 import { SafeAreaView, ScrollView, View, Text, Pressable, ActivityIndicator, Linking } from "react-native";
 import * as Localization from "expo-localization";
 import * as ImagePicker from "expo-image-picker";
@@ -252,15 +252,25 @@ export default function App() {
 
   // マイお守り帳(端末の中だけ)
   const reminderTexts = (e) => ({ title: t(lang, "reminderTitle"), body: t(lang, "reminderBody", { type: omamoriByKey(e.typeKey).name[lang] }) });
-  const REMIND_MSG = { denied: "omaRemindDenied", past: "omaRemindPast" };
+  const REMIND_MSG = { denied: "omaRemindDenied", past: "omaRemindPast", failed: "omaRemindFailed" };
   const openBook = async () => { setBookMsg(""); setBookList(await book.list()); setScreen("omamoriBook"); };
-  const saveOmamori = async () => { await book.add(entryFromResult(omaResult, { lang })); setOmaSaved(true); };
+  // 「保存」の2度押しで同じお守りが2件入らないように、保存中は受け付けない
+  const savingOma = useRef(false);
+  const saveOmamori = async () => {
+    if (savingOma.current || omaSaved) return; savingOma.current = true;
+    try { await book.add(entryFromResult(omaResult, { lang })); setOmaSaved(true); } finally { savingOma.current = false; }
+  };
   const onRemind = async (id, on) => {
     const r = await book.setReminder(id, on, { texts: reminderTexts });
     setBookList(r.list || (await book.list()));
     setBookMsg(r.ok ? (on ? t(lang, "omaRemindSet", { date: r.at ? r.at.toLocaleDateString() : "" }) : "") : t(lang, REMIND_MSG[r.reason] || "omaRemindPast"));
   };
-  const onShift = async (id, months) => { const r = await book.shiftReceived(id, months, { texts: reminderTexts }); setBookList(r.list || (await book.list())); };
+  const onShift = async (id, months) => {
+    const r = await book.shiftReceived(id, months, { texts: reminderTexts });
+    setBookList(r.list || (await book.list()));
+    // 日付をずらしてお知らせを入れ直せなかったときは、そのことを伝える
+    setBookMsg(r.ok && r.reminder && r.reminder !== "moved" ? t(lang, REMIND_MSG[r.reminder] || "omaRemindPast") : "");
+  };
   const onDelete = async (id) => { setBookList(await book.remove(id)); setBookMsg(""); };
 
   if (screen === "loading") return <SafeAreaView style={s.root}><ActivityIndicator style={{ marginTop: 80 }} color={C.red} /></SafeAreaView>;
