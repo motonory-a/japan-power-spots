@@ -6,6 +6,8 @@ const dir = path.dirname(new URL(import.meta.url).pathname);
 const runs = [
   ["アイコン・app.json", path.join(dir, "check_app_json.mjs")],
   ["全言語の翻訳の抜け", path.join(dir, "check_i18n.mjs")],
+  ["許可の説明文(カメラ・写真)の7言語", path.join(dir, "check_locales.mjs")],
+  ["プライバシーポリシーの7言語・30日・問い合わせ先", path.join(dir, "check_privacy.mjs")],
   ["占いの言い切りの禁止(各言語)", path.join(dir, "check_wording.mjs")],
   ["構文チェック", path.join(dir, "check_syntax.mjs")],
   ["同意・鍵・代替・作法・リンク", path.join(dir, "check_features.mjs")],

@@ -1,0 +1,7 @@
+{
+  "ios": {
+    "CFBundleDisplayName": "Omikuji Lens",
+    "NSCameraUsageDescription": "Se usa para fotografiar tu omikuji y que la app pueda leerlo.",
+    "NSPhotoLibraryUsageDescription": "Se usa para elegir una foto de tu omikuji y que la app pueda leerlo."
+  }
+}

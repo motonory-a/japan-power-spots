@@ -49,6 +49,12 @@ for (const f of ["App.js", "src/api.js", "src/purchases.js", "src/device.js", "s
   const bad = strings(p(f)).filter((s) => hit(s).length);
   check(`${f} の文字列に占いの言い切りがない`, bad.length === 0, report(bad));
 }
+for (const f of fs.readdirSync(p("locales")).filter((x) => x.endsWith(".json"))) {
+  const vals = []; collect(JSON.parse(fs.readFileSync(p("locales", f), "utf8")));
+  function collect(v) { if (typeof v === "string") vals.push(v); else if (v && typeof v === "object") Object.values(v).forEach(collect); }
+  const bad = vals.filter((s) => hit(s).length);
+  check(`許可の説明文 locales/${f} に占いの言い切りがない`, bad.length === 0, report(bad));
+}
 for (const f of ["legal/privacy.html", "legal/terms.html"]) {
   const txt = fs.readFileSync(base(f), "utf8").replace(/<[^>]+>/g, " ");
   check(`${f} に占いの言い切りがない`, hit(txt).length === 0, hit(txt).join(","));

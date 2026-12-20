@@ -1,0 +1,7 @@
+{
+  "ios": {
+    "CFBundleDisplayName": "Omikuji Lens",
+    "NSCameraUsageDescription": "用于拍摄您抽到的签，以便读取上面写的内容。",
+    "NSPhotoLibraryUsageDescription": "用于选择您抽到的签的照片，以便读取上面写的内容。"
+  }
+}
