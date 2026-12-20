@@ -15,6 +15,7 @@ const runs = [
   ["精度テストの道具(AIは呼ばない)", path.join(dir, "check_accuracy.mjs")],
   ["お守り(帳面・お知らせの予約と取り消し・画面の決まり)", path.join(dir, "check_omamori.mjs")],
   ["ストア文言の下書き(7言語・お守り・問い合わせ先・文字数)", path.join(dir, "check_store.mjs")],
+  ["見た目の決まり(DESIGN.md)とコードの色", path.join(dir, "check_design.mjs")],
   ["サーバー(上限・鍵なし・写真を保存しない)", path.join(dir, "../../server/test/run.mjs")],
   ["わざと壊して不合格になるか", path.join(dir, "check_breakage.mjs")],
 ];
