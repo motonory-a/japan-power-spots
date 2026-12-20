@@ -1,0 +1,7 @@
+{
+  "ios": {
+    "CFBundleDisplayName": "Omikuji Lens",
+    "NSCameraUsageDescription": "오미쿠지를 촬영해서 적힌 내용을 읽기 위해 사용합니다.",
+    "NSPhotoLibraryUsageDescription": "오미쿠지 사진을 골라서 적힌 내용을 읽기 위해 사용합니다."
+  }
+}

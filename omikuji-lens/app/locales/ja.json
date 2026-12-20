@@ -1,0 +1,7 @@
+{
+  "ios": {
+    "CFBundleDisplayName": "Omikuji Lens",
+    "NSCameraUsageDescription": "おみくじを撮影して、書いてあることを読み取るために使います。",
+    "NSPhotoLibraryUsageDescription": "おみくじの写真を選んで、書いてあることを読み取るために使います。"
+  }
+}

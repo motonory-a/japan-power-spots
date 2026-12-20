@@ -1,0 +1,7 @@
+{
+  "ios": {
+    "CFBundleDisplayName": "Omikuji Lens",
+    "NSCameraUsageDescription": "用於拍攝您的御神籤，以便讀取上面寫的內容。",
+    "NSPhotoLibraryUsageDescription": "用於選擇您的御神籤照片，以便讀取上面寫的內容。"
+  }
+}

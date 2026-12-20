@@ -18,10 +18,20 @@
       "icon": "./assets/icon.png",
       "infoPlist": {
         "ITSAppUsesNonExemptEncryption": false,
+        "CFBundleAllowMixedLocalizations": true,
         "CFBundleDisplayName": "Omikuji Lens",
         "NSCameraUsageDescription": "Used to photograph your omikuji so the app can read it.",
         "NSPhotoLibraryUsageDescription": "Used to choose a photo of your omikuji so the app can read it."
       }
+    },
+    "locales": {
+      "en": "./locales/en.json",
+      "ko": "./locales/ko.json",
+      "zh-Hant": "./locales/zh-Hant.json",
+      "zh-Hans": "./locales/zh-Hans.json",
+      "fr": "./locales/fr.json",
+      "es": "./locales/es.json",
+      "ja": "./locales/ja.json"
     },
     "owner": "ryuride",
     "plugins": [
@@ -39,7 +49,12 @@
           "microphonePermission": false
         }
       ],
-      "expo-secure-store"
+      [
+        "expo-secure-store",
+        {
+          "faceIDPermission": false
+        }
+      ]
     ]
   }
 }

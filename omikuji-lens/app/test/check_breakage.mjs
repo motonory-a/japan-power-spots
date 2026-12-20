@@ -13,6 +13,8 @@ const copy = () => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "omikuji-break-"));
   for (const d of ["legal", "server"]) fs.cpSync(path.join(BASE, d), path.join(dir, d), { recursive: true, filter: (s) => !s.includes("node_modules") });
   fs.cpSync(APP, path.join(dir, "app"), { recursive: true, filter: (s) => !s.includes("node_modules") });
+  // Expo の最終設定を読む点検(check_locales)のため、部品(node_modules)は本物を指すだけにする(写さない・壊さない)
+  if (fs.existsSync(path.join(APP, "node_modules"))) fs.symlinkSync(path.join(APP, "node_modules"), path.join(dir, "app/node_modules"), "dir");
   return dir;
 };
 const edit = (file, fn) => fs.writeFileSync(file, fn(fs.readFileSync(file, "utf8")));
@@ -42,6 +44,20 @@ const CASES = [
   ["同意なしで写真を送るように変えると不合格", "check_features.mjs", (d) => edit(path.join(d, "app/src/api.js"), (s) => s.replace('if (!consent) return { ok: false, reason: "no_consent", fallback: "manual" };', "")), 1],
   ["アプリにAIの鍵を書くと不合格", "check_features.mjs", (d) => edit(path.join(d, "app/src/config.js"), (s) => s + '\nexport const K = "sk-ant-xxxxxxxx";\n'), 1],
   ["作法の画面を飛ばすと不合格", "check_features.mjs", (d) => edit(path.join(d, "app/App.js"), (s) => s.replace('if (!mannersSeen) { setScreen("manners"); return; }', "")), 1],
+  ["許可の説明文:壊していない写しは合格する(基準)", "check_locales.mjs", () => {}, 0],
+  ["許可の説明文:フランス語のカメラの説明を消すと不合格", "check_locales.mjs", (d) => edit(path.join(d, "app/locales/fr.json"), (s) => s.replace(/\n    "NSCameraUsageDescription": "[^"]*",/, "")), 1],
+  ["許可の説明文:韓国語の写真の説明を英語のまま残すと不合格", "check_locales.mjs", (d) => edit(path.join(d, "app/locales/ko.json"), (s) => s.replace(/"NSPhotoLibraryUsageDescription": "[^"]*"/, '"NSPhotoLibraryUsageDescription": "Used to choose a photo of your omikuji so the app can read it."')), 1],
+  ["許可の説明文:locales から日本語を外すと不合格", "check_locales.mjs", (d) => edit(path.join(d, "app/app.json"), (s) => s.replace(/,\n      "ja": "\.\/locales\/ja\.json"/, "")), 1],
+  ["許可の説明文:繁体字に簡体字を混ぜると不合格", "check_locales.mjs", (d) => edit(path.join(d, "app/locales/zh-Hant.json"), (s) => s.replace("讀取", "读取")), 1],
+  ["許可の説明文:Face ID の許可(訳なし)が戻ると不合格", "check_locales.mjs", (d) => edit(path.join(d, "app/app.json"), (s) => s.replace('"faceIDPermission": false', '"faceIDPermission": "Allow $(PRODUCT_NAME) to access your Face ID biometric data."')), 1],
+  ["ポリシー:壊していない写しは合格する(基準)", "check_privacy.mjs", () => {}, 0],
+  ["ポリシー:スペイン語の「30日以内に削除」を消すと不合格", "check_privacy.mjs", (d) => edit(path.join(d, "legal/privacy.html"), (s) => s.replace("se eliminan automáticamente dentro de los 30 días", "se eliminan")), 1],
+  ["ポリシー:韓国語の節を丸ごと消すと不合格", "check_privacy.mjs", (d) => edit(path.join(d, "legal/privacy.html"), (s) => s.replace(/<section id="ko" lang="ko">[\s\S]*?<\/section>/, "")), 1],
+  ["ポリシー:問い合わせ先を別の宛先にすると不合格", "check_privacy.mjs", (d) => edit(path.join(d, "legal/privacy.html"), (s) => s.replace("mailto:info@ryuride.co.jp", "mailto:info@example.com")), 1],
+  ["ポリシー:利用規約の問い合わせ先を古い宛先に戻すと不合格", "check_privacy.mjs", (d) => edit(path.join(d, "legal/terms.html"), (s) => s.replace(/info@ryuride\.co\.jp/g, "akimoto" + "@ryuride.co.jp")), 1],
+  ["ポリシー:出典で確認できない「学習に使わない」を足すと不合格", "check_privacy.mjs", (d) => edit(path.join(d, "legal/privacy.html"), (s) => s.replace("<h2>Contact</h2>", "<p>Anthropic does not use API data for training.</p><h2>Contact</h2>")), 1],
+  ["ポリシー:日本語の「保存しません」を消すと不合格", "check_privacy.mjs", (d) => edit(path.join(d, "legal/privacy.html"), (s) => s.replace("当社は写真を保存しません。", "")), 1],
+  ["言い切り:日本語の許可の説明文に「必ず」を入れると不合格", "check_wording.mjs", (d) => edit(path.join(d, "app/locales/ja.json"), (s) => s.replace("おみくじを撮影して", "必ずおみくじを撮影して")), 1],
   ["App.js の書き方を壊すと不合格", "check_syntax.mjs", (d) => edit(path.join(d, "app/App.js"), (s) => s.replace("export default function App() {", "export default function App() {{")), 1],
 ];
 for (const [name, script, breakIt, want] of CASES) {
