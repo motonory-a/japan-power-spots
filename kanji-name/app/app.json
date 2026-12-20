@@ -1,7 +1,7 @@
 {
   "expo": {
-    "name": "Kanji Name Maker",
-    "slug": "kanji-name-maker",
+    "name": "Zen Name",
+    "slug": "zen-name",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
@@ -19,7 +19,7 @@
       "infoPlist": {
         "ITSAppUsesNonExemptEncryption": false,
         "CFBundleAllowMixedLocalizations": true,
-        "CFBundleDisplayName": "Kanji Name",
+        "CFBundleDisplayName": "Zen Name",
         "NSPhotoLibraryAddUsageDescription": "Used only when you choose to save your name card image to your photos."
       }
     },

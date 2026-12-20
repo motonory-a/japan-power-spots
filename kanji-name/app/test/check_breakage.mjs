@@ -10,7 +10,7 @@ const HERE = path.dirname(new URL(import.meta.url).pathname);
 
 const copy = () => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "kanji-break-"));
-  for (const d of ["legal", "data"]) fs.cpSync(path.join(BASE, d), path.join(dir, d), { recursive: true });
+  for (const d of ["legal", "data", "store", "README.md"]) fs.cpSync(path.join(BASE, d), path.join(dir, d), { recursive: true });
   fs.cpSync(APP, path.join(dir, "app"), { recursive: true, filter: (s) => !s.includes("node_modules") });
   // Expo の設定を読む点検(check_locales)のため、部品(node_modules)は本物を指すだけにする(写さない・壊さない)
   if (fs.existsSync(path.join(APP, "node_modules"))) fs.symlinkSync(path.join(APP, "node_modules"), path.join(dir, "app/node_modules"), "dir");
@@ -50,6 +50,13 @@ const CASES = [
   ["買い切り:鍵(appl_…)を書くと不合格", "check_features.mjs", (d) => edit(path.join(d, "app/src/purchases.js"), (s) => s.replace('RC_KEYS = { ios: ""', 'RC_KEYS = { ios: "appl_ABCDEF123456"')), 1, /^NG  .*(鍵)/m],
   ["買い切り:外へ送る処理(fetch)を足すと不合格", "check_features.mjs", (d) => edit(path.join(d, "app/App.js"), (s) => s.replace("export default function App() {", 'fetch("https://example.com/log");\nexport default function App() {')), 1, /^NG  .*(外へ送る処理)/m],
   ["買い切り:無料の案を5つにすると不合格", "check_features.mjs", (d) => edit(path.join(d, "app/src/config.js"), (s) => s.replace("FREE_COUNT = 3", "FREE_COUNT = 5")), 1, /^NG  .*(無料は3案)/m],
+  ["ストア文言:壊していない写しは合格する(基準)", "check_store.mjs", () => {}, 0],
+  ["ストア文言:韓国語のアプリ名を訳してしまうと不合格", "check_store.mjs", (d) => edit(path.join(d, "store/listing.md"), (s) => s.replace("## ko\n\n- Name: Zen Name", "## ko\n\n- Name: 젠 네임")), 1, /^NG  .*(ko:アプリ名は Zen Name)/m],
+  ["ストア文言:ドイツ語の副題を31文字にすると不合格", "check_store.mjs", (d) => edit(path.join(d, "store/listing.md"), (s) => s.replace("- Subtitle: Dein Name in japanischen Kanji", "- Subtitle: Dein Name in japanischen Kanji!!")), 1, /^NG  .*(de:副題が画面の副題|de:サブタイトル30文字以内)/m],
+  ["ストア文言:英語の説明に「will bring you luck」を入れると不合格", "check_store.mjs", (d) => edit(path.join(d, "store/listing.md"), (s) => s.replace("Careful by design", "This name will bring you luck")), 1, /^NG  .*(en:言い切りがない)/m],
+  ["古い名前:壊していない写しは合格する(基準)", "check_name.mjs", () => {}, 0],
+  ["古い名前:README に古い仮の名前を書き戻すと不合格", "check_name.mjs", (d) => edit(path.join(d, "README.md"), (s) => s.replace("# Zen Name", "# " + ["Kanji", "Name", "Maker"].join(" "))), 1, /^NG  .*(古い名前・仮の名前の止め)/m],
+  ["古い名前:利用規約の題を古い名前に戻すと不合格", "check_name.mjs", (d) => edit(path.join(d, "legal/terms.html"), (s) => s.replace("<title>Zen Name", "<title>" + ["Kanji", "Name", "Maker"].join(" "))), 1, /^NG  .*(古い名前・仮の名前の止め)/m],
   ["構文:App.js の書き方を壊すと不合格", "check_syntax.mjs", (d) => edit(path.join(d, "app/App.js"), (s) => s.replace("export default function App() {", "export default function App() {{")), 1, /^NG  .*(App.js の構文)/m],
 ];
 // 不合格になるだけでなく、「狙った点検」が NG を出したことも確かめる(why)

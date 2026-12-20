@@ -14,12 +14,12 @@ try {
   const run = (env = {}) => spawnSync(process.execPath, [path.join(tmp, "scripts/check_release.mjs")], { env: { ...process.env, KN_APP_ROOT: tmp, ...env }, encoding: "utf8" });
   const edit = (f, fn) => fs.writeFileSync(path.join(tmp, f), fn(fs.readFileSync(path.join(tmp, f), "utf8")));
   const r0 = run({ EAS_BUILD_PROFILE: "production" });
-  check("本番ビルド:今の(仮の)状態では止まる", r0.status === 1 && /RevenueCat/.test(r0.stdout) && /projectId/.test(r0.stdout) && /アプリ名/.test(r0.stdout));
+  check("本番ビルド:今の(鍵・番号が未設定の)状態では止まる", r0.status === 1 && /RevenueCat/.test(r0.stdout) && /projectId/.test(r0.stdout));
+  check("アプリ名は決定済み(Zen Name):名前の止めはもう出ない", !/アプリ名/.test(r0.stdout));
   check("試しのビルド(preview):注意を出して続ける", run({ EAS_BUILD_PROFILE: "preview" }).status === 0);
   edit("src/purchases.js", (s) => s.replace('RC_KEYS = { ios: ""', 'RC_KEYS = { ios: "appl_TESTONLY123"'));
-  edit("src/config.js", (s) => s.replace("export const NAME_DECIDED = false;", "export const NAME_DECIDED = true;"));
   const r1 = run({ EAS_BUILD_PROFILE: "production" });
-  check("鍵と名前がそろっても、EAS のプロジェクト番号が無ければ止まる", r1.status === 1 && /projectId/.test(r1.stdout) && !/RevenueCat/.test(r1.stdout));
+  check("鍵がそろっても、EAS のプロジェクト番号が無ければ止まる", r1.status === 1 && /projectId/.test(r1.stdout) && !/RevenueCat/.test(r1.stdout));
   const aj = JSON.parse(fs.readFileSync(path.join(tmp, "app.json"), "utf8")); aj.expo.extra = { eas: { projectId: "00000000-0000-0000-0000-000000000000" } };
   fs.writeFileSync(path.join(tmp, "app.json"), JSON.stringify(aj, null, 2));
   check("全部そろえば本番の点検は合格", run({ EAS_BUILD_PROFILE: "production" }).status === 0);

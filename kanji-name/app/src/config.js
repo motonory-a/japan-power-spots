@@ -1,8 +1,7 @@
 // 設定。鍵(RevenueCat の公開キーなど)はここに書かない(purchases.js の RC_KEYS に、公開の準備ができてから入れる)。
 // このアプリは外へ何も送らない(名前は端末の中だけで使う)。通信するのは、買い物のとき(Apple と RevenueCat)だけ。
-export const APP_NAME = "Kanji Name Maker"; // 仮の名前(報告書の名前の候補を見て、代表が決める)
-// 名前が決まったら true にする。false のあいだは本番ビルドが止まる(scripts/check_release.mjs)
-export const NAME_DECIDED = false;
+export const APP_NAME = "Zen Name"; // 代表の決定(2026-12-20)。全言語でこの名前のまま
+export const APP_SUBTITLE = "Your Name in Japanese Kanji"; // 副題(英語)。画面の副題は i18n.js の subtitle(各言語)
 export const SITE = "https://motonory-a.github.io/japan-power-spots/kanji-name/legal/";
 export const PRIVACY_URL = `${SITE}privacy.html`;
 export const TERMS_URL = `${SITE}terms.html`;
