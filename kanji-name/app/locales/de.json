@@ -1,0 +1,6 @@
+{
+  "ios": {
+    "CFBundleDisplayName": "Kanji Name",
+    "NSPhotoLibraryAddUsageDescription": "Wird nur verwendet, wenn du das Bild deiner Namenskarte in deinen Fotos sichern möchtest."
+  }
+}

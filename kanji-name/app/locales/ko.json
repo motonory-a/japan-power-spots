@@ -1,0 +1,6 @@
+{
+  "ios": {
+    "CFBundleDisplayName": "Kanji Name",
+    "NSPhotoLibraryAddUsageDescription": "이름 카드 이미지를 사진에 저장하기로 선택했을 때만 사용합니다."
+  }
+}

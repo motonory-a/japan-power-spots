@@ -1,0 +1,529 @@
+# 字|読み(ひらがな、カンマ区切り)|英語の意味|テーマ|重み(1-3)|性別の傾向(f/m/-)
+愛|あい,あ,え,まな|love, affection|love|3|-
+安|あん,やす|peaceful, calm|peace|2|-
+明|あき,めい,あ|bright, clear|light|3|-
+亜|あ|Asia; next in rank|sound|1|-
+朝|あさ,ちょう,とも|morning|time|2|-
+晶|あき,しょう|crystal, sparkling|gem light|3|-
+彩|あや,さい|color, coloring|color beauty|3|f
+綾|あや,りょう|figured silk, twill pattern|beauty art|2|f
+杏|あん,きょう|apricot|plant|2|f
+藍|あい,らん|indigo (plant and color)|color plant|2|-
+葵|あおい,き|hollyhock|plant|2|-
+碧|あお,へき|blue-green, jade green|color gem|2|-
+衣|い,え|clothing, robe|art|1|f
+偉|い|great, admirable|virtue|2|m
+唯|ゆい,い|only, sole|virtue|2|f
+維|い|fiber; to maintain|virtue|1|-
+伊|い|Italy; this one|sound|1|-
+惟|い,ゆい|to think, consider|wisdom|1|-
+一|いち,い,かず|one, first|virtue|2|-
+育|いく|to raise, nurture|growth|2|-
+泉|いずみ,せん|spring (of water), fountain|water|2|-
+宇|う|eaves; universe, sky|sky|2|-
+羽|う,は,わ|feather, wings|sky|3|-
+有|ゆう,う,あり|to have, exist|life|1|-
+海|うみ,かい,み|sea, ocean|water|3|-
+詩|うた,し|poem, poetry|art|3|-
+歌|うた,か|song, to sing|music|3|-
+恵|え,けい,めぐみ,めぐ|blessing, grace|virtue|3|f
+絵|え,かい|picture, painting|art|2|-
+江|え,こう|inlet, bay|water|2|-
+映|え,えい|to reflect, shine|light|2|-
+栄|えい|to flourish, glory|growth|2|-
+英|えい,ひで|excellent; hero|virtue|3|-
+永|えい,なが|eternity, long|time|3|-
+瑛|えい|crystal-like gem|gem|2|-
+詠|えい|to recite (poetry)|art|2|-
+笑|え,しょう|smile, laugh|joy|3|f
+枝|え,し|branch, bough|plant|1|-
+桜|おう,さくら|cherry blossom|flower|3|f
+央|おう|center, middle|harmony|2|-
+緒|お,しょ|thread, cord; beginning|art|2|-
+音|おと,おん,ね,と|sound, music|music|3|-
+雄|お,ゆう|brave; male|strength|2|m
+旺|おう|flourishing, vigorous|growth|2|-
+凰|おう|phoenix (female)|sky|2|-
+王|おう|king|strength|1|m
+織|おり,しょく|to weave|art|2|f
+香|か,こう,かおり|fragrance, perfume|flower|3|f
+華|か,け,はな|splendor; flower|flower beauty|3|f
+花|か,はな|flower, blossom|flower|3|f
+佳|か,けい,よし|beautiful, good|beauty|3|-
+夏|か,なつ,げ|summer|season|2|-
+果|か|fruit; to accomplish|plant|1|-
+嘉|か,よし|to praise; auspicious|joy|2|-
+霞|か,かすみ|mist, haze|sky|2|f
+楓|かえで,ふう|maple tree|plant|2|-
+奏|かな,そう|to play (music)|music|3|-
+叶|かな,きょう|to grant (a wish)|joy|2|-
+快|かい|pleasant, cheerful|joy|2|-
+凱|がい|song of victory|strength|1|m
+寛|かん,ひろ|tolerant, generous|virtue|2|m
+環|かん,わ|ring, circle|harmony|2|-
+幹|かん,もと|tree trunk; core|plant|1|m
+希|き,け|hope; rare|virtue|3|-
+輝|き,てる|radiance, to shine|light|3|-
+喜|き,よし|joy, to rejoice|joy|3|-
+樹|き,じゅ,いつき|tree|plant|3|-
+季|き|season|season|2|-
+紀|き,のり|chronicle; era|time|2|-
+貴|き,たか|precious, noble|virtue|3|-
+姫|き,ひめ|princess|beauty|2|f
+綺|き|beautiful; figured silk|beauty|2|f
+祈|き|to pray|virtue|1|-
+菊|きく|chrysanthemum|flower|2|-
+吉|きち,きつ,よし|good fortune, joy|joy|2|-
+絹|きぬ,けん|silk|art|2|f
+君|きみ,くん|you; noble person|virtue|1|-
+京|きょう,けい|capital city|harmony|2|-
+響|きょう|echo, to resound|music|3|-
+恭|きょう|respectful|virtue|2|-
+清|きよ,せい|pure, clear|virtue water|3|-
+久|く,きゅう,ひさ|long time|time|2|-
+玖|く,きゅう|black jade; nine|gem|2|-
+紅|く,こう,べに|crimson|color|2|f
+空|くう,そら,く|sky|sky|3|-
+来|く,らい|to come|time|1|-
+駆|く|to gallop, run|strength|1|m
+功|く,こう|achievement, merit|virtue|2|m
+雲|くも,うん|cloud|sky|2|-
+気|け,き|spirit, energy|life|2|-
+家|け,か,いえ|house, family|love|1|-
+慶|けい|to celebrate, rejoice|joy|3|-
+景|けい|scenery, view|nature|3|-
+敬|けい|respect|virtue|2|-
+啓|けい|to enlighten, open|wisdom|2|-
+桂|けい,かつら|katsura tree; cinnamon|plant|2|-
+圭|けい|square jade tablet, jewel|gem|2|-
+健|けん|healthy, strong|strength|3|m
+賢|けん|wise, clever|wisdom|3|-
+研|けん|to polish, study|wisdom|2|-
+謙|けん|modest, humble|virtue|2|-
+絢|けん,あや|brilliant, gorgeous pattern|beauty|2|f
+子|こ,し|child|life|2|f
+心|こころ,しん|heart, mind|love|3|-
+湖|こ|lake|water|2|-
+琥|こ|amber|gem|2|-
+瑚|こ,ご|coral|gem|2|-
+虎|こ,とら|tiger|strength|2|m
+光|こう,ひかり,みつ,ひかる|light, to shine|light|3|-
+幸|こう,さち,ゆき|happiness|joy|3|-
+航|こう|to sail, voyage|water|2|m
+康|こう,やす|health, peace|peace|2|-
+恒|こう,つね|constancy|virtue|1|-
+皓|こう|white, bright|light|2|-
+煌|こう|to glitter, sparkle|light|2|-
+晃|こう,あきら|clear, bright|light|2|m
+浩|こう,ひろ|vast, wide (like water)|water|2|m
+弘|こう,ひろ,ぐ|broad, wide|virtue|2|m
+虹|こう,にじ|rainbow|sky light|3|-
+雅|が,まさ,みやび|elegance, refinement|beauty|3|-
+芽|が,め|bud, sprout|growth|2|-
+賀|が|congratulations|joy|2|-
+義|ぎ,よし|righteousness, justice|virtue|2|m
+儀|ぎ|ceremony, rite|virtue|1|-
+技|ぎ,わざ|skill, art|art|2|m
+宜|ぎ|good, right|virtue|1|-
+芸|げい|art, accomplishment|art|2|-
+迎|げい|to welcome|joy|1|-
+玄|げん|profound, mysterious|wisdom|2|m
+源|げん,みなもと|source, origin|water|2|m
+弦|げん|string, bowstring|music|2|-
+元|げん,もと|origin, beginning|life|2|m
+悟|ご,さとる|enlightenment, to understand|wisdom|2|m
+護|ご|to protect, guard|virtue|2|m
+豪|ごう|powerful, splendid|strength|2|m
+剛|ごう|sturdy, strong|strength|2|m
+郷|ごう,きょう,さと|hometown, village|nature|2|-
+紗|さ,しゃ|gauze, thin silk|art|3|f
+沙|さ,しゃ|sand|nature|1|f
+咲|さ,さき|to bloom|flower|3|f
+早|さ,そう,はや|early, quick|time|2|-
+佐|さ|to help, assist|virtue|2|-
+冴|さ,さえ|clear, skillful|wisdom|2|-
+爽|さわ,そう|refreshing, clear|nature|3|-
+幸|さち|happiness|joy|3|-
+聡|さと,そう|wise, quick to understand|wisdom|3|-
+智|さと,ち,とも|wisdom, intellect|wisdom|3|-
+才|さい|talent, genius|wisdom|2|-
+菜|さい,な|greens, vegetables|plant|2|f
+燦|さん|brilliant, radiant|light|2|-
+讃|さん|to praise|joy|2|-
+座|ざ|seat; constellation|sky|1|-
+詩|し|poem, poetry|art|3|-
+志|し,ゆき|will, aspiration|virtue|3|-
+紫|し,むらさき|purple|color|2|-
+史|し,ふみ|history|wisdom|2|-
+士|し|gentleman, scholar|virtue|2|m
+司|し,つかさ|to administer, direct|virtue|1|m
+思|し|to think|wisdom|1|-
+糸|し,いと|thread|art|1|f
+嗣|し,つぐ|heir, successor|life|1|m
+梓|し,あずさ|catalpa tree|plant|2|-
+信|しん,のぶ|trust, faith|virtue|3|-
+真|しん,ま,まこと|true, genuine|virtue|3|-
+新|しん,あら|new|growth|2|-
+伸|しん,のぶ|to stretch, grow|growth|2|-
+深|しん,み|deep|water|2|-
+慎|しん|careful, humble|virtue|2|-
+晋|しん|to advance|growth|2|m
+森|しん,もり|forest|nature|2|-
+紳|しん|gentleman|virtue|2|m
+進|しん|to advance, progress|growth|2|m
+静|しず,せい,じょう|quiet, calm|peace|3|f
+朱|しゅ,あけ|vermilion|color|2|-
+珠|しゅ,たま|pearl, gem|gem|3|f
+守|しゅ,す,もり|to protect, guard|virtue|2|m
+修|しゅう,おさむ|to master, discipline|wisdom|2|m
+秀|しゅう,ひで|excellence|virtue|3|-
+舟|しゅう|boat|water|2|-
+柊|しゅう,ひいらぎ|holly (tree)|plant|2|-
+秋|しゅう,あき|autumn|season|2|-
+周|しゅう|circumference; all around|harmony|1|-
+洲|しゅう,す|sandbar; continent|water|2|-
+初|しょ,はつ|first, beginning|time|2|-
+渚|しょ,なぎさ|beach, shore|water|3|f
+曙|しょ,あけぼの|dawn|time light|2|-
+翔|しょう,と|to soar, fly|sky|3|m
+祥|しょう|auspicious, good omen|joy|2|-
+照|しょう,てる,て|to shine, illuminate|light|2|-
+尚|しょう,なお|to esteem, value|virtue|2|-
+昌|しょう,まさ|prosperous, bright|light|2|m
+匠|しょう,たくみ|artisan, master craftsman|art|2|m
+松|しょう,まつ|pine tree|plant|2|-
+彰|しょう|clear; to praise|virtue|2|m
+寿|す,じゅ,ことぶき,ひさ|long life; celebration|joy|2|-
+素|す,そ,もと|plain, element|nature|2|-
+澄|す,すみ,ちょう|clear (as water)|water|3|-
+鈴|すず,れい,りん|bell|music|3|f
+涼|すず,りょう|cool, refreshing|nature|3|-
+世|せ,せい,よ|world, generation|life|2|-
+瀬|せ|rapids, shallows|water|2|-
+星|せい,ほし|star|sky light|3|-
+聖|せい,しょう,きよ|holy; sage|virtue|2|-
+誠|せい,まこと|sincerity|virtue|3|-
+晴|せい,はる|clear weather|sky|3|-
+青|せい,あお|blue, green|color|2|-
+靖|せい,やす|peaceful|peace|2|-
+成|せい,なり|to become, accomplish|growth|2|-
+千|せん,ち|thousand|sound|2|-
+仙|せん|hermit sage; immortal|wisdom|1|-
+茜|せん,あかね|madder red, deep red|color|2|f
+想|そう|thought, idea|wisdom|2|-
+創|そう|to create, originate|art|2|m
+蒼|そう,あお|blue, green|color|2|-
+颯|そう|sound of the wind; brisk|sky|2|m
+草|そう|grass|plant|1|-
+壮|そう|robust, grand|strength|2|m
+祖|そ|ancestor|life|1|-
+礎|そ|foundation stone|strength|1|-
+慈|じ|compassion, mercy|love|2|-
+治|じ,ち,おさ|to govern, heal|peace|2|m
+時|じ,とき|time|time|2|-
+路|じ,ろ,みち|road, path|nature|2|-
+滋|じ,しげ|nourishing|growth|2|-
+侍|じ|samurai, attendant|strength|2|m
+樹|じゅ|tree|plant|3|-
+授|じゅ|to bestow, grant|virtue|1|-
+純|じゅん|pure, genuine|virtue|3|-
+潤|じゅん|wet, moist; to enrich|water|2|-
+順|じゅん|order, obedience|harmony|1|-
+淳|じゅん,あつ|pure, honest|virtue|2|-
+隼|じゅん,はや|falcon|sky strength|2|m
+助|じょ,すけ|to help|virtue|1|m
+序|じょ|order; beginning|harmony|1|-
+丈|じょう,たけ|length; sturdy|strength|1|m
+城|じょう,しろ|castle|strength|2|m
+常|じょう,つね|always, constant|time|1|-
+情|じょう|feeling, emotion|love|2|-
+善|ぜん,よし|good, virtuous|virtue|3|-
+然|ぜん|nature; so|nature|1|-
+全|ぜん|whole, complete|harmony|2|-
+是|ぜ|right, just so|virtue|1|-
+造|ぞう|to create, build|art|1|m
+多|た|many, much|sound|2|-
+太|た,たい|thick, big|strength|2|m
+田|た|rice field|nature|1|-
+大|たい,だい,ひろ|big, great|strength|2|m
+泰|たい,やす|peaceful, calm|peace|2|-
+高|たか,こう|tall, high|strength|2|-
+隆|たか,りゅう|prosperous, noble|growth|2|m
+拓|たく,ひろ|to open up, pioneer|growth|2|m
+卓|たく|eminent, outstanding|virtue|2|m
+琢|たく|to polish (gems)|gem|2|m
+丹|たん,に|red; sincere|color|2|-
+旦|たん|dawn, daybreak|time|1|-
+知|ち,とも|to know; wisdom|wisdom|3|-
+地|ち,じ|earth, ground|nature|1|-
+池|ち|pond|water|1|-
+宙|ちゅう|space, sky|sky|3|-
+忠|ちゅう,ただ|loyalty|virtue|2|m
+仲|ちゅう,なか|relationship, companion|love|1|-
+蝶|ちょう|butterfly|nature|2|f
+茶|ちゃ,さ|tea|plant|2|-
+津|つ,しん|harbor, port|water|2|-
+都|つ,と,みやこ|capital city|harmony|2|-
+通|つう,つ|to pass through|sound|1|-
+積|つ,せき|to pile up|growth|1|-
+月|つき,げつ|moon|sky|3|-
+鶴|つる,かく|crane (bird)|sky|2|-
+翼|つばさ,よく|wings|sky|3|-
+紬|つむぎ|pongee (hand-woven silk)|art|2|f
+椿|つばき,ちん|camellia|flower|2|f
+努|ど,つと|to strive, diligent|virtue|2|m
+手|て|hand|life|1|-
+天|てん,あま|heaven, sky|sky|3|-
+典|てん,のり|rule; classic; ceremony|wisdom|1|-
+展|てん|to unfold, expand|growth|1|-
+貞|てい,さだ|upright, faithful|virtue|1|-
+庭|てい,にわ|garden|nature|2|-
+禎|てい|blessing, good omen|joy|2|-
+汀|てい|shore, water's edge|water|1|-
+哲|てつ,さとる|philosophy, wisdom|wisdom|2|m
+斗|と|Big Dipper; ladle|sky|3|m
+登|と,とう|to climb|growth|2|-
+杜|と,もり|grove, woods|nature|2|-
+渡|と,わたる|to cross over|water|1|-
+兎|と,うさぎ|rabbit|nature|1|-
+人|と,じん,ひと|person|life|2|-
+透|とう|transparent, clear|water|2|-
+東|とう|east|harmony|1|-
+桃|とう,もも|peach|plant|2|f
+冬|とう,ふゆ|winter|season|2|-
+藤|とう,ふじ|wisteria|flower|2|-
+灯|とう,ひ|lamp, light|light|2|-
+友|とも,ゆう|friend|love|3|-
+朋|とも,ほう|companion, friend|love|2|-
+徳|とく,のり|virtue|virtue|2|-
+篤|とく,あつ|sincere, cordial|virtue|1|-
+俊|とし,しゅん|genius, excellence|wisdom|2|m
+敏|とし,びん|quick, alert|wisdom|2|-
+富|とみ,ふ|wealth, abundance|growth|1|-
+暖|だん|warm|nature|2|-
+伝|でん|to convey; legend|wisdom|2|-
+出|で|to come out, emerge|growth|1|-
+土|ど,と|earth, soil|nature|1|-
+道|どう,みち|way, path|wisdom|2|-
+童|どう|child|life|1|-
+瞳|どう,ひとみ|pupil (of the eye)|beauty|2|f
+導|どう|to guide, lead|wisdom|1|-
+奈|な|Nara (ancient capital); what|sound|2|f
+菜|な|greens, vegetables|plant|2|f
+名|な,めい|name; renowned|virtue|2|-
+南|な,なん,みなみ|south|nature|2|-
+七|な,なな,しち|seven|sound|2|-
+凪|なぎ|calm (of sea)|water peace|2|-
+夏|なつ|summer|season|2|-
+直|なお,ただ|straight, honest|virtue|2|-
+仁|に,じん,ひと|benevolence|virtue|3|-
+二|に,じ|two|sound|1|-
+布|ぬの,ふ|cloth; to spread|art|1|-
+寧|ねい,やす|peaceful; rather|peace|2|f
+峰|ね,ほう,みね|peak, summit|nature|2|-
+嶺|ね,れい,みね|peak, mountain ridge|nature|2|-
+念|ねん|thought, wish|wisdom|1|-
+乃|の,ない|from; possessive particle|sound|2|f
+野|の,や|field, plain|nature|2|-
+之|の,し,ゆき|of; this|sound|1|m
+能|のう,の,よし|ability, talent|wisdom|1|-
+葉|は,よう|leaf|plant|3|-
+波|は,なみ|wave|water|2|-
+巴|は,ともえ|tomoe (comma-shaped swirl design)|art|1|-
+春|はる,しゅん|spring (season)|season|3|-
+遥|はる,よう|far, distant|sky|3|-
+帆|はん,ほ|sail|water|2|-
+範|はん,のり|model, example|virtue|1|-
+絆|はん,きずな|bonds (between people)|love|2|-
+馬|ば,ま|horse|strength|2|m
+芭|ば,は|banana plant (basho)|plant|1|-
+晩|ばん|evening, nightfall|time|1|-
+万|ばん,まん|ten thousand; myriad|sound|2|-
+磐|ばん,いわ|large rock|strength|1|m
+梅|ばい,うめ|plum (tree)|flower|2|-
+麦|ばく,むぎ|wheat, barley|plant|1|-
+日|ひ,にち,か|sun, day|light|2|-
+陽|ひ,よう,はる|sunshine, positive|light|3|-
+妃|ひ|queen, princess|beauty|2|f
+飛|ひ|to fly|sky|2|-
+緋|ひ|scarlet|color|2|-
+秀|ひで|excellence|virtue|3|-
+瞳|ひとみ|pupil (of the eye)|beauty|2|f
+姫|ひめ|princess|beauty|2|f
+博|ひろ,はく|broad knowledge|wisdom|2|m
+洋|ひろ,よう|ocean, Western|water|2|-
+裕|ひろ,ゆう|abundant, ample|growth|2|-
+紘|ひろ,こう|large, vast|harmony|2|m
+宏|ひろ,こう|wide, spacious|harmony|2|m
+彪|ひょう,あや|spotted; striped pattern|strength|1|m
+百|ひゃく,も,もも|hundred|sound|1|-
+風|ふう,かぜ,ふ|wind, style|sky|3|-
+芙|ふ|lotus (fuyo)|flower|2|f
+扶|ふ|to help, aid|virtue|1|-
+歩|ふ,ほ,ぶ,あゆむ,あゆ|walk, step|growth|2|-
+普|ふ|universal, widely|harmony|1|-
+譜|ふ|musical score|music|2|-
+文|ふみ,ぶん,あや|writing, literature|art|2|-
+冬|ふゆ|winter|season|2|-
+吹|ふき,すい|to blow|sky|1|-
+平|へい,ひら|flat; peace|peace|2|-
+碧|へき|blue-green, jade green|color gem|2|-
+穂|ほ,すい|ear of grain|plant|3|-
+帆|ほ|sail|water|2|-
+保|ほ,やす|to protect, keep|virtue|2|-
+甫|ほ|for the first time; beginning|growth|1|m
+宝|ほう,たから|treasure|gem|2|-
+芳|ほう,よし|fragrant|flower|2|-
+邦|ほう,くに|country, homeland|harmony|1|-
+豊|ほう,ゆたか,ぶ|abundant, bountiful|growth|2|-
+鳳|ほう|phoenix (male)|sky|2|-
+星|ほし|star|sky light|3|-
+武|ぶ,む,たけ|martial, warrior|strength|2|m
+舞|ぶ,ま,まい|dance|art beauty|3|-
+葡|ぶ|grape|plant|1|-
+文|ぶん|writing, literature|art|2|-
+美|び,み,よし|beauty, beautiful|beauty|3|-
+弥|び,み,や|more and more|growth|2|-
+備|び|to prepare, provide|virtue|1|-
+敏|びん|quick, alert|wisdom|2|-
+勉|べん|to strive, endeavor|virtue|1|m
+慕|ぼ|to adore, yearn for|love|2|-
+望|ぼう,もう,のぞ,み|hope, wish|virtue|3|-
+真|ま,まこと|true, genuine|virtue|3|-
+麻|ま,あさ|hemp, flax|plant|2|f
+茉|ま,まつ|jasmine|flower|2|f
+磨|ま|to polish|wisdom|2|-
+満|まん,みつ|full, complete|growth|2|-
+雅|まさ|elegance, refinement|beauty|3|-
+正|まさ,せい,しょう|correct, right|virtue|2|-
+将|まさ,しょう|commander; to lead|strength|2|m
+円|まどか,えん|circle; harmony|harmony|2|-
+鞠|まり,きく|ball|joy|2|f
+実|み,じつ,みのる|fruit; truth|growth|3|-
+深|み|deep|water|2|-
+弥|み|more and more|growth|2|-
+水|み,すい,みず|water|water|2|-
+光|みつ|light, to shine|light|3|-
+道|みち|way, path|wisdom|2|-
+緑|みどり,りょく|green|color nature|2|-
+港|みなと,こう|harbor|water|1|-
+宮|みや,きゅう,ぐう|shrine, palace|harmony|1|-
+妙|みょう,たえ|exquisite, mysterious|beauty|2|-
+夢|む,ゆめ|dream|sky|3|-
+睦|む,むつ,ぼく|friendly, harmonious|love|2|-
+務|む|duty, task|virtue|1|-
+芽|め|bud, sprout|growth|2|-
+萌|も,ほう|to sprout, bud|growth|2|f
+鳴|めい,なる|to chirp, sound|music|2|-
+盟|めい|alliance, pledge|love|1|-
+茂|も,しげる|luxuriant, thriving|growth|2|-
+桃|もも|peach|plant|2|f
+杜|もり|grove, woods|nature|2|-
+基|もと,き|foundation, basis|strength|1|-
+弥|や|more and more|growth|2|-
+也|や,なり|(classical) to be|sound|2|m
+夜|や,よ,よる|night|sky|1|-
+八|や,はち|eight|sound|2|-
+椰|や|coconut palm|plant|1|-
+柳|やなぎ,りゅう|willow|plant|2|-
+由|ゆ,ゆう,よし|reason, origin|sound|2|-
+優|ゆう,まさる|gentle, excellent|virtue|3|-
+悠|ゆう|eternal, leisurely|time|3|-
+祐|ゆう,すけ|divine help|virtue|2|-
+勇|ゆう,いさむ|courage|strength|3|m
+夕|ゆう|evening|time|2|-
+侑|ゆう|to offer, urge (food or drink)|virtue|2|-
+湧|ゆう,わく|to well up, boil up|water|1|-
+柚|ゆ,ゆず|yuzu citron|plant|2|f
+結|ゆ,ゆい,けつ|to tie, bind|love|3|f
+愉|ゆ|pleasure, joy|joy|2|-
+遊|ゆ,ゆう|to play|joy|1|-
+雪|ゆき,せつ|snow|season|2|-
+弓|ゆみ,きゅう|bow (archery)|strength|1|-
+誉|よ,ほまれ|honor|virtue|2|-
+与|よ|to give|virtue|1|-
+代|よ,だい|generation, era|time|1|-
+陽|よう|sunshine, positive|light|3|-
+耀|よう|to shine, sparkle|light|2|-
+曜|よう|weekday; shining|light|1|-
+蓉|よう|lotus (fuyo)|flower|2|f
+良|よし,りょう,ら|good|virtue|3|-
+義|よし|righteousness, justice|virtue|2|m
+羅|ら|thin silk, gauze|art|2|-
+楽|ら,らく,がく|music; comfort|music joy|2|-
+来|らい|to come|time|1|-
+頼|らい,より|to trust, rely on|love|2|-
+雷|らい|thunder|sky strength|2|m
+礼|らい,れい|courtesy, thanks|virtue|2|-
+蘭|らん|orchid|flower|3|-
+嵐|らん,あらし|storm|sky strength|2|m
+里|り,さと|village, hometown|nature|2|-
+理|り,おさむ|reason, logic|wisdom|3|-
+莉|り|jasmine|flower|3|f
+梨|り,なし|pear|plant|2|f
+璃|り|glassy gem (lapis lazuli)|gem|3|-
+鯉|り,こい|carp|water|1|-
+凛|りん|dignified, cold and clear|virtue|3|-
+林|りん,はやし|woods, grove|nature|2|-
+琳|りん|jewel; sound of jewels|gem|2|-
+輪|りん,わ|ring, wheel|harmony|2|-
+倫|りん|ethics, morals|virtue|2|-
+竜|りゅう,たつ|dragon|sky strength|3|m
+龍|りゅう,たつ|dragon|sky strength|3|m
+流|りゅう,る|to flow, current|water|2|-
+琉|りゅう,る|lapis lazuli; Ryukyu|gem|2|-
+立|りつ,たつ|to stand, establish|strength|2|-
+律|りつ|law; rhythm|music|2|-
+陸|りく|land|nature|2|m
+力|りき,りょく,ちから|power, strength|strength|2|m
+亮|りょう,あきら|clear; to help|light|2|m
+遼|りょう,はるか|distant, far|sky|2|-
+了|りょう|to complete; to understand|wisdom|1|-
+稜|りょう|edge, ridge|nature|2|m
+旅|りょ,たび|journey, travel|nature|2|-
+侶|りょ|companion|love|1|-
+留|る|to stay, fasten|sound|2|-
+瑠|る|lapis lazuli|gem|3|-
+麗|れい|lovely, beautiful|beauty|3|-
+玲|れい|tinkling of jewels|gem|3|-
+怜|れい|wise, clever|wisdom|3|-
+令|れい|order; excellent|virtue|2|-
+澪|れい,みお|waterway (in the sea)|water|2|f
+励|れい|to encourage|virtue|1|-
+蓮|れん|lotus|flower|3|-
+恋|れん,こい|romantic love|love|2|-
+練|れん|to train, refine|virtue|1|-
+路|ろ|road, path|nature|2|-
+呂|ろ|backbone; musical pitch|sound|1|-
+炉|ろ|hearth, fireplace|light|1|-
+朗|ろう|bright, cheerful|joy|3|-
+郎|ろう|son; young man|sound|1|m
+楼|ろう|tower, high building|strength|1|-
+禄|ろく|stipend; happiness|joy|1|-
+和|わ,かず,な,お|harmony, peace; Japan|harmony|3|-
+羽|わ|feather, wings|sky|3|-
+輪|わ|ring, wheel|harmony|2|-
+環|わ|ring, circle|harmony|2|-
+若|わか,じゃく|young|growth|2|-
+渉|わたる,しょう|to ford, cross|water|1|m
+亘|わたる,こう|to span, extend|harmony|1|m
+暁|ぎょう,あかつき|dawn, daybreak|time light|2|-
+玉|ぎょく,たま|jewel, ball|gem|2|-
+球|きゅう|sphere, ball|harmony|1|-
+究|きゅう|to research, master|wisdom|1|-
+沙|しゃ|sand|nature|1|f
+白|びゃく,はく,しろ|white, pure|color|2|-
+平|びょう|flat; peace|peace|2|-
+妙|みょう|exquisite, mysterious|beauty|2|-
+如|にょ,じょ|like, as if|sound|1|-
+長|ちょう,なが|long; leader|time|1|-
+暢|ちょう,のぶ|carefree, stretching|peace|1|-
+立|た,だ|to stand, establish|strength|2|-
+達|たつ,だ|accomplished; to reach|growth|2|-
+雫|だ,しずく|drop (of water)|water|2|-
+天|た|heaven, sky|sky|3|-
+楽|た|music; comfort|music joy|2|-
+杜|ず|grove, woods|nature|2|-
+図|ず,と|drawing, plan|art|1|-
+瑞|ず,ずい,みず|auspicious, congratulatory; fresh|joy|2|-
+琶|べ,わ|lute (biwa)|music|1|-

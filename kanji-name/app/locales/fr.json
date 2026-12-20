@@ -1,0 +1,6 @@
+{
+  "ios": {
+    "CFBundleDisplayName": "Kanji Name",
+    "NSPhotoLibraryAddUsageDescription": "Utilisé uniquement lorsque vous choisissez d'enregistrer l'image de votre carte de prénom dans vos photos."
+  }
+}
