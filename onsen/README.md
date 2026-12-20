@@ -32,3 +32,7 @@
 
 ## 公開の前に(まだ止めてある)
 `scripts/check_release.mjs` が本番ビルドを止める:RevenueCat の鍵・EAS のプロジェクト番号・アイコンと起動画面の絵(dot が作る)。名前は決定済みなので、名前の止めは外した(2026-12-20)。
+
+## 開発
+- テストは `cd onsen/app && npm ci && npm test`。
+- 画面を作る・直すときは DESIGN.md(onsen/DESIGN.md)に従う。新しい色・文字の大きさ・角の丸みを使うときは、先に DESIGN.md に足す(`app/test/check_design.mjs` がコードの色を DESIGN.md と照らし合わせる)。
