@@ -6,6 +6,54 @@ const clean = (node) => node.text().replace(/\s+/g, " ").trim();
 const map = (nodes, fn) => nodes.toArray().map(fn);
 const spots = {},
   editions = {};
+// 巡る順番づくり(2026-12-20)用:サイトと同じ共通データを読み、ご利益(推定)と都市の起点を取る
+const vm = require("node:vm");
+const shared = { console };
+shared.window = shared;
+shared.globalThis = shared;
+vm.createContext(shared);
+for (const f of [
+  "assets/js/config.js",
+  "data/spots-demo.js",
+  "data/spots-osm.js",
+  "data/curated-info.js",
+  "data/known-benefits.js",
+  "assets/js/data.js",
+  "en/i18n-en.js",
+  "en/pool-en.js",
+])
+  vm.runInContext(
+    read(f)
+      .replace(/^var (\w+)/gm, "this.$1")
+      .replace(/^const (\w+)/gm, "this.$1"),
+    shared,
+    { filename: f },
+  );
+// ご利益はサイトの「推定のご利益」(名称・祭神・data/known-benefits.js)のうち、ご利益の項目だけ
+const wishKeys = shared.WISH_OPTIONS.filter((o) => o.group === "ご利益").map(
+  (o) => o.key,
+);
+const inferred = {};
+for (const s of shared.EnPool.build(shared.ALL_SPOTS))
+  if (s.wikidata)
+    inferred[s.wikidata] = (s.wishesInferred || []).filter((w) =>
+      wishKeys.includes(w),
+    );
+// 都市は言語版ごとに違う(韓国語版の札幌など)ので、5言語の都市をすべて見る
+const cityKeys = ["en", "ko", "zh", "fr", "es"].flatMap(
+  (l) => JSON.parse(read("data/editions/" + l + ".json")).cities,
+);
+const bases = {};
+// 座標はサイト(scripts/build_edition.js)と同じく en/i18n-en.js の cities を優先し、なければ言語版の lat・lon
+for (const c of cityKeys) {
+  const e = shared.EN.cities.find((x) => x.key === c.key) || c;
+  if (typeof e.lat !== "number" || typeof e.lon !== "number")
+    throw Error("base " + c.key);
+  const slug = c.slug + "/"; // 都市の slug は cities の href と同じ「tokyo/」の形
+  if (bases[slug] && bases[slug].join() !== [e.lat, e.lon].join())
+    throw Error("base differs " + slug);
+  bases[slug] = [e.lat, e.lon];
+}
 const pages = new Map();
 for (const file of fs.readdirSync("../en/spots")) {
   if (!file.endsWith(".html")) continue;
@@ -20,6 +68,7 @@ for (const file of fs.readdirSync("../en/spots")) {
     ja: j,
     coords: [lat, lon],
     file: s + ".html",
+    wishes: inferred[q] || [],
   });
 }
 for (const lang of ["en", "ko", "zh", "fr", "es"]) {
@@ -83,8 +132,13 @@ for (const lang of ["en", "ko", "zh", "fr", "es"]) {
     lang === "en"
       ? "spots/"
       : JSON.parse(read(lang + "/i18n.js").match(/var o = (.*);/)[1]).spotBase;
+  const wishLabels =
+    lang === "en"
+      ? english.wishes
+      : require("../scripts/i18n/" + lang).data.wishes;
   editions[lang] = {
     spotBase,
+    wishes: Object.fromEntries(wishKeys.map((k) => [k, wishLabels[k]])),
     categories,
     prefectures: { ...english.prefectures, ...prefectures },
     cities,
@@ -102,5 +156,6 @@ for (const lang of ["en", "ko", "zh", "fr", "es"]) {
 }
 fs.writeFileSync(
   "content.json",
-  JSON.stringify({ spots, editions }, null, 1) + "\n",
+  JSON.stringify({ spots, editions, planner: { wishKeys, bases } }, null, 1) +
+    "\n",
 );
