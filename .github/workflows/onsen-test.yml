@@ -1,0 +1,35 @@
+# 温泉えらびと入り方(onsen/)の自動テスト。onsen/ に変更があったときだけ動く。
+# テストを走らせるだけで、何も書き込まない・公開しない。AIは使わない。
+name: 温泉アプリ(Onsen Ready)の自動テスト
+on:
+  push:
+    branches: [main]
+    paths: ['onsen/**', '.github/workflows/onsen-test.yml']
+  pull_request:
+    paths: ['onsen/**', '.github/workflows/onsen-test.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: onsen-test-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: onsen/app
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: onsen/app/package-lock.json
+      - run: npm ci --no-audit --no-fund
+      - name: 施設データの点検
+        run: node scripts/check_data.mjs
+      - run: npm test
+      - name: iPhone 用に組み立てられるか(Metro で書き出し)
+        run: npx expo export --platform ios --output-dir /tmp/onsen-export
