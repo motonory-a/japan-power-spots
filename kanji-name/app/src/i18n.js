@@ -6,6 +6,7 @@ export const LANG_LABEL = { en: "English", ja: "日本語", es: "Español", fr: 
 
 export const T = {
   en: {
+    subtitle: "Your Name in Japanese Kanji",
     tagline: "Your name in kanji: three ideas that sound like you, with the meaning of every character.",
     nameLabel: "Your first name",
     namePlaceholder: "e.g. Michael",
@@ -67,6 +68,7 @@ export const T = {
     newName: "Try another name",
   },
   ja: {
+    subtitle: "あなたの名前を日本の漢字で",
     tagline: "あなたの名前を漢字に。音が近い3つの案と、1字ずつの意味を表示します。",
     nameLabel: "名前(ファーストネーム)",
     namePlaceholder: "例:Michael",
@@ -128,6 +130,7 @@ export const T = {
     newName: "別の名前で試す",
   },
   es: {
+    subtitle: "Tu nombre en kanji japonés",
     tagline: "Tu nombre en kanji: tres ideas que suenan como tú, con el significado de cada carácter.",
     nameLabel: "Tu nombre",
     namePlaceholder: "p. ej. Michael",
@@ -189,6 +192,7 @@ export const T = {
     newName: "Probar otro nombre",
   },
   fr: {
+    subtitle: "Votre prénom en kanji japonais",
     tagline: "Votre prénom en kanji : trois idées qui sonnent comme vous, avec le sens de chaque caractère.",
     nameLabel: "Votre prénom",
     namePlaceholder: "ex. Michael",
@@ -250,6 +254,7 @@ export const T = {
     newName: "Essayer un autre prénom",
   },
   "zh-Hant": {
+    subtitle: "把你的名字寫成日本漢字",
     tagline: "把你的名字寫成漢字：三個音近的提案，並說明每個字的意思。",
     nameLabel: "你的名字",
     namePlaceholder: "例：Michael",
@@ -311,6 +316,7 @@ export const T = {
     newName: "試試別的名字",
   },
   ko: {
+    subtitle: "당신의 이름을 일본 한자로",
     tagline: "당신의 이름을 한자로. 발음이 비슷한 세 가지 안과 글자마다의 뜻을 보여 드립니다.",
     nameLabel: "이름",
     namePlaceholder: "예: Michael",
@@ -372,6 +378,7 @@ export const T = {
     newName: "다른 이름으로 해 보기",
   },
   de: {
+    subtitle: "Dein Name in japanischen Kanji",
     tagline: "Dein Name in Kanji: drei Vorschläge, die wie du klingen, mit der Bedeutung jedes Zeichens.",
     nameLabel: "Dein Vorname",
     namePlaceholder: "z. B. Michael",

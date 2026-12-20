@@ -1,4 +1,4 @@
-// Kanji Name Maker(仮の名前)
+// Zen Name(副題 Your Name in Japanese Kanji。代表の決定 2026-12-20)
 // 外国の人が名前(英字)を入れると、音が近く意味の良い漢字の当て字を出す。AIは使わない(アプリの中の辞書だけ・電波なしで動く)。
 // 名前は端末の外に出さない。保存もしない(画面を閉じれば消える)。
 // 無料:3案と、カードの柄2つ。買い切り:最大10案と、カードの柄すべて。
@@ -155,6 +155,7 @@ export default function App() {
         {screen === "home" && (
           <ScrollView contentContainerStyle={s.page} keyboardShouldPersistTaps="handled">
             <Text style={s.title}>{APP_NAME}</Text>
+            <Text style={s.subtitle}>{t(lang, "subtitle")}</Text>
             <Text style={s.body}>{t(lang, "tagline")}</Text>
             <Text style={s.label}>{t(lang, "nameLabel")}</Text>
             <TextInput style={s.input} value={name} onChangeText={setName} placeholder={t(lang, "namePlaceholder")}
@@ -238,6 +239,7 @@ const s = StyleSheet.create({
   h2: { fontSize: 18, fontWeight: "700", color: C.ink, marginTop: 4 },
   h3: { fontSize: 16, fontWeight: "700", color: C.red },
   label: { fontSize: 14, color: C.sub, fontWeight: "600" },
+  subtitle: { fontSize: 15, fontWeight: "600", color: C.sub, marginTop: -4 },
   body: { fontSize: 16, lineHeight: 24, color: C.ink },
   note: { fontSize: 13, lineHeight: 19, color: C.sub },
   input: { backgroundColor: "#fff", borderWidth: 1, borderColor: C.line, borderRadius: 10, paddingHorizontal: 14, paddingVertical: 12, fontSize: 18, color: C.ink },

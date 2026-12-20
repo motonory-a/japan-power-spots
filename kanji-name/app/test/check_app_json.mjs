@@ -8,7 +8,8 @@ const app = JSON.parse(fs.readFileSync(p("app.json"), "utf8")).expo;
 const eas = JSON.parse(fs.readFileSync(p("eas.json"), "utf8"));
 
 check("bundleIdentifier が jp.co.ryuride.kanjiname", app.ios?.bundleIdentifier === "jp.co.ryuride.kanjiname");
-check("アプリ名(仮)が入っている", typeof app.name === "string" && app.name.length > 0 && app.name.length <= 30);
+check("アプリ名は Zen Name(代表の決定 2026-12-20)", app.name === "Zen Name");
+check("ホーム画面の表示名も Zen Name", app.ios?.infoPlist?.CFBundleDisplayName === "Zen Name");
 check("ホーム画面の表示名が12字以内(長いと切れる)", (app.ios?.infoPlist?.CFBundleDisplayName || "").length > 0 && app.ios.infoPlist.CFBundleDisplayName.length <= 12);
 check("暗号化の申告(ITSAppUsesNonExemptEncryption=false)がある", app.ios?.infoPlist?.ITSAppUsesNonExemptEncryption === false);
 check("写真に保存するときの説明(NSPhotoLibraryAddUsageDescription)がある(共有メニューの「画像を保存」で落ちないため)", /photo/i.test(app.ios?.infoPlist?.NSPhotoLibraryAddUsageDescription || ""));

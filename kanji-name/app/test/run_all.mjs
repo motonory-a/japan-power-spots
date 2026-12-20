@@ -12,6 +12,8 @@ const runs = [
   ["プライバシーポリシー・利用規約・問い合わせ先", "check_legal.mjs"],
   ["筆文字フォント(全漢字が入っているか・ライセンス)", "check_font.mjs"],
   ["買い切り・鍵なし・通信なし", "check_features.mjs"],
+  ["ストア文言の下書き(7言語・名前 Zen Name・副題・文字数)", "check_store.mjs"],
+  ["古い名前(仮の名前)が残っていない", "check_name.mjs"],
   ["構文チェック", "check_syntax.mjs"],
   ["本番ビルド前の点検", "check_release.mjs"],
   ["わざと壊して不合格になるか", "check_breakage.mjs"],
