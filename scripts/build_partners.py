@@ -84,7 +84,7 @@ def page(code):
 <label class="ck"><input type="checkbox" disabled><span>{e(t['f_agree'])}</span></label>
 <button disabled>{e(t['f_send'])}</button><p class="small">{e(t['f_soon'])}</p>
 </form>
-<h2>{e(t['contact_h'])}</h2><p>{e(t['contact'])}<br><a href="mailto:akimoto@ryuride.co.jp">akimoto@ryuride.co.jp</a></p>
+<h2>{e(t['contact_h'])}</h2><p>{e(t['contact'])}<br><a href="mailto:info@ryuride.co.jp">info@ryuride.co.jp</a></p>
 <p class="small"><a href="../../privacy/">Privacy Policy</a></p>
 </main>
 <script src="../../assets/js/pwa.js" defer></script>
