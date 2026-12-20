@@ -1,0 +1,4 @@
+# 写真はリポジトリに入れない(ライセンスの表示が要るものがあるため。手元だけで使う)
+photos/
+downloads/
+commons_candidates.csv

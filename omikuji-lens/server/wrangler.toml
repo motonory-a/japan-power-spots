@@ -1,30 +1,50 @@
 # Omikuji Lens の中継サーバー(Cloudflare Workers)
-# 公開(npx wrangler deploy)・記録置き場(KV)の作成・鍵の登録は、総合担当が行う。このファイルには鍵を書かない。
+# 公開(npx wrangler deploy)・鍵の登録は、総合担当が行う。このファイルには鍵を書かない。
+# 手順書:omikuji-lens/server/DEPLOY.md
 name = "omikuji-lens-api"
 main = "src/worker.js"
 compatibility_date = "2026-11-01"
+# 住所は https://omikuji-lens-api.<アカウントの workers.dev 名>.workers.dev になる
+workers_dev = true
 
-# 回数を数える記録置き場。作ったあとで id をここに書き込む(npx wrangler kv namespace create OMIKUJI_KV)
+# ログ(Workers Logs)は使わない。写真はもともとログに出さないが、端末の印などの手がかりも残さないため。
+[observability]
+enabled = false
+
+# 回数の記録係(Durable Object)。無料プランでも使える SQLite 方式。作成は deploy のときに自動で行われる(別の作業は要らない)。
+# 以前は KV を使う予定だったが、KV は無料プランだと書き込みが1日1,000回までで、1日300回ほど読んだところで止まるためやめた。
 # 写真は保存しない。ここに入るのは回数だけ。
-[[kv_namespaces]]
-binding = "KV"
-id = "REPLACE_WITH_KV_NAMESPACE_ID"
+[[durable_objects.bindings]]
+name = "LIMITER"
+class_name = "Limiter"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Limiter"]
 
 # 秘密の値はファイルに書かず、次のコマンドで登録する(総合担当が実行)
-#   npx wrangler secret put ANTHROPIC_API_KEY    (写真を読むAIの鍵)
-#   npx wrangler secret put REVENUECAT_SECRET    (買い切りの確認。RevenueCat の秘密キー sk_...)
+#   npx wrangler secret put ANTHROPIC_API_KEY    (写真を読むAIの鍵。必須)
+#   npx wrangler secret put REVENUECAT_SECRET    (買い切りの確認。RevenueCat の秘密キー sk_...。無いあいだは全員「無料」扱い)
 # 鍵が無いあいだは、サーバーはAIを呼ばずに「準備中」を返し、アプリは「自分で選ぶ」画面へ案内する。
 
 [vars]
 # 読み取りに使うモデル(設計書 3-2:一番安い Haiku 5.5)
 MODEL = "claude-haiku-5-5"
-# 無料は1台につき合計3枚、買った人は1日30枚まで
+# 無料は1台につき合計3枚、買った人は1日30枚まで(ちゃんと読めた枚数)
 FREE_TOTAL = "3"
 PAID_PER_DAY = "30"
-# 全体の安全弁:無料の読み取りが1日に合計これを超えたら、その日の無料を止める
+# AIを呼んだ回数の上限(読めなかった・おみくじでない写真も数える。費用の上限を決める)
+#   無料の人:1台につき合計10回まで / 買った人:1台につき1日60回まで
+FREE_ATTEMPTS_TOTAL = "10"
+PAID_ATTEMPTS_PER_DAY = "60"
+# 全体の安全弁(世界標準時の1日あたり)
+#   無料の人全体でAIを呼べるのは3,000回まで。超えたらその日の無料を止める
 FREE_GLOBAL_PER_DAY = "3000"
-# 同じ所からの連続アクセスは1分にこの回数まで
+#   全員合わせてAIを呼べるのは6,000回まで。超えたらその日は全員「自分で選ぶ」へ(費用は1日 約7.8ドルが上限)
+AI_GLOBAL_PER_DAY = "6000"
+# 同じ所からの連続アクセスは1分にこの回数まで(読み取り / 残り回数の確認)
 RATE_PER_MIN = "6"
+STATUS_PER_MIN = "30"
 # 写真1枚の大きさの上限(1.5MB)
 MAX_IMAGE_BYTES = "1572864"
 AI_TIMEOUT_MS = "25000"

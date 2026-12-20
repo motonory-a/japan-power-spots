@@ -68,9 +68,13 @@ for (const [name, script, breakIt, want] of CASES) {
 // サーバー:鍵が無いときの安全な止まり方を外すと、サーバーのテストが不合格になる
 const SERVER = [
   ["サーバー:壊していない写しは合格する", () => {}, 0],
-  ["サーバー:鍵が無いときの安全な止まり方を外すと不合格", (d) => edit(path.join(d, "server/src/index.js"), (s) => s.replace('if (!env.ANTHROPIC_API_KEY || !env.KV) return json({ error: "not_ready", fallback: "manual" }, 503);', "")), 1],
-  ["サーバー:写真をKVに保存するように変えると不合格", (d) => edit(path.join(d, "server/src/index.js"), (s) => s.replace("const ai = await askAI(env, lang, image, mime);", "await env.KV.put(`photo:${deviceId}`, image);\n  const ai = await askAI(env, lang, image, mime);")), 1],
+  ["サーバー:鍵が無いときの安全な止まり方を外すと不合格", (d) => edit(path.join(d, "server/src/index.js"), (s) => s.replace('if (!env.ANTHROPIC_API_KEY || !env.LIMITER) return json({ error: "not_ready", fallback: "manual" }, 503);', "")), 1],
+  ["サーバー:写真を回数の記録係に渡すように変えると不合格", (d) => edit(path.join(d, "server/src/index.js"), (s) => s.replace('const g = await gate(env, "begin", { deviceId, paid, who: await who(request) });', 'const g = await gate(env, "begin", { deviceId, paid, who: await who(request), image });')), 1],
   ["サーバー:無料の上限を外すと不合格", (d) => edit(path.join(d, "server/src/index.js"), (s) => s.replace("if (st.left <= 0)", "if (false)")), 1],
+  ["サーバー:読めなかった回を「AIを呼んだ回数」に数えないようにすると不合格", (d) => edit(path.join(d, "server/src/index.js"), (s) => s.replace("[kTry]: String(c.tries + 1), ", "")), 1],
+  ["サーバー:全員合わせた1日の上限を外すと不合格", (d) => edit(path.join(d, "server/src/index.js"), (s) => s.replace("if (c.gAll >= L.AI_GLOBAL_PER_DAY)", "if (false)")), 1],
+  ["サーバー:読めなかったときに枚数を戻さないと不合格", (d) => edit(path.join(d, "server/src/index.js"), (s) => s.replace("if (n > 0) await this.storage.put(k, String(n - 1));", "")), 1],
+  ["サーバー:CORS の許可を付けると不合格", (d) => edit(path.join(d, "server/src/index.js"), (s) => s.replace('"x-content-type-options": "nosniff" };', '"x-content-type-options": "nosniff", "access-control-allow-origin": "*" };')), 1],
 ];
 for (const [name, breakIt, want] of SERVER) {
   const dir = copy();
