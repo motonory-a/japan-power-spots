@@ -9,6 +9,7 @@ Node.js 24 で確認しました。ios-app で `npm ci` 後に `npm start`。mac
 - 画面を作る・直すときは DESIGN.md(このフォルダ)に従う。新しい色・文字の大きさ・角の丸みを使うときは、先に DESIGN.md に足す(`tests/design.test.js` がコードの色を DESIGN.md と照らし合わせます)。
 - `node generate.js` で親ディレクトリの各言語版 cities・guide・i18n、英語版スポット、data/monzen.js から content.json を再生成します。生成物もコミットしてください。
 - `npm test` で掲載範囲、表示文言、リンク先のファイル、#bite、地図の目的地を照合します。
+- アイコンは `assets/icon.png`(1024×1024・透過なし・角丸なし、`app.json` の `icon`)、都市タブの一番上の絵は `assets/hero.png`(1440×504、`Art.js` の `Landscape`)。どちらも 2026-12-21 に代表が選んだ dot 制作の絵です。差し替えるときは同じ大きさ・同じファイル名で置きかえ、`npm test`(`tests/assets.test.js`)で大きさと形式を確かめます。アイコンは新しいビルドを App Store に出すまで、公開中のアプリには反映されません。
 - `npx expo export --platform all` で iOS と Web をローカルでバンドルします。
 - `python3 -m http.server 8135 --bind 127.0.0.1 -d dist` を起動し、別端末で `CHROMIUM_PATH=/usr/bin/chromium node tests/screens.js` を実行します。Chromium のパスは環境に合わせてください。SCREENSHOTS に既存ディレクトリを指定すると英語版の3画面を保存します。
 
