@@ -1,0 +1,1455 @@
+{
+ "about": "OSM 取得の途中経過(osm_fetch.mjs が使う)。区切りごとの結果は同じフォルダの 01.json〜47.json。",
+ "license": "ODbL-1.0",
+ "attribution": "© OpenStreetMap contributors",
+ "attribution_url": "https://www.openstreetmap.org/copyright",
+ "query_version": 2,
+ "cell_deg": 1,
+ "started_at": "2026-12-21T00:59:33.921Z",
+ "completed_at": null,
+ "progress": {
+  "at": "2026-12-21T01:19:35.665Z",
+  "prefs_done": 12,
+  "prefs_total": 47,
+  "tiles_done": 126,
+  "tiles_known": 426,
+  "prefs_without_bounds": [
+   "14",
+   "15",
+   "16",
+   "17",
+   "18",
+   "19",
+   "20",
+   "21",
+   "22",
+   "23",
+   "24",
+   "25",
+   "26",
+   "27",
+   "28",
+   "29",
+   "30",
+   "31",
+   "32",
+   "33",
+   "34",
+   "35",
+   "36",
+   "37",
+   "38",
+   "39",
+   "40",
+   "41",
+   "42",
+   "43",
+   "44",
+   "45",
+   "46",
+   "47"
+  ],
+  "pending": [
+   {
+    "pref": "13",
+    "name": "東京都",
+    "tile": "21_135",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "13",
+    "name": "東京都",
+    "tile": "21_136",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "13",
+    "name": "東京都",
+    "tile": "21_137",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "13",
+    "name": "東京都",
+    "tile": "21_138",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "13",
+    "name": "東京都",
+    "tile": "21_139",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "13",
+    "name": "東京都",
+    "tile": "21_140",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "13",
+    "name": "東京都",
+    "tile": "21_141",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "13",
+    "name": "東京都",
+    "tile": "21_142",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "13",
+    "name": "東京都",
+    "tile": "21_143",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "13",
+    "name": "東京都",
+    "tile": "21_144",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "13",
+    "name": "東京都",
+    "tile": "21_145",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "13",
+    "name": "東京都",
+    "tile": "21_146",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "13",
+    "name": "東京都",
+    "tile": "21_147",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "13",
+    "name": "東京都",
+    "tile": "21_148",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "13",
+    "name": "東京都",
+    "tile": "21_149",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "13",
+    "name": "東京都",
+    "tile": "21_150",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "13",
+    "name": "東京都",
+    "tile": "21_151",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "13",
+    "name": "東京都",
+    "tile": "21_152",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "13",
+    "name": "東京都",
+    "tile": "21_153",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "13",
+    "name": "東京都",
+    "tile": "21_154",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "13",
+    "name": "東京都",
+    "tile": "22_135",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "13",
+    "name": "東京都",
+    "tile": "22_136",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "13",
+    "name": "東京都",
+    "tile": "22_137",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "13",
+    "name": "東京都",
+    "tile": "22_138",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "13",
+    "name": "東京都",
+    "tile": "22_139",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "13",
+    "name": "東京都",
+    "tile": "22_140",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "13",
+    "name": "東京都",
+    "tile": "22_141",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "13",
+    "name": "東京都",
+    "tile": "22_142",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "13",
+    "name": "東京都",
+    "tile": "22_143",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "13",
+    "name": "東京都",
+    "tile": "22_144",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "13",
+    "name": "東京都",
+    "tile": "22_145",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "13",
+    "name": "東京都",
+    "tile": "22_146",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "13",
+    "name": "東京都",
+    "tile": "22_147",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "13",
+    "name": "東京都",
+    "tile": "22_148",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "13",
+    "name": "東京都",
+    "tile": "22_149",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "13",
+    "name": "東京都",
+    "tile": "22_150",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "13",
+    "name": "東京都",
+    "tile": "22_151",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "13",
+    "name": "東京都",
+    "tile": "22_152",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "13",
+    "name": "東京都",
+    "tile": "22_153",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "13",
+    "name": "東京都",
+    "tile": "22_154",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "13",
+    "name": "東京都",
+    "tile": "23_135",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "13",
+    "name": "東京都",
+    "tile": "23_136",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "13",
+    "name": "東京都",
+    "tile": "23_137",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "13",
+    "name": "東京都",
+    "tile": "23_138",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "13",
+    "name": "東京都",
+    "tile": "23_139",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "13",
+    "name": "東京都",
+    "tile": "23_140",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "13",
+    "name": "東京都",
+    "tile": "23_141",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "13",
+    "name": "東京都",
+    "tile": "23_142",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "13",
+    "name": "東京都",
+    "tile": "23_143",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "13",
+    "name": "東京都",
+    "tile": "23_144",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "13",
+    "name": "東京都",
+    "tile": "23_145",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "13",
+    "name": "東京都",
+    "tile": "23_146",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "13",
+    "name": "東京都",
+    "tile": "23_147",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "13",
+    "name": "東京都",
+    "tile": "23_148",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "13",
+    "name": "東京都",
+    "tile": "23_149",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "13",
+    "name": "東京都",
+    "tile": "23_150",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "13",
+    "name": "東京都",
+    "tile": "23_151",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "13",
+    "name": "東京都",
+    "tile": "23_152",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "13",
+    "name": "東京都",
+    "tile": "23_153",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "13",
+    "name": "東京都",
+    "tile": "23_154",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "13",
+    "name": "東京都",
+    "tile": "24_135",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "13",
+    "name": "東京都",
+    "tile": "24_136",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "13",
+    "name": "東京都",
+    "tile": "24_137",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "13",
+    "name": "東京都",
+    "tile": "24_138",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "13",
+    "name": "東京都",
+    "tile": "24_139",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "13",
+    "name": "東京都",
+    "tile": "24_140",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "13",
+    "name": "東京都",
+    "tile": "24_141",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "13",
+    "name": "東京都",
+    "tile": "24_142",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "13",
+    "name": "東京都",
+    "tile": "24_143",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "13",
+    "name": "東京都",
+    "tile": "24_144",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "13",
+    "name": "東京都",
+    "tile": "24_145",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "13",
+    "name": "東京都",
+    "tile": "24_146",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "13",
+    "name": "東京都",
+    "tile": "24_147",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "13",
+    "name": "東京都",
+    "tile": "24_148",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "13",
+    "name": "東京都",
+    "tile": "24_149",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "13",
+    "name": "東京都",
+    "tile": "24_150",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "13",
+    "name": "東京都",
+    "tile": "24_151",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "13",
+    "name": "東京都",
+    "tile": "24_152",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "13",
+    "name": "東京都",
+    "tile": "24_153",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "13",
+    "name": "東京都",
+    "tile": "24_154",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "13",
+    "name": "東京都",
+    "tile": "25_135",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "13",
+    "name": "東京都",
+    "tile": "25_136",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "13",
+    "name": "東京都",
+    "tile": "25_137",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "13",
+    "name": "東京都",
+    "tile": "25_138",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "13",
+    "name": "東京都",
+    "tile": "25_139",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "13",
+    "name": "東京都",
+    "tile": "25_140",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "13",
+    "name": "東京都",
+    "tile": "25_141",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "13",
+    "name": "東京都",
+    "tile": "25_142",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "13",
+    "name": "東京都",
+    "tile": "25_143",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "13",
+    "name": "東京都",
+    "tile": "25_144",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "13",
+    "name": "東京都",
+    "tile": "25_145",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "13",
+    "name": "東京都",
+    "tile": "25_146",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "13",
+    "name": "東京都",
+    "tile": "25_147",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "13",
+    "name": "東京都",
+    "tile": "25_148",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "13",
+    "name": "東京都",
+    "tile": "25_149",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "13",
+    "name": "東京都",
+    "tile": "25_150",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "13",
+    "name": "東京都",
+    "tile": "25_151",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "13",
+    "name": "東京都",
+    "tile": "25_152",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "13",
+    "name": "東京都",
+    "tile": "25_153",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "13",
+    "name": "東京都",
+    "tile": "25_154",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "13",
+    "name": "東京都",
+    "tile": "26_135",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "13",
+    "name": "東京都",
+    "tile": "26_136",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "13",
+    "name": "東京都",
+    "tile": "26_137",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "13",
+    "name": "東京都",
+    "tile": "26_138",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "13",
+    "name": "東京都",
+    "tile": "26_139",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "13",
+    "name": "東京都",
+    "tile": "26_140",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "13",
+    "name": "東京都",
+    "tile": "26_141",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "13",
+    "name": "東京都",
+    "tile": "26_142",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "13",
+    "name": "東京都",
+    "tile": "26_143",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "13",
+    "name": "東京都",
+    "tile": "26_144",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "13",
+    "name": "東京都",
+    "tile": "26_145",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "13",
+    "name": "東京都",
+    "tile": "26_146",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "13",
+    "name": "東京都",
+    "tile": "26_147",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "13",
+    "name": "東京都",
+    "tile": "26_148",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "13",
+    "name": "東京都",
+    "tile": "26_149",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "13",
+    "name": "東京都",
+    "tile": "26_150",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "13",
+    "name": "東京都",
+    "tile": "26_151",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "13",
+    "name": "東京都",
+    "tile": "26_152",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "13",
+    "name": "東京都",
+    "tile": "26_153",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "13",
+    "name": "東京都",
+    "tile": "26_154",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "13",
+    "name": "東京都",
+    "tile": "27_135",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "13",
+    "name": "東京都",
+    "tile": "27_136",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "13",
+    "name": "東京都",
+    "tile": "27_137",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "13",
+    "name": "東京都",
+    "tile": "27_138",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "13",
+    "name": "東京都",
+    "tile": "27_139",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "13",
+    "name": "東京都",
+    "tile": "27_140",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "13",
+    "name": "東京都",
+    "tile": "27_141",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "13",
+    "name": "東京都",
+    "tile": "27_142",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "13",
+    "name": "東京都",
+    "tile": "27_143",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "13",
+    "name": "東京都",
+    "tile": "27_144",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "13",
+    "name": "東京都",
+    "tile": "27_145",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "13",
+    "name": "東京都",
+    "tile": "27_146",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "13",
+    "name": "東京都",
+    "tile": "27_147",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "13",
+    "name": "東京都",
+    "tile": "27_148",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "13",
+    "name": "東京都",
+    "tile": "27_149",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "13",
+    "name": "東京都",
+    "tile": "27_150",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "13",
+    "name": "東京都",
+    "tile": "27_151",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "13",
+    "name": "東京都",
+    "tile": "27_152",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "13",
+    "name": "東京都",
+    "tile": "27_153",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "13",
+    "name": "東京都",
+    "tile": "27_154",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "13",
+    "name": "東京都",
+    "tile": "28_135",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "13",
+    "name": "東京都",
+    "tile": "28_136",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "13",
+    "name": "東京都",
+    "tile": "28_137",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "13",
+    "name": "東京都",
+    "tile": "28_138",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "13",
+    "name": "東京都",
+    "tile": "28_139",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "13",
+    "name": "東京都",
+    "tile": "28_140",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "13",
+    "name": "東京都",
+    "tile": "28_141",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "13",
+    "name": "東京都",
+    "tile": "28_142",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "13",
+    "name": "東京都",
+    "tile": "28_143",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "13",
+    "name": "東京都",
+    "tile": "28_144",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "13",
+    "name": "東京都",
+    "tile": "28_145",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "13",
+    "name": "東京都",
+    "tile": "28_146",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "13",
+    "name": "東京都",
+    "tile": "28_147",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "13",
+    "name": "東京都",
+    "tile": "28_148",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "13",
+    "name": "東京都",
+    "tile": "28_149",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "13",
+    "name": "東京都",
+    "tile": "28_150",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "13",
+    "name": "東京都",
+    "tile": "28_151",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "13",
+    "name": "東京都",
+    "tile": "28_152",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "13",
+    "name": "東京都",
+    "tile": "28_153",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "13",
+    "name": "東京都",
+    "tile": "28_154",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "13",
+    "name": "東京都",
+    "tile": "29_135",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "13",
+    "name": "東京都",
+    "tile": "29_136",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "13",
+    "name": "東京都",
+    "tile": "29_137",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "13",
+    "name": "東京都",
+    "tile": "29_138",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "13",
+    "name": "東京都",
+    "tile": "29_139",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "13",
+    "name": "東京都",
+    "tile": "29_140",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "13",
+    "name": "東京都",
+    "tile": "29_141",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "13",
+    "name": "東京都",
+    "tile": "29_142",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "13",
+    "name": "東京都",
+    "tile": "29_143",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "13",
+    "name": "東京都",
+    "tile": "29_144",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "13",
+    "name": "東京都",
+    "tile": "29_145",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "13",
+    "name": "東京都",
+    "tile": "29_146",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "13",
+    "name": "東京都",
+    "tile": "29_147",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "13",
+    "name": "東京都",
+    "tile": "29_148",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "13",
+    "name": "東京都",
+    "tile": "29_149",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "13",
+    "name": "東京都",
+    "tile": "29_150",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "13",
+    "name": "東京都",
+    "tile": "29_151",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "13",
+    "name": "東京都",
+    "tile": "29_152",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "13",
+    "name": "東京都",
+    "tile": "29_153",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "13",
+    "name": "東京都",
+    "tile": "29_154",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "13",
+    "name": "東京都",
+    "tile": "30_135",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "13",
+    "name": "東京都",
+    "tile": "30_136",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "13",
+    "name": "東京都",
+    "tile": "30_137",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "13",
+    "name": "東京都",
+    "tile": "30_138",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "13",
+    "name": "東京都",
+    "tile": "30_139",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "13",
+    "name": "東京都",
+    "tile": "30_140",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "13",
+    "name": "東京都",
+    "tile": "30_141",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "13",
+    "name": "東京都",
+    "tile": "30_142",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "13",
+    "name": "東京都",
+    "tile": "30_143",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "13",
+    "name": "東京都",
+    "tile": "30_144",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "13",
+    "name": "東京都",
+    "tile": "30_145",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "13",
+    "name": "東京都",
+    "tile": "30_146",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "13",
+    "name": "東京都",
+    "tile": "30_147",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "13",
+    "name": "東京都",
+    "tile": "30_148",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "13",
+    "name": "東京都",
+    "tile": "30_149",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "13",
+    "name": "東京都",
+    "tile": "30_150",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "13",
+    "name": "東京都",
+    "tile": "30_151",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "13",
+    "name": "東京都",
+    "tile": "30_152",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "13",
+    "name": "東京都",
+    "tile": "30_153",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "13",
+    "name": "東京都",
+    "tile": "30_154",
+    "tries": 0,
+    "error": null
+   }
+  ]
+ }
+}
