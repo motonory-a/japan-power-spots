@@ -1,44 +1,20 @@
 import React from "react";
-import Svg, { Circle, Path } from "react-native-svg";
+import { Image, View } from "react-native";
+import Svg, { Path } from "react-native-svg";
 
+// 都市タブの一番上の絵(2026-12-21 代表が選んだ「杉林の朱鳥居」、dot 制作、1440×504)。
+// 外の枠の縦横比を絵と同じにしているので、どの画面幅でも絵は切れない(鳥居は絵の中央)。
+// 画像そのものに縦横比を付けると、絵の元の高さ(504)が勝って縦長になるので、枠で形を決める。
 export function Landscape() {
   return (
-    <Svg
-      width="100%"
-      height={126}
-      viewBox="0 0 360 126"
-      preserveAspectRatio="xMidYMid slice"
-    >
-      <Path fill="#f4e4cb" d="M0 0H360V126H0Z" />
-      <Circle cx="241" cy="47" r="31" fill="#dc6445" />
-      <Path
-        fill="#cebfa3"
-        d="M0 70L45 46 65 56 130 16 230 84 310 55 360 65V126H0Z"
+    <View style={{ width: "100%", aspectRatio: 1440 / 504 }}>
+      <Image
+        source={require("./assets/hero.png")}
+        resizeMode="cover"
+        accessible={false}
+        style={{ width: "100%", height: "100%" }}
       />
-      <Path
-        fill="#fff9ed"
-        d="M88 42L130 16 172 45 144 35 141 43 127 32 111 44 114 35Z"
-      />
-      <Path fill="#799389" d="M0 61Q50 55 95 76T197 75L255 90 360 51V126H0Z" />
-      <Path
-        fill="#315b54"
-        d="M0 72Q55 104 115 88T208 93Q292 99 360 69V126H0Z"
-      />
-      <Path
-        fill="#193d3c"
-        d="M0 91L17 95 28 59 38 92 47 74 58 102Q139 120 237 104L307 94 319 62 327 86 338 45 350 79 360 67V126H0Z"
-      />
-      <Path
-        fill="#c64c2c"
-        d="M239 50H247L244 109H234ZM285 50H293L298 105H288ZM223 45H309V52H223ZM226 62H306V67H226ZM263 51H269V63H263Z"
-      />
-      <Path fill="#212f32" d="M213 38Q266 46 319 38L311 47Q266 52 221 47Z" />
-      <Path
-        stroke="#e7bd81"
-        strokeWidth="2"
-        d="M254 109H278M249 114H283M243 120H289"
-      />
-    </Svg>
+    </View>
   );
 }
 const paths = {
