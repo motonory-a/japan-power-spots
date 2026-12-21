@@ -1,0 +1,841 @@
+{
+ "license": "ODbL-1.0",
+ "attribution": "© OpenStreetMap contributors",
+ "attribution_url": "https://www.openstreetmap.org/copyright",
+ "by_pref": {
+  "10": {
+   "elements": 150,
+   "kept": 150,
+   "kinds": {
+    "onsen": 107,
+    "foot_bath": 16,
+    "bath": 22,
+    "lodging_onsen": 3,
+    "sand_bath": 1,
+    "super_sento": 1
+   },
+   "excluded": {},
+   "unnamed": 10,
+   "hot_spring_points": 11,
+   "disused_public_bath": 0,
+   "abandoned_public_bath": 0,
+   "tiles": 6
+  },
+  "11": {
+   "elements": 113,
+   "kept": 113,
+   "kinds": {
+    "onsen": 69,
+    "bath": 40,
+    "super_sento": 2,
+    "sento": 2
+   },
+   "excluded": {},
+   "unnamed": 4,
+   "hot_spring_points": 17,
+   "disused_public_bath": 0,
+   "abandoned_public_bath": 0,
+   "tiles": 4
+  },
+  "12": {
+   "elements": 107,
+   "kept": 107,
+   "kinds": {
+    "onsen": 58,
+    "foot_bath": 1,
+    "bath": 45,
+    "sento": 2,
+    "super_sento": 1
+   },
+   "excluded": {},
+   "unnamed": 0,
+   "hot_spring_points": 7,
+   "disused_public_bath": 2,
+   "abandoned_public_bath": 0,
+   "tiles": 9
+  },
+  "13": {
+   "elements": 355,
+   "kept": 351,
+   "kinds": {
+    "bath": 191,
+    "onsen": 123,
+    "foot_bath": 6,
+    "sento": 26,
+    "super_sento": 3,
+    "sand_bath": 1,
+    "lodging_onsen": 1
+   },
+   "excluded": {
+    "no_bath_type": 2,
+    "closed": 2
+   },
+   "unnamed": 16,
+   "hot_spring_points": 7,
+   "disused_public_bath": 6,
+   "abandoned_public_bath": 0,
+   "tiles": 320
+  },
+  "14": {
+   "elements": 178,
+   "kept": 178,
+   "kinds": {
+    "bath": 83,
+    "onsen": 81,
+    "foot_bath": 4,
+    "sento": 3,
+    "lodging_onsen": 7
+   },
+   "excluded": {},
+   "unnamed": 14,
+   "hot_spring_points": 2,
+   "disused_public_bath": 2,
+   "abandoned_public_bath": 0,
+   "tiles": 4
+  },
+  "15": {
+   "elements": 155,
+   "kept": 155,
+   "kinds": {
+    "foot_bath": 10,
+    "onsen": 81,
+    "bath": 61,
+    "lodging_onsen": 1,
+    "super_sento": 2
+   },
+   "excluded": {},
+   "unnamed": 3,
+   "hot_spring_points": 11,
+   "disused_public_bath": 0,
+   "abandoned_public_bath": 0,
+   "tiles": 9
+  },
+  "16": {
+   "elements": 80,
+   "kept": 80,
+   "kinds": {
+    "onsen": 46,
+    "bath": 26,
+    "foot_bath": 5,
+    "sento": 1,
+    "super_sento": 2
+   },
+   "excluded": {},
+   "unnamed": 5,
+   "hot_spring_points": 5,
+   "disused_public_bath": 0,
+   "abandoned_public_bath": 0,
+   "tiles": 4
+  },
+  "17": {
+   "elements": 83,
+   "kept": 79,
+   "kinds": {
+    "bath": 35,
+    "onsen": 41,
+    "foot_bath": 3
+   },
+   "excluded": {
+    "private": 3,
+    "closed": 1
+   },
+   "unnamed": 4,
+   "hot_spring_points": 1,
+   "disused_public_bath": 2,
+   "abandoned_public_bath": 0,
+   "tiles": 6
+  },
+  "18": {
+   "elements": 43,
+   "kept": 43,
+   "kinds": {
+    "onsen": 22,
+    "bath": 19,
+    "foot_bath": 1,
+    "super_sento": 1
+   },
+   "excluded": {},
+   "unnamed": 0,
+   "hot_spring_points": 0,
+   "disused_public_bath": 0,
+   "abandoned_public_bath": 0,
+   "tiles": 4
+  },
+  "19": {
+   "elements": 123,
+   "kept": 123,
+   "kinds": {
+    "onsen": 96,
+    "lodging_onsen": 5,
+    "bath": 16,
+    "foot_bath": 5,
+    "super_sento": 1
+   },
+   "excluded": {},
+   "unnamed": 3,
+   "hot_spring_points": 1,
+   "disused_public_bath": 1,
+   "abandoned_public_bath": 0,
+   "tiles": 2
+  },
+  "20": {
+   "elements": 277,
+   "kept": 276,
+   "kinds": {
+    "onsen": 194,
+    "bath": 59,
+    "foot_bath": 15,
+    "lodging_onsen": 4,
+    "sento": 2,
+    "super_sento": 2
+   },
+   "excluded": {
+    "spring": 1
+   },
+   "unnamed": 20,
+   "hot_spring_points": 32,
+   "disused_public_bath": 1,
+   "abandoned_public_bath": 0,
+   "tiles": 6
+  },
+  "21": {
+   "elements": 110,
+   "kept": 110,
+   "kinds": {
+    "bath": 33,
+    "onsen": 69,
+    "foot_bath": 7,
+    "super_sento": 1
+   },
+   "excluded": {},
+   "unnamed": 4,
+   "hot_spring_points": 1,
+   "disused_public_bath": 0,
+   "abandoned_public_bath": 0,
+   "tiles": 4
+  },
+  "22": {
+   "elements": 160,
+   "kept": 160,
+   "kinds": {
+    "onsen": 100,
+    "lodging_onsen": 2,
+    "foot_bath": 12,
+    "bath": 43,
+    "super_sento": 3
+   },
+   "excluded": {},
+   "unnamed": 15,
+   "hot_spring_points": 18,
+   "disused_public_bath": 1,
+   "abandoned_public_bath": 0,
+   "tiles": 6
+  },
+  "23": {
+   "elements": 147,
+   "kept": 147,
+   "kinds": {
+    "onsen": 83,
+    "bath": 59,
+    "sento": 3,
+    "super_sento": 1,
+    "foot_bath": 1
+   },
+   "excluded": {},
+   "unnamed": 4,
+   "hot_spring_points": 2,
+   "disused_public_bath": 1,
+   "abandoned_public_bath": 0,
+   "tiles": 4
+  },
+  "24": {
+   "elements": 68,
+   "kept": 67,
+   "kinds": {
+    "onsen": 40,
+    "bath": 22,
+    "foot_bath": 3,
+    "lodging_onsen": 1,
+    "super_sento": 1
+   },
+   "excluded": {
+    "spring": 1
+   },
+   "unnamed": 5,
+   "hot_spring_points": 3,
+   "disused_public_bath": 0,
+   "abandoned_public_bath": 0,
+   "tiles": 9
+  },
+  "25": {
+   "elements": 36,
+   "kept": 36,
+   "kinds": {
+    "onsen": 20,
+    "bath": 14,
+    "foot_bath": 2
+   },
+   "excluded": {},
+   "unnamed": 0,
+   "hot_spring_points": 1,
+   "disused_public_bath": 1,
+   "abandoned_public_bath": 0,
+   "tiles": 4
+  },
+  "26": {
+   "elements": 82,
+   "kept": 82,
+   "kinds": {
+    "bath": 37,
+    "onsen": 35,
+    "sento": 7,
+    "foot_bath": 2,
+    "lodging_onsen": 1
+   },
+   "excluded": {},
+   "unnamed": 5,
+   "hot_spring_points": 2,
+   "disused_public_bath": 1,
+   "abandoned_public_bath": 0,
+   "tiles": 9
+  },
+  "27": {
+   "elements": 267,
+   "kept": 267,
+   "kinds": {
+    "onsen": 169,
+    "bath": 92,
+    "sento": 4,
+    "foot_bath": 1,
+    "super_sento": 1
+   },
+   "excluded": {},
+   "unnamed": 15,
+   "hot_spring_points": 3,
+   "disused_public_bath": 6,
+   "abandoned_public_bath": 0,
+   "tiles": 2
+  },
+  "28": {
+   "elements": 203,
+   "kept": 203,
+   "kinds": {
+    "onsen": 126,
+    "sento": 1,
+    "foot_bath": 10,
+    "bath": 62,
+    "super_sento": 1,
+    "lodging_onsen": 3
+   },
+   "excluded": {},
+   "unnamed": 15,
+   "hot_spring_points": 11,
+   "disused_public_bath": 4,
+   "abandoned_public_bath": 0,
+   "tiles": 4
+  },
+  "29": {
+   "elements": 63,
+   "kept": 63,
+   "kinds": {
+    "onsen": 38,
+    "foot_bath": 1,
+    "bath": 21,
+    "sand_bath": 1,
+    "super_sento": 1,
+    "lodging_onsen": 1
+   },
+   "excluded": {},
+   "unnamed": 4,
+   "hot_spring_points": 1,
+   "disused_public_bath": 1,
+   "abandoned_public_bath": 0,
+   "tiles": 4
+  },
+  "30": {
+   "elements": 78,
+   "kept": 78,
+   "kinds": {
+    "onsen": 59,
+    "bath": 14,
+    "foot_bath": 5
+   },
+   "excluded": {},
+   "unnamed": 1,
+   "hot_spring_points": 17,
+   "disused_public_bath": 1,
+   "abandoned_public_bath": 0,
+   "tiles": 6
+  },
+  "31": {
+   "elements": 39,
+   "kept": 39,
+   "kinds": {
+    "onsen": 24,
+    "bath": 10,
+    "foot_bath": 5
+   },
+   "excluded": {},
+   "unnamed": 2,
+   "hot_spring_points": 5,
+   "disused_public_bath": 0,
+   "abandoned_public_bath": 0,
+   "tiles": 2
+  },
+  "32": {
+   "elements": 49,
+   "kept": 49,
+   "kinds": {
+    "onsen": 34,
+    "bath": 14,
+    "foot_bath": 1
+   },
+   "excluded": {},
+   "unnamed": 6,
+   "hot_spring_points": 6,
+   "disused_public_bath": 0,
+   "abandoned_public_bath": 0,
+   "tiles": 9
+  },
+  "33": {
+   "elements": 49,
+   "kept": 46,
+   "kinds": {
+    "sento": 1,
+    "bath": 15,
+    "onsen": 28,
+    "foot_bath": 1,
+    "sand_bath": 1
+   },
+   "excluded": {
+    "closed": 3
+   },
+   "unnamed": 5,
+   "hot_spring_points": 2,
+   "disused_public_bath": 1,
+   "abandoned_public_bath": 1,
+   "tiles": 4
+  },
+  "34": {
+   "elements": 62,
+   "kept": 61,
+   "kinds": {
+    "onsen": 38,
+    "lodging_onsen": 1,
+    "bath": 17,
+    "super_sento": 4,
+    "sento": 1
+   },
+   "excluded": {
+    "private": 1
+   },
+   "unnamed": 5,
+   "hot_spring_points": 0,
+   "disused_public_bath": 0,
+   "abandoned_public_bath": 0,
+   "tiles": 4
+  },
+  "35": {
+   "elements": 71,
+   "kept": 71,
+   "kinds": {
+    "bath": 15,
+    "foot_bath": 13,
+    "onsen": 43
+   },
+   "excluded": {},
+   "unnamed": 14,
+   "hot_spring_points": 9,
+   "disused_public_bath": 0,
+   "abandoned_public_bath": 0,
+   "tiles": 9
+  },
+  "36": {
+   "elements": 39,
+   "kept": 39,
+   "kinds": {
+    "bath": 10,
+    "onsen": 25,
+    "lodging_onsen": 2,
+    "foot_bath": 2
+   },
+   "excluded": {},
+   "unnamed": 3,
+   "hot_spring_points": 1,
+   "disused_public_bath": 0,
+   "abandoned_public_bath": 1,
+   "tiles": 4
+  },
+  "37": {
+   "elements": 55,
+   "kept": 55,
+   "kinds": {
+    "onsen": 35,
+    "sento": 2,
+    "bath": 14,
+    "foot_bath": 2,
+    "super_sento": 2
+   },
+   "excluded": {},
+   "unnamed": 3,
+   "hot_spring_points": 0,
+   "disused_public_bath": 1,
+   "abandoned_public_bath": 1,
+   "tiles": 2
+  },
+  "38": {
+   "elements": 69,
+   "kept": 68,
+   "kinds": {
+    "onsen": 41,
+    "foot_bath": 5,
+    "bath": 22
+   },
+   "excluded": {
+    "closed": 1
+   },
+   "unnamed": 9,
+   "hot_spring_points": 0,
+   "disused_public_bath": 1,
+   "abandoned_public_bath": 0,
+   "tiles": 9
+  },
+  "39": {
+   "elements": 30,
+   "kept": 30,
+   "kinds": {
+    "onsen": 19,
+    "foot_bath": 1,
+    "bath": 9,
+    "lodging_onsen": 1
+   },
+   "excluded": {},
+   "unnamed": 5,
+   "hot_spring_points": 0,
+   "disused_public_bath": 0,
+   "abandoned_public_bath": 0,
+   "tiles": 6
+  },
+  "40": {
+   "elements": 169,
+   "kept": 169,
+   "kinds": {
+    "onsen": 102,
+    "bath": 60,
+    "foot_bath": 3,
+    "super_sento": 3,
+    "lodging_onsen": 1
+   },
+   "excluded": {},
+   "unnamed": 5,
+   "hot_spring_points": 2,
+   "disused_public_bath": 1,
+   "abandoned_public_bath": 0,
+   "tiles": 9
+  },
+  "41": {
+   "elements": 52,
+   "kept": 52,
+   "kinds": {
+    "foot_bath": 2,
+    "bath": 14,
+    "onsen": 35,
+    "lodging_onsen": 1
+   },
+   "excluded": {},
+   "unnamed": 2,
+   "hot_spring_points": 0,
+   "disused_public_bath": 0,
+   "abandoned_public_bath": 0,
+   "tiles": 4
+  },
+  "42": {
+   "elements": 75,
+   "kept": 72,
+   "kinds": {
+    "lodging_onsen": 1,
+    "onsen": 45,
+    "sento": 1,
+    "foot_bath": 3,
+    "bath": 22
+   },
+   "excluded": {
+    "closed": 3
+   },
+   "unnamed": 3,
+   "hot_spring_points": 8,
+   "disused_public_bath": 0,
+   "abandoned_public_bath": 0,
+   "tiles": 16
+  },
+  "43": {
+   "elements": 288,
+   "kept": 282,
+   "kinds": {
+    "onsen": 168,
+    "bath": 112,
+    "foot_bath": 2
+   },
+   "excluded": {
+    "private": 6
+   },
+   "unnamed": 44,
+   "hot_spring_points": 4,
+   "disused_public_bath": 0,
+   "abandoned_public_bath": 0,
+   "tiles": 6
+  },
+  "44": {
+   "elements": 236,
+   "kept": 236,
+   "kinds": {
+    "onsen": 156,
+    "bath": 66,
+    "super_sento": 3,
+    "foot_bath": 11
+   },
+   "excluded": {},
+   "unnamed": 31,
+   "hot_spring_points": 2,
+   "disused_public_bath": 1,
+   "abandoned_public_bath": 0,
+   "tiles": 6
+  },
+  "45": {
+   "elements": 73,
+   "kept": 73,
+   "kinds": {
+    "onsen": 55,
+    "bath": 18
+   },
+   "excluded": {},
+   "unnamed": 5,
+   "hot_spring_points": 2,
+   "disused_public_bath": 0,
+   "abandoned_public_bath": 0,
+   "tiles": 6
+  },
+  "46": {
+   "elements": 301,
+   "kept": 301,
+   "kinds": {
+    "bath": 75,
+    "onsen": 222,
+    "foot_bath": 2,
+    "sento": 2
+   },
+   "excluded": {},
+   "unnamed": 20,
+   "hot_spring_points": 11,
+   "disused_public_bath": 0,
+   "abandoned_public_bath": 0,
+   "tiles": 28
+  },
+  "47": {
+   "elements": 14,
+   "kept": 14,
+   "kinds": {
+    "onsen": 8,
+    "lodging_onsen": 1,
+    "bath": 3,
+    "foot_bath": 2
+   },
+   "excluded": {},
+   "unnamed": 3,
+   "hot_spring_points": 1,
+   "disused_public_bath": 0,
+   "abandoned_public_bath": 0,
+   "tiles": 60
+  },
+  "01": {
+   "elements": 380,
+   "kept": 377,
+   "kinds": {
+    "onsen": 247,
+    "bath": 90,
+    "foot_bath": 12,
+    "lodging_onsen": 13,
+    "sento": 14,
+    "super_sento": 1
+   },
+   "excluded": {
+    "closed": 3
+   },
+   "unnamed": 25,
+   "hot_spring_points": 36,
+   "disused_public_bath": 7,
+   "abandoned_public_bath": 2,
+   "tiles": 35
+  },
+  "02": {
+   "elements": 208,
+   "kept": 207,
+   "kinds": {
+    "onsen": 146,
+    "bath": 53,
+    "foot_bath": 6,
+    "super_sento": 1,
+    "sento": 1
+   },
+   "excluded": {
+    "closed": 1
+   },
+   "unnamed": 6,
+   "hot_spring_points": 8,
+   "disused_public_bath": 1,
+   "abandoned_public_bath": 0,
+   "tiles": 6
+  },
+  "03": {
+   "elements": 96,
+   "kept": 96,
+   "kinds": {
+    "onsen": 66,
+    "bath": 27,
+    "foot_bath": 2,
+    "super_sento": 1
+   },
+   "excluded": {},
+   "unnamed": 10,
+   "hot_spring_points": 2,
+   "disused_public_bath": 1,
+   "abandoned_public_bath": 0,
+   "tiles": 9
+  },
+  "04": {
+   "elements": 76,
+   "kept": 76,
+   "kinds": {
+    "bath": 23,
+    "onsen": 41,
+    "foot_bath": 10,
+    "sento": 1,
+    "super_sento": 1
+   },
+   "excluded": {},
+   "unnamed": 4,
+   "hot_spring_points": 2,
+   "disused_public_bath": 0,
+   "abandoned_public_bath": 0,
+   "tiles": 9
+  },
+  "05": {
+   "elements": 132,
+   "kept": 132,
+   "kinds": {
+    "onsen": 90,
+    "foot_bath": 4,
+    "bath": 33,
+    "lodging_onsen": 4,
+    "super_sento": 1
+   },
+   "excluded": {},
+   "unnamed": 16,
+   "hot_spring_points": 5,
+   "disused_public_bath": 0,
+   "abandoned_public_bath": 0,
+   "tiles": 6
+  },
+  "06": {
+   "elements": 105,
+   "kept": 105,
+   "kinds": {
+    "onsen": 72,
+    "bath": 25,
+    "foot_bath": 6,
+    "super_sento": 2
+   },
+   "excluded": {},
+   "unnamed": 9,
+   "hot_spring_points": 4,
+   "disused_public_bath": 0,
+   "abandoned_public_bath": 0,
+   "tiles": 6
+  },
+  "07": {
+   "elements": 124,
+   "kept": 124,
+   "kinds": {
+    "onsen": 87,
+    "bath": 29,
+    "foot_bath": 6,
+    "lodging_onsen": 1,
+    "super_sento": 1
+   },
+   "excluded": {},
+   "unnamed": 4,
+   "hot_spring_points": 13,
+   "disused_public_bath": 2,
+   "abandoned_public_bath": 0,
+   "tiles": 6
+  },
+  "08": {
+   "elements": 74,
+   "kept": 74,
+   "kinds": {
+    "onsen": 34,
+    "bath": 37,
+    "super_sento": 2,
+    "sand_bath": 1
+   },
+   "excluded": {},
+   "unnamed": 0,
+   "hot_spring_points": 1,
+   "disused_public_bath": 0,
+   "abandoned_public_bath": 0,
+   "tiles": 6
+  },
+  "09": {
+   "elements": 114,
+   "kept": 112,
+   "kinds": {
+    "onsen": 69,
+    "foot_bath": 5,
+    "bath": 33,
+    "super_sento": 2,
+    "lodging_onsen": 3
+   },
+   "excluded": {
+    "closed": 2
+   },
+   "unnamed": 9,
+   "hot_spring_points": 6,
+   "disused_public_bath": 1,
+   "abandoned_public_bath": 0,
+   "tiles": 4
+  }
+ },
+ "osm_base": "2026-12-19T21:20:56Z",
+ "osm_base_newest": "2026-12-21T00:59:52Z",
+ "servers": {
+  "ovp.dresel.systems": 696,
+  "maps.vk.com": 1
+ },
+ "total": {
+  "elements": 5858,
+  "kept_before_dedupe": 5828,
+  "unique_osm_objects": 5822,
+  "unnamed": 395,
+  "hot_spring_points": 283,
+  "disused_public_bath": 47,
+  "abandoned_public_bath": 5,
+  "tiles": 697,
+  "kinds": {
+   "onsen": 3587,
+   "foot_bath": 216,
+   "bath": 1840,
+   "lodging_onsen": 58,
+   "sand_bath": 5,
+   "super_sento": 48,
+   "sento": 74
+  },
+  "excluded": {
+   "no_bath_type": 2,
+   "closed": 16,
+   "private": 10,
+   "spring": 2
+  }
+ },
+ "fetched_at": "2026-12-21T02:50:26.840Z",
+ "note": "Overpass API で、都道府県を緯度1度×経度1度の区切りに分けて実測(都道府県の境目にあるものは両方の県で数えることがあるため、unique_osm_objects が重なりを除いた数。源泉・閉店の数は区切りごとの数の合計で、区切りの境目にまたがるものは2回数えることがある)。© OpenStreetMap contributors, ODbL 1.0"
+}
