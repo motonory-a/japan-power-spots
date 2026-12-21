@@ -68,7 +68,7 @@ check("混雑(429)・サーバーの不調(502/504)は失敗にする", kindOfEr
 check("サーバーの注意書き(時間切れなど)が付いた返事は失敗にする", kindOfErr(() => F.parseReply(200, JSON.stringify({ elements: [], remark: "runtime error: Query timed out in \"query\" at line 3 after 181 seconds." }), { now: T0 })) === "remark");
 check("古すぎるデータしか持たないサーバーは使わない", kindOfErr(() => F.parseReply(200, JSON.stringify({ elements: [], osm3s: { timestamp_osm_base: "2026-10-01T00:00:00Z" } }), { now: T0 })) === "stale");
 check("やり直しは 30秒→60秒→120秒→240秒、最大5回", F.WAITS_MS.join() === "30000,60000,120000,240000" && F.TRIES === 5);
-check("本家(overpass-api.de)は使わない(商用アプリでの利用は規約に合わない)。使うのは https の3つ", F.ENDPOINTS.length >= 2 && F.ENDPOINTS.every((u) => /^https:\/\/[^/]+\/.*interpreter$/.test(u)) && !F.ENDPOINTS.some((u) => /overpass-api\.de|kumi\.systems|mail\.ru/.test(u)));
+check("本家(overpass-api.de)は使わない(商用アプリでの利用は規約に合わない)。使うのは https の3つ", F.ENDPOINTS.length === 3 && F.ENDPOINTS.every((u) => /^https:\/\/[^/]+\/.*interpreter$/.test(u)) && !F.ENDPOINTS.some((u) => /overpass-api\.de|kumi\.systems|mail\.ru/.test(u)));
 check("問い合わせにタトゥーの項目が無い・県の範囲と四角の両方でしぼる", !/tattoo/i.test(F.tileQuery("13", tl[0])) && /\(area\.a\)\(35,139,36,140\)/.test(F.tileQuery("13", tl[0])) && /JP-13/.test(F.tileQuery("13", tl[0])));
 
 // ---- 1) XML が返ったら、待ち時間を伸ばして、サーバーを切り替えてやり直す ----
@@ -164,6 +164,16 @@ check("問い合わせにタトゥーの項目が無い・県の範囲と四角�
   const t = rd(path.join(out, "parts/13.json")).tiles;
   check("空の返事を「0件」と取り違えない(県の範囲が無いサーバーは外す)", w.s.calls.filter((c) => c.tile && c.host === first).length === 1 && t["35_139"].done && t["35_139"].rows.length === 3);
   check("古いデータのサーバーは外す", w.s.calls.filter((c) => c.host === second).length === 1 && Object.values(t).every((x) => x.done && x.server === new URL(F.ENDPOINTS[2]).host));
+}
+// ---- 5b) 失敗が続くサーバーは、あと回しにする ----
+{
+  const out = tmp();
+  const [a, b, c] = F.ENDPOINTS.map((u) => new URL(u).host);
+  const first = new Set();
+  const w = world(out, (x) => (x.host === a || x.host === c ? { text: XML } : x.tile && !first.has(x.key) ? (first.add(x.key), { text: XML }) : null), { only: ["13"] });
+  await F.run(w.opts);
+  const n = (h) => w.s.calls.filter((x) => x.host === h).length;
+  check("3回続けて失敗したサーバーには、ほかが使える間は聞きに行かない", n(a) === 3 && n(c) <= 3 && Object.values(rd(path.join(out, "parts/13.json")).tiles).every((t) => t.done && t.server === b));
 }
 // ---- 6) ワークフロー(保存のしかた) ----
 {

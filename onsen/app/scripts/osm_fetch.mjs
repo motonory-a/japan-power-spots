@@ -14,10 +14,10 @@
 //                  3区切り続けてだめなら、サーバーが不調と見ていったん終わる(待ち続けない)。
 //  5. 全部そろったときだけ extract.json / counts.json を作る(中途半端なデータは土台に入れない)。
 //
-// 配布サーバーの選び方(OSM の公式の一覧 https://wiki.openstreetmap.org/wiki/Overpass_API 2026-12-21 に確認):
-//  - overpass.private.coffee … 「どんな用途でも可・回数制限なし」(以前の overpass.kumi.systems と同じ運営)
+// 配布サーバーの選び方(OSM の公式の一覧 https://wiki.openstreetmap.org/wiki/Overpass_API を 2026-12-21 に確認。並びは、お試しで速く安定していた順):
+//  - ovp.dresel.systems(アジア用)… 「無料・鍵なし・同時4本まで・User-Agent を付ける」。データの更新は1日1回(夜)
 //  - maps.vk.com(以前の maps.mail.ru)… 「どんな用途でも可」
-//  - ovp.dresel.systems(アジア用)… 「無料・鍵なし・同時4本まで・User-Agent を付ける」
+//  - overpass.private.coffee … 「どんな用途でも可・回数制限なし」(以前の overpass.kumi.systems と同じ運営)
 //  - overpass-api.de(本家)は入れない。「OSM コミュニティ向け。商用のアプリ・サイトで使うのはほぼ規約違反」と書かれているため。
 // タトゥーの情報は取らない(osm_lib.mjs の keepTags が項目をしぼる)。サーバーの返事そのものは保存しない。
 // 取ったものは OpenStreetMap のデータ:© OpenStreetMap contributors、ODbL 1.0。層B(公式のタトゥー情報)・層C(報告)とは混ぜない。
@@ -29,9 +29,9 @@ import { PREFS, keepTags, kindOf, excluded } from "./osm_lib.mjs";
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 export const OUT_DEFAULT = path.resolve(HERE, "../../data/osm");
 export const ENDPOINTS = [
-  "https://overpass.private.coffee/api/interpreter",
-  "https://maps.vk.com/osm/tools/overpass/api/interpreter",
   "https://ovp.dresel.systems/api-as/interpreter",
+  "https://maps.vk.com/osm/tools/overpass/api/interpreter",
+  "https://overpass.private.coffee/api/interpreter",
 ];
 export const WAITS_MS = [30000, 60000, 120000, 240000]; // やり直しの前に待つ時間(4回待つ=最大5回試す)
 export const TRIES = WAITS_MS.length + 1;
@@ -217,14 +217,17 @@ export async function run({
   } else log(`続きから(取り始め ${meta.started_at})`);
 
   // 配布サーバーの切り替え:うまくいっている間は同じサーバー、失敗したら次へ。使えないと分かったサーバーは外す。
+  // 3回続けて失敗したサーバーは、今回(この1回の実行)はあと回しにする(ほかに使えるサーバーがある間は聞きに行かない)。
   const alive = [...endpoints];
+  const streak = new Map();
+  const pick = () => { const good = alive.filter((u) => (streak.get(u) || 0) < 3); const pool = good.length ? good : alive; return pool[cur % pool.length]; };
   let cur = 0, asked = 0, busy = false, requests = 0;
   async function ask(q, label, read) {
     if (asked++) await sleep(pauseMs); // 問い合わせの間は必ずあける
     let last;
     for (let i = 0; i < TRIES; i++) {
       if (!alive.length) throw Object.assign(new Error("使える配布サーバーが無い"), { kind: "no_server" });
-      const url = alive[cur % alive.length];
+      const url = pick();
       try {
         if (busy) throw new Error("同時に2本投げようとした(プログラムのまちがい)");
         busy = true; requests++;
@@ -234,11 +237,13 @@ export async function run({
           text = await r.text();
         } finally { busy = false; }
         const j = parseReply(r.status, text, { now: now() });
-        return { value: read(j), server: host(url), osm_base: j.osm3s?.timestamp_osm_base || null };
+        const value = read(j);
+        streak.set(url, 0);
+        return { value, server: host(url), osm_base: j.osm3s?.timestamp_osm_base || null };
       } catch (e) {
         last = e;
         if (e.drop) { alive.splice(alive.indexOf(url), 1); log(`  ${host(url)} は今回は使わない(${e.message})`); }
-        else cur++;
+        else { cur++; streak.set(url, (streak.get(url) || 0) + 1); }
         const wait = WAITS_MS[i];
         log(`  ${label}: ${host(url)} ${e.message}${i < TRIES - 1 ? ` → ${wait / 1000}秒待ってやり直し (${i + 1}/${TRIES})` : ` (${TRIES}/${TRIES})`}`);
         if (i < TRIES - 1) await sleep(wait);
