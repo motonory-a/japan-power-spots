@@ -13,6 +13,7 @@
 //                  5回やり直してもだめな区切りは「まだ」の印と理由を残して次へ進む(次の回でもう一度)。
 //                  3区切り続けてだめなら、サーバーが不調と見ていったん終わる(待ち続けない)。
 //  5. 全部そろったときだけ extract.json / counts.json を作る(中途半端なデータは土台に入れない)。
+//     取り終えてから7日の間は取り直さない(次の定期の回=3か月後には、新しく取り直す)。
 //
 // 配布サーバーの選び方(OSM の公式の一覧 https://wiki.openstreetmap.org/wiki/Overpass_API を 2026-12-21 に確認。並びは、お試しで速く安定していた順):
 //  - ovp.dresel.systems(アジア用)… 「無料・鍵なし・同時4本まで・User-Agent を付ける」。データの更新は1日1回(夜)
@@ -39,6 +40,7 @@ export const CELL_DEG = 1; // 区切りの大きさ(度)
 export const QUERY_VERSION = 2; // 問い合わせの形を変えたら上げる(古い途中経過は使わない)
 export const STOP_AFTER_FAILS = 3; // 続けてこの数の区切りがだめなら、いったん終わる
 export const STALE_DAYS = 14; // これより古いデータしか持っていないサーバーは使わない
+export const FRESH_DAYS = 7; // 最後まで取り終えてからこの日数の間は、取り直さない(サーバーに余分な負担をかけない)
 export const RESTART_DAYS = 14; // 途中経過がこれより古ければ、最初から取り直す(新旧のデータを混ぜない)
 export const EXIT = { done: 0, more: 75, servers: 76 };
 export const LICENSE = { license: "ODbL-1.0", attribution: "© OpenStreetMap contributors", attribution_url: "https://www.openstreetmap.org/copyright" };
@@ -202,13 +204,18 @@ export function assemble(out = OUT_DEFAULT, { now = Date.now(), cell = CELL_DEG 
 // 取得の本体。通信(fetchImpl)・待つ(sleep)・時計(now)は外から渡せる(テストでは偽物を渡す)。
 export async function run({
   out = OUT_DEFAULT, fetchImpl = globalThis.fetch, sleep = (ms) => new Promise((r) => setTimeout(r, ms)), now = () => Date.now(), log = console.log,
-  endpoints = ENDPOINTS, pauseMs = 5000, budgetMs = 25 * 60000, only = [], timeoutMs = 240000, cell = CELL_DEG,
+  endpoints = ENDPOINTS, pauseMs = 5000, budgetMs = 25 * 60000, only = [], timeoutMs = 240000, cell = CELL_DEG, force = false,
 } = {}) {
   const t0 = now();
   const parts = path.join(out, "parts");
   const metaFile = path.join(parts, "_run.json");
   let meta = readJson(metaFile, null);
-  const why = !meta ? "はじめて" : meta.query_version !== QUERY_VERSION || meta.cell_deg !== cell ? "取り方が変わった" : meta.completed_at ? "前回は最後まで終わっている" : t0 - Date.parse(meta.started_at) > RESTART_DAYS * 86400000 ? "途中経過が古い" : null;
+  const same = meta && meta.query_version === QUERY_VERSION && meta.cell_deg === cell;
+  if (same && meta.completed_at && !force && t0 - Date.parse(meta.completed_at) <= FRESH_DAYS * 86400000 && fs.existsSync(path.join(out, "extract.json"))) {
+    log(`取り終えたばかり(${meta.completed_at})なので、取り直さない。取り直すときは ONSEN_OSM_FORCE=1。`);
+    return { complete: true, skipped: true, stop: null, got: 0, requests: 0, progress: progress(out, cell), exit: EXIT.done };
+  }
+  const why = !meta ? "はじめて" : !same ? "取り方が変わった" : meta.completed_at ? "前回の分は取り終えている" : t0 - Date.parse(meta.started_at) > RESTART_DAYS * 86400000 ? "途中経過が古い" : null;
   if (why) {
     log(`新しく取り始める(${why})`);
     fs.rmSync(parts, { recursive: true, force: true });
@@ -262,7 +269,7 @@ export async function run({
       if (overtime()) { stop = "time"; break; }
       try {
         const r = await ask(boundsQuery(code), `${code} ${ja} の外枠`, (j) => readBounds(j, code));
-        part.bounds = r.value; part.bounds_error = null; fails = 0;
+        part.bounds = r.value; part.bounds_error = null; fails = 0; got++;
       } catch (e) {
         part.bounds_tries = (part.bounds_tries || 0) + 1; part.bounds_error = e.message; fails++;
         log(`${code} ${ja}: 外枠が取れなかった → 次の回でもう一度`);
@@ -297,7 +304,7 @@ export async function run({
     result = assemble(out, { now: now(), cell });
     meta.completed_at = new Date(now()).toISOString();
     log(`全部そろった: ${result.extract.items.length} 件(${JSON.stringify(result.counts.total.kinds)})`);
-  } else log(`まだ途中: 都道府県 ${p.prefs_done}/${p.prefs_total}、区切り ${p.tiles_done}/${p.tiles_known}(外枠がまだの県 ${p.prefs_without_bounds.length})。今回 ${got} 区切り。${stop === "servers" ? "サーバーの不調が続いたので、いったん終わる。" : stop === "time" ? "時間になったので、いったん保存する。" : ""}`);
+  } else log(`まだ途中: 都道府県 ${p.prefs_done}/${p.prefs_total}、区切り ${p.tiles_done}/${p.tiles_known}(外枠がまだの県 ${p.prefs_without_bounds.length})。今回 ${got} 個進んだ。${stop === "servers" ? "サーバーの不調が続いたので、いったん終わる。" : stop === "time" ? "時間になったので、いったん保存する。" : ""}`);
   writeJson(metaFile, meta, true);
   return { complete: p.complete, stop, got, requests, progress: p, exit: p.complete ? EXIT.done : stop === "servers" || !got ? EXIT.servers : EXIT.more };
 }
@@ -338,6 +345,6 @@ if (import.meta.url === pathToFileURL(process.argv[1] || "").href) {
   const opts = { ...(endpoints.length ? { endpoints } : {}), ...(env.ONSEN_OSM_PAUSE_MS ? { pauseMs: Number(env.ONSEN_OSM_PAUSE_MS) } : {}) };
   if (process.argv.includes("--probe")) { await probe(opts); process.exit(0); }
   const only = (env.ONSEN_OSM_PREFS || "").split(",").map((x) => x.trim()).filter(Boolean);
-  const r = await run({ ...opts, only, ...(env.ONSEN_OSM_BUDGET_MIN ? { budgetMs: Number(env.ONSEN_OSM_BUDGET_MIN) * 60000 } : {}) });
+  const r = await run({ ...opts, only, force: env.ONSEN_OSM_FORCE === "1", ...(env.ONSEN_OSM_BUDGET_MIN ? { budgetMs: Number(env.ONSEN_OSM_BUDGET_MIN) * 60000 } : {}) });
   process.exit(r.exit);
 }

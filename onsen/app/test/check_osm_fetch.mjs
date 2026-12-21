@@ -137,10 +137,14 @@ check("問い合わせにタトゥーの項目が無い・県の範囲と四角�
   check("出典(© OpenStreetMap contributors)と ODbL の表示が、まとめ・件数・途中経過の全部にある", lic(ex) && lic(co) && lic(rd(path.join(out, "parts/13.json"))) && lic(rd(path.join(out, "parts/_run.json"))) && /openstreetmap\.org\/copyright/.test(co.attribution_url));
   check("データの基準時刻と、使った配布サーバーを記録する", ex.osm_base === BASE && co.osm_base === BASE && Object.values(co.servers).reduce((a, b) => a + b, 0) === 50);
   check("終わった印(completed_at)を付ける", !!rd(path.join(out, "parts/_run.json")).completed_at);
-  // 終わったあとにもう一度動かすと、新しく取り直す(古い結果を「取り終えた」と思いこまない)
-  const w3 = world(out, null, { budgetMs: 1 });
-  await F.run(w3.opts);
-  check("最後まで終わったあとの次の回は、新しく取り直す", /新しく取り始める/.test(w3.logs[0]) && rd(path.join(out, "parts/_run.json")).completed_at === null);
+  // 終わったあと:すぐの回は取り直さない(サーバーに余分な負担をかけない)。日がたった回(定期)は新しく取り直す。
+  const w3 = world(out, null);
+  const r3 = await F.run(w3.opts);
+  check("取り終えてすぐの回は、1回も問い合わせない(まとめはそのまま)", r3.complete && r3.skipped && r3.exit === F.EXIT.done && w3.s.calls.length === 0 && rd(path.join(out, "extract.json")).items.length === 6);
+  const w4 = world(out, null, { budgetMs: 1 });
+  w4.clock.t = T0 + 30 * 86400000;
+  await F.run(w4.opts);
+  check("日がたった次の回(定期)は、新しく取り直す(古い結果を「取り終えた」と思いこまない)", /新しく取り始める/.test(w4.logs[0]) && rd(path.join(out, "parts/_run.json")).completed_at === null && w4.s.calls.length >= 1);
 }
 // ---- 4) サーバーがずっと不調なら、待ち続けずにいったん終わる ----
 {
