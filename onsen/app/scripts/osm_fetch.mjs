@@ -83,7 +83,7 @@ nwr["abandoned:amenity"="public_bath"](area.a)${bb}; out count;`;
 export function parseReply(status, text, { now = Date.now() } = {}) {
   if (status === 429) throw Object.assign(new Error("混雑(HTTP 429)"), { kind: "busy" });
   if (status >= 500) throw Object.assign(new Error(`サーバーの不調(HTTP ${status})`), { kind: "server" });
-  const head = String(text).replace(/\s+/g, " ").slice(0, 160);
+  const head = String(text).replace(/<\?xml[^>]*\?>|<!DOCTYPE[^>]*>|<(script|style|title)[^>]*>[\s\S]*?<\/\1>/gi, " ").replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim().slice(0, 200);
   if (status < 200 || status >= 300) throw Object.assign(new Error(`HTTP ${status}: ${head}`), { kind: "http" });
   let j;
   try { j = JSON.parse(text); } catch { throw Object.assign(new Error(`JSON でない返事(XML・HTML のエラーの紙): ${head}`), { kind: "not_json" }); }
@@ -297,23 +297,31 @@ export async function run({
   return { complete: p.complete, stop, got, requests, progress: p, exit: p.complete ? EXIT.done : stop === "servers" || !got ? EXIT.servers : EXIT.more };
 }
 
-// お試し:各サーバーに「東京都の外枠」と「東京都の区切り1つ」を1回ずつ聞いて、返事の様子を表示する(保存しない)。
+// お試し:各サーバーに小さな問い合わせをいくつか聞いて、返事の様子と掛かった時間を表示する(保存しない)。
+const plain = (t) => String(t).replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim();
 export async function probe({ fetchImpl = globalThis.fetch, sleep = (ms) => new Promise((r) => setTimeout(r, ms)), log = console.log, endpoints = ENDPOINTS, pauseMs = 5000 } = {}) {
+  const core = { s: 35, w: 139, n: 36, e: 140 };
+  const tests = [
+    ["外枠(東京)", boundsQuery("13"), (j) => JSON.stringify(readBounds(j, "13"))],
+    ["区切り(東京の中心)", tileQuery("13", core), (j) => `${readTile(j).rows.length} 件`],
+    ["区切り(東京の海 25,150)", tileQuery("13", { s: 25, w: 150, n: 26, e: 151 }), (j) => `${readTile(j).rows.length} 件`],
+    ["大きな区切り(東京の海 4度 20,148)", tileQuery("13", { s: 20, w: 148, n: 24, e: 152 }), (j) => `${readTile(j).rows.length} 件`],
+    ["区切り(北海道 43,141)", tileQuery("01", { s: 43, w: 141, n: 44, e: 142 }), (j) => `${readTile(j).rows.length} 件`],
+    ["四角だけ(県の範囲なし 35,139)", `[out:json][timeout:180];(nwr["amenity"="public_bath"](35,139,36,140);nwr["amenity"="foot_bath"](35,139,36,140);nwr["bath:type"]["amenity"!="public_bath"](35,139,36,140););out center tags;`, (j) => `${j.elements.length} 件`],
+    ["四角だけ・大きめ(4度 34,136)", `[out:json][timeout:180];(nwr["amenity"="public_bath"](34,136,38,140);nwr["amenity"="foot_bath"](34,136,38,140);nwr["bath:type"]["amenity"!="public_bath"](34,136,38,140););out ids;`, (j) => `${j.elements.length} 件`],
+    ["県まるごと(東京・番号だけ)", `[out:json][timeout:180];area["ISO3166-2"="JP-13"]["admin_level"="4"]->.a;(nwr["amenity"="public_bath"](area.a);nwr["amenity"="foot_bath"](area.a);nwr["bath:type"]["amenity"!="public_bath"](area.a););out ids;`, (j) => `${j.elements.length} 件`],
+  ];
   let n = 0;
   for (const url of endpoints) {
-    for (const [label, q] of [["外枠", boundsQuery("13")], ["区切り", tileQuery("13", { s: 35, w: 139, n: 36, e: 140 })]]) {
+    for (const [label, q, read] of tests) {
       if (n++) await sleep(pauseMs);
       const t = Date.now();
       try {
         const r = await fetchImpl(url, { method: "POST", headers: { "User-Agent": UA, "Content-Type": "application/x-www-form-urlencoded", Accept: "application/json" }, body: "data=" + encodeURIComponent(q), signal: AbortSignal.timeout(240000) });
         const text = await r.text();
         const ms = Date.now() - t;
-        let j = null; try { j = JSON.parse(text); } catch {}
-        if (!j) { log(`${host(url)} ${label}: HTTP ${r.status} ${ms}ms JSON でない: ${text.replace(/\s+/g, " ").slice(0, 200)}`); continue; }
-        const cnt = (j.elements || []).filter((e) => e.type === "count").map((e) => JSON.stringify(e.tags));
-        const rel = (j.elements || []).filter((e) => e.type === "relation" && e.bounds).map((e) => JSON.stringify(e.bounds));
-        log(`${host(url)} ${label}: HTTP ${r.status} ${ms}ms 件数 ${(j.elements || []).length} 基準時刻 ${j.osm3s?.timestamp_osm_base} 範囲の時刻 ${j.osm3s?.timestamp_areas_base || "-"} 注意書き ${j.remark || "-"}\n   数の行: ${cnt.join(" ") || "-"}\n   外枠: ${rel.join(" ") || "-"}`);
-        try { const v = label === "外枠" ? readBounds(parseReply(r.status, text), "13") : readTile(parseReply(r.status, text)); log(`   読めた: ${label === "外枠" ? JSON.stringify(v) : `${v.rows.length} 件(使う ${v.rows.filter((x) => !x.x).length})`}`); } catch (e) { log(`   読めない: ${e.message}`); }
+        try { const j = parseReply(r.status, text); log(`${host(url)} ${label}: ${ms}ms ${read(j)} 基準時刻 ${j.osm3s?.timestamp_osm_base}`); }
+        catch (e) { log(`${host(url)} ${label}: HTTP ${r.status} ${ms}ms 読めない: ${e.message} / ${plain(text).slice(0, 400)}`); }
       } catch (e) { log(`${host(url)} ${label}: 通信できない ${Date.now() - t}ms ${e.message}`); }
     }
   }
