@@ -8,54 +8,416 @@
  "started_at": "2026-12-21T00:59:33.921Z",
  "completed_at": null,
  "progress": {
-  "at": "2026-12-21T02:19:54.915Z",
-  "prefs_done": 31,
+  "at": "2026-12-21T02:40:02.508Z",
+  "prefs_done": 46,
   "prefs_total": 47,
-  "tiles_done": 520,
-  "tiles_known": 524,
-  "prefs_without_bounds": [
-   "33",
-   "34",
-   "35",
-   "36",
-   "37",
-   "38",
-   "39",
-   "40",
-   "41",
-   "42",
-   "43",
-   "44",
-   "45",
-   "46",
-   "47"
-  ],
+  "tiles_done": 639,
+  "tiles_known": 697,
+  "prefs_without_bounds": [],
   "pending": [
    {
-    "pref": "32",
-    "name": "島根県",
-    "tile": "35_133",
+    "pref": "47",
+    "name": "沖縄県",
+    "tile": "23_124",
     "tries": 0,
     "error": null
    },
    {
-    "pref": "32",
-    "name": "島根県",
-    "tile": "36_131",
+    "pref": "47",
+    "name": "沖縄県",
+    "tile": "23_125",
     "tries": 0,
     "error": null
    },
    {
-    "pref": "32",
-    "name": "島根県",
-    "tile": "36_132",
+    "pref": "47",
+    "name": "沖縄県",
+    "tile": "23_126",
     "tries": 0,
     "error": null
    },
    {
-    "pref": "32",
-    "name": "島根県",
-    "tile": "36_133",
+    "pref": "47",
+    "name": "沖縄県",
+    "tile": "23_127",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "47",
+    "name": "沖縄県",
+    "tile": "23_128",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "47",
+    "name": "沖縄県",
+    "tile": "23_129",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "47",
+    "name": "沖縄県",
+    "tile": "23_130",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "47",
+    "name": "沖縄県",
+    "tile": "23_131",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "47",
+    "name": "沖縄県",
+    "tile": "24_122",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "47",
+    "name": "沖縄県",
+    "tile": "24_123",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "47",
+    "name": "沖縄県",
+    "tile": "24_124",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "47",
+    "name": "沖縄県",
+    "tile": "24_125",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "47",
+    "name": "沖縄県",
+    "tile": "24_126",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "47",
+    "name": "沖縄県",
+    "tile": "24_127",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "47",
+    "name": "沖縄県",
+    "tile": "24_128",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "47",
+    "name": "沖縄県",
+    "tile": "24_129",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "47",
+    "name": "沖縄県",
+    "tile": "24_130",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "47",
+    "name": "沖縄県",
+    "tile": "24_131",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "47",
+    "name": "沖縄県",
+    "tile": "25_122",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "47",
+    "name": "沖縄県",
+    "tile": "25_123",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "47",
+    "name": "沖縄県",
+    "tile": "25_124",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "47",
+    "name": "沖縄県",
+    "tile": "25_125",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "47",
+    "name": "沖縄県",
+    "tile": "25_126",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "47",
+    "name": "沖縄県",
+    "tile": "25_127",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "47",
+    "name": "沖縄県",
+    "tile": "25_128",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "47",
+    "name": "沖縄県",
+    "tile": "25_129",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "47",
+    "name": "沖縄県",
+    "tile": "25_130",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "47",
+    "name": "沖縄県",
+    "tile": "25_131",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "47",
+    "name": "沖縄県",
+    "tile": "26_122",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "47",
+    "name": "沖縄県",
+    "tile": "26_123",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "47",
+    "name": "沖縄県",
+    "tile": "26_124",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "47",
+    "name": "沖縄県",
+    "tile": "26_125",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "47",
+    "name": "沖縄県",
+    "tile": "26_126",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "47",
+    "name": "沖縄県",
+    "tile": "26_127",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "47",
+    "name": "沖縄県",
+    "tile": "26_128",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "47",
+    "name": "沖縄県",
+    "tile": "26_129",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "47",
+    "name": "沖縄県",
+    "tile": "26_130",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "47",
+    "name": "沖縄県",
+    "tile": "26_131",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "47",
+    "name": "沖縄県",
+    "tile": "27_122",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "47",
+    "name": "沖縄県",
+    "tile": "27_123",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "47",
+    "name": "沖縄県",
+    "tile": "27_124",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "47",
+    "name": "沖縄県",
+    "tile": "27_125",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "47",
+    "name": "沖縄県",
+    "tile": "27_126",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "47",
+    "name": "沖縄県",
+    "tile": "27_127",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "47",
+    "name": "沖縄県",
+    "tile": "27_128",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "47",
+    "name": "沖縄県",
+    "tile": "27_129",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "47",
+    "name": "沖縄県",
+    "tile": "27_130",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "47",
+    "name": "沖縄県",
+    "tile": "27_131",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "47",
+    "name": "沖縄県",
+    "tile": "28_122",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "47",
+    "name": "沖縄県",
+    "tile": "28_123",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "47",
+    "name": "沖縄県",
+    "tile": "28_124",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "47",
+    "name": "沖縄県",
+    "tile": "28_125",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "47",
+    "name": "沖縄県",
+    "tile": "28_126",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "47",
+    "name": "沖縄県",
+    "tile": "28_127",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "47",
+    "name": "沖縄県",
+    "tile": "28_128",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "47",
+    "name": "沖縄県",
+    "tile": "28_129",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "47",
+    "name": "沖縄県",
+    "tile": "28_130",
+    "tries": 0,
+    "error": null
+   },
+   {
+    "pref": "47",
+    "name": "沖縄県",
+    "tile": "28_131",
     "tries": 0,
     "error": null
    }
