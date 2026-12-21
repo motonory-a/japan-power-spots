@@ -5,6 +5,7 @@ const dir = path.dirname(new URL(import.meta.url).pathname);
 const runs = [
   ["3つの層(A 土台・B 公式・C 報告)の形・B は OSM 由来でない・ODbL の表示", "check_data.mjs"],
   ["タトゥーの表示(「未確認」を OK と見せない・公式と報告を分ける)", "check_status.mjs"],
+  ["OSM 取得(XML が返ったらやり直す・サーバーを切り替える・続きから再開・重複しない)", "check_osm_fetch.mjs"],
   ["地図の印(重くならない)・報告の数え方・公式と報告のひとこと", "check_logic.mjs"],
   ["言い切り・効能・「完全版」の禁止(画面・データ・規約、各言語)", "check_wording.mjs"],
   ["画面の文言(日英は完全対応・ほかの言語は今のまま)", "check_i18n.mjs"],

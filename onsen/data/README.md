@@ -23,10 +23,15 @@ This basic database (`a/`, `osm/`) contains data from OpenStreetMap, © OpenStre
 
 ## osm/ … OSM から取り出したもの(ODbL)
 
-- `extract.json` … Overpass API で都道府県ごとに取り出した結果(使う項目だけ。タトゥー・営業時間・料金は取らない)
+- `extract.json` … OSM の配布サーバー(Overpass API)から取り出した結果(使う項目だけ。タトゥー・営業時間・料金は取らない)。全国分がそろったときだけ作ります
 - `counts.json` … 実測した件数(種類別・都道府県別)
+- `parts/` … 取得の途中経過(`01.json`〜`47.json` が都道府県ごと、`_run.json` がどこまで終わったか)。途中で止まっても、次は続きから取れます
 
-取り出しは GitHub Actions(`.github/workflows/onsen-osm.yml`)で、1都道府県ずつ、間をあけて行います。
+取り出しは GitHub Actions(`.github/workflows/onsen-osm.yml`)で行います。都道府県をさらに緯度1度×経度1度の四角(区切り)に分け、1区切りずつ、間をあけて問い合わせます(同時に投げない)。返事がおかしいときは待ち時間を伸ばしてやり直し(30秒→60秒→120秒→240秒、最大5回)、配布サーバーを切り替えます。
+
+使う配布サーバーは、OSM の公式の一覧(https://wiki.openstreetmap.org/wiki/Overpass_API)にあって「どんな用途でも使ってよい」と書かれているものだけです。本家(overpass-api.de)は「OSM コミュニティ向け。商用のアプリ・サイトでの利用はほぼ規約違反」と書かれているため使いません。
+
+`osm/` の中身はすべて OpenStreetMap のデータ(© OpenStreetMap contributors、ODbL 1.0)です。`b/`・`c/` とは混ぜません。
 
 ## b/ 公式のタトゥー情報(層B)… 当社のデータ・OSM 由来ではない
 
