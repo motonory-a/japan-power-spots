@@ -21,7 +21,8 @@
             "es"
           ]
         }
-      ]
+      ],
+      "expo-font"
     ],
     "ios": {
       "bundleIdentifier": "jp.co.ryuride.powerspots",

@@ -6,6 +6,7 @@
 
 Node.js 24 で確認しました。ios-app で `npm ci` 後に `npm start`。macOS と Xcode のある環境では i キーで iOS シミュレータを選べます。
 
+- 見た目は Android 版(=ウェブサイトの各言語版。`assets/css/edition.css`)と同じにそろえています(2026-12-21 代表の指示)。見出しの書体は Cormorant Garamond Bold(`expo-font` で読み込み)。
 - 画面を作る・直すときは DESIGN.md(このフォルダ)に従う。新しい色・文字の大きさ・角の丸みを使うときは、先に DESIGN.md に足す(`tests/design.test.js` がコードの色を DESIGN.md と照らし合わせます)。
 - `node generate.js` で親ディレクトリの各言語版 cities・guide・i18n、英語版スポット、data/monzen.js から content.json を再生成します。生成物もコミットしてください。
 - `npm test` で掲載範囲、表示文言、リンク先のファイル、#bite、地図の目的地を照合します。

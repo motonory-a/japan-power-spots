@@ -69,3 +69,17 @@ test("every picture required by the app code exists", () => {
       .matchAll(/require\("(\.\/assets\/[^"]+)"\)/g))
       assert.ok(fs.existsSync(path.join(root, rel)), `${rel}(${f})`);
 });
+
+test("only the one heading font (Cormorant Garamond 700 Bold) is bundled", () => {
+  const appJs = fs.readFileSync(path.join(root, "App.js"), "utf8");
+  // まとめの入口("@expo-google-fonts/cormorant-garamond")から読むと、使わない太さまで全部アプリに入る(約10MB)
+  assert.doesNotMatch(appJs, /from "@expo-google-fonts\/cormorant-garamond"/);
+  const fonts = [...appJs.matchAll(/from "(@expo-google-fonts\/[^"]+\.ttf)"/g)];
+  assert.deepEqual(
+    fonts.map((m) => m[1]),
+    [
+      "@expo-google-fonts/cormorant-garamond/700Bold/CormorantGaramond_700Bold.ttf",
+    ],
+  );
+  assert.ok(fs.existsSync(path.join(root, "node_modules", fonts[0][1])));
+});

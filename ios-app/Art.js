@@ -1,6 +1,6 @@
 import React from "react";
 import { Image, View } from "react-native";
-import Svg, { Path } from "react-native-svg";
+import Svg, { Defs, LinearGradient, Path, Rect, Stop } from "react-native-svg";
 
 // 都市タブの一番上の絵(2026-12-21 代表が選んだ「杉林の朱鳥居」、dot 制作、1440×504)。
 // 外の枠の縦横比を絵と同じにしているので、どの画面幅でも絵は切れない(鳥居は絵の中央)。
@@ -15,6 +15,34 @@ export function Landscape() {
         style={{ width: "100%", height: "100%" }}
       />
     </View>
+  );
+}
+// 色のぼかし(グラデーション)で枠いっぱいを塗る。Android 版(サイトの edition.css)の linear-gradient と同じ見た目にするための部品。
+// stops は [位置0〜1, 色, 濃さ(省略で1)] の並び。to は向き([1,0]=左から右、[0,1]=上から下、[1,1]=斜め)。
+export function Gradient({ stops, to = [0, 1] }) {
+  const id = "g" + React.useId().replace(/[^a-zA-Z0-9]/g, "");
+  return (
+    <Svg
+      pointerEvents="none"
+      style={{ position: "absolute", top: 0, left: 0, right: 0, bottom: 0 }}
+      width="100%"
+      height="100%"
+      preserveAspectRatio="none"
+    >
+      <Defs>
+        <LinearGradient id={id} x1="0" y1="0" x2={to[0]} y2={to[1]}>
+          {stops.map(([offset, color, opacity = 1]) => (
+            <Stop
+              key={offset}
+              offset={offset}
+              stopColor={color}
+              stopOpacity={opacity}
+            />
+          ))}
+        </LinearGradient>
+      </Defs>
+      <Rect x="0" y="0" width="100%" height="100%" fill={`url(#${id})`} />
+    </Svg>
   );
 }
 const paths = {
