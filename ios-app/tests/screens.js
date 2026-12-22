@@ -34,6 +34,23 @@ async function run() {
         .first()
         .waitFor();
       await shot("cities");
+      if (process.env.SCREENSHOTS)
+        await p.screenshot({
+          path: `${process.env.SCREENSHOTS}/top-${lang}.png`,
+        });
+      // トップの3つの入口(Android 版と同じ):都市へ移動、願いごと、地域
+      const door = (i) =>
+        p.getByRole("button", {
+          name: editions[lang].home.doors[i].replace("\n", " "),
+          exact: true,
+        });
+      await door(0).click();
+      await door(1).click();
+      await p.getByText(t.half, { exact: true }).first().waitFor();
+      await p.getByRole("tab", { name: t.cities }).click();
+      await door(2).click();
+      await p.getByPlaceholder(t.search).waitFor();
+      await p.getByRole("tab", { name: t.cities }).click();
       // 巡る順番づくり:都市を選ぶと1日目の順番が出る(1日がはじめの選択)
       await click(t.planOpen + " ›");
       await click(editions[lang].cities[0].name);

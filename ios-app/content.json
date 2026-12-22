@@ -3365,6 +3365,15 @@
  },
  "editions": {
   "en": {
+   "home": {
+    "title": "Japan's sacred places —\nand the local bite after",
+    "lead": "Shrines and temples, and the old shops at their gates. We checked that each shop still serves it.",
+    "doors": [
+     "Where are you\nstaying?",
+     "What do you\nwish for?",
+     "Browse\nby region"
+    ]
+   },
    "spotBase": "spots/",
    "wishes": {
     "恋愛・縁結び": "Love & good relationships",
@@ -5156,6 +5165,15 @@
    ]
   },
   "ko": {
+   "home": {
+    "title": "일본의 성지,\n쉽고 즐겁게",
+    "lead": "신사, 절, 신목, 폭포까지. 가는 방법과 참배하는 법을 함께 알려 드려요.",
+    "doors": [
+     "어디에\n묵으세요?",
+     "소원이\n뭔가요?",
+     "지역별로\n보기"
+    ]
+   },
    "spotBase": "../en/spots/",
    "wishes": {
     "恋愛・縁結び": "연애・좋은 인연",
@@ -6898,6 +6916,15 @@
    ]
   },
   "zh": {
+   "home": {
+    "title": "日本的聖地，\n輕鬆走訪",
+    "lead": "神社、寺院、神木、瀑布，連同交通方式和參拜方法一起告訴你。",
+    "doors": [
+     "你住在\n哪裡？",
+     "你的\n願望是？",
+     "依地區\n瀏覽"
+    ]
+   },
    "spotBase": "../en/spots/",
    "wishes": {
     "恋愛・縁結び": "戀愛・良緣",
@@ -8670,6 +8697,15 @@
    ]
   },
   "fr": {
+   "home": {
+    "title": "Les lieux sacrés du Japon,\nfaciles à visiter",
+    "lead": "Sanctuaires, temples, arbres sacrés et cascades, avec comment s'y rendre et comment prier.",
+    "doors": [
+     "Où\nlogez-vous ?",
+     "Quel est\nvotre vœu ?",
+     "Explorer\npar région"
+    ]
+   },
    "spotBase": "../en/spots/",
    "wishes": {
     "恋愛・縁結び": "Amour et belles rencontres",
@@ -10461,6 +10497,15 @@
    ]
   },
   "es": {
+   "home": {
+    "title": "Los lugares sagrados de Japón,\nfáciles de visitar",
+    "lead": "Santuarios, templos, árboles sagrados y cascadas, con cómo llegar y cómo rezar.",
+    "doors": [
+     "¿Dónde\nte alojas?",
+     "¿Cuál es\ntu deseo?",
+     "Explorar\npor región"
+    ]
+   },
    "spotBase": "../en/spots/",
    "wishes": {
     "恋愛・縁結び": "Amor y buenas relaciones",
