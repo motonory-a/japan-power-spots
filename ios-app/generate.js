@@ -186,7 +186,28 @@ for (const lang of ["en", "ko", "zh", "fr", "es"]) {
     lang === "en"
       ? english.wishes
       : require("../scripts/i18n/" + lang).data.wishes;
+  // トップの見出し・説明・3つの入口の文字(2026-12-22):Android 版(サイトの各言語のトップ)と同じ文
+  const top = load(read(lang + "/index.html"));
+  const lines = (node) =>
+    load(
+      node
+        .html()
+        .replace(/<svg[\s\S]*?<\/svg>/g, "")
+        .replace(/<br\s*\/?>/g, "|"),
+    )
+      .text()
+      .split("|")
+      .map((l) => l.replace(/\s+/g, " ").trim())
+      .join("\n");
+  const home = {
+    title: lines(top(".ed-hero-text h1").first()),
+    lead: clean(top(".ed-hero-text p").first()),
+    doors: map(top(".ed-hero .ed-door"), (a) => lines(top("span", a))),
+  };
+  if (!home.title || !home.lead || home.doors.length !== 3)
+    throw Error("home " + lang);
   editions[lang] = {
+    home,
     spotBase,
     wishes: Object.fromEntries(wishKeys.map((k) => [k, wishLabels[k]])),
     categories,

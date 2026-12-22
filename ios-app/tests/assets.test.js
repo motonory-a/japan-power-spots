@@ -44,22 +44,23 @@ test("app icon is set, 1024x1024 PNG, no transparency (no pre-rounded corners)",
   assert.equal(p.alpha, false, "アイコンに透過がある(Apple は受け付けない)");
 });
 
-test("top picture is a 1440x504 PNG and Art.js shows it uncropped", () => {
-  const p = png("assets/hero.png");
-  assert.equal(p.width, 1440);
-  assert.equal(p.height, 504);
-  assert.ok(p.bytes < 3 * 1024 * 1024, "絵が 3MB を超えている");
+// トップの絵は Android 版(サイトの英語版トップ)と同じ絵(2026-12-22 代表の指定)
+test("top picture is the same file as the Android version", () => {
+  const same = fs.readFileSync(
+    path.join(root, "../assets/img/edition/monzen/face1-v-941.jpg"),
+  );
+  assert.ok(fs.readFileSync(path.join(root, "assets/hero.jpg")).equals(same));
   const art = fs.readFileSync(path.join(root, "Art.js"), "utf8");
-  assert.match(art, /require\("\.\/assets\/hero\.png"\)/);
+  assert.match(art, /require\("\.\/assets\/hero\.jpg"\)/);
   assert.match(art, /resizeMode="cover"/);
-  // 枠の縦横比が絵と同じ(=切れない)
-  const m = art.match(/aspectRatio:\s*(\d+)\s*\/\s*(\d+)/);
-  assert.ok(m, "Art.js に aspectRatio がない");
-  assert.equal(Number(m[1]) / Number(m[2]), p.width / p.height);
-  // 縦横比は外の枠に付け、画像は枠いっぱいにする
-  // (画像そのものに付けると元の高さ 504 が勝って縦長になる。2026-12-21 に画面写真で見つけた)
-  assert.match(art, /<View style=\{\{ width: "100%", aspectRatio:/);
-  assert.match(art, /style=\{\{ width: "100%", height: "100%" \}\}/);
+});
+
+test("top headline, lead and three doors exist in every language", () => {
+  const { editions } = require("../content.json");
+  for (const [lang, d] of Object.entries(editions)) {
+    assert.ok(d.home.title && d.home.lead, lang);
+    assert.equal(d.home.doors.length, 3, lang);
+  }
 });
 
 test("every picture required by the app code exists", () => {

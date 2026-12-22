@@ -11,6 +11,7 @@ import {
   StyleSheet,
   StatusBar,
   ActivityIndicator,
+  useWindowDimensions,
 } from "react-native";
 import {
   SafeAreaProvider,
@@ -142,6 +143,9 @@ const PHOTO_NOTE =
   "Food photos show a typical example of each dish, not necessarily the shop's own";
 const AI_NOTE =
   'Pictures marked "AI illustration" are AI-made drawings of the dish, not photos of the shop.';
+// トップの絵のことわり書き。サイト(Android 版)の英語版と同じ文
+const HERO_NOTE =
+  "Top image: AI-generated illustration (not a real person or a specific shrine).";
 // 料理の写真(アプリに入れてある。通信しない)。AI が描いた絵には、サイトと同じ「AI illustration」の札を付ける
 function BitePhoto({ id, style }) {
   if (!bitePhotoFiles[id]) return null;
@@ -193,6 +197,16 @@ export default function App() {
 }
 function Journey({ fontReady }) {
   const insets = useSafeAreaInsets();
+  // トップの絵は Android 版と同じく、上の帯と下のタブを除いた画面いっぱい
+  const heroHeight = Math.min(
+    820,
+    Math.max(
+      480,
+      useWindowDimensions().height - insets.top - insets.bottom - 124,
+    ),
+  );
+  const scroller = useRef(null),
+    citiesTop = useRef(0);
   const [prefs, setPrefs] = useState(null);
   const [error, setError] = useState(null);
   const [stack, setStack] = useState([{ page: "cities" }]);
@@ -297,12 +311,66 @@ function Journey({ fontReady }) {
         return (
           <>
             <Bleed style={{ marginTop: -14 }}>
-              <Landscape />
+              <Landscape height={heroHeight}>
+                <View style={s.heroBottom}>
+                  <View style={s.heroText}>
+                    <Gradient
+                      stops={[
+                        [0, "#1E0F3C", 0],
+                        [0.55, "#1E0F3C", 0.78],
+                        [1, "#1E0F3C", 0.85],
+                      ]}
+                    />
+                    <Text
+                      accessibilityRole="header"
+                      style={[s.heroTitle, serif]}
+                    >
+                      {data.home.title}
+                    </Text>
+                    <Text style={s.heroLead}>{data.home.lead}</Text>
+                  </View>
+                  <View style={s.doors}>
+                    {[
+                      [
+                        "bed",
+                        () =>
+                          scroller.current?.scrollTo({
+                            y: citiesTop.current,
+                            animated: true,
+                          }),
+                      ],
+                      ["torii", () => push("plan")],
+                      ["spots", () => setStack([{ page: "spots" }])],
+                    ].map(([icon, go], i) => (
+                      <Pressable
+                        key={icon}
+                        accessibilityRole="button"
+                        accessibilityLabel={data.home.doors[i].replace(
+                          "\n",
+                          " ",
+                        )}
+                        onPress={go}
+                        style={({ pressed }) => [
+                          s.door,
+                          pressed && { opacity: 0.7 },
+                        ]}
+                      >
+                        <Icon type={icon} color={pu} size={20} />
+                        <Text style={s.doorText}>{data.home.doors[i]}</Text>
+                      </Pressable>
+                    ))}
+                  </View>
+                </View>
+              </Landscape>
             </Bleed>
             <Button primary onPress={() => push("plan")}>
               {t.planOpen} ›
             </Button>
-            <Title>{t.cities}</Title>
+            <View
+              onLayout={(e) => (citiesTop.current = e.nativeEvent.layout.y - 8)}
+            >
+              <Title>{t.cities}</Title>
+            </View>
             <View style={s.tiles}>
               {data.cities.map((c) => (
                 <Pressable
@@ -329,6 +397,7 @@ function Journey({ fontReady }) {
                 </Pressable>
               ))}
             </View>
+            <Text style={s.sub}>{HERO_NOTE}</Text>
             <Button onPress={() => open(links.privacy)}>{t.privacy} ›</Button>
           </>
         );
@@ -708,6 +777,7 @@ function Journey({ fontReady }) {
         {error && <Button onPress={() => setError(null)}>{t[error]} ×</Button>}
         <ScrollView
           key={page}
+          ref={scroller}
           keyboardShouldPersistTaps="handled"
           contentContainerStyle={s.content}
         >
@@ -757,6 +827,42 @@ const s = StyleSheet.create({
     paddingTop: 14,
     paddingBottom: 20,
     gap: 8,
+  },
+  heroBottom: { position: "absolute", left: 0, right: 0, bottom: 0 },
+  heroText: { paddingHorizontal: 16, paddingTop: 48, paddingBottom: 14 },
+  heroTitle: {
+    fontSize: 34,
+    lineHeight: 37,
+    color: white,
+    marginBottom: 8,
+    textShadow: "0 2px 10px rgba(0, 0, 0, 0.4)",
+  },
+  heroLead: { fontSize: 14, lineHeight: 20, color: white },
+  doors: {
+    flexDirection: "row",
+    gap: 8,
+    padding: 12,
+    backgroundColor: pu2,
+  },
+  door: {
+    flex: 1,
+    minHeight: 52,
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 5,
+    paddingHorizontal: 7,
+    paddingVertical: 8,
+    borderRadius: 10,
+    borderWidth: 1.5,
+    borderColor: gold,
+    backgroundColor: cream,
+  },
+  doorText: {
+    flex: 1,
+    fontSize: 13,
+    lineHeight: 16,
+    fontWeight: "700",
+    color: pu2,
   },
   group: { gap: 10 },
   button: {
