@@ -83,3 +83,43 @@ test("only the one heading font (Cormorant Garamond 700 Bold) is bundled", () =>
   );
   assert.ok(fs.existsSync(path.join(root, "node_modules", fonts[0][1])));
 });
+
+// 料理の写真(2026-12-22):全部の名物に写真があり、出典か「AI の絵」の印が必ずあること
+test("every local bite has a bundled photo with a credit or an AI mark", () => {
+  const { editions, bitePhotos } = require("../content.json");
+  const list = fs.readFileSync(path.join(root, "bitePhotos.js"), "utf8");
+  const files = Object.fromEntries(
+    [
+      ...list.matchAll(/"([^"]+)": require\("\.\/(assets\/bites\/[^"]+)"\)/g),
+    ].map((m) => [m[1], m[2]]),
+  );
+  assert.deepEqual(Object.keys(files).sort(), Object.keys(bitePhotos).sort());
+  assert.deepEqual(
+    fs.readdirSync(path.join(root, "assets/bites")).sort(),
+    Object.values(files)
+      .map((f) => path.basename(f))
+      .sort(),
+  );
+  let total = 0;
+  for (const [key, info] of Object.entries(bitePhotos)) {
+    const size = fs.statSync(path.join(root, files[key])).size;
+    assert.ok(size > 1000 && size < 150 * 1024, key + " " + size);
+    total += size;
+    if (info.ai) assert.deepEqual(info, { ai: true }, key);
+    else {
+      assert.match(
+        info.page,
+        /^https:\/\/commons\.wikimedia\.org\/wiki\/File:/,
+        key,
+      );
+      assert.ok(info.artist && info.license, key);
+    }
+  }
+  // アプリが重くならないよう、料理の写真は全部で 2MB まで
+  assert.ok(total < 2 * 1024 * 1024, "bite photos " + total);
+  for (const [lang, d] of Object.entries(editions)) {
+    assert.match(d.photoCredit, /\{a\}.*\{l\}/, lang);
+    for (const [id, bite] of Object.entries(d.bites))
+      assert.ok(bitePhotos[bite.photo], lang + " " + id);
+  }
+});

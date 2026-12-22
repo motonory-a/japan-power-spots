@@ -46,6 +46,13 @@ async function run() {
       await click(editions[lang].cities[0].name);
       await click(t.bite + " ›");
       await p.getByRole("button").nth(2).click();
+      // 料理の写真(アプリに入れてある)が出て、AI の絵には札、写真には出典が付く
+      await p.locator('img[src*="/bites/"]').first().waitFor();
+      await p
+        .getByText("AI illustration", { exact: true })
+        .or(p.getByText(/Wikimedia Commons/))
+        .first()
+        .waitFor();
       await click("♡ " + t.save);
       await shot("spot");
       await p.reload();

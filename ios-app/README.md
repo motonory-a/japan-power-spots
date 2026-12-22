@@ -9,6 +9,7 @@ Node.js 24 で確認しました。ios-app で `npm ci` 後に `npm start`。mac
 - 見た目は Android 版(=ウェブサイトの各言語版。`assets/css/edition.css`)と同じにそろえています(2026-12-21 代表の指示)。見出しの書体は Cormorant Garamond Bold(`expo-font` で読み込み)。
 - 画面を作る・直すときは DESIGN.md(このフォルダ)に従う。新しい色・文字の大きさ・角の丸みを使うときは、先に DESIGN.md に足す(`tests/design.test.js` がコードの色を DESIGN.md と照らし合わせます)。
 - `node generate.js` で親ディレクトリの各言語版 cities・guide・i18n、英語版スポット、data/monzen.js から content.json を再生成します。生成物もコミットしてください。
+- 料理の写真(2026-12-22):`node generate.js` が、サイトが名物に使っている写真(`data/monzen.js`・`data/food-photos.js`)を `assets/bites/` に写し、一覧 `bitePhotos.js` と出典(content.json の `bitePhotos`)も作ります。これらもコミットしてください。写真はアプリに入れてあり、通信しません(プライバシーポリシーの「内容はすべてアプリに入っている」のとおり)。
 - `npm test` で掲載範囲、表示文言、リンク先のファイル、#bite、地図の目的地を照合します。
 - アイコンは `assets/icon.png`(1024×1024・透過なし・角丸なし、`app.json` の `icon`)、都市タブの一番上の絵は `assets/hero.png`(1440×504、`Art.js` の `Landscape`)。どちらも 2026-12-21 に代表が選んだ dot 制作の絵です。差し替えるときは同じ大きさ・同じファイル名で置きかえ、`npm test`(`tests/assets.test.js`)で大きさと形式を確かめます。アイコンは新しいビルドを App Store に出すまで、公開中のアプリには反映されません。
 - `npx expo export --platform all` で iOS と Web をローカルでバンドルします。
