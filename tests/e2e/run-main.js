@@ -262,7 +262,12 @@ async function route(page, { blockCdn = false } = {}) {
     // 地図で指定
     await page.click('#origin-map-box summary'); await page.waitForTimeout(500);
     const box = await page.$('#origin-map'); const bb = await box.boundingBox();
-    await page.mouse.click(bb.x + bb.width / 2 + 40, bb.y + bb.height / 2 + 20); await page.waitForTimeout(300);
+    // 地図を開いた直後は Leaflet が位置合わせの動きの途中で、クリックが受け付けられないことがある(重いときにまれに落ちた:
+    // 12/21 run-phase5・12/22 run-main。品質テスト係)。地図が止まるのを待ち、押す直前に地図の位置を測り直してから押す。表示が変わらなければ1回だけ押し直す
+    const mapIdle = () => page.waitForFunction(() => !document.querySelector('#origin-map .leaflet-zoom-anim, #origin-map.leaflet-zoom-anim'), null, { timeout: 3000 }).catch(() => {});
+    const clickMap = async () => { await mapIdle(); await box.scrollIntoViewIfNeeded(); const b = await box.boundingBox(); await page.mouse.click(b.x + b.width / 2 + 40, b.y + b.height / 2 + 20);
+      return page.waitForFunction(() => (document.querySelector('#origin-status') || {}).textContent.includes('地図で指定した地点'), null, { timeout: 2500 }).then(() => true).catch(() => false); };
+    if (!(await clickMap())) { await page.waitForTimeout(500); await clickMap(); }
     check('地図クリックで出発地を設定', (await page.textContent('#origin-status')).includes('地図で指定した地点'));
     check('ピンが立つ', (await page.$$('#origin-map .leaflet-marker-icon')).length === 1);
     // 現在地
