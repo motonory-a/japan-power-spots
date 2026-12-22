@@ -4709,240 +4709,275 @@
      "shop": "Akafuku Honten",
      "note": "Soft rice cake under smooth red-bean paste, shaped like the ripples of the Isuzu River. The main shop opens at 5:00 for early visitors.",
      "where": "On Oharai-machi street, a short walk from Uji Bridge",
-     "ja": "赤福 本店"
+     "ja": "赤福 本店",
+     "photo": "mz-akafuku"
     },
     "Q714828": {
      "name": "Inari sushi",
      "shop": "Nezameya",
      "note": "Sushi rice in sweet fried tofu, the food of Inari's fox messengers. The shop also grills quail and eel. Closes around 16:00 or when sold out.",
      "where": "By the torii on the approach, 2 min from JR Inari Station",
-     "ja": "祢ざめ家"
+     "ja": "祢ざめ家",
+     "photo": "mz-inari2"
     },
     "Q696362": {
      "name": "Warigo soba",
      "shop": "Arakiya",
      "note": "Izumo soba served in stacked lacquer bowls; pour the sauce straight on. Said to be the oldest Izumo soba shop (founded in the 1780s).",
      "where": "About 5 min walk from the shrine",
-     "ja": "荒木屋"
+     "ja": "荒木屋",
+     "photo": "mz-warigo2"
     },
     "Q701620": {
      "name": "Mitarashi dango",
      "shop": "Kamo Mitarashi Chaya",
      "note": "Said to be where mitarashi dango began: five small dumplings shaped after the bubbles of the shrine's Mitarashi pond. Usually closed on Wednesdays.",
      "where": "A few minutes from the shrine's west side",
-     "ja": "加茂みたらし茶屋"
+     "ja": "加茂みたらし茶屋",
+     "photo": "mz-mitarashi"
     },
     "Q710786": {
      "name": "Umegae mochi",
      "shop": "Kasanoya",
      "note": "Grilled rice cake with red-bean paste, stamped with the plum crest, linked to the legend of Sugawara no Michizane.",
      "where": "On the approach, third shop on the right after the second torii",
-     "ja": "かさの家"
+     "ja": "かさの家",
+     "photo": "mz-umegae4"
     },
     "Q714559": {
      "name": "Man'yo-gayu (seasonal rice porridge)",
      "shop": "Kasuga Ninai Jaya",
      "note": "A garden tea house run by Kasuga Taisha. The porridge changes every month with plants from the Man'yoshu poems. Closed Mondays in Jan–Mar, Jun–Sep and Dec.",
      "where": "On the shrine's approach, near the Man'yo Botanical Garden gate",
-     "ja": "春日荷茶屋"
+     "ja": "春日荷茶屋",
+     "photo": "ai-manyogayu"
     },
     "Q700448": {
      "name": "Yakimochi (aoi mochi)",
      "shop": "Aoiya Yakimochi Sohonpo",
      "note": "Thin grilled rice cake around red-bean paste, a traditional sweet of the Kamigamo approach.",
      "where": "In front of the great torii",
-     "ja": "葵家やきもち総本舗"
+     "ja": "葵家やきもち総本舗",
+     "photo": "ai-yakimochi"
     },
     "Q717682": {
      "name": "Amazake",
      "shop": "Amanoya",
      "note": "Sweet drink of rice and koji only, made in the shop's own underground cellar. No alcohol.",
      "where": "Right beside the main torii",
-     "ja": "天野屋"
+     "ja": "天野屋",
+     "photo": "mz-amazake2"
     },
     "Q615183": {
      "name": "Kibi dango",
      "shop": "Asakusa Kibidango Azuma",
      "note": "Tiny warm dumplings rolled in kinako (roasted soy flour), a revival of a dango once sold here in the Edo period. Eat at the counter beside the shop — not while walking on Nakamise.",
      "where": "On Nakamise street",
-     "ja": "浅草きびだんご あづま"
+     "ja": "浅草きびだんご あづま",
+     "photo": "ai-kibidango"
     },
     "Q670049": {
      "name": "Kibi dango",
      "shop": "Asakusa Kibidango Azuma",
      "note": "Tiny warm dumplings rolled in kinako (roasted soy flour), a revival of a dango once sold here in the Edo period. Eat at the counter beside the shop — not while walking on Nakamise.",
      "where": "On Nakamise street",
-     "ja": "浅草きびだんご あづま"
+     "ja": "浅草きびだんご あづま",
+     "photo": "ai-kibidango"
     },
     "Q701403": {
      "name": "Hato sablé (dove butter cookie)",
      "shop": "Toshimaya main store",
      "note": "Kamakura's famous dove-shaped butter cookie. The main store also sells seasonal Japanese sweets found only there.",
      "where": "On Wakamiya-oji, the avenue leading to the shrine",
-     "ja": "豊島屋 本店"
+     "ja": "豊島屋 本店",
+     "photo": "mz-hato"
     },
     "Q672056": {
      "name": "Gongoro chikara mochi",
      "shop": "Chikaramochiya",
      "note": "Rice cake pounded every morning, covered with smooth red-bean paste. No additives — eat it the same day. Closed Wednesdays and the 3rd Tuesday.",
      "where": "By Goryo Shrine, 6–7 min from Hase Station",
-     "ja": "力餅家"
+     "ja": "力餅家",
+     "photo": "mz-chikaramochi2"
     },
     "Q460367": {
      "name": "Yomogi mochi",
      "shop": "Nakatanidou",
      "note": "Mugwort rice cake with red-bean paste, famous for its lightning-fast pounding show.",
      "where": "About 5 min from Kintetsu Nara Station, on the way to the temples",
-     "ja": "中谷堂"
+     "ja": "中谷堂",
+     "photo": "mz-yomogi"
     },
     "Q1070863": {
      "name": "Yomogi mochi",
      "shop": "Nakatanidou",
      "note": "Mugwort rice cake with red-bean paste, famous for its lightning-fast pounding show.",
      "where": "About 5 min from Kintetsu Nara Station, on the way to the temples",
-     "ja": "中谷堂"
+     "ja": "中谷堂",
+     "photo": "mz-yomogi"
     },
     "Q191763": {
      "name": "Age-momiji (fried maple-leaf cake)",
      "shop": "Momijido main store",
      "note": "Miyajima's maple-leaf cake, battered and fried while you wait. Momijido created it in 2002.",
      "where": "On the Omotesando shopping street, 8 min from the shrine",
-     "ja": "紅葉堂 本店"
+     "ja": "紅葉堂 本店",
+     "photo": "mz-agemomiji3"
     },
     "Q482065": {
      "name": "Kishimen noodles",
      "shop": "Miya Kishimen Jingu store",
      "note": "Nagoya's flat udon noodles in bonito broth, served in the shrine forest. Self-service.",
      "where": "Inside the shrine grounds, near the second torii",
-     "ja": "宮きしめん 神宮店"
+     "ja": "宮きしめん 神宮店",
+     "photo": "mz-kishimen2"
     },
     "Q1203429": {
      "name": "Goma-dofu (sesame tofu)",
      "shop": "Hamadaya",
      "note": "Temple-cuisine sesame \"tofu\" made with Yoshino kudzu and Koyasan water, by a shop founded in the early Meiji era. Mostly sold to take away; may sell out.",
      "where": "A few minutes' walk from Kongobu-ji",
-     "ja": "濱田屋"
+     "ja": "濱田屋",
+     "photo": "fp-p101"
     },
     "Q696641": {
      "name": "Nikko yuba",
      "shop": "Nikko Yuba Yuzen",
      "note": "Thick, soft tofu skin once eaten by mountain monks, served many ways at this yuba restaurant.",
      "where": "About 8 min walk from Toshogu",
-     "ja": "日光ゆば遊膳"
+     "ja": "日光ゆば遊膳",
+     "photo": "fp-p42"
     },
     "Q1348249": {
      "name": "Nikko yuba",
      "shop": "Nikko Yuba Yuzen",
      "note": "Thick, soft tofu skin once eaten by mountain monks, served many ways at this yuba restaurant.",
      "where": "About 8 min walk from Toshogu",
-     "ja": "日光ゆば遊膳"
+     "ja": "日光ゆば遊膳",
+     "photo": "fp-p42"
     },
     "Q701927": {
      "name": "Nikko yuba",
      "shop": "Nikko Yuba Yuzen",
      "note": "Thick, soft tofu skin once eaten by mountain monks, served many ways at this yuba restaurant.",
      "where": "About 8 min walk from Toshogu",
-     "ja": "日光ゆば遊膳"
+     "ja": "日光ゆば遊膳",
+     "photo": "fp-p42"
     },
     "Q710826": {
      "name": "Hangan-sama (grilled buckwheat mochi)",
      "shop": "Rokkatei Jingu Chaya",
      "note": "Buckwheat rice cake with red-bean paste, grilled to order. Sold only at this tea house; free tea inside.",
      "where": "Inside the shrine grounds, by the west car park entrance",
-     "ja": "六花亭 神宮茶屋店"
+     "ja": "六花亭 神宮茶屋店",
+     "photo": "ai-hangan"
     },
     "Q94760": {
      "name": "Kyuman (moxa-shaped bun)",
      "shop": "Kyuman Honpo Ishidanya",
      "note": "Small bun with egg-yolk bean paste, shaped like a cone of moxa — once a pilgrims' inn, now a sweets shop. You can rest and eat inside.",
      "where": "On the stone-stair approach",
-     "ja": "灸まん本舗石段や 本店"
+     "ja": "灸まん本舗石段や 本店",
+     "photo": "mz-kyuman"
     },
     "Q189640": {
      "name": "Miso-grilled rice ball",
      "shop": "Suyakame Zenkoji store",
      "note": "A rice ball grilled with Shinshu miso and wrapped in nori, made in front of you by a miso maker founded in 1902. Try the miso soft-serve too.",
      "where": "At the Nakamise entrance, inside the Niomon gate",
-     "ja": "門前みそ すや亀 善光寺店"
+     "ja": "門前みそ すや亀 善光寺店",
+     "photo": "mz-yakimusubi"
     },
     "Q61094": {
      "name": "Uji matcha sweets",
      "shop": "Nakamura Tokichi Byodoin store",
      "note": "Matcha parfaits and jelly from an Uji tea merchant founded in 1854. Usually closed on Wednesdays.",
      "where": "On the Byodoin approach, by the Uji River",
-     "ja": "中村藤吉本店 平等院店"
+     "ja": "中村藤吉本店 平等院店",
+     "photo": "fp-p87"
     },
     "Q662176": {
      "name": "Awa-mochi (millet rice cake)",
      "shop": "Awamochi-dokoro Sawaya",
      "note": "Freshly pounded millet mochi, made to order by the family and served with smooth red-bean paste or kinako. A Kitano specialty for over 300 years. Closed Thursdays and on the 26th.",
      "where": "In front of the great torii",
-     "ja": "粟餅所・澤屋"
+     "ja": "粟餅所・澤屋",
+     "photo": "mz-awamochi2"
     },
     "Q500955": {
      "name": "Aburi-mochi (grilled rice cake)",
      "shop": "Ichimonjiya Wasuke (Ichiwa)",
      "note": "Tiny rice cakes dusted with kinako, grilled over charcoal and coated in sweet white-miso sauce — eaten here since the Heian period to ward off illness. Closed Wednesdays.",
      "where": "Just outside the east gate",
-     "ja": "一文字屋和輔(一和)"
+     "ja": "一文字屋和輔(一和)",
+     "photo": "mz-aburimochi2"
     },
     "Q339859": {
      "name": "Tsurigane manju (bell-shaped bun)",
      "shop": "Sohonke Tsuriganeya",
      "note": "A small sponge bun filled with red-bean paste, shaped after the giant temple bell once hung at Shitennoji.",
      "where": "About 6 min from Shitennoji-mae Yuhigaoka Station",
-     "ja": "總本家 釣鐘屋"
+     "ja": "總本家 釣鐘屋",
+     "photo": "ai-tsurigane"
     },
     "Q705310": {
      "name": "Gongen karame-mochi",
      "shop": "Gongen Karamemochi rest house",
      "note": "Soft rice cake made each morning with the shrine's \"dragon god water\", in red bean, kinako, sesame and nori. Sells out some days.",
      "where": "Inside the shrine grounds, near the treasure hall",
-     "ja": "お休み処 権現からめもち"
+     "ja": "お休み処 権現からめもち",
+     "photo": "ai-karamemochi"
     },
     "Q1504465": {
      "name": "Kuzumochi",
      "shop": "Sumiyoshi (by the main gate)",
      "note": "Fermented wheat-starch cake with black syrup and kinako — a Kawasaki Daishi specialty since the 1830s. The name means \"long life\".",
      "where": "Right by the temple's main gate, end of Nakamise street",
-     "ja": "川崎大師 山門前 住吉"
+     "ja": "川崎大師 山門前 住吉",
+     "photo": "mz-kuzumochi4"
     },
     "Q3137192": {
      "name": "Kusa dango (mugwort dumplings)",
      "shop": "Takagiya Roho",
      "note": "Mugwort dumplings topped with red-bean paste, at the shop known as the model for the dango shop in the film series \"Tora-san\". You can eat inside.",
      "where": "On the approach from Shibamata Station",
-     "ja": "高木屋老舗"
+     "ja": "高木屋老舗",
+     "photo": "ai-kusadango"
     },
     "Q11259219": {
      "name": "Whole-octopus senbei",
      "shop": "Asahi Honten",
      "note": "Whole small octopus pressed flat on a hot iron into a big crispy cracker — watch it hiss. Closed Thursdays and in stormy weather.",
      "where": "On the approach, just before the red torii",
-     "ja": "あさひ本店"
+     "ja": "あさひ本店",
+     "photo": "mz-takosenbei"
     },
     "Q221716": {
      "name": "Yudofu (simmered tofu)",
      "shop": "Okutan Kiyomizu",
      "note": "Tofu simmered in kombu broth, made in the shop's own workshop, served overlooking a large garden. Founded in the early Edo period. Closed Thursdays.",
      "where": "Near Sannenzaka, on the way down from the temple",
-     "ja": "総本家ゆどうふ 奥丹清水"
+     "ja": "総本家ゆどうふ 奥丹清水",
+     "photo": "fp-m40"
     },
     "Q3083875": {
      "name": "Grilled eel (unaju)",
      "shop": "Kawatoyo Honten",
      "note": "Eel, Narita's pilgrim food since the Edo period, prepared and grilled in front of you at the shop door.",
      "where": "On the Omotesando approach, about 11 min from Narita Station",
-     "ja": "川豊 本店"
+     "ja": "川豊 本店",
+     "photo": "mz-unagi"
     },
     "Q715632": {
      "name": "Usa-ame (malt candy)",
      "shop": "Shops on Nakamise street",
      "note": "Mild white candy of malt and rice, tied to a legend of Empress Jingu and the infant Hachiman. Let it melt — don't chew.",
      "where": "On Nakamise street, by the shrine's main approach",
-     "ja": "仲見世の店"
+     "ja": "仲見世の店",
+     "photo": "mz-usaame"
     }
    },
+   "photoCredit": "Photo: {a} / {l} (Wikimedia Commons)",
    "ids": [
     "Q687168",
     "Q714828",
@@ -6425,240 +6460,275 @@
      "shop": "아카후쿠 본점",
      "note": "부드러운 떡 위에 팥앙금을 올린 이세의 명물. 이스즈강의 물결 모양을 본떴습니다. 본점은 아침 5시부터 엽니다.",
      "where": "우지바시 다리에서 가까운 오하라이마치 거리",
-     "ja": "赤福 本店"
+     "ja": "赤福 本店",
+     "photo": "mz-akafuku"
     },
     "Q714828": {
      "name": "이나리즈시",
      "shop": "네자메야",
      "note": "달콤한 유부 속에 초밥을 채운, 이나리 신의 사자인 여우와 관련된 음식. 16시경 또는 매진 시 영업 종료.",
      "where": "JR 이나리역에서 도보 2분, 참배길 도리이 옆",
-     "ja": "祢ざめ家"
+     "ja": "祢ざめ家",
+     "photo": "mz-inari2"
     },
     "Q696362": {
      "name": "와리고 소바",
      "shop": "아라키야",
      "note": "여러 단의 칠기 그릇에 담긴 이즈모 소바. 쯔유를 직접 부어 먹습니다. 1780년대 창업한 가장 오래된 이즈모 소바집으로 알려져 있습니다.",
      "where": "신사에서 도보 약 5분",
-     "ja": "荒木屋"
+     "ja": "荒木屋",
+     "photo": "mz-warigo2"
     },
     "Q701620": {
      "name": "미타라시 당고",
      "shop": "가모 미타라시 찻집",
      "note": "미타라시 당고가 시작된 곳으로 알려진 가게. 신사 연못의 물거품을 본뜬 작은 경단 다섯 개. 보통 수요일 휴무.",
      "where": "신사 서쪽에서 몇 분",
-     "ja": "加茂みたらし茶屋"
+     "ja": "加茂みたらし茶屋",
+     "photo": "mz-mitarashi"
     },
     "Q710786": {
      "name": "우메가에 모치",
      "shop": "카사노야",
      "note": "매화 문양을 찍어 구운 팥떡. 스가와라노 미치자네의 전설과 관련된 다자이후의 명물입니다.",
      "where": "참배길, 두 번째 도리이를 지나 오른쪽 세 번째 가게",
-     "ja": "かさの家"
+     "ja": "かさの家",
+     "photo": "mz-umegae4"
     },
     "Q714559": {
      "name": "만요가유 (계절 죽)",
      "shop": "가스가 니나이차야",
      "note": "가스가타이샤가 운영하는 정원 찻집. 만요슈 노래에 나오는 식물로 매달 바뀌는 죽입니다. 1~3월·6~9월·12월은 월요일 휴무.",
      "where": "참배길, 만요 식물원 입구 근처",
-     "ja": "春日荷茶屋"
+     "ja": "春日荷茶屋",
+     "photo": "ai-manyogayu"
     },
     "Q700448": {
      "name": "야키모치 (아오이 모치)",
      "shop": "아오이야 야키모치 소혼포",
      "note": "얇게 구운 떡 속에 팥앙금. 가미가모 참배길의 전통 과자입니다.",
      "where": "큰 도리이 앞",
-     "ja": "葵家やきもち総本舗"
+     "ja": "葵家やきもち総本舗",
+     "photo": "ai-yakimochi"
     },
     "Q717682": {
      "name": "아마자케",
      "shop": "아마노야",
      "note": "쌀과 누룩만으로 가게 지하 저장고에서 만드는 달콤한 음료. 알코올은 없습니다.",
      "where": "정문 도리이 바로 옆",
-     "ja": "天野屋"
+     "ja": "天野屋",
+     "photo": "mz-amazake2"
     },
     "Q615183": {
      "name": "기비 당고",
      "shop": "아사쿠사 기비당고 아즈마",
      "note": "콩고물을 묻힌 작고 따뜻한 경단. 에도 시대 이곳에서 팔던 당고를 되살렸습니다. 나카미세에서는 걸으며 먹지 말고 가게 옆 카운터에서 드세요.",
      "where": "나카미세 거리",
-     "ja": "浅草きびだんご あづま"
+     "ja": "浅草きびだんご あづま",
+     "photo": "ai-kibidango"
     },
     "Q670049": {
      "name": "기비 당고",
      "shop": "아사쿠사 기비당고 아즈마",
      "note": "콩고물을 묻힌 작고 따뜻한 경단. 에도 시대 이곳에서 팔던 당고를 되살렸습니다. 나카미세에서는 걸으며 먹지 말고 가게 옆 카운터에서 드세요.",
      "where": "나카미세 거리",
-     "ja": "浅草きびだんご あづま"
+     "ja": "浅草きびだんご あづま",
+     "photo": "ai-kibidango"
     },
     "Q701403": {
      "name": "하토 사브레 (비둘기 쿠키)",
      "shop": "도시마야 본점",
      "note": "가마쿠라의 유명한 비둘기 모양 버터 쿠키. 본점에서만 파는 계절 화과자도 있습니다.",
      "where": "신사로 이어지는 와카미야오지 거리",
-     "ja": "豊島屋 本店"
+     "ja": "豊島屋 本店",
+     "photo": "mz-hato"
     },
     "Q672056": {
      "name": "곤고로 치카라모치",
      "shop": "치카라모치야",
      "note": "매일 아침 찧은 떡에 고운 팥앙금. 첨가물이 없어 당일에 드세요. 수요일·셋째 화요일 휴무.",
      "where": "고료 신사 옆, 하세역에서 6~7분",
-     "ja": "力餅家"
+     "ja": "力餅家",
+     "photo": "mz-chikaramochi2"
     },
     "Q460367": {
      "name": "요모기 모치 (쑥떡)",
      "shop": "나카타니도",
      "note": "팥앙금이 든 쑥떡. 눈 깜짝할 사이의 떡메치기 공연으로 유명합니다.",
      "where": "긴테쓰 나라역에서 약 5분, 절로 가는 길",
-     "ja": "中谷堂"
+     "ja": "中谷堂",
+     "photo": "mz-yomogi"
     },
     "Q1070863": {
      "name": "요모기 모치 (쑥떡)",
      "shop": "나카타니도",
      "note": "팥앙금이 든 쑥떡. 눈 깜짝할 사이의 떡메치기 공연으로 유명합니다.",
      "where": "긴테쓰 나라역에서 약 5분, 절로 가는 길",
-     "ja": "中谷堂"
+     "ja": "中谷堂",
+     "photo": "mz-yomogi"
     },
     "Q191763": {
      "name": "아게모미지 (튀긴 단풍 과자)",
      "shop": "모미지도 본점",
      "note": "미야지마의 단풍잎 모양 과자에 튀김옷을 입혀 바로 튀겨 줍니다. 2002년 모미지도에서 처음 만들었습니다.",
      "where": "오모테산도 상점가, 신사에서 8분",
-     "ja": "紅葉堂 本店"
+     "ja": "紅葉堂 本店",
+     "photo": "mz-agemomiji3"
     },
     "Q482065": {
      "name": "기시멘",
      "shop": "미야 기시멘 진구점",
      "note": "가쓰오 국물에 넣은 나고야의 납작한 우동. 신사 숲속에서 먹을 수 있습니다. 셀프서비스.",
      "where": "신사 경내, 두 번째 도리이 근처",
-     "ja": "宮きしめん 神宮店"
+     "ja": "宮きしめん 神宮店",
+     "photo": "mz-kishimen2"
     },
     "Q1203429": {
      "name": "고마도후 (참깨 두부)",
      "shop": "하마다야",
      "note": "요시노 칡과 고야산의 물로 만드는 사찰 요리. 메이지 초기 창업. 대부분 포장 판매이며 매진될 수 있습니다.",
      "where": "곤고부지에서 도보 몇 분",
-     "ja": "濱田屋"
+     "ja": "濱田屋",
+     "photo": "fp-p101"
     },
     "Q696641": {
      "name": "닛코 유바",
      "shop": "닛코 유바 유젠",
      "note": "산의 수행승들이 먹던 두툼하고 부드러운 두부 껍질. 여러 가지 요리로 맛볼 수 있습니다.",
      "where": "도쇼구에서 도보 약 8분",
-     "ja": "日光ゆば遊膳"
+     "ja": "日光ゆば遊膳",
+     "photo": "fp-p42"
     },
     "Q1348249": {
      "name": "닛코 유바",
      "shop": "닛코 유바 유젠",
      "note": "산의 수행승들이 먹던 두툼하고 부드러운 두부 껍질. 여러 가지 요리로 맛볼 수 있습니다.",
      "where": "도쇼구에서 도보 약 8분",
-     "ja": "日光ゆば遊膳"
+     "ja": "日光ゆば遊膳",
+     "photo": "fp-p42"
     },
     "Q701927": {
      "name": "닛코 유바",
      "shop": "닛코 유바 유젠",
      "note": "산의 수행승들이 먹던 두툼하고 부드러운 두부 껍질. 여러 가지 요리로 맛볼 수 있습니다.",
      "where": "도쇼구에서 도보 약 8분",
-     "ja": "日光ゆば遊膳"
+     "ja": "日光ゆば遊膳",
+     "photo": "fp-p42"
     },
     "Q710826": {
      "name": "항간사마 (메밀 구이떡)",
      "shop": "롯카테이 진구차야점",
      "note": "주문하면 구워 주는 메밀떡에 팥앙금. 이 찻집에서만 팔며 차는 무료입니다.",
      "where": "신사 경내, 서쪽 주차장 입구 옆",
-     "ja": "六花亭 神宮茶屋店"
+     "ja": "六花亭 神宮茶屋店",
+     "photo": "ai-hangan"
     },
     "Q94760": {
      "name": "규만 (뜸 모양 만주)",
      "shop": "규만 혼포 이시단야",
      "note": "노른자 앙금이 든 작은 만주로, 뜸 모양을 본떴습니다. 옛 순례자 여관이 과자점이 되었습니다. 가게 안에서 쉬며 먹을 수 있습니다.",
      "where": "돌계단 참배길",
-     "ja": "灸まん本舗石段や 本店"
+     "ja": "灸まん本舗石段や 本店",
+     "photo": "mz-kyuman"
     },
     "Q189640": {
      "name": "미소 구운 주먹밥",
      "shop": "스야카메 젠코지점",
      "note": "신슈 된장을 발라 구운 김 주먹밥. 1902년 창업한 된장 가게가 눈앞에서 만들어 줍니다. 된장 소프트아이스크림도 있습니다.",
      "where": "니오몬 안쪽, 나카미세 입구",
-     "ja": "門前みそ すや亀 善光寺店"
+     "ja": "門前みそ すや亀 善光寺店",
+     "photo": "mz-yakimusubi"
     },
     "Q61094": {
      "name": "우지 말차 디저트",
      "shop": "나카무라 도키치 뵤도인점",
      "note": "1854년 창업한 우지 차 상인의 말차 파르페와 젤리. 보통 수요일 휴무.",
      "where": "뵤도인 참배길, 우지강 옆",
-     "ja": "中村藤吉本店 平等院店"
+     "ja": "中村藤吉本店 平等院店",
+     "photo": "fp-p87"
     },
     "Q662176": {
      "name": "아와모치 (조떡)",
      "shop": "아와모치도코로 사와야",
      "note": "주문하면 가족이 바로 만들어 주는 갓 찧은 조떡. 팥앙금이나 콩고물로. 300년 넘은 기타노의 명물. 목요일·매월 26일 휴무.",
      "where": "큰 도리이 앞",
-     "ja": "粟餅所・澤屋"
+     "ja": "粟餅所・澤屋",
+     "photo": "mz-awamochi2"
     },
     "Q500955": {
      "name": "아부리모치 (숯불 구운 떡)",
      "shop": "이치몬지야 와스케 (이치와)",
      "note": "콩고물을 묻혀 숯불에 구운 작은 떡에 달콤한 흰 된장 소스. 헤이안 시대부터 병을 물리치려 먹었습니다. 수요일 휴무.",
      "where": "동문 바로 밖",
-     "ja": "一文字屋和輔(一和)"
+     "ja": "一文字屋和輔(一和)",
+     "photo": "mz-aburimochi2"
     },
     "Q339859": {
      "name": "쓰리가네 만주 (종 모양 만주)",
      "shop": "소혼케 쓰리가네야",
      "note": "팥앙금이 든 작은 카스텔라 만주. 예전에 시텐노지에 걸려 있던 거대한 범종을 본떴습니다.",
      "where": "시텐노지마에 유히가오카역에서 약 6분",
-     "ja": "總本家 釣鐘屋"
+     "ja": "總本家 釣鐘屋",
+     "photo": "ai-tsurigane"
     },
     "Q705310": {
      "name": "곤겐 가라메모치",
      "shop": "곤겐 가라메모치 휴게소",
      "note": "신사의 \"용신수\"로 매일 아침 만드는 부드러운 떡. 팥·콩고물·참깨·김 맛. 매진되는 날도 있습니다.",
      "where": "신사 경내, 보물전 근처",
-     "ja": "お休み処 権現からめもち"
+     "ja": "お休み処 権現からめもち",
+     "photo": "ai-karamemochi"
     },
     "Q1504465": {
      "name": "구즈모치",
      "shop": "스미요시 (산몬마에)",
      "note": "흑밀과 콩고물을 뿌린 발효 밀 전분 떡. 1830년대부터 가와사키다이시의 명물이며 이름은 \"장수\"를 뜻합니다.",
      "where": "절 정문 바로 옆, 나카미세 끝",
-     "ja": "川崎大師 山門前 住吉"
+     "ja": "川崎大師 山門前 住吉",
+     "photo": "mz-kuzumochi4"
     },
     "Q3137192": {
      "name": "구사 당고 (쑥 경단)",
      "shop": "다카기야 로호",
      "note": "팥앙금을 올린 쑥 경단. 영화 \"남자는 괴로워\" 속 경단 가게의 모델로 알려진 가게입니다. 가게 안에서 먹을 수 있습니다.",
      "where": "시바마타역에서 오는 참배길",
-     "ja": "高木屋老舗"
+     "ja": "高木屋老舗",
+     "photo": "ai-kusadango"
     },
     "Q11259219": {
      "name": "통문어 센베이",
      "shop": "아사히 본점",
      "note": "작은 문어를 통째로 뜨거운 철판에 눌러 커다란 바삭한 과자로. 목요일·악천후 시 휴무.",
      "where": "참배길, 붉은 도리이 바로 앞",
-     "ja": "あさひ本店"
+     "ja": "あさひ本店",
+     "photo": "mz-takosenbei"
     },
     "Q221716": {
      "name": "유도후 (다시마 국물 두부)",
      "shop": "오쿠탄 기요미즈",
      "note": "가게 공방에서 만든 두부를 다시마 국물에 데워, 넓은 정원을 바라보며 먹습니다. 에도 초기 창업. 목요일 휴무.",
      "where": "산넨자카 근처, 절에서 내려오는 길",
-     "ja": "総本家ゆどうふ 奥丹清水"
+     "ja": "総本家ゆどうふ 奥丹清水",
+     "photo": "fp-m40"
     },
     "Q3083875": {
      "name": "장어구이 (우나주)",
      "shop": "가와토요 본점",
      "note": "에도 시대부터 나리타 참배객의 음식인 장어를 가게 앞에서 손질해 구워 줍니다.",
      "where": "오모테산도 참배길, 나리타역에서 약 11분",
-     "ja": "川豊 本店"
+     "ja": "川豊 本店",
+     "photo": "mz-unagi"
     },
     "Q715632": {
      "name": "우사 아메 (엿)",
      "shop": "나카미세의 가게들",
      "note": "맥아와 쌀로 만든 순한 흰 엿. 진구 황후와 아기 하치만 신의 전설에 얽혀 있습니다. 씹지 말고 녹여 드세요.",
      "where": "신사 정면 참배길의 나카미세 거리",
-     "ja": "仲見世の店"
+     "ja": "仲見世の店",
+     "photo": "mz-usaame"
     }
    },
+   "photoCredit": "사진: {a} / {l} (Wikimedia Commons)",
    "ids": [
     "Q687168",
     "Q714828",
@@ -8149,240 +8219,275 @@
      "shop": "赤福 本店",
      "note": "柔軟的麻糬上覆蓋紅豆沙,形狀象徵五十鈴川的水波。本店早上5點就開門。",
      "where": "宇治橋附近的托福橫丁(おはらい町)",
-     "ja": "赤福 本店"
+     "ja": "赤福 本店",
+     "photo": "mz-akafuku"
     },
     "Q714828": {
      "name": "稻荷壽司",
      "shop": "祢ざめ家",
      "note": "甜豆皮包醋飯,與稻荷神的使者狐狸有淵源。約16點或賣完即打烊。",
      "where": "JR稻荷站步行2分鐘,參道鳥居旁",
-     "ja": "祢ざめ家"
+     "ja": "祢ざめ家",
+     "photo": "mz-inari2"
     },
     "Q696362": {
      "name": "割子蕎麥",
      "shop": "荒木屋",
      "note": "裝在層層漆器裡的出雲蕎麥麵,醬汁直接淋上。據說是最古老的出雲蕎麥店(1780年代創業)。",
      "where": "距神社步行約5分鐘",
-     "ja": "荒木屋"
+     "ja": "荒木屋",
+     "photo": "mz-warigo2"
     },
     "Q701620": {
      "name": "御手洗糰子",
      "shop": "加茂みたらし茶屋",
      "note": "據說是御手洗糰子的發源店,五顆小糰子象徵神社御手洗池湧出的水泡。通常週三公休。",
      "where": "神社西側步行數分鐘",
-     "ja": "加茂みたらし茶屋"
+     "ja": "加茂みたらし茶屋",
+     "photo": "mz-mitarashi"
     },
     "Q710786": {
      "name": "梅枝餅",
      "shop": "かさの家",
      "note": "烙上梅花紋的烤紅豆餅,與菅原道真的傳說有關的太宰府名產。",
      "where": "參道上,過第二座鳥居後右手邊第三家",
-     "ja": "かさの家"
+     "ja": "かさの家",
+     "photo": "mz-umegae4"
     },
     "Q714559": {
      "name": "萬葉粥(季節粥)",
      "shop": "春日荷茶屋",
      "note": "春日大社經營的庭園茶屋,粥品每月隨《萬葉集》裡的植物更換。1~3月、6~9月、12月週一公休。",
      "where": "參道上,萬葉植物園入口附近",
-     "ja": "春日荷茶屋"
+     "ja": "春日荷茶屋",
+     "photo": "ai-manyogayu"
     },
     "Q700448": {
      "name": "烤麻糬(葵餅)",
      "shop": "葵家やきもち総本舗",
      "note": "薄薄烤過的麻糬包紅豆餡,上賀茂參道的傳統點心。",
      "where": "大鳥居前",
-     "ja": "葵家やきもち総本舗"
+     "ja": "葵家やきもち総本舗",
+     "photo": "ai-yakimochi"
     },
     "Q717682": {
      "name": "甘酒",
      "shop": "天野屋",
      "note": "只用米和米麴、在店內地下室釀製的甜飲,不含酒精。",
      "where": "大鳥居旁",
-     "ja": "天野屋"
+     "ja": "天野屋",
+     "photo": "mz-amazake2"
     },
     "Q615183": {
      "name": "黍糰子",
      "shop": "浅草きびだんご あづま",
      "note": "裹滿黃豆粉的溫熱小糰子,重現江戶時代在此販售的糰子。仲見世不可邊走邊吃,請在店旁的櫃檯享用。",
      "where": "仲見世通",
-     "ja": "浅草きびだんご あづま"
+     "ja": "浅草きびだんご あづま",
+     "photo": "ai-kibidango"
     },
     "Q670049": {
      "name": "黍糰子",
      "shop": "浅草きびだんご あづま",
      "note": "裹滿黃豆粉的溫熱小糰子,重現江戶時代在此販售的糰子。仲見世不可邊走邊吃,請在店旁的櫃檯享用。",
      "where": "仲見世通",
-     "ja": "浅草きびだんご あづま"
+     "ja": "浅草きびだんご あづま",
+     "photo": "ai-kibidango"
     },
     "Q701403": {
      "name": "鳩鴿酥餅",
      "shop": "豊島屋 本店",
      "note": "鎌倉著名的鴿子形奶油餅乾,本店還有只在這裡賣的季節和菓子。",
      "where": "通往神社的若宮大路上",
-     "ja": "豊島屋 本店"
+     "ja": "豊島屋 本店",
+     "photo": "mz-hato"
     },
     "Q672056": {
      "name": "權五郎力餅",
      "shop": "力餅家",
      "note": "每天早上搗的麻糬配細緻紅豆沙,無添加,請當天食用。週三及第3個週二公休。",
      "where": "御靈神社旁,長谷站步行6~7分鐘",
-     "ja": "力餅家"
+     "ja": "力餅家",
+     "photo": "mz-chikaramochi2"
     },
     "Q460367": {
      "name": "艾草麻糬",
      "shop": "中谷堂",
      "note": "包紅豆餡的艾草麻糬,以超快速的搗麻糬表演聞名。",
      "where": "近鐵奈良站步行約5分鐘,前往寺院的路上",
-     "ja": "中谷堂"
+     "ja": "中谷堂",
+     "photo": "mz-yomogi"
     },
     "Q1070863": {
      "name": "艾草麻糬",
      "shop": "中谷堂",
      "note": "包紅豆餡的艾草麻糬,以超快速的搗麻糬表演聞名。",
      "where": "近鐵奈良站步行約5分鐘,前往寺院的路上",
-     "ja": "中谷堂"
+     "ja": "中谷堂",
+     "photo": "mz-yomogi"
     },
     "Q191763": {
      "name": "炸紅葉饅頭",
      "shop": "紅葉堂 本店",
      "note": "宮島的紅葉饅頭裹上麵衣現炸,2002年由紅葉堂首創。",
      "where": "表參道商店街,距神社8分鐘",
-     "ja": "紅葉堂 本店"
+     "ja": "紅葉堂 本店",
+     "photo": "mz-agemomiji3"
     },
     "Q482065": {
      "name": "棊子麵",
      "shop": "宮きしめん 神宮店",
      "note": "名古屋的扁平烏龍麵配柴魚高湯,在神社的森林裡享用。自助式。",
      "where": "神社境內,第二鳥居附近",
-     "ja": "宮きしめん 神宮店"
+     "ja": "宮きしめん 神宮店",
+     "photo": "mz-kishimen2"
     },
     "Q1203429": {
      "name": "胡麻豆腐",
      "shop": "濱田屋",
      "note": "用吉野本葛和高野山的水做成的精進料理,明治初年創業。多為外帶,可能售完。",
      "where": "金剛峯寺步行數分鐘",
-     "ja": "濱田屋"
+     "ja": "濱田屋",
+     "photo": "fp-p101"
     },
     "Q696641": {
      "name": "日光湯波",
      "shop": "日光ゆば遊膳",
      "note": "山中修行僧吃的厚實柔軟豆皮,可品嚐多種料理。",
      "where": "距東照宮步行約8分鐘",
-     "ja": "日光ゆば遊膳"
+     "ja": "日光ゆば遊膳",
+     "photo": "fp-p42"
     },
     "Q1348249": {
      "name": "日光湯波",
      "shop": "日光ゆば遊膳",
      "note": "山中修行僧吃的厚實柔軟豆皮,可品嚐多種料理。",
      "where": "距東照宮步行約8分鐘",
-     "ja": "日光ゆば遊膳"
+     "ja": "日光ゆば遊膳",
+     "photo": "fp-p42"
     },
     "Q701927": {
      "name": "日光湯波",
      "shop": "日光ゆば遊膳",
      "note": "山中修行僧吃的厚實柔軟豆皮,可品嚐多種料理。",
      "where": "距東照宮步行約8分鐘",
-     "ja": "日光ゆば遊膳"
+     "ja": "日光ゆば遊膳",
+     "photo": "fp-p42"
     },
     "Q710826": {
      "name": "判官大人(蕎麥烤麻糬)",
      "shop": "六花亭 神宮茶屋店",
      "note": "現點現烤的蕎麥麻糬包紅豆餡,只在這家茶屋販售,店內提供免費茶水。",
      "where": "神社境內,西停車場入口旁",
-     "ja": "六花亭 神宮茶屋店"
+     "ja": "六花亭 神宮茶屋店",
+     "photo": "ai-hangan"
     },
     "Q94760": {
      "name": "灸饅頭",
      "shop": "灸まん本舗石段や 本店",
      "note": "包蛋黃餡的小饅頭,外型像艾灸。前身是朝聖者的旅館,可在店內休息享用。",
      "where": "石階參道上",
-     "ja": "灸まん本舗石段や 本店"
+     "ja": "灸まん本舗石段や 本店",
+     "photo": "mz-kyuman"
     },
     "Q189640": {
      "name": "味噌烤飯糰",
      "shop": "門前みそ すや亀 善光寺店",
      "note": "抹上信州味噌烤的海苔飯糰,由1902年創業的味噌老店現場製作。也有味噌霜淇淋。",
      "where": "仁王門內,仲見世入口",
-     "ja": "門前みそ すや亀 善光寺店"
+     "ja": "門前みそ すや亀 善光寺店",
+     "photo": "mz-yakimusubi"
     },
     "Q61094": {
      "name": "宇治抹茶甜點",
      "shop": "中村藤吉本店 平等院店",
      "note": "1854年創業的宇治茶商推出的抹茶聖代和果凍。通常週三公休。",
      "where": "平等院參道,宇治川畔",
-     "ja": "中村藤吉本店 平等院店"
+     "ja": "中村藤吉本店 平等院店",
+     "photo": "fp-p87"
     },
     "Q662176": {
      "name": "粟餅",
      "shop": "粟餅所・澤屋",
      "note": "現點現做的剛搗好粟餅,配紅豆沙或黃豆粉,是北野三百多年的名產。週四及每月26日公休。",
      "where": "大鳥居前",
-     "ja": "粟餅所・澤屋"
+     "ja": "粟餅所・澤屋",
+     "photo": "mz-awamochi2"
     },
     "Q500955": {
      "name": "炙烤麻糬",
      "shop": "一文字屋和輔(一和)",
      "note": "裹黃豆粉的小麻糬用炭火烤,再淋上甜白味噌醬,自平安時代起為驅除疫病而食用。週三公休。",
      "where": "東門外",
-     "ja": "一文字屋和輔(一和)"
+     "ja": "一文字屋和輔(一和)",
+     "photo": "mz-aburimochi2"
     },
     "Q339859": {
      "name": "釣鐘饅頭",
      "shop": "總本家 釣鐘屋",
      "note": "包紅豆沙的小蛋糕饅頭,外型仿照四天王寺昔日的巨大梵鐘。",
      "where": "四天王寺前夕陽丘站步行約6分鐘",
-     "ja": "總本家 釣鐘屋"
+     "ja": "總本家 釣鐘屋",
+     "photo": "ai-tsurigane"
     },
     "Q705310": {
      "name": "權現裹麻糬",
      "shop": "お休み処 権現からめもち",
      "note": "每天早上用神社的「龍神水」做的柔軟麻糬,有紅豆、黃豆粉、芝麻、海苔口味。有時會賣完。",
      "where": "神社境內,寶物殿附近",
-     "ja": "お休み処 権現からめもち"
+     "ja": "お休み処 権現からめもち",
+     "photo": "ai-karamemochi"
     },
     "Q1504465": {
      "name": "久壽餅",
      "shop": "川崎大師 山門前 住吉",
      "note": "淋黑糖蜜、撒黃豆粉的發酵小麥澱粉糕,自1830年代起是川崎大師名產,名字意為「長壽」。",
      "where": "寺院大山門旁,仲見世盡頭",
-     "ja": "川崎大師 山門前 住吉"
+     "ja": "川崎大師 山門前 住吉",
+     "photo": "mz-kuzumochi4"
     },
     "Q3137192": {
      "name": "草糰子(艾草糰子)",
      "shop": "高木屋老舗",
      "note": "鋪上紅豆餡的艾草糰子,這家店被認為是電影《男人真命苦》裡糰子店的原型,可內用。",
      "where": "柴又站出發的參道上",
-     "ja": "高木屋老舗"
+     "ja": "高木屋老舗",
+     "photo": "ai-kusadango"
     },
     "Q11259219": {
      "name": "整隻章魚仙貝",
      "shop": "あさひ本店",
      "note": "把整隻小章魚放在熱鐵板上壓成大片酥脆仙貝。週四及天候惡劣時公休。",
      "where": "參道上,紅色鳥居前",
-     "ja": "あさひ本店"
+     "ja": "あさひ本店",
+     "photo": "mz-takosenbei"
     },
     "Q221716": {
      "name": "湯豆腐",
      "shop": "総本家ゆどうふ 奥丹清水",
      "note": "自家工坊做的豆腐以昆布湯汁溫煮,望著大庭園享用。江戶初期創業,週四公休。",
      "where": "三年坂附近,從寺院下坡的路上",
-     "ja": "総本家ゆどうふ 奥丹清水"
+     "ja": "総本家ゆどうふ 奥丹清水",
+     "photo": "fp-m40"
     },
     "Q3083875": {
      "name": "烤鰻魚(鰻重)",
      "shop": "川豊 本店",
      "note": "江戶時代起成田參拜客的美食,在店門口現場處理、燒烤鰻魚。",
      "where": "表參道上,成田站步行約11分鐘",
-     "ja": "川豊 本店"
+     "ja": "川豊 本店",
+     "photo": "mz-unagi"
     },
     "Q715632": {
      "name": "宇佐飴",
      "shop": "仲見世的店家",
      "note": "用麥芽和米做成的溫和白色飴糖,與神功皇后和幼年八幡神的傳說有關。請含著慢慢融化,不要咀嚼。",
      "where": "神社主參道旁的仲見世商店街",
-     "ja": "仲見世の店"
+     "ja": "仲見世の店",
+     "photo": "mz-usaame"
     }
    },
+   "photoCredit": "照片：{a} / {l}（Wikimedia Commons）",
    "ids": [
     "Q687168",
     "Q714828",
@@ -9909,240 +10014,275 @@
      "shop": "Akafuku Honten",
      "note": "Galette de riz moelleuse sous une pâte de haricots rouges, en forme de vagues de la rivière Isuzu. La boutique principale ouvre à 5 h.",
      "where": "Rue Oharai-machi, à deux pas du pont Uji",
-     "ja": "赤福 本店"
+     "ja": "赤福 本店",
+     "photo": "mz-akafuku"
     },
     "Q714828": {
      "name": "Inari-zushi",
      "shop": "Nezameya",
      "note": "Riz vinaigré dans du tofu frit sucré, le mets des renards messagers d'Inari. Ferme vers 16 h ou quand tout est vendu.",
      "where": "Près du torii de l'allée, à 2 min de la gare JR Inari",
-     "ja": "祢ざめ家"
+     "ja": "祢ざめ家",
+     "photo": "mz-inari2"
     },
     "Q696362": {
      "name": "Warigo soba",
      "shop": "Arakiya",
      "note": "Soba d'Izumo servies dans des bols laqués empilés ; on verse la sauce directement. Réputée la plus ancienne maison (années 1780).",
      "where": "À environ 5 min à pied du sanctuaire",
-     "ja": "荒木屋"
+     "ja": "荒木屋",
+     "photo": "mz-warigo2"
     },
     "Q701620": {
      "name": "Mitarashi dango",
      "shop": "Kamo Mitarashi Chaya",
      "note": "Là où seraient nés les mitarashi dango : cinq petites boulettes à l'image des bulles de l'étang du sanctuaire. Fermé le mercredi en général.",
      "where": "À quelques minutes à l'ouest du sanctuaire",
-     "ja": "加茂みたらし茶屋"
+     "ja": "加茂みたらし茶屋",
+     "photo": "mz-mitarashi"
     },
     "Q710786": {
      "name": "Umegae mochi",
      "shop": "Kasanoya",
      "note": "Galette de riz grillée fourrée de haricots rouges et marquée d'une fleur de prunier, liée à la légende de Sugawara no Michizane.",
      "where": "Sur l'allée, troisième boutique à droite après le deuxième torii",
-     "ja": "かさの家"
+     "ja": "かさの家",
+     "photo": "mz-umegae4"
     },
     "Q714559": {
      "name": "Man'yo-gayu (porridge de saison)",
      "shop": "Kasuga Ninai Jaya",
      "note": "Maison de thé avec jardin tenue par le Kasuga Taisha ; le porridge change chaque mois selon les plantes du Man'yoshu. Fermé le lundi en janv.–mars, juin–sept. et déc.",
      "where": "Sur l'allée, près de l'entrée du jardin botanique Man'yo",
-     "ja": "春日荷茶屋"
+     "ja": "春日荷茶屋",
+     "photo": "ai-manyogayu"
     },
     "Q700448": {
      "name": "Yakimochi (aoi mochi)",
      "shop": "Aoiya Yakimochi Sohonpo",
      "note": "Fine galette de riz grillée autour d'une pâte de haricots rouges, douceur traditionnelle de l'allée de Kamigamo.",
      "where": "Devant le grand torii",
-     "ja": "葵家やきもち総本舗"
+     "ja": "葵家やきもち総本舗",
+     "photo": "ai-yakimochi"
     },
     "Q717682": {
      "name": "Amazake",
      "shop": "Amanoya",
      "note": "Boisson douce de riz et de koji uniquement, préparée dans la cave souterraine de la maison. Sans alcool.",
      "where": "Juste à côté du grand torii",
-     "ja": "天野屋"
+     "ja": "天野屋",
+     "photo": "mz-amazake2"
     },
     "Q615183": {
      "name": "Kibi dango",
      "shop": "Asakusa Kibidango Azuma",
      "note": "Petites boulettes tièdes roulées dans le kinako, reprise d'un dango vendu ici à l'époque d'Edo. À déguster au comptoir — pas en marchant sur Nakamise.",
      "where": "Rue Nakamise",
-     "ja": "浅草きびだんご あづま"
+     "ja": "浅草きびだんご あづま",
+     "photo": "ai-kibidango"
     },
     "Q670049": {
      "name": "Kibi dango",
      "shop": "Asakusa Kibidango Azuma",
      "note": "Petites boulettes tièdes roulées dans le kinako, reprise d'un dango vendu ici à l'époque d'Edo. À déguster au comptoir — pas en marchant sur Nakamise.",
      "where": "Rue Nakamise",
-     "ja": "浅草きびだんご あづま"
+     "ja": "浅草きびだんご あづま",
+     "photo": "ai-kibidango"
     },
     "Q701403": {
      "name": "Hato sablé (biscuit colombe)",
      "shop": "Toshimaya (boutique principale)",
      "note": "Le célèbre sablé au beurre en forme de colombe de Kamakura ; la boutique principale vend aussi des douceurs de saison introuvables ailleurs.",
      "where": "Sur Wakamiya-oji, l'avenue qui mène au sanctuaire",
-     "ja": "豊島屋 本店"
+     "ja": "豊島屋 本店",
+     "photo": "mz-hato"
     },
     "Q672056": {
      "name": "Gongoro chikara mochi",
      "shop": "Chikaramochiya",
      "note": "Galette de riz pilée chaque matin sous une pâte de haricots rouges lisse. Sans additifs : à manger le jour même. Fermé le mercredi et le 3e mardi.",
      "where": "Près du sanctuaire Goryo, à 6–7 min de la gare de Hase",
-     "ja": "力餅家"
+     "ja": "力餅家",
+     "photo": "mz-chikaramochi2"
     },
     "Q460367": {
      "name": "Yomogi mochi",
      "shop": "Nakatanidou",
      "note": "Galette de riz à l'armoise fourrée de haricots rouges, célèbre pour son pilage ultra-rapide en spectacle.",
      "where": "À 5 min de la gare Kintetsu Nara, sur le chemin des temples",
-     "ja": "中谷堂"
+     "ja": "中谷堂",
+     "photo": "mz-yomogi"
     },
     "Q1070863": {
      "name": "Yomogi mochi",
      "shop": "Nakatanidou",
      "note": "Galette de riz à l'armoise fourrée de haricots rouges, célèbre pour son pilage ultra-rapide en spectacle.",
      "where": "À 5 min de la gare Kintetsu Nara, sur le chemin des temples",
-     "ja": "中谷堂"
+     "ja": "中谷堂",
+     "photo": "mz-yomogi"
     },
     "Q191763": {
      "name": "Age-momiji (gâteau feuille d’érable frit)",
      "shop": "Momijido (boutique principale)",
      "note": "Le gâteau en feuille d'érable de Miyajima, enrobé de pâte et frit devant vous. Inventé par Momijido en 2002.",
      "where": "Rue commerçante Omotesando, à 8 min du sanctuaire",
-     "ja": "紅葉堂 本店"
+     "ja": "紅葉堂 本店",
+     "photo": "mz-agemomiji3"
     },
     "Q482065": {
      "name": "Kishimen",
      "shop": "Miya Kishimen (Jingu)",
      "note": "Nouilles udon plates de Nagoya dans un bouillon de bonite, servies dans la forêt du sanctuaire. Libre-service.",
      "where": "Dans l'enceinte, près du deuxième torii",
-     "ja": "宮きしめん 神宮店"
+     "ja": "宮きしめん 神宮店",
+     "photo": "mz-kishimen2"
     },
     "Q1203429": {
      "name": "Goma-dofu (tofu de sésame)",
      "shop": "Hamadaya",
      "note": "« Tofu » de sésame de la cuisine des temples, au kudzu de Yoshino et à l'eau de Koyasan, par une maison du début de l'ère Meiji. Surtout à emporter ; peut être épuisé.",
      "where": "À quelques minutes à pied du Kongobu-ji",
-     "ja": "濱田屋"
+     "ja": "濱田屋",
+     "photo": "fp-p101"
     },
     "Q696641": {
      "name": "Yuba de Nikko",
      "shop": "Nikko Yuba Yuzen",
      "note": "Peau de tofu épaisse et tendre, autrefois mangée par les moines de montagne, servie de mille façons.",
      "where": "À environ 8 min à pied du Toshogu",
-     "ja": "日光ゆば遊膳"
+     "ja": "日光ゆば遊膳",
+     "photo": "fp-p42"
     },
     "Q1348249": {
      "name": "Yuba de Nikko",
      "shop": "Nikko Yuba Yuzen",
      "note": "Peau de tofu épaisse et tendre, autrefois mangée par les moines de montagne, servie de mille façons.",
      "where": "À environ 8 min à pied du Toshogu",
-     "ja": "日光ゆば遊膳"
+     "ja": "日光ゆば遊膳",
+     "photo": "fp-p42"
     },
     "Q701927": {
      "name": "Yuba de Nikko",
      "shop": "Nikko Yuba Yuzen",
      "note": "Peau de tofu épaisse et tendre, autrefois mangée par les moines de montagne, servie de mille façons.",
      "where": "À environ 8 min à pied du Toshogu",
-     "ja": "日光ゆば遊膳"
+     "ja": "日光ゆば遊膳",
+     "photo": "fp-p42"
     },
     "Q710826": {
      "name": "Hangan-sama (mochi grillé au sarrasin)",
      "shop": "Rokkatei Jingu Chaya",
      "note": "Galette de sarrasin fourrée de haricots rouges, grillée à la commande. Vendue seulement dans cette maison de thé ; thé offert.",
      "where": "Dans l'enceinte, près de l'entrée du parking ouest",
-     "ja": "六花亭 神宮茶屋店"
+     "ja": "六花亭 神宮茶屋店",
+     "photo": "ai-hangan"
     },
     "Q94760": {
      "name": "Kyuman (petit pain en forme de moxa)",
      "shop": "Kyuman Honpo Ishidanya",
      "note": "Petit pain à la pâte de jaune d'œuf, en forme de cône de moxa — ancienne auberge de pèlerins devenue confiserie. On peut s'y reposer.",
      "where": "Sur l'allée aux marches de pierre",
-     "ja": "灸まん本舗石段や 本店"
+     "ja": "灸まん本舗石段や 本店",
+     "photo": "mz-kyuman"
     },
     "Q189640": {
      "name": "Boulette de riz grillée au miso",
      "shop": "Suyakame (Zenkoji)",
      "note": "Onigiri grillé au miso de Shinshu et enveloppé de nori, préparé devant vous par une maison de miso fondée en 1902. Essayez la glace au miso.",
      "where": "À l'entrée de Nakamise, après la porte Niomon",
-     "ja": "門前みそ すや亀 善光寺店"
+     "ja": "門前みそ すや亀 善光寺店",
+     "photo": "mz-yakimusubi"
     },
     "Q61094": {
      "name": "Douceurs au matcha d'Uji",
      "shop": "Nakamura Tokichi (Byodoin)",
      "note": "Parfaits et gelées au matcha d'un marchand de thé d'Uji fondé en 1854. Fermé le mercredi en général.",
      "where": "Sur l'allée du Byodoin, au bord de la rivière Uji",
-     "ja": "中村藤吉本店 平等院店"
+     "ja": "中村藤吉本店 平等院店",
+     "photo": "fp-p87"
     },
     "Q662176": {
      "name": "Awa-mochi (galette de millet)",
      "shop": "Awamochi-dokoro Sawaya",
      "note": "Galette de millet pilée minute par la famille, avec pâte de haricots rouges ou kinako. Spécialité de Kitano depuis plus de 300 ans. Fermé le jeudi et le 26.",
      "where": "Devant le grand torii",
-     "ja": "粟餅所・澤屋"
+     "ja": "粟餅所・澤屋",
+     "photo": "mz-awamochi2"
     },
     "Q500955": {
      "name": "Aburi-mochi (mochi grillé)",
      "shop": "Ichimonjiya Wasuke (Ichiwa)",
      "note": "Petites galettes au kinako grillées au charbon et nappées de miso blanc sucré — mangées ici depuis l'époque Heian pour éloigner la maladie. Fermé le mercredi.",
      "where": "Juste devant la porte est",
-     "ja": "一文字屋和輔(一和)"
+     "ja": "一文字屋和輔(一和)",
+     "photo": "mz-aburimochi2"
     },
     "Q339859": {
      "name": "Tsurigane manju (petit pain en forme de cloche)",
      "shop": "Sohonke Tsuriganeya",
      "note": "Petit gâteau moelleux fourré de haricots rouges, à l'image de la cloche géante autrefois suspendue au Shitennoji.",
      "where": "À environ 6 min de la gare Shitennoji-mae Yuhigaoka",
-     "ja": "總本家 釣鐘屋"
+     "ja": "總本家 釣鐘屋",
+     "photo": "ai-tsurigane"
     },
     "Q705310": {
      "name": "Gongen karame-mochi",
      "shop": "Gongen Karamemochi",
      "note": "Galette de riz moelleuse préparée chaque matin avec « l'eau du dieu dragon » du sanctuaire : haricots rouges, kinako, sésame ou nori. Parfois épuisée.",
      "where": "Dans l'enceinte, près du pavillon du trésor",
-     "ja": "お休み処 権現からめもち"
+     "ja": "お休み処 権現からめもち",
+     "photo": "ai-karamemochi"
     },
     "Q1504465": {
      "name": "Kuzumochi",
      "shop": "Sumiyoshi",
      "note": "Gâteau d'amidon de blé fermenté, sirop noir et kinako — spécialité de Kawasaki Daishi depuis les années 1830. Le nom signifie « longue vie ».",
      "where": "Juste à côté de la grande porte, au bout de Nakamise",
-     "ja": "川崎大師 山門前 住吉"
+     "ja": "川崎大師 山門前 住吉",
+     "photo": "mz-kuzumochi4"
     },
     "Q3137192": {
      "name": "Kusa dango (boulettes à l’armoise)",
      "shop": "Takagiya Roho",
      "note": "Boulettes à l'armoise nappées de haricots rouges, dans la maison connue comme modèle de la boutique de dango des films « Tora-san ». On peut manger sur place.",
      "where": "Sur l'allée depuis la gare de Shibamata",
-     "ja": "高木屋老舗"
+     "ja": "高木屋老舗",
+     "photo": "ai-kusadango"
     },
     "Q11259219": {
      "name": "Senbei au poulpe entier",
      "shop": "Asahi Honten",
      "note": "De petits poulpes entiers pressés sur une plaque brûlante en un grand cracker croustillant. Fermé le jeudi et par mauvais temps.",
      "where": "Sur l'allée, juste avant le torii rouge",
-     "ja": "あさひ本店"
+     "ja": "あさひ本店",
+     "photo": "mz-takosenbei"
     },
     "Q221716": {
      "name": "Yudofu (tofu mijoté)",
      "shop": "Okutan Kiyomizu",
      "note": "Tofu de l'atelier maison mijoté dans un bouillon de kombu, face à un grand jardin. Maison du début d'Edo. Fermé le jeudi.",
      "where": "Près de Sannenzaka, en redescendant du temple",
-     "ja": "総本家ゆどうふ 奥丹清水"
+     "ja": "総本家ゆどうふ 奥丹清水",
+     "photo": "fp-m40"
     },
     "Q3083875": {
      "name": "Anguille grillée (unaju)",
      "shop": "Kawatoyo Honten",
      "note": "L'anguille, plat des pèlerins de Narita depuis l'époque d'Edo, préparée et grillée devant vous à l'entrée.",
      "where": "Sur l'allée Omotesando, à environ 11 min de la gare de Narita",
-     "ja": "川豊 本店"
+     "ja": "川豊 本店",
+     "photo": "mz-unagi"
     },
     "Q715632": {
      "name": "Usa-ame (bonbon de malt)",
      "shop": "Boutiques de Nakamise",
      "note": "Bonbon blanc et doux de malt et de riz, lié à une légende de l'impératrice Jingu et du jeune Hachiman. À laisser fondre, sans croquer.",
      "where": "Rue Nakamise, près de l'allée principale",
-     "ja": "仲見世の店"
+     "ja": "仲見世の店",
+     "photo": "mz-usaame"
     }
    },
+   "photoCredit": "Photo : {a} / {l} (Wikimedia Commons)",
    "ids": [
     "Q687168",
     "Q714828",
@@ -11665,240 +11805,275 @@
      "shop": "Akafuku Honten",
      "note": "Pastel de arroz suave bajo pasta de judía roja, con la forma de las ondas del río Isuzu. La tienda principal abre a las 5:00.",
      "where": "Calle Oharai-machi, a pocos pasos del puente Uji",
-     "ja": "赤福 本店"
+     "ja": "赤福 本店",
+     "photo": "mz-akafuku"
     },
     "Q714828": {
      "name": "Inari-zushi",
      "shop": "Nezameya",
      "note": "Arroz de sushi dentro de tofu frito dulce, la comida de los zorros mensajeros de Inari. Cierra hacia las 16:00 o al agotarse.",
      "where": "Junto al torii del camino, a 2 min de la estación JR Inari",
-     "ja": "祢ざめ家"
+     "ja": "祢ざめ家",
+     "photo": "mz-inari2"
     },
     "Q696362": {
      "name": "Warigo soba",
      "shop": "Arakiya",
      "note": "Soba de Izumo en cuencos lacados apilados; la salsa se vierte directamente. Se dice que es la casa más antigua (década de 1780).",
      "where": "A unos 5 min a pie del santuario",
-     "ja": "荒木屋"
+     "ja": "荒木屋",
+     "photo": "mz-warigo2"
     },
     "Q701620": {
      "name": "Mitarashi dango",
      "shop": "Kamo Mitarashi Chaya",
      "note": "Donde se dice que nacieron los mitarashi dango: cinco bolitas como las burbujas del estanque del santuario. Suele cerrar los miércoles.",
      "where": "A pocos minutos al oeste del santuario",
-     "ja": "加茂みたらし茶屋"
+     "ja": "加茂みたらし茶屋",
+     "photo": "mz-mitarashi"
     },
     "Q710786": {
      "name": "Umegae mochi",
      "shop": "Kasanoya",
      "note": "Pastel de arroz a la plancha relleno de judía roja y marcado con la flor de ciruelo, ligado a la leyenda de Sugawara no Michizane.",
      "where": "En el camino, tercera tienda a la derecha tras el segundo torii",
-     "ja": "かさの家"
+     "ja": "かさの家",
+     "photo": "mz-umegae4"
     },
     "Q714559": {
      "name": "Man'yo-gayu (gachas de temporada)",
      "shop": "Kasuga Ninai Jaya",
      "note": "Casa de té con jardín del Kasuga Taisha; las gachas cambian cada mes con plantas del Man'yoshu. Cierra los lunes en ene–mar, jun–sep y dic.",
      "where": "En el camino, cerca de la entrada del jardín botánico Man'yo",
-     "ja": "春日荷茶屋"
+     "ja": "春日荷茶屋",
+     "photo": "ai-manyogayu"
     },
     "Q700448": {
      "name": "Yakimochi (aoi mochi)",
      "shop": "Aoiya Yakimochi Sohonpo",
      "note": "Fino pastel de arroz a la plancha con pasta de judía roja, dulce tradicional del camino de Kamigamo.",
      "where": "Frente al gran torii",
-     "ja": "葵家やきもち総本舗"
+     "ja": "葵家やきもち総本舗",
+     "photo": "ai-yakimochi"
     },
     "Q717682": {
      "name": "Amazake",
      "shop": "Amanoya",
      "note": "Bebida dulce solo de arroz y koji, hecha en la bodega subterránea de la casa. Sin alcohol.",
      "where": "Junto al gran torii",
-     "ja": "天野屋"
+     "ja": "天野屋",
+     "photo": "mz-amazake2"
     },
     "Q615183": {
      "name": "Kibi dango",
      "shop": "Asakusa Kibidango Azuma",
      "note": "Bolitas tibias rebozadas en kinako, recuperación de un dango vendido aquí en la época Edo. Cómelas en el mostrador, no caminando por Nakamise.",
      "where": "Calle Nakamise",
-     "ja": "浅草きびだんご あづま"
+     "ja": "浅草きびだんご あづま",
+     "photo": "ai-kibidango"
     },
     "Q670049": {
      "name": "Kibi dango",
      "shop": "Asakusa Kibidango Azuma",
      "note": "Bolitas tibias rebozadas en kinako, recuperación de un dango vendido aquí en la época Edo. Cómelas en el mostrador, no caminando por Nakamise.",
      "where": "Calle Nakamise",
-     "ja": "浅草きびだんご あづま"
+     "ja": "浅草きびだんご あづま",
+     "photo": "ai-kibidango"
     },
     "Q701403": {
      "name": "Hato sablé (galleta de paloma)",
      "shop": "Toshimaya (tienda principal)",
      "note": "La famosa galleta de mantequilla con forma de paloma de Kamakura; la tienda principal también vende dulces de temporada exclusivos.",
      "where": "En Wakamiya-oji, la avenida que lleva al santuario",
-     "ja": "豊島屋 本店"
+     "ja": "豊島屋 本店",
+     "photo": "mz-hato"
     },
     "Q672056": {
      "name": "Gongoro chikara mochi",
      "shop": "Chikaramochiya",
      "note": "Pastel de arroz machacado cada mañana con pasta de judía roja fina. Sin aditivos: cómelo el mismo día. Cierra miércoles y el 3.er martes.",
      "where": "Junto al santuario Goryo, a 6–7 min de la estación de Hase",
-     "ja": "力餅家"
+     "ja": "力餅家",
+     "photo": "mz-chikaramochi2"
     },
     "Q460367": {
      "name": "Yomogi mochi",
      "shop": "Nakatanidou",
      "note": "Pastel de arroz con artemisa relleno de judía roja, famoso por su espectáculo de machacado ultrarrápido.",
      "where": "A 5 min de la estación Kintetsu Nara, camino de los templos",
-     "ja": "中谷堂"
+     "ja": "中谷堂",
+     "photo": "mz-yomogi"
     },
     "Q1070863": {
      "name": "Yomogi mochi",
      "shop": "Nakatanidou",
      "note": "Pastel de arroz con artemisa relleno de judía roja, famoso por su espectáculo de machacado ultrarrápido.",
      "where": "A 5 min de la estación Kintetsu Nara, camino de los templos",
-     "ja": "中谷堂"
+     "ja": "中谷堂",
+     "photo": "mz-yomogi"
     },
     "Q191763": {
      "name": "Age-momiji (pastel de hoja de arce frito)",
      "shop": "Momijido (tienda principal)",
      "note": "El pastel con forma de hoja de arce de Miyajima, rebozado y frito al momento. Lo creó Momijido en 2002.",
      "where": "Calle comercial Omotesando, a 8 min del santuario",
-     "ja": "紅葉堂 本店"
+     "ja": "紅葉堂 本店",
+     "photo": "mz-agemomiji3"
     },
     "Q482065": {
      "name": "Kishimen",
      "shop": "Miya Kishimen (Jingu)",
      "note": "Fideos udon planos de Nagoya en caldo de bonito, servidos en el bosque del santuario. Autoservicio.",
      "where": "Dentro del recinto, cerca del segundo torii",
-     "ja": "宮きしめん 神宮店"
+     "ja": "宮きしめん 神宮店",
+     "photo": "mz-kishimen2"
     },
     "Q1203429": {
      "name": "Goma-dofu (tofu de sésamo)",
      "shop": "Hamadaya",
      "note": "\"Tofu\" de sésamo de la cocina de templo, con kuzu de Yoshino y agua de Koyasan, de una casa de inicios de Meiji. Sobre todo para llevar; puede agotarse.",
      "where": "A pocos minutos a pie del Kongobu-ji",
-     "ja": "濱田屋"
+     "ja": "濱田屋",
+     "photo": "fp-p101"
     },
     "Q696641": {
      "name": "Yuba de Nikko",
      "shop": "Nikko Yuba Yuzen",
      "note": "Piel de tofu gruesa y suave que comían los monjes de montaña, servida de muchas formas.",
      "where": "A unos 8 min a pie del Toshogu",
-     "ja": "日光ゆば遊膳"
+     "ja": "日光ゆば遊膳",
+     "photo": "fp-p42"
     },
     "Q1348249": {
      "name": "Yuba de Nikko",
      "shop": "Nikko Yuba Yuzen",
      "note": "Piel de tofu gruesa y suave que comían los monjes de montaña, servida de muchas formas.",
      "where": "A unos 8 min a pie del Toshogu",
-     "ja": "日光ゆば遊膳"
+     "ja": "日光ゆば遊膳",
+     "photo": "fp-p42"
     },
     "Q701927": {
      "name": "Yuba de Nikko",
      "shop": "Nikko Yuba Yuzen",
      "note": "Piel de tofu gruesa y suave que comían los monjes de montaña, servida de muchas formas.",
      "where": "A unos 8 min a pie del Toshogu",
-     "ja": "日光ゆば遊膳"
+     "ja": "日光ゆば遊膳",
+     "photo": "fp-p42"
     },
     "Q710826": {
      "name": "Hangan-sama (mochi de alforfón a la plancha)",
      "shop": "Rokkatei Jingu Chaya",
      "note": "Pastel de alforfón con judía roja, hecho al momento. Solo se vende en esta casa de té; el té es gratis.",
      "where": "Dentro del recinto, junto a la entrada del aparcamiento oeste",
-     "ja": "六花亭 神宮茶屋店"
+     "ja": "六花亭 神宮茶屋店",
+     "photo": "ai-hangan"
     },
     "Q94760": {
      "name": "Kyuman (bollito con forma de moxa)",
      "shop": "Kyuman Honpo Ishidanya",
      "note": "Bollito con pasta de yema, con forma de cono de moxa: antigua posada de peregrinos convertida en dulcería. Se puede descansar dentro.",
      "where": "En el camino de escalones de piedra",
-     "ja": "灸まん本舗石段や 本店"
+     "ja": "灸まん本舗石段や 本店",
+     "photo": "mz-kyuman"
     },
     "Q189640": {
      "name": "Bola de arroz a la plancha con miso",
      "shop": "Suyakame (Zenkoji)",
      "note": "Onigiri a la plancha con miso de Shinshu y nori, hecho al momento por una casa de miso de 1902. Prueba el helado de miso.",
      "where": "A la entrada de Nakamise, tras la puerta Niomon",
-     "ja": "門前みそ すや亀 善光寺店"
+     "ja": "門前みそ すや亀 善光寺店",
+     "photo": "mz-yakimusubi"
     },
     "Q61094": {
      "name": "Dulces de matcha de Uji",
      "shop": "Nakamura Tokichi (Byodoin)",
      "note": "Parfaits y gelatinas de matcha de un comerciante de té de Uji fundado en 1854. Suele cerrar los miércoles.",
      "where": "En el camino del Byodoin, junto al río Uji",
-     "ja": "中村藤吉本店 平等院店"
+     "ja": "中村藤吉本店 平等院店",
+     "photo": "fp-p87"
     },
     "Q662176": {
      "name": "Awa-mochi (pastel de mijo)",
      "shop": "Awamochi-dokoro Sawaya",
      "note": "Mochi de mijo recién machacado por la familia, con judía roja o kinako. Especialidad de Kitano desde hace más de 300 años. Cierra jueves y el día 26.",
      "where": "Frente al gran torii",
-     "ja": "粟餅所・澤屋"
+     "ja": "粟餅所・澤屋",
+     "photo": "mz-awamochi2"
     },
     "Q500955": {
      "name": "Aburi-mochi (mochi a la brasa)",
      "shop": "Ichimonjiya Wasuke (Ichiwa)",
      "note": "Pastelitos con kinako asados al carbón y bañados en miso blanco dulce: se comen aquí desde la era Heian para alejar la enfermedad. Cierra los miércoles.",
      "where": "Justo a la salida de la puerta este",
-     "ja": "一文字屋和輔(一和)"
+     "ja": "一文字屋和輔(一和)",
+     "photo": "mz-aburimochi2"
     },
     "Q339859": {
      "name": "Tsurigane manju (bollito con forma de campana)",
      "shop": "Sohonke Tsuriganeya",
      "note": "Bizcochito relleno de judía roja con la forma de la enorme campana que colgaba en el Shitennoji.",
      "where": "A unos 6 min de la estación Shitennoji-mae Yuhigaoka",
-     "ja": "總本家 釣鐘屋"
+     "ja": "總本家 釣鐘屋",
+     "photo": "ai-tsurigane"
     },
     "Q705310": {
      "name": "Gongen karame-mochi",
      "shop": "Gongen Karamemochi",
      "note": "Mochi suave hecho cada mañana con el \"agua del dios dragón\" del santuario: judía roja, kinako, sésamo o nori. Algunos días se agota.",
      "where": "Dentro del recinto, cerca de la sala del tesoro",
-     "ja": "お休み処 権現からめもち"
+     "ja": "お休み処 権現からめもち",
+     "photo": "ai-karamemochi"
     },
     "Q1504465": {
      "name": "Kuzumochi",
      "shop": "Sumiyoshi",
      "note": "Pastel de almidón de trigo fermentado con melaza negra y kinako, especialidad de Kawasaki Daishi desde la década de 1830. El nombre significa \"larga vida\".",
      "where": "Junto a la puerta principal, al final de Nakamise",
-     "ja": "川崎大師 山門前 住吉"
+     "ja": "川崎大師 山門前 住吉",
+     "photo": "mz-kuzumochi4"
     },
     "Q3137192": {
      "name": "Kusa dango (bolitas de artemisa)",
      "shop": "Takagiya Roho",
      "note": "Bolitas de artemisa con judía roja, en la casa conocida como modelo de la tienda de dango de las películas de \"Tora-san\". Se puede comer dentro.",
      "where": "En el camino desde la estación de Shibamata",
-     "ja": "高木屋老舗"
+     "ja": "高木屋老舗",
+     "photo": "ai-kusadango"
     },
     "Q11259219": {
      "name": "Senbei de pulpo entero",
      "shop": "Asahi Honten",
      "note": "Pulpitos enteros prensados sobre una plancha ardiente hasta formar una gran galleta crujiente. Cierra los jueves y con mal tiempo.",
      "where": "En el camino, justo antes del torii rojo",
-     "ja": "あさひ本店"
+     "ja": "あさひ本店",
+     "photo": "mz-takosenbei"
     },
     "Q221716": {
      "name": "Yudofu (tofu en caldo)",
      "shop": "Okutan Kiyomizu",
      "note": "Tofu de su propio taller cocido en caldo de kombu, frente a un gran jardín. Casa de inicios de Edo. Cierra los jueves.",
      "where": "Cerca de Sannenzaka, bajando del templo",
-     "ja": "総本家ゆどうふ 奥丹清水"
+     "ja": "総本家ゆどうふ 奥丹清水",
+     "photo": "fp-m40"
     },
     "Q3083875": {
      "name": "Anguila a la parrilla (unaju)",
      "shop": "Kawatoyo Honten",
      "note": "La anguila, comida de los peregrinos de Narita desde Edo, preparada y asada ante ti en la puerta.",
      "where": "En el camino Omotesando, a unos 11 min de la estación de Narita",
-     "ja": "川豊 本店"
+     "ja": "川豊 本店",
+     "photo": "mz-unagi"
     },
     "Q715632": {
      "name": "Usa-ame (caramelo de malta)",
      "shop": "Tiendas de Nakamise",
      "note": "Caramelo blanco y suave de malta y arroz, ligado a una leyenda de la emperatriz Jingu y el pequeño Hachiman. Déjalo derretir, sin masticar.",
      "where": "Calle Nakamise, junto al camino principal",
-     "ja": "仲見世の店"
+     "ja": "仲見世の店",
+     "photo": "mz-usaame"
     }
    },
+   "photoCredit": "Foto: {a} / {l} (Wikimedia Commons)",
    "ids": [
     "Q687168",
     "Q714828",
@@ -12163,6 +12338,136 @@
     36.141,
     137.2516
    ]
+  }
+ },
+ "bitePhotos": {
+  "mz-akafuku": {
+   "page": "https://commons.wikimedia.org/wiki/File:Akafuku-mochi_001.jpg",
+   "artist": "Ocdp",
+   "license": "CC0"
+  },
+  "mz-inari2": {
+   "page": "https://commons.wikimedia.org/wiki/File:%E6%97%A5%E5%BC%8F%E7%A8%BB%E8%8D%B7%E5%A3%BD%E5%8F%B8%E8%88%87%E9%86%83%E6%BC%AC%E7%94%9F%E8%96%91_(DSC04160).jpg",
+   "artist": "Rick888chen",
+   "license": "CC BY-SA 4.0"
+  },
+  "mz-warigo2": {
+   "page": "https://commons.wikimedia.org/wiki/File:IzumoSoba_WarigoSoba_5dan.jpg",
+   "artist": "J.Yoshiiiiiiii",
+   "license": "CC BY-SA 4.0"
+  },
+  "mz-mitarashi": {
+   "page": "https://commons.wikimedia.org/wiki/File:Mitarashi_dango_by_denver935.jpg",
+   "artist": "denver935",
+   "license": "CC BY 2.0"
+  },
+  "mz-umegae4": {
+   "page": "https://commons.wikimedia.org/wiki/File:%E6%A2%85%E3%83%B6%E6%9E%9D%E9%A4%85%E3%81%A8%E6%8A%B9%E8%8C%B6.JPG",
+   "artist": "KCyamazaki",
+   "license": "CC BY-SA 4.0"
+  },
+  "ai-manyogayu": {
+   "ai": true
+  },
+  "ai-yakimochi": {
+   "ai": true
+  },
+  "mz-amazake2": {
+   "page": "https://commons.wikimedia.org/wiki/File:Amazake_(3234812639).jpg",
+   "artist": "挪威 企鵝",
+   "license": "CC BY-SA 2.0"
+  },
+  "ai-kibidango": {
+   "ai": true
+  },
+  "mz-hato": {
+   "page": "https://commons.wikimedia.org/wiki/File:HatoSabl%C3%A9.jpg",
+   "artist": "カイロス",
+   "license": "Public domain"
+  },
+  "mz-chikaramochi2": {
+   "page": "https://commons.wikimedia.org/wiki/File:Gongoro_chikaramochi_-_Chikaramochiya_-_01.jpg",
+   "artist": "Quercus acuta",
+   "license": "CC BY-SA 4.0"
+  },
+  "mz-yomogi": {
+   "page": "https://commons.wikimedia.org/wiki/File:Yomogi_mochi.JPG",
+   "artist": "Midori",
+   "license": "CC BY-SA 3.0"
+  },
+  "mz-agemomiji3": {
+   "page": "https://commons.wikimedia.org/wiki/File:Agemomiji_(cropped).jpg",
+   "artist": "さえぼー",
+   "license": "CC BY-SA 4.0"
+  },
+  "mz-kishimen2": {
+   "page": "https://commons.wikimedia.org/wiki/File:TEMPURA_UDON_KISHIMEN_in_Nagoya_Station.jpg",
+   "artist": "ウィキ太郎 ( Wiki Taro )",
+   "license": "Public domain"
+  },
+  "fp-p101": {
+   "ai": true
+  },
+  "fp-p42": {
+   "ai": true
+  },
+  "ai-hangan": {
+   "ai": true
+  },
+  "mz-kyuman": {
+   "page": "https://commons.wikimedia.org/wiki/File:Kyu-Man.jpg",
+   "artist": "Bakkai at Japanese Wikipedia",
+   "license": "CC BY-SA 3.0"
+  },
+  "mz-yakimusubi": {
+   "page": "https://commons.wikimedia.org/wiki/File:Miso_yaki_onigiri.jpg",
+   "artist": "Janine from Mililani, Hawaii, United States",
+   "license": "CC BY 2.0"
+  },
+  "fp-p87": {
+   "ai": true
+  },
+  "mz-awamochi2": {
+   "page": "https://commons.wikimedia.org/wiki/File:%E7%B2%9F%E9%A4%85%E6%89%80_%E6%BE%A4%E5%B1%8B.jpg",
+   "artist": "今紫",
+   "license": "CC BY-SA 4.0"
+  },
+  "mz-aburimochi2": {
+   "page": "https://commons.wikimedia.org/wiki/File:Aburi-1.jpg",
+   "artist": "R2d2ki",
+   "license": "CC BY-SA 3.0"
+  },
+  "ai-tsurigane": {
+   "ai": true
+  },
+  "ai-karamemochi": {
+   "ai": true
+  },
+  "mz-kuzumochi4": {
+   "page": "https://commons.wikimedia.org/wiki/File:Kuzumochi_001.jpg",
+   "artist": "Ocdp",
+   "license": "CC0"
+  },
+  "ai-kusadango": {
+   "ai": true
+  },
+  "mz-takosenbei": {
+   "page": "https://commons.wikimedia.org/wiki/File:Tako-senbei_(9409561023).jpg",
+   "artist": "Maarten Heerlien from Voorschoten, The Netherlands",
+   "license": "CC BY 2.0"
+  },
+  "fp-m40": {
+   "ai": true
+  },
+  "mz-unagi": {
+   "page": "https://commons.wikimedia.org/wiki/File:Unaju_of_%22Obana%22,_Unagi_restaurant_in_Minamisenju_-_Dec_22,_2013.jpg",
+   "artist": "City Foodsters",
+   "license": "CC BY 2.0"
+  },
+  "mz-usaame": {
+   "page": "https://commons.wikimedia.org/wiki/File:%E5%AE%87%E4%BD%90%E9%A3%B4.jpg",
+   "artist": "国道10号延岡道路",
+   "license": "CC BY-SA 4.0"
   }
  }
 }

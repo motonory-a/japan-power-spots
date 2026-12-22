@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef, useContext } from "react";
 import {
   View,
   Text,
+  Image,
   Pressable,
   ScrollView,
   TextInput,
@@ -24,7 +25,8 @@ import Storage from "@react-native-async-storage/async-storage";
 import { Landscape, Icon, Gradient } from "./Art";
 import labels from "./labels";
 import links from "./links";
-import { editions, spots, planner } from "./content.json";
+import { editions, spots, planner, bitePhotos } from "./content.json";
+import bitePhotoFiles from "./bitePhotos";
 import { plan, wishesFor, LENGTHS } from "./planner";
 import etiquette from "./etiquette";
 
@@ -135,7 +137,27 @@ function Button({ children, onPress, primary = false, tone = "line" }) {
     </Pressable>
   );
 }
-function Row({ name, note, onPress, number }) {
+// 写真のことわり書き。サイト(Android 版)の scripts/build_edition.js と同じ文で、サイトも全言語でこの英語のまま出している
+const PHOTO_NOTE =
+  "Food photos show a typical example of each dish, not necessarily the shop's own";
+const AI_NOTE =
+  'Pictures marked "AI illustration" are AI-made drawings of the dish, not photos of the shop.';
+// 料理の写真(アプリに入れてある。通信しない)。AI が描いた絵には、サイトと同じ「AI illustration」の札を付ける
+function BitePhoto({ id, style }) {
+  if (!bitePhotoFiles[id]) return null;
+  return (
+    <View style={[s.photo, style]}>
+      <Image
+        source={bitePhotoFiles[id]}
+        resizeMode="cover"
+        accessible={false}
+        style={{ width: "100%", height: "100%" }}
+      />
+      {bitePhotos[id].ai && <Text style={s.aiBadge}>AI illustration</Text>}
+    </View>
+  );
+}
+function Row({ name, note, onPress, number, photo }) {
   return (
     <Pressable
       accessibilityRole="button"
@@ -143,6 +165,7 @@ function Row({ name, note, onPress, number }) {
       style={({ pressed }) => [s.row, pressed && { borderColor: gold }]}
     >
       {number && <Badge>{number}</Badge>}
+      {photo && <BitePhoto id={photo} style={s.thumb} />}
       <View style={{ flex: 1, gap: 2 }}>
         <Name>{name}</Name>
         {!!note && <Text style={s.note}>{note}</Text>}
@@ -233,13 +256,14 @@ function Journey({ fontReady }) {
     const a = spots[q];
     return data.categories[a.category] + " · " + data.prefectures[a.pref];
   }
-  function spotRow(q, info) {
+  function spotRow(q, info, photo) {
     const a = spots[q];
     return (
       <Row
         key={q}
         name={(prefs.saved.includes(q) ? "♥ " : "") + a.name}
         note={[a.ja, info || meta(q)].filter(Boolean).join("  ·  ")}
+        photo={photo}
         onPress={() => push("detail", q)}
       />
     );
@@ -360,7 +384,9 @@ function Journey({ fontReady }) {
         return (
           <>
             <Title>{t.bite}</Title>
-            {city.localBites.map((q) => spotRow(q, data.bites[q].name))}
+            {city.localBites.map((q) =>
+              spotRow(q, data.bites[q].name, data.bites[q].photo),
+            )}
           </>
         );
       case "saved":
@@ -429,12 +455,32 @@ function Journey({ fontReady }) {
             )}
             {bite && (
               <Card>
+                <BitePhoto id={bite.photo} style={s.bitePhoto} />
                 <Text style={s.kicker}>{t.bite}</Text>
                 <Text style={s.biteName}>{bite.name}</Text>
                 <Body>{bite.note}</Body>
                 <Text style={s.shop}>{bite.shop}</Text>
                 <Text style={s.sub}>{bite.ja}</Text>
                 <Text style={s.sub}>{bite.where}</Text>
+                {bitePhotos[bite.photo]?.page && (
+                  <Pressable
+                    accessibilityRole="link"
+                    onPress={() => open(bitePhotos[bite.photo].page)}
+                    style={s.creditLink}
+                  >
+                    <Text style={s.credit}>
+                      {fill(data.photoCredit, {
+                        a: bitePhotos[bite.photo].artist,
+                        l: bitePhotos[bite.photo].license,
+                      })}
+                    </Text>
+                  </Pressable>
+                )}
+                {bitePhotos[bite.photo] && (
+                  <Text style={s.sub}>
+                    {bitePhotos[bite.photo].ai ? AI_NOTE : PHOTO_NOTE}
+                  </Text>
+                )}
                 <Button onPress={() => open(links.detailURL(lang, spot, true))}>
                   {t.bite} ›
                 </Button>
@@ -793,6 +839,28 @@ const s = StyleSheet.create({
   },
   cardTitle: { fontSize: 21, lineHeight: 24 },
   kicker: { color: "#7A5AA8", fontSize: 13, fontWeight: "600" },
+  photo: { borderRadius: 10, overflow: "hidden", backgroundColor: "#EFE4CF" },
+  bitePhoto: { width: "100%", aspectRatio: 4 / 3 },
+  thumb: { width: 96, height: 72, borderRadius: 8 },
+  aiBadge: {
+    position: "absolute",
+    left: 6,
+    bottom: 6,
+    paddingHorizontal: 7,
+    paddingVertical: 3,
+    borderRadius: 999,
+    overflow: "hidden",
+    backgroundColor: "#0000009E",
+    color: white,
+    fontSize: 11,
+  },
+  creditLink: { minHeight: 44, justifyContent: "center" },
+  credit: {
+    fontSize: 13,
+    lineHeight: 18,
+    color: mut,
+    textDecorationLine: "underline",
+  },
   biteName: { fontSize: 18, fontWeight: "700", color: pu },
   shop: { fontSize: 15, fontWeight: "700", color: pu2 },
   step: { flexDirection: "row", gap: 10 },

@@ -21,6 +21,7 @@ for (const f of [
   "assets/js/data.js",
   "en/i18n-en.js",
   "en/pool-en.js",
+  "data/food-photos.js",
 ])
   vm.runInContext(
     read(f)
@@ -71,6 +72,48 @@ for (const file of fs.readdirSync("../en/spots")) {
     wishes: inferred[q] || [],
   });
 }
+// 料理の写真(2026-12-22):サイト(Android 版)が各名物に使っている写真と同じものを、アプリに入れる。
+// 写真は assets/bites/ に写し、出典(元のページ・撮影者・ライセンス)か「AI の絵」かを content.json に残す。
+// 選び方はサイトの scripts/build_edition.js の bitePhotoSrc と同じ
+const bitePhotos = {};
+const biteFiles = {};
+for (const m of monzen.items) {
+  if (!m.photo) continue;
+  const fp = m.photo.startsWith("fp:");
+  const p = fp ? shared.FOOD_PHOTOS[m.photo.slice(3)] : monzen.photos[m.photo];
+  if (!p) throw Error("photo " + m.photo);
+  const src = fp ? p[0].split("?")[0] : p.f + "-480.jpg";
+  if (!src.startsWith("assets/"))
+    throw Error("photo is not in the repo " + src);
+  const ext = src.slice(src.lastIndexOf("."));
+  const key = fp
+    ? "fp-" + src.slice(src.lastIndexOf("/") + 1, -ext.length)
+    : m.photo;
+  const ai = fp ? !!p[4] : !!p.ai;
+  const credit = fp
+    ? { page: p[1], artist: p[2], license: p[3] }
+    : { page: p.page, artist: p.artist, license: p.license };
+  if (!ai && !(credit.page && credit.artist && credit.license))
+    throw Error("photo credit " + m.photo);
+  bitePhotos[key] = ai ? { ai: true } : credit;
+  biteFiles[key] = key + ext;
+  m.photoKey = key;
+  fs.mkdirSync("assets/bites", { recursive: true });
+  fs.copyFileSync("../" + src, "assets/bites/" + key + ext);
+}
+for (const f of fs.readdirSync("assets/bites"))
+  if (!Object.values(biteFiles).includes(f)) fs.rmSync("assets/bites/" + f);
+// 画像は require で1つずつ名前を書かないとアプリに入らないので、一覧のファイルを作る
+const biteDir = "./assets/bites/";
+fs.writeFileSync(
+  "bitePhotos.js",
+  "// 自動生成(generate.js)。手で直さない\nexport default {\n" +
+    Object.keys(biteFiles)
+      .sort()
+      .map((k) => `  "${k}": require("${biteDir}${biteFiles[k]}"),\n`)
+      .join("") +
+    "};\n",
+);
 for (const lang of ["en", "ko", "zh", "fr", "es"]) {
   const english = require("node:vm").runInNewContext(
     read("en/i18n-en.js") + ";EN",
@@ -87,7 +130,14 @@ for (const lang of ["en", "ko", "zh", "fr", "es"]) {
     const { name, shop, note, where } =
       lang === "en" ? { ...m, name: m.en, shop: m.shop_en } : m.t[lang];
     for (const id of m.q)
-      bites[id] = { name, shop, note, where, ja: m.shop_ja };
+      bites[id] = {
+        name,
+        shop,
+        note,
+        where,
+        ja: m.shop_ja,
+        ...(m.photoKey && { photo: m.photoKey }),
+      };
   }
   const index = load(read(lang + "/cities/index.html"));
   const cities = map(index(".ed-city"), (el) => {
@@ -144,6 +194,11 @@ for (const lang of ["en", "ko", "zh", "fr", "es"]) {
     cities,
     manners,
     bites,
+    // 写真の出典の書き方(サイトと同じ文。{a}=撮影者、{l}=ライセンス)
+    photoCredit: (lang === "en"
+      ? english
+      : require("../scripts/i18n/" + lang).data
+    ).ui.photoCredit,
     ids: [...ids],
   };
   console.log(
@@ -156,6 +211,9 @@ for (const lang of ["en", "ko", "zh", "fr", "es"]) {
 }
 fs.writeFileSync(
   "content.json",
-  JSON.stringify({ spots, editions, planner: { wishKeys, bases } }, null, 1) +
-    "\n",
+  JSON.stringify(
+    { spots, editions, planner: { wishKeys, bases }, bitePhotos },
+    null,
+    1,
+  ) + "\n",
 );

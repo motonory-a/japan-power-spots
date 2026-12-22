@@ -28,8 +28,8 @@ jobs:
           cache: npm
           cache-dependency-path: ios-app/package-lock.json
       - run: npm ci --no-audit --no-fund
-      - name: content.json が今のサイトのデータと同じか(node generate.js で作り直して差がないこと)
-        run: node generate.js > /dev/null && git diff --exit-code -- content.json
+      - name: content.json と料理の写真が今のサイトのデータと同じか(node generate.js で作り直して差がないこと)
+        run: node generate.js > /dev/null && git add -N assets/bites && git diff --exit-code -- content.json bitePhotos.js assets/bites
       - run: npm test
       - name: iPhone と Web 用に組み立てられるか(Metro で書き出し)
         run: npx expo export --platform all --output-dir dist
