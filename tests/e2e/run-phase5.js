@@ -76,8 +76,11 @@ async function route(page) {
     await page.fill('#keyword', '');
 
     // 公式情報を確認済みのスポットだけ
+    const countBefore = await page.textContent('#count');
     await page.check('#only-verified');
     await page.waitForTimeout(400);
+    // 決まった時間だけ待つと、重いときにまれに落ちる(12/21 見回りで1回)。件数が変わるまで最大5秒待つ
+    await page.waitForFunction((b) => document.querySelector('#count').textContent !== b, countBefore, { timeout: 5000 }).catch(() => {});
     const vCount = (await page.textContent('#count')).replace(/[^0-9]/g, '');
     check('確認済みだけに絞り込める', Number(vCount) >= 8 && (await page.$$eval('#results .card .badge', (bs) => bs.every((b) => b.textContent === '公式情報あり'))), vCount + '件');
     await page.uncheck('#only-verified');
