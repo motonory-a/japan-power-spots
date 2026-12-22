@@ -234,3 +234,7 @@
 /* 料理の丸い写真に付けるAIイメージの札(2026-12-19) */
 .ed-food-pic{position:relative}
 .ed-food-pic .ed-ai-badge{top:auto;bottom:-7px;left:50%;transform:translateX(-50%);font-size:9px;padding:2px 5px;white-space:nowrap}
+/* 冬の絵(face8、2026-12-23):スマホでは、まんじゅうを持つ手を画面の中に入れる */
+@media (max-width:700px){.ed-hero-p8 img{object-position:50% 40%}}
+/* パソコン:まんじゅうが下の入口ボタンに隠れないように、絵を高くして下寄りを見せる */
+@media (min-width:760px){.ed-hero-p8 img{height:min(86vh,900px);object-position:60% 88%}}

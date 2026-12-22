@@ -47,7 +47,7 @@ test("app icon is set, 1024x1024 PNG, no transparency (no pre-rounded corners)",
 // トップの絵は Android 版(サイトの英語版トップ)と同じ絵(2026-12-22 代表の指定)
 test("top picture is the same file as the Android version", () => {
   const same = fs.readFileSync(
-    path.join(root, "../assets/img/edition/monzen/face1-v-941.jpg"),
+    path.join(root, "../assets/img/edition/monzen/face8-v-941.jpg"),
   );
   assert.ok(fs.readFileSync(path.join(root, "assets/hero.jpg")).equals(same));
   const art = fs.readFileSync(path.join(root, "Art.js"), "utf8");

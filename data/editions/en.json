@@ -137,7 +137,7 @@
   },
   "home": {
     "featuredCount": 8,
-    "hero": "p1"
+    "hero": "p8"
   },
   "skip": {
     "_note": "都市・トップのおすすめに出さない(スポットのページは残す)。Q242803=靖国神社(海外の人には政治的に敏感、英語版の診断でも上位に出していない)、Q1333799=法隆寺地域の仏教建造物(世界遺産の地域名で、法隆寺と重なる)。Q27103981=おりづるタワー(聖地ではない)、Q11581011=皇大神宮(内宮 Q687168 と同じ場所)。Q16482294=世界遺産「富士山-信仰の対象と芸術の源泉」(地域名)。Q1148463=通天閣、Q2815999=山口国際交流文化センター(どちらも聖地ではない)",
@@ -204,6 +204,7 @@
     "homeTitle": "{site} | Shrines, temples & sacred nature in Japan",
     "homeDesc": "Plan your visits to Japan's shrines, temples, sacred trees and waterfalls: by the city you stay in, by your wish, or by region. Etiquette, routes and lucky days.",
     "heroAlt": "A traveler walks toward a red torii gate along a shrine path with stone lanterns",
+    "heroAlt_p8": "A traveler laughing as she splits a warm hot-spring manju bun on a snowy shrine approach",
     "heroH1": "Japan's sacred places,<br> made easy to visit",
     "heroP": "Discover shrines, temples, sacred trees and waterfalls, with how to get there and how to pray.",
     "doorsAria": "Start here",
