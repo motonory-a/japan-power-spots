@@ -1,7 +1,9 @@
 name: link-tests
 on:
+  schedule:
+    - cron: '17 21 * * *'
   push:
-    paths: ['assets/js/**', 'en/*.js', 'intl/*.js', 'tests/run-link-tests.js']
+    paths: ['assets/js/**', 'en/*.js', 'intl/*.js', 'tests/run-link-tests.js', 'tests/run-static-links.js', '**.html']
   workflow_dispatch:
 jobs:
   check:
@@ -9,3 +11,4 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: node tests/run-link-tests.js
+      - run: node tests/run-static-links.js
