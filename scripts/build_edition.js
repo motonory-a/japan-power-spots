@@ -466,11 +466,12 @@ function homePage() {
 <script>(function(){var r=document.querySelector('[data-pairs]');if(!r)return;var p=r.querySelectorAll('.ed-pair'),d=r.querySelectorAll('.ed-pair-dots button'),i=0,t;function go(n){p[i].classList.remove('on');d[i].removeAttribute('aria-selected');i=(n+p.length)%p.length;p[i].classList.add('on');d[i].setAttribute('aria-selected','true');}function run(){clearInterval(t);t=setInterval(function(){go(i+1);},6500);}d.forEach(function(b,k){b.addEventListener('click',function(){go(k);run();});});if(!matchMedia('(prefers-reduced-motion: reduce)').matches)run();})();</script>`;
   } else if (HERO === 'b' || /^p\d+$/.test(HERO)) {
     // b:後ろ姿の絵 / p1〜p3:顔の見える旅行者の絵(縦長の絵があればスマホ用に使う)
+    // p8:冬の絵(2026-12-23)。12〜2月以外は ui.js が秋の絵(face1)に替える
     const hi = HERO === 'b' ? 'bite' : 'face' + HERO.slice(1);
     const hasV = fs.existsSync(r('assets/img/edition/monzen/' + hi + '-v-941.jpg'));
     const alt = (ED.t && ED.t['heroAlt_' + HERO]) || (HERO === 'b' ? 'A traveler holding freshly grilled mitarashi dango on a shrine approach' : 'A traveler smiling with freshly grilled mitarashi dango on a shrine approach');
     hero = `<header class="ed-hero ed-hero-b ed-hero-${HERO}${/^p\d+$/.test(HERO) && +HERO.slice(1) > 3 ? ' ed-hero-face' : ''}">
-  <picture>${hasV ? `<source media="(max-width: 700px)" type="image/webp" srcset="${mz}${hi}-v-640.webp 640w, ${mz}${hi}-v-941.webp 941w" sizes="100vw"><source media="(max-width: 700px)" srcset="${mz}${hi}-v-941.jpg" sizes="100vw">` : ''}<source type="image/webp" srcset="${mz}${hi}-800.webp 800w, ${mz}${hi}-1672.webp 1672w" sizes="100vw"><img src="${mz}${hi}-1672.jpg" alt="${esc(alt)}" width="1672" height="941"></picture>
+  <picture${HERO === 'p8' ? ' data-hero-winter' : ''}>${hasV ? `<source media="(max-width: 700px)" type="image/webp" srcset="${mz}${hi}-v-640.webp 640w, ${mz}${hi}-v-941.webp 941w" sizes="100vw"><source media="(max-width: 700px)" srcset="${mz}${hi}-v-941.jpg" sizes="100vw">` : ''}<source type="image/webp" srcset="${mz}${hi}-800.webp 800w, ${mz}${hi}-1672.webp 1672w" sizes="100vw"><img src="${mz}${hi}-1672.jpg" alt="${esc(alt)}" width="1672" height="941"></picture>
   ${heroText}
   ${doors}
 </header>`;

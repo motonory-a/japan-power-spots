@@ -17,6 +17,17 @@
     }
   }
 
+  // 冬の絵(face8)は 12〜2月だけ。ほかの月は団子の絵(face1)に替える
+  var wp = document.querySelector('[data-hero-winter]');
+  if (wp) {
+    var wm = new Date().getMonth() + 1;
+    if (wm >= 3 && wm <= 11) {
+      Array.prototype.forEach.call(wp.querySelectorAll('source'), function (src) { src.srcset = src.srcset.split('face8').join('face1'); });
+      var wi = wp.querySelector('img');
+      if (wi) { wi.src = wi.src.split('face8').join('face1'); wi.alt = 'A traveler smiling with freshly grilled mitarashi dango on a shrine approach'; }
+    }
+  }
+
   // 英語以外の版:スポットの名前をその言語の名前に替える(Wikidata のラベル。無いものは英語のまま)
   var lang = (document.documentElement.lang || 'en').toLowerCase();
   var wl = lang === 'zh-hant' ? 'zh-hant|zh-tw|zh' : lang === 'zh-cn' ? 'zh-cn|zh-hans|zh' : lang;
