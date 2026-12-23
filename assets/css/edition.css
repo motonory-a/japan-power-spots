@@ -238,3 +238,15 @@
 @media (max-width:700px){.ed-hero-p8 img{object-position:50% 40%}}
 /* パソコン:まんじゅうが下の入口ボタンに隠れないように、絵を高くして下寄りを見せる */
 @media (min-width:760px){.ed-hero-p8 img{height:min(86vh,900px);object-position:60% 88%}}
+
+/* Allow enlarged English labels to wrap inside their own column. */
+.ed-en .ed-brand span,
+.ed-en .ed-nav,
+.ed-en .ed-door,
+.ed-en .ed-mini,
+.ed-en .ed-door span,
+.ed-en .ed-mini span{min-width:0;overflow-wrap:anywhere}
+.ed-en .ed-brand b,.ed-en .ed-brand small{white-space:normal}
+.ed-en .en-leg label,.ed-en .en-plan-top label{max-width:100%;min-width:0}
+.ed-en .ed-spot,.ed-en .ed-chip{min-width:0;overflow-wrap:anywhere}
+.ed-en .ed-akki>div{min-width:0;overflow-wrap:anywhere}
