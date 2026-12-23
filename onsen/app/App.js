@@ -306,7 +306,7 @@ const s = StyleSheet.create({
   links: { flexDirection: "row", flexWrap: "wrap", marginVertical: 10 },
   link: { color: C.teal, textDecorationLine: "underline", marginRight: 16, marginVertical: 4, fontSize: 14 },
   tabs: { flexDirection: "row", borderTopWidth: 1, borderColor: C.line, backgroundColor: C.white },
-  tab: { flex: 1, paddingVertical: 10, alignItems: "center", justifyContent: "center" },
-  tabText: { fontSize: 11, color: C.sub, textAlign: "center" },
+  tab: { flex: 1, minHeight: 44, paddingVertical: 10, alignItems: "center", justifyContent: "center" },
+  tabText: { fontSize: 12, color: C.sub, textAlign: "center" },
   tabOn: { color: C.teal, fontWeight: "700" },
 });
