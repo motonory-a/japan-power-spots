@@ -777,7 +777,9 @@
     var wishIdx = $('plan-wish').value;
     var wishes = wishIdx === '' ? [] : EN.wishTiles[Number(wishIdx)].wishes;
     try { localStorage.setItem('jps-en-bday', bday); localStorage.setItem('jps-en-plan', JSON.stringify({ legs: legs, wish: wishIdx })); } catch (e) { /* ignore */ }
-    var n = D.lifePath(bday), stars = K.birthStars(bday);
+    // the birthday is optional in the English light mode: plan without Nine Star Ki then (D.lifePath / K.birthStars throw on '')
+    var hasBday = !!bday;
+    var n = hasBday ? D.lifePath(bday) : null, stars = hasBday ? K.birthStars(bday) : null;
     var days = [];
     legs.forEach(function (l) { for (var i = 0; i < l.days; i++) days.push({ date: addDays(l.from, i), city: EN.cities.filter(function (c) { return c.key === l.city; })[0] }); });
     days.sort(function (a, b) { return a.date < b.date ? -1 : 1; });
@@ -785,7 +787,7 @@
     var used = {}, all = [];
     var plan = days.map(function (d) {
       var origin = { lat: d.city.lat, lon: d.city.lon, label: d.city.label };
-      var ranked = rankForVisitors({ number: n, numbers: [n], origin: origin, wishes: wishes, mode: 'transit', limitMinutes: 90, boards: K.boardsFor(d.date, stars) });
+      var ranked = rankForVisitors({ number: n, numbers: [n], origin: origin, wishes: wishes, mode: 'transit', limitMinutes: 90, boards: hasBday ? K.boardsFor(d.date, stars) : null });
       var pick = [];
       for (var i = 0; i < ranked.length && pick.length < 2; i++) {
         var s = ranked[i];
@@ -806,7 +808,7 @@
     out.replaceChildren(el('p', 'small', U('planning')));
     withTimeout(fetchLabels(all.map(function (s) { return s.wikidata; })), 4000).then(function () {
       out.replaceChildren();
-      out.append(el('p', 'note', U('planIntro', { s: EN.stars[stars.honmei] })));
+      out.append(el('p', 'note', hasBday ? U('planIntro', { s: EN.stars[stars.honmei] }) : U('planIntroNoBday')));
       plan.forEach(function (x, i) {
         var day = el('section', 'en-day');
         day.append(el('h3', 'en-day-title', U('dayN', { n: i + 1 }) + ' · ' + fmtDate(x.d.date) + ' · ' + x.d.city.label));
