@@ -258,6 +258,7 @@ EN.ui = {
   city: 'City', from: 'From', for: 'For', arrival: 'Arrival date', daysLabel: 'Days', oneDay: '1 day', nDays: '{n} days', removeCity: 'Remove this city',
   anything: 'Anything — surprise me', errLegDate: 'Please choose the arrival date for city {n}.', errLegPast: 'City {n}: please choose a date from today onward.',
   planning: 'Planning your trip…', planIntro: 'Your Nine Star Ki: {s}. For each day we picked places in a lucky direction from where you stay that night, when possible.',
+  planIntroNoBday: 'For each day we picked well-known places near where you stay that night. Add your birthday for a Nine Star Ki reading.',
   dayN: 'Day {n}', closeHotel: 'Close to your hotel', notLuckyButBest: 'Not a lucky direction that day, but one of the best places nearby',
   freeDay: 'A free day. Explore the neighborhood!', saveAll: '♡ Save all to my list', savedAll: '♥ Saved to my list',
   listEmpty: 'Nothing saved yet. Tap ♡ Save on any place to add it here. Your list stays on this device.', remove: 'Remove',
