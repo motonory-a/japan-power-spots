@@ -1,0 +1,10 @@
+# 開運！温泉マップ｜Onsen Ready 温泉の選び方と入り方
+
+> 日本の温泉や銭湯でのタトゥーの扱いを施設ごとに確認できるOnsen Ready。受付で見せる日本語カード、入浴の作法、泉質の説明を紹介します。
+
+## 使い方とよくある質問
+
+- [よくある質問](https://motonory-a.github.io/japan-power-spots/onsen/#faq)
+- [利用規約](https://motonory-a.github.io/japan-power-spots/onsen/legal/terms.html#ja)
+- [プライバシーポリシー](https://motonory-a.github.io/japan-power-spots/onsen/legal/privacy.html#ja)
+- [パワースポット巡りへ](https://motonory-a.github.io/japan-power-spots/)

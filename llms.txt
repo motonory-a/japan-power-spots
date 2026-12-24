@@ -1,5 +1,7 @@
 # 開運パワースポット巡り（Japan Power Spot Journey）
 
+- [Onsen Ready 温泉の選び方と入り方](https://motonory-a.github.io/japan-power-spots/onsen/)
+
 > 生年月日とお住まいから、九星気学と数秘をもとに、あなたに合う日本全国のパワースポット（神社・寺・巨樹・滝・山など）を探せる無料のウェブサイトです。会員登録は不要で、入力内容はサーバーに送らず、使っている端末のブラウザの中だけに保存します。
 
 - 公開URL: https://motonory-a.github.io/japan-power-spots/
