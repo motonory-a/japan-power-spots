@@ -1,0 +1,4 @@
+onsen/index.html
+onsen/legal/privacy.html
+onsen/legal/terms.html
+onsen/legal/tokushoho.html
