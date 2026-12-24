@@ -161,7 +161,7 @@ function foot(depth, scripts) {
 </footer>
 ${scripts || `<script src="${R}en/mylist.js"></script>
 <script src="${R}assets/js/photos.js"></script>`}
-<script src="${R}assets/js/edition/ui.js"></script>
+${depth===1?'<script defer src="../site-click.js"></script>\n':''}<script src="${R}assets/js/edition/ui.js"></script>
 <script src="${R}assets/js/pwa.js" defer></script>
 </body>
 </html>

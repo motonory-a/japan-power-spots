@@ -33,14 +33,18 @@
   document.addEventListener('click', function (e) {
     var t = e.target.closest ? e.target.closest('a,button,summary') : null;
     if (!t) return;
-    if (t.dataset && t.dataset.track) return root.track(t.dataset.track);
+    if (t.dataset && t.dataset.track) {
+      var allowed = ['hero_cta','ranking_open','gourmet_open','food_search','meshi_shop_map','rank_food_search','rank_shop_map'];
+      if (allowed.indexOf(t.dataset.track) >= 0) root.track(t.dataset.track);
+      return;
+    }
     var cls = t.className || '';
     if (/btn-detail/.test(cls)) return root.track('spot_detail');
     if (t.tagName === 'A' && /google\.[a-z.]+\/maps\/search\//.test(t.href)) return root.track('food_search');
     if (t.tagName === 'A' && /google\.[a-z.]+\/maps|maps\.google/.test(t.href)) return root.track('route_click');
     if (t.id === 'more-results') return root.track('more_results');
     if (/btn-line|share/.test(cls) || (t.closest && t.closest('.share-slot,.share-panel,#share-panel'))) return root.track('share_click');
-    if (t.closest && t.closest('.more-you-card')) return root.track('ad_click', { to: (t.querySelector('b') || t).textContent.trim().slice(0, 20) });
+    if (t.closest && t.closest('.more-you-card')) return root.track('ad_click', { to: 'related_card' });
     if (t.tagName === 'SUMMARY' && t.parentNode && t.parentNode.id === 'why-box') return root.track('why_open');
     if (/行きたい|行った|お気に入り|Save|Want to go/.test(t.textContent || '')) return root.track('save_spot');
   }, true);
