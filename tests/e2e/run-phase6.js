@@ -32,7 +32,8 @@ const check = (name, ok, info = '') => { results.push(ok); console.log((ok ? '  
     ld: Array.from(document.querySelectorAll('script[type="application/ld+json"]')).map((s) => s.textContent)
   }));
   check('運営者「アッキー」を表示', (await page.textContent('.operator')).includes('アッキー') && (await page.textContent('footer')).includes('運営：アッキー'));
-  check('タイトルと説明文', meta.title === '開運パワースポット巡り' && /どこに行こうか/.test(meta.desc));
+  // 12/24 SITES-SEO-01 でタイトル・説明文を検索向けに書き換えたので、名前で始まることと説明文の中身・長さを見る
+  check('タイトルと説明文', meta.title.startsWith('開運パワースポット巡り') && /神社|お寺/.test(meta.desc) && meta.desc.length >= 50 && meta.desc.length <= 160);
   check('canonical', meta.canon === 'https://motonory-a.github.io/japan-power-spots/');
   check('OGP（タイトル・説明・画像・URL）', meta.og.every(Boolean) && /^https:\/\//.test(meta.og[2]));
   let ld = null;
