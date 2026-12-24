@@ -50,7 +50,8 @@ async function route(page) {
     check('URLの #spot= でくわしい画面がひらく', /伏見稲荷大社/.test(await page.textContent('#detail-title')));
     check('公式情報を確認済みと日付', /公式情報を確認済み（2026年11月4日）/.test(d1));
     check('所在地・アクセス・公式サイト・確認した資料', /深草薮之内町68/.test(d1) && /稲荷駅/.test(d1) && /inari\.jp/.test(d1) && /確認した資料/.test(d1));
-    check('参拝時間が確認できていないことを正直に表示', /公式サイトに記載が見当たりませんでした/.test(d1));
+    // 文言は変わってよい(#54 で「未確認です」に言い換え)。確かめていないことを伝えているかを見る
+    check('参拝時間が確認できていないことを正直に表示', /参拝時間は未確認|公式サイトに記載が見当たりませんでした/.test(d1));
     check('「週末の候補」を含む4つの保存ボタン', (await page.$$('#spot-detail .keep-btn')).length === 4);
     await page.click('#spot-detail .keep-weekend');
     check('週末の候補に保存', await page.getAttribute('#spot-detail .keep-weekend', 'aria-pressed') === 'true');
@@ -73,7 +74,14 @@ async function route(page) {
     check('カードの「くわしく見る」でひらく', /鹿島神宮/.test(await page.textContent('#detail-title')));
     await page.keyboard.press('Escape');
     check('Escキーで閉じる', !(await page.$eval('#spot-detail', (d) => d.open)));
-    await page.fill('#keyword', '');
+    // 詳しい画面を閉じた直後は、キーワードを消す操作が入らずに「鹿島神宮」が残ることがある(12/21・12/24 品質テスト係で再現。
+    // 残ったまま「確認済みだけ」を押すと1件と読めて落ちていた)。消えて全件が出るまで最大3回やり直す
+    for (let i = 0; i < 3; i++) {
+      await page.fill('#keyword', '');
+      const cleared = await page.waitForFunction(() => document.querySelector('#keyword').value === '' &&
+        Number(document.querySelector('#count').textContent.replace(/[^0-9]/g, '')) > 8, null, { timeout: 3000 }).then(() => true, () => false);
+      if (cleared) break;
+    }
 
     // 公式情報を確認済みのスポットだけ
     const countBefore = await page.textContent('#count');
@@ -81,6 +89,8 @@ async function route(page) {
     await page.waitForTimeout(400);
     // 決まった時間だけ待つと、重いときにまれに落ちる(12/21 見回りで1回)。件数が変わるまで最大5秒待つ
     await page.waitForFunction((b) => document.querySelector('#count').textContent !== b, countBefore, { timeout: 5000 }).catch(() => {});
+    // 件数が変わったあと、カードの並びが確認済みだけになるまで待つ(描き直しの途中で読まない)
+    await page.waitForFunction(() => { const bs = [...document.querySelectorAll('#results .card .badge')]; return bs.length > 0 && bs.every((b) => b.textContent === '公式情報あり'); }, null, { timeout: 5000 }).catch(() => {});
     const vCount = (await page.textContent('#count')).replace(/[^0-9]/g, '');
     check('確認済みだけに絞り込める', Number(vCount) >= 8 && (await page.$$eval('#results .card .badge', (bs) => bs.every((b) => b.textContent === '公式情報あり'))), vCount + '件');
     await page.uncheck('#only-verified');
