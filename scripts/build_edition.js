@@ -25,6 +25,8 @@ const arg = (k, d) => { const i = process.argv.indexOf(k); return i > 0 ? proces
 const LANG = arg('--lang', 'en');
 const OUT = arg('--out', LANG);
 const PREVIEW = OUT !== LANG;
+// There is no live Simplified Chinese edition to link to yet.
+const LIVE_LANG = PREVIEW && LANG === 'zh-cn' ? 'zh' : LANG;
 // トップの最初の画面の案(2026-11-28 グルメを前に出す):--hero a(実写:神社と名物のセット)/ b(旅行者が名物を持つ絵)
 const ED = JSON.parse(fs.readFileSync(r('data/editions/' + LANG + '.json'), 'utf8'));
 const T = ED.t;
@@ -145,7 +147,7 @@ ${PREVIEW ? '<meta name="robots" content="noindex,nofollow">' : `<link rel="cano
 <link rel="stylesheet" href="${R}assets/css/edition.css">
 ${extra || ''}</head>
 <body class="en en-page ed ed-${LANG}">
-${PREVIEW ? `<p class="ed-preview">${esc(T.preview)} · <a href="${R}${LANG}/">${esc(T.current)}</a></p>` : ''}
+${PREVIEW ? `<p class="ed-preview">${esc(T.preview)} · <a href="${R}${LIVE_LANG}/">${LIVE_LANG !== LANG ? '繁體中文網站' : esc(T.current)}</a></p>` : ''}
 <header class="ed-bar">
   <a class="ed-brand" href="${R}${OUT}/"><img src="${R}assets/img/flower-of-life-icon.svg" width="34" height="34" alt=""><span><b>${LANG === 'en' ? 'Japan Power <i>Spot</i> Journey' : esc(ED.siteName)}</b><small>${esc(T.byline)}</small></span></a>
   <nav class="ed-nav"><a href="${R}${OUT}/cities/">${esc(T.navCities)}</a><a href="${R}en/spots/">${esc(T.navAll)}</a><a href="${R}${OUT}/guide/">${esc(T.navGuide)}</a><a href="${R}${OUT}/my-list/">${esc(T.navList)} <span class="en-count" data-mylist-count></span></a></nav>
@@ -317,7 +319,7 @@ function foodSection(c, depth) {
     <h2 class="ed-h2">${esc(fill(T.foodH, { pref: prefName }))}</h2>
     <p class="ed-sub">${esc(T.foodSub)}</p>
     <ul class="ed-foods">${items}</ul>
-    <p class="ed-more ed-more-d"><a href="${up(depth)}${LANG}/ranking.html">${esc(T.foodMore)}</a></p>
+    <p class="ed-more ed-more-d"><a href="${up(depth)}${LIVE_LANG}/ranking.html">${esc(T.foodMore)}</a></p>
     ${credits.length ? `<p class="ed-credits">${({ ko: '사진', zh: '照片', 'zh-cn': '照片', es: 'Fotos' })[LANG] || 'Photos'} (Wikimedia Commons): ${credits.join(' · ')}</p>` : ''}
   </section>`;
 }
@@ -325,7 +327,7 @@ function miniCards(depth, base) {
   return `<section class="ed-sec ed-row3">
     <a class="ed-mini" href="${base}guide/">${ICON.torii}<span>${T.miniGuide}</span></a>
     <a class="ed-mini" href="${base}plan/">${ICON.cal}<span>${T.miniPlan}</span></a>
-    <a class="ed-mini" href="${up(depth)}${LANG}/gourmet.html">${ICON.bowl}<span>${T.miniFood}</span></a>
+    <a class="ed-mini" href="${up(depth)}${LIVE_LANG}/gourmet.html">${ICON.bowl}<span>${T.miniFood}</span></a>
   </section>`;
 }
 
@@ -363,7 +365,10 @@ function fixLinks(html) {
 }
 function appScripts(depth) {
   const R = up(depth);
-  const tail = TOP.slice(TOP.indexOf('<script src="https://unpkg.com/leaflet'), TOP.indexOf('<script src="../assets/js/pwa.js"'));
+  let tail = TOP.slice(TOP.indexOf('<script src="https://unpkg.com/leaflet'), TOP.indexOf('<script src="../assets/js/pwa.js"'));
+  if (PREVIEW && LANG === 'en') {
+    tail = tail.replace(/src="(i18n-en|pool-en|mylist)\.js/g, 'src="../en/$1.js');
+  }
   return tail.replace(/src="(?!https?:)([^"]+)"/g, 'src="../$1"')
     .replace(/src="\.\.\/i18n\.js/, 'src="' + R + LANG + '/i18n.js')   // 言語ごとの訳(ko/i18n.js など)。確認用の ko-next/ からも読めるように
     .replace(/src="[^"]*app-en\.js(\?v=[^"]*)?"/, 'src="' + R + 'assets/js/edition/app.js"');
@@ -375,6 +380,7 @@ function toolPage({ rel, title, desc, crumb, ids }) {
   return head({ title: title + ' | ' + ED.siteName, desc, canon: OUT + '/' + rel + '/', depth, extra: LEAFLET_CSS }) + `
 <main class="en-main ed-main ed-tool">
   <nav class="ed-crumbs ed-crumbs-d"><a href="../">${esc(T.home)}</a> › ${esc(crumb)}</nav>
+  <h1 class="sr-only">${esc(crumb)}</h1>
 ${body}
 </main>
 ` + foot(depth, appScripts(depth));
@@ -389,7 +395,8 @@ function guidePage() {
   return head({ title: T.guideTitle + ' | ' + ED.siteName, desc: T.guideDesc, canon: OUT + '/guide/', depth }) + `
 <main class="en-main ed-main ed-tool">
   <nav class="ed-crumbs ed-crumbs-d"><a href="../">${esc(T.home)}</a> › ${esc(T.guideCrumb)}</nav>
-  <section class="panel" id="manners"><h1>${esc(T.guideH1)}</h1>${body}</section>
+  <section class="panel" id="manners"><h1>${esc(T.guideH1)}</h1>
+  <h2 class="sr-only">${esc(T.guideCrumb)}</h2>${body}</section>
 </main>
 ` + foot(depth);
 }
