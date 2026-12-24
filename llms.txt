@@ -57,3 +57,9 @@ Japan Power Spot Journey is a free website that suggests shrines, temples, giant
 - YouTube: https://www.youtube.com/@nigihayahi03/videos
 - Instagram: https://www.instagram.com/nigihayahi03/
 - LINE公式「アッキーの『ニギハヤヒと俺日記』公式」: https://lin.ee/wHX3skr3
+## 使い方とよくある質問
+
+- [よくある質問](https://motonory-a.github.io/japan-power-spots/#faq)
+- [聖地診断へ](https://motonory-a.github.io/japan-power-spots/#h-diagnose)
+- [願いごとから探す](https://motonory-a.github.io/japan-power-spots/#h-wish-entry)
+- [地図を見る](https://motonory-a.github.io/japan-power-spots/#h-map)
