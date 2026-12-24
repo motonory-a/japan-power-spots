@@ -26,4 +26,15 @@ const sources = [p("App.js"), p("index.js"), p("app.json"), ...walk(p("src")).fi
 const missing = [];
 for (const f of sources) for (const c of colorsIn(fs.readFileSync(f, "utf8"))) if (!listed.has(c)) missing.push(`${c}(${path.relative(p(""), f)})`);
 check(`コードの色がすべて DESIGN.md にある(調べたファイル ${sources.length})`, missing.length === 0, "\n    DESIGN.md に無い色: " + [...new Set(missing)].join(", "));
+// 文字と押せる高さが個別に戻っても検出する。
+const app = fs.readFileSync(p("App.js"), "utf8");
+function tabSize(section, token, style, prop, minimum) {
+  const spec = front.match(new RegExp('^  ' + section + ':\\n((?:    .*\\n)*)', 'm'))?.[1] || "";
+  const expected = Number(spec.match(new RegExp(token + ': (\\d+)px'))?.[1]);
+  const block = app.match(new RegExp('^  ' + style + ': *\\{([^}]*)\\}', 'm'))?.[1] || "";
+  const actual = Number(block.match(new RegExp(prop + ': *(\\d+)\\b'))?.[1]);
+  check('下部タブ ' + prop + ' が ' + minimum + ' 以上で DESIGN.md と一致', actual >= minimum && actual === expected);
+}
+tabSize("tab", "fontSize", "tabText", "fontSize", 12);
+tabSize("tab-bar", "minHeight", "tab", "minHeight", 44);
 done();
