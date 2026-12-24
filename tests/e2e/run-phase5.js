@@ -50,7 +50,8 @@ async function route(page) {
     check('URLの #spot= でくわしい画面がひらく', /伏見稲荷大社/.test(await page.textContent('#detail-title')));
     check('公式情報を確認済みと日付', /公式情報を確認済み（2026年11月4日）/.test(d1));
     check('所在地・アクセス・公式サイト・確認した資料', /深草薮之内町68/.test(d1) && /稲荷駅/.test(d1) && /inari\.jp/.test(d1) && /確認した資料/.test(d1));
-    check('参拝時間が確認できていないことを正直に表示', /公式サイトに記載が見当たりませんでした/.test(d1));
+    // 文言は変わってよい(#54 で「未確認です」に言い換え)。確かめていないことを伝えているかを見る
+    check('参拝時間が確認できていないことを正直に表示', /参拝時間は未確認|公式サイトに記載が見当たりませんでした/.test(d1));
     check('「週末の候補」を含む4つの保存ボタン', (await page.$$('#spot-detail .keep-btn')).length === 4);
     await page.click('#spot-detail .keep-weekend');
     check('週末の候補に保存', await page.getAttribute('#spot-detail .keep-weekend', 'aria-pressed') === 'true');
