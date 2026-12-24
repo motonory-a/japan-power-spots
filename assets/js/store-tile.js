@@ -7,9 +7,11 @@
   const os=ua.match(/OS (\d+)[_.](\d+)/);
   if(ios && os && (+os[1]<16 || (+os[1]===16 && +os[2]<4))) return;
   if(!ios && !/Android/i.test(ua))return;
+  // iPhone版は英・韓・中・仏・西の5言語だけで日本語がない。日本語トップの iPhone には出さない。
+  if(ios && !en)return;
   const lang=en?"en":"ja";
   const icon=new URL("../img/icon/",script.src).href;
-  const link=ios?"https://apps.apple.com/"+(en?"us":"jp")+"/app/id6848507736":
+  const link=ios?"https://apps.apple.com/us/app/id6848507736":
     "https://play.google.com/store/apps/details?id=jp.co.ryuride.powerspots";
   const tile=document.createElement("aside");
   tile.className="store-tile";
