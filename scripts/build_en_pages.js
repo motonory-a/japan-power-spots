@@ -372,8 +372,8 @@ const EDITION_URLS = fs.readdirSync(r('data/editions')).filter((f) => f.endsWith
   .filter((ed) => ed.live).flatMap((ed) => [ed.lang + '/cities/', ed.lang + '/guide/', ed.lang + '/finder/', ed.lang + '/plan/']
     .concat(ed.cities.filter((c) => ed.buildCities.indexOf(c.key) !== -1).map((c) => ed.lang + '/cities/' + c.slug + '/')))
   .map((u) => [SITE + u, 'weekly']);
-const urls = [[SITE, 'daily'], [SITE + 'en/', 'weekly']].concat(EDITION_URLS, [ [SITE + 'zh/', 'weekly'], [SITE + 'ko/', 'weekly'], [SITE + 'fr/', 'weekly'], [SITE + 'es/', 'weekly'], [SITE + 'en/spots/', 'weekly']]).concat(
-  ['', 'en/', 'zh/', 'ko/', 'fr/', 'es/'].flatMap((l) => ['gourmet', 'gourmet-guide', 'gourmet-shrine'].map((g) => [SITE + l + g + '.html', 'monthly'])),
+const urls = [[SITE, 'daily'], [SITE + 'onsen/', 'monthly'], [SITE + 'privacy/', 'monthly'], [SITE + 'en/', 'weekly']].concat(EDITION_URLS, [ [SITE + 'zh/', 'weekly'], [SITE + 'ko/', 'weekly'], [SITE + 'fr/', 'weekly'], [SITE + 'es/', 'weekly'], [SITE + 'en/spots/', 'weekly']]).concat(
+  ['', 'en/', 'zh/', 'ko/', 'fr/', 'es/'].flatMap((l) => ['gourmet', 'gourmet-guide', 'gourmet-shrine', 'ranking'].map((g) => [SITE + l + g + '.html', 'monthly'])),
   pages.map((p) => [SITE + 'en/spots/' + p.slug + '.html', 'monthly']));
 fs.writeFileSync(r('sitemap.xml'), '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
   urls.map(([u, f]) => `  <url>\n    <loc>${u}</loc>\n    <lastmod>${today}</lastmod>\n    <changefreq>${f}</changefreq>\n  </url>`).join('\n') + '\n</urlset>\n');
