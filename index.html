@@ -6,9 +6,9 @@
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-CX2WH9VGQ5');</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>開運パワースポット巡り</title>
+<title>開運パワースポット巡り｜願いごと・方位から神社やお寺を探す</title>
 <meta name="theme-color" content="#4B2D7E">
-<meta name="description" content="次のお休み、どこに行こうか？運命の聖地を簡単検索。生年月日とお住まいから、九星気学と数秘であなたに合う全国のパワースポットを探せるサイトです。">
+<meta name="description" content="生年月日と出発地をもとに、九星気学と数秘で全国の神社やお寺などを探せます。おすすめの理由や方角、所要時間の目安を見比べて、休日の行き先を選べます。">
 <link rel="canonical" href="https://motonory-a.github.io/japan-power-spots/">
 <link rel="alternate" hreflang="ja" href="https://motonory-a.github.io/japan-power-spots/">
 <link rel="alternate" hreflang="en" href="https://motonory-a.github.io/japan-power-spots/en/">
@@ -19,8 +19,8 @@
 <meta property="og:type" content="website">
 <meta name="author" content="アッキー">
 <meta property="og:site_name" content="開運パワースポット巡り">
-<meta property="og:title" content="開運パワースポット巡り｜次のお休み、どこに行こうか？">
-<meta property="og:description" content="生年月日とお住まいから、あなたにぴったりの聖地をご案内。今日の『幸せの扉』、日替わりの聖地、開運スタンプ帳も。">
+<meta property="og:title" content="開運パワースポット巡り｜願いごと・方位から神社やお寺を探す">
+<meta property="og:description" content="生年月日と出発地をもとに、九星気学と数秘で全国の神社やお寺などを探せます。おすすめの理由や方角、所要時間の目安を見比べて、休日の行き先を選べます。">
 <meta property="og:url" content="https://motonory-a.github.io/japan-power-spots/">
 <meta property="og:image" content="https://motonory-a.github.io/japan-power-spots/assets/img/hero-1200.jpg">
 <meta property="og:image:width" content="1200">
@@ -61,7 +61,7 @@
     "日本全国パワースポット巡り"
    ],
    "url": "https://motonory-a.github.io/japan-power-spots/",
-   "description": "生年月日とお住まいから、九星気学と数秘をもとに、あなたに合う日本全国のパワースポットを探せる無料サイト。全国約9.6万件のスポット検索、今日の運命の聖地、ご当地グルメ図鑑も。",
+   "description": "生年月日と出発地をもとに、九星気学と数秘で全国の神社やお寺などを探せます。おすすめの理由や方角、所要時間の目安を見比べて、休日の行き先を選べます。",
    "applicationCategory": "TravelApplication",
    "operatingSystem": "Web",
    "browserRequirements": "JavaScript",
@@ -123,15 +123,59 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@600;700&display=swap">
-<link rel="preload" as="image" type="image/webp" href="assets/img/hero-800.webp" imagesrcset="assets/img/hero-800.webp 800w, assets/img/hero-1200.webp 1200w, assets/img/hero-1672.webp 1672w" imagesizes="(max-width: 1240px) 100vw, 1240px">
+<link rel="preload" as="image" media="(max-width:400px)" type="image/webp" href="assets/img/hero-800.webp">
+<link rel="preload" as="image" media="(min-width:401px)" type="image/webp" href="assets/img/hero-800.webp" imagesrcset="assets/img/hero-800.webp 800w, assets/img/hero-1200.webp 1200w, assets/img/hero-1672.webp 1672w" imagesizes="(max-width: 1240px) 100vw, 1240px">
 <link rel="stylesheet" href="assets/css/style.css?v=3.23.0">
 <link rel="manifest" href="manifest.webmanifest">
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "@id": "https://motonory-a.github.io/japan-power-spots/#faq",
+  "url": "https://motonory-a.github.io/japan-power-spots/#faq",
+  "inLanguage": "ja",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "出かける日が決まっていなくても使えますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "はい。生年月日と出発地を入力してください。お出かけ日を指定すると、その日の方位の吉凶も考慮します。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "願いごとは必ず選びますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "選ばなくても診断できます。絞り込みたいときは「願いごとから探す」で選べます。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "候補をどう比べられますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "上位5件について、おすすめの理由、方角、所要時間の目安を見比べられます。参拝時間や立入制限は各寺社や自治体の公式情報でご確認ください。"
+      }
+    }
+  ]
+}</script>
+<style>
+#faq{box-sizing:border-box;max-width:46rem;margin:2rem auto;padding:1rem 5%;line-height:1.8;text-align:left;font-size:16px;overflow-wrap:anywhere}
+#faq h2{font-size:1.2em;margin:0 0 .65em}
+#faq details{border:0;border-top:1px solid currentColor;margin:0;padding:.25rem 0;background:none}
+#faq summary{cursor:pointer;display:list-item;font-weight:600;padding:.6em 0}
+#faq p{font-size:1em;margin:.2em 0 1em;line-height:1.8}
+#faq .faq-links{display:flex;flex-wrap:wrap;gap:.3rem 1.1rem;margin-top:1rem}
+#faq a{color:inherit;text-decoration:underline;text-underline-offset:.2em;padding:.35em 0}
+</style>
 </head>
 <body>
 <header class="hero">
   <div class="toplink" id="toplink"><span class="lang-links"><a class="lang-link" href="en/" hreflang="en" lang="en">English</a><a class="lang-link" href="zh/" hreflang="zh-Hant" lang="zh-Hant">中文</a><a class="lang-link" href="ko/" hreflang="ko" lang="ko">한국어</a><a class="lang-link" href="fr/" hreflang="fr" lang="fr">FR</a><a class="lang-link" href="es/" hreflang="es" lang="es">ES</a></span></div>
   <h1 class="hero-title">
     <picture>
+      <source media="(max-width:400px)" type="image/webp" srcset="assets/img/hero-800.webp">
       <source type="image/webp" srcset="assets/img/hero-800.webp 800w, assets/img/hero-1200.webp 1200w, assets/img/hero-1672.webp 1672w" sizes="(max-width: 1240px) 100vw, 1240px">
       <img class="hero-img" src="assets/img/hero-1200.jpg" srcset="assets/img/hero-800.jpg 800w, assets/img/hero-1200.jpg 1200w, assets/img/hero-1672.jpg 1672w" sizes="(max-width: 1240px) 100vw, 1240px" width="1672" height="941" fetchpriority="high" decoding="async" alt="日本全国 開運パワースポット巡り　生年月日とお住まいから、あなたにぴったりの聖地をご案内">
     </picture>
@@ -459,6 +503,13 @@
     <button type="button" class="install-btn" hidden style="padding:10px 18px;border:0;border-radius:999px;background:#4B2D7E;color:#fff;font-weight:700;font-size:.95rem">ホーム画面に追加する</button>
     <ol class="install-how" style="margin:0;padding-left:1.3em;font-size:.9rem;line-height:1.8"></ol>
   </section>
+<section id="faq" aria-labelledby="faq-heading">
+<h2 id="faq-heading">よくある質問</h2>
+<details><summary>出かける日が決まっていなくても使えますか？</summary><p>はい。生年月日と出発地を入力してください。お出かけ日を指定すると、その日の方位の吉凶も考慮します。</p></details>
+<details><summary>願いごとは必ず選びますか？</summary><p>選ばなくても診断できます。絞り込みたいときは「願いごとから探す」で選べます。</p></details>
+<details><summary>候補をどう比べられますか？</summary><p>上位5件について、おすすめの理由、方角、所要時間の目安を見比べられます。参拝時間や立入制限は各寺社や自治体の公式情報でご確認ください。</p></details>
+<div class="faq-links"><a href="#h-diagnose">聖地診断へ</a><a href="#h-wish-entry">願いごとから探す</a><a href="#h-map">地図を見る</a></div>
+</section>
 </main>
 
 <dialog id="spot-detail" class="spot-detail" aria-labelledby="detail-title"></dialog>
