@@ -525,6 +525,14 @@ ${hero || `<header class="ed-hero">
 
 // ---------- 書き出し ----------
 function write(rel, html) {
+  if (OUT === LANG && ["en","zh","ko","es","fr"].includes(LANG)) {
+    const fast = require("./fast-edition");
+    if (rel === "index.html") html = fast.home(html);
+    if (["finder/index.html","plan/index.html","my-list/index.html"].includes(rel)) {
+      if (LANG === "en" && rel === "finder/index.html") fast.buildRows();
+      html = fast.finder(html, LANG, rel.split("/")[0]);
+    }
+  }
   const p = r(path.join(OUT, rel));
   fs.mkdirSync(path.dirname(p), { recursive: true });
   fs.writeFileSync(p, html);

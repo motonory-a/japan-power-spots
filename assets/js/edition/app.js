@@ -168,6 +168,7 @@
 
   function buildForm() {
     var tiles = $('wish-tiles');
+    tiles.replaceChildren(); // Remove pre-rendered sizing tiles before binding buttons.
     EN.wishTiles.forEach(function (t) {
       var b = el('button', 'wish-tile');
       b.type = 'button';
