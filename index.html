@@ -213,7 +213,7 @@
         <div class="profile-row">
           <label for="profile-select">保存した入力</label>
           <select id="profile-select"><option value="">新しく入力する</option></select>
-          <button type="button" id="profile-delete" class="btn-text" hidden>この人を削除</button>
+          <button type="button" id="profile-delete" class="btn-text" hidden>この人の入力を消す</button>
         </div>
         <div id="profile-msg" class="profile-msg" role="status" hidden></div>
       </div>
@@ -226,7 +226,7 @@
         </details>
         <div class="wish-status"><span id="wish-selected" aria-live="polite">選択中：なし</span>
           <button type="button" id="wish-clear" class="btn-text" hidden>選択をすべて解除</button></div>
-        <p class="note">ご利益は、祭神・本尊や名称からの一般的な推定です。</p>
+        <p class="note">ご利益の分類は、お祭りしている神様やご本尊、名称をもとにした目安です。</p>
       </fieldset>
 
       <fieldset class="step">
@@ -250,7 +250,7 @@
         </div>
         <div id="companion-box" class="companion-box">
           <p class="sub-label">一緒に行く人 <span class="opt">任意・パートナーや友だちとのデート・お出かけに</span></p>
-          <p class="note companion-lead">一緒に行く人の生年月日を入れると、全員にとって方位の良い聖地を選びます。</p>
+          <p class="note companion-lead">同行者の生年月日も入れると、みんなの方位を考えて候補を選びます。</p>
           <div id="companion-list" class="companion-list"></div>
           <button type="button" id="companion-add" class="btn-sub">＋ 一緒に行く人を追加</button>
         </div>
@@ -316,7 +316,7 @@
         <button type="button" id="profile-clear-all" class="btn-text" hidden>保存した内容をすべて消す</button>
       </div>
       <div class="go-bar"><button type="submit" id="diagnose" class="btn-main btn-go"><span class="go-spark" aria-hidden="true">✦</span>おすすめスポットを診断する<span class="go-spark" aria-hidden="true">✦</span></button></div>
-      <p class="note">入力内容はこのページの中だけで計算に使い、サーバーへは送りません。「この端末に保存する」にチェックがあるときは、生年月日・出発地などをこの端末のブラウザの中にだけ保存します（ほかの端末や人からは見えません）。共用のパソコンではチェックを外してください。</p>
+      <p class="note">入力内容はこのページの中だけで計算に使い、サーバーへは送りません。「この端末に保存する」にチェックがあるときは、生年月日・出発地などをこの端末のブラウザの中にだけ保存します（この端末を共用する人には見えることがあります）。共用のパソコンではチェックを外してください。</p>
     </form>
   </section>
 

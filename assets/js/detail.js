@@ -66,7 +66,7 @@
       [['所在地', v.address], ['参拝時間', v.hours], ['料金', v.fee], ['アクセス', v.access], ['御祭神', v.deities && v.deities.join('・')], ['補足', v.notes]].forEach(function (r) {
         if (r[1]) dl.append(el('dt', null, r[0]), el('dd', null, r[1]));
       });
-      if (!v.hours) dl.append(el('dt', null, '参拝時間'), el('dd', 'muted', '公式サイトに記載が見当たりませんでした。お出かけ前に公式サイトでご確認ください。'));
+      if (!v.hours) dl.append(el('dt', null, '参拝時間'), el('dd', 'muted', '参拝時間は未確認です。お出かけ前に寺社へご確認ください。'));
       if (v.official) { var dd = el('dd'); dd.append(link(v.official.replace(/^https?:\/\//, '').replace(/\/$/, ''), v.official)); dl.append(el('dt', null, '公式サイト'), dd); }
       box.append(dl);
       var src = el('p', 'small src');
