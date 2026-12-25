@@ -5,9 +5,9 @@ const fs = require("node:fs");
 const vm = require("node:vm");
 const read = path => fs.readFileSync(require("node:path").join(__dirname,"..",path),"utf8");
 for (const lang of ["ja","en"]) {
-  test(lang+" includes exactly one integration",()=>{
+  test(lang+" loads the store card only in English",()=>{
     const html = read(lang==="ja"?"index.html":"en/index.html");
-    for(const name of ["store-tile.js","store-tile.css"]) assert.equal(html.split(name).length,2);
+    for(const name of ["store-tile.js","store-tile.css"]) assert.equal(html.split(name).length,lang==="en"?2:1);
     assert.match(html,/G-CX2WH9VGQ5/);
   });
   for (const [ua,store] of [
@@ -24,7 +24,7 @@ for (const lang of ["ja","en"]) {
       document,URL,navigator:{userAgent:ua,platform:"MacIntel",maxTouchPoints:ua.endsWith("touch")?5:0},
       gtag:(...args)=>events.push(args),performance:{now:()=>100}
     });
-    const expected=lang==="ja"&&store==="apps.apple.com"?null:store;
+    const expected=lang==="ja"?null:store;
     assert.equal(tiles.length,expected?1:0);
     if(!expected)return;
     const href=new URL(tiles[0].innerHTML.match(/href="([^"]+)"/)[1]);
