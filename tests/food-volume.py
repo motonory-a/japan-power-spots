@@ -29,6 +29,20 @@ def unit():
               'https://tabelog.com','https://example.test/09011112222']:
         assert b.url(v) is None,v
     assert b.url('https://example.test/menu')=='https://example.test/menu'
+    for host in ('gorp.jp','shop.GORP.JP','a.b.gorp.jp.','owst.jp','x.tablecheck.com','foo.supleks.jp'):
+        assert b.url('https://'+host+'/menu') is None
+    assert b.url('https://notgorp.jp/menu')
+    for delta in (0,.00006,-.00006,.0001):
+        first=fixture('n100',lat=35.000049,disused='yes')
+        second=fixture('w101',lat=35.000049+delta)
+        assert not b.nearby(points,[first,second],collections.Counter())
+    assert len(b.nearby(points,[first,fixture('n2',lat=35.00035)],collections.Counter()))==1
+    for attr in ['level','branch']:
+        pair=[fixture('n100',**{attr:'1'}),fixture('n200',**{attr:'2'})]
+        assert len(b.nearby(points,pair,collections.Counter()))==2
+        pair[0][2]['disused']='yes'
+        assert set(b.nearby(points,pair,collections.Counter()))=={'n200'}
+    assert not b.closed(dict(opening_hours='Tu-Su 10:00-18:00; Mo closed'))
     print('fixtures passed')
 
 def release():
@@ -52,7 +66,7 @@ def release():
             assert by_id.setdefault(row[0],row)==row
             assert 20<=lat<=46 and 122<=lon<=154 and not b.CLOSED.search(store['name'])
             assert store['website_candidate']==b.url(store['website_candidate'])
-            assert 5<=len(row)<=10 and store['name']==b.clean(store['name'],80)
+            assert 5<=len(row)<=11 and store['name']==b.clean(store['name'],80)
             assert store['walk_min'] is None and store['status']=='check'
             hits=0
             for sid,_,y,x in shard['spots']:
@@ -64,6 +78,14 @@ def release():
                     counts[sid]+=1
             assert hits>0
     assert not selected and len(by_id)>=30000
+    blank=json.loads((b.ROOT/'tests/food-blank.json').read_text())
+    assert len(set(blank))==192
+    assert all(i in by_id and not b.expand(by_id[i])['website_candidate'] for i in blank)
+    assert not set(by_id).intersection(('n5333270433','n8913920618','n13824677462'))
+    pairs=json.loads((b.ROOT/'scripts/food-review.json').read_text())
+    assert len(pairs)==92
+    for a,_,other,_,keep,_ in pairs:
+        assert {a,other}.intersection(by_id)==({keep} if keep else {a,other})
     print('independent distances:',len(counts),sum(counts.values()),len(by_id))
 
 if __name__=='__main__':

@@ -9,6 +9,7 @@ import re
 import subprocess
 import unicodedata
 from pathlib import Path
+from functools import lru_cache
 from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -30,12 +31,25 @@ def distance(a,b,c,d):
     h = math.sin(math.radians(a-c)/2)**2 + math.cos(math.radians(a))*math.cos(math.radians(c))*math.sin(math.radians(b-d)/2)**2
     return 12742000*math.asin(math.sqrt(h))
 
+# Host-only test. Do not request aggregator pages, even to validate a URL.
+MEDIA = frozenset("""gorp.jp gnavi.co.jp gurunavi.com owst.jp hotpepper.jp tabelog.com retty.me
+    ikyu.com tablecheck.com tablecheck.jp epark.jp epark.co.jp ozmall.co.jp toreta.in
+    pocket-concierge.jp omakase.in omakaseje.com restaurant-board.com yoyaku.toreta.in
+    kdash-yoyaku.com reserva.be airrsv.net select-type.com supleks.jp hitosara.com
+    business.site jugem.jp google.co.jp google.com googleusercontent.com maps.app.goo.gl
+    opentable.com opentable.jp foodist.co.jp autocreserve.com autoreserve.com
+    paypaygourmet.yahoo.co.jp map.yahoo.co.jp tabelog.jp restoran.jp""".split())
+
+def media_host(host):
+    parts = host.lower().rstrip('.').split('.')
+    return any('.'.join(parts[i:]) in MEDIA for i in range(len(parts)))
+
 def url(value):
     if not value or len(value)>160 or PHONE.search(value) or re.search(r'[\s\\?#@;<>]',value):
         return None
     try:
         u=urlsplit(value)
-        if u.scheme not in ('https','http') or not re.fullmatch(r'[a-z0-9.-]+\.[a-z]{2,}',u.netloc,re.I) or BLOCK.search(u.netloc):
+        if media_host(u.hostname or '') or u.scheme not in ('https','http') or not re.fullmatch(r'[a-z0-9.-]+\.[a-z]{2,}',u.netloc,re.I) or BLOCK.search(u.netloc):
             return None
         return value
     except ValueError:
@@ -51,8 +65,23 @@ def closed(t):
             or any(t.get(k,'no').lower() not in ('no','false','0','') for k in
                    'temporarily_closed closed:amenity closed:shop demolished:shop closed removed disused abandoned demolished construction vacant end_date disused:amenity disused:shop abandoned:amenity abandoned:shop demolished:amenity'.split())
             or (t.get('opening_date','')[:10] > CHECKED and re.match(r'^\d{4}',t.get('opening_date','')))
-            or CLOSED.search(unicodedata.normalize('NFKC',' '.join(t.get(k,'') for k in ['name','name:ja','opening_hours'])))
-            or t.get('opening_hours','').strip().lower() in ('off','24/7 off','no'))
+            or CLOSED.search(unicodedata.normalize('NFKC',' '.join(t.get(k,'') for k in ['name','name:ja'])))
+            or t.get('opening_hours','').strip().lower() in ('off','24/7 off','no','closed','24/7 closed','permanently closed'))
+
+def shutdown(t):
+    # Temporary holidays, private access and construction do not establish closure.
+    keys = ('closed','disused','removed','abandoned','demolished','end_date')
+    return any(t.get(k,'no').lower() not in ('no','0','false','') for k in t
+               if k.split(':')[0] in keys) or bool(t.get('_flag')) or t.get('opening_hours','').lower()=='permanently closed' or bool(
+        re.search('閉店|閉業|廃業|移転|permanently closed', t.get('name',''), re.I))
+
+def separate(a,b):
+    if any(a.get(k) and b.get(k) and norm(a[k])!=norm(b[k]) for k in ('branch','brand:wikidata')):
+        return True
+    if a.get('level') and b.get('level') and set(a['level'].split(';')).isdisjoint(b['level'].split(';')):
+        return True
+    return bool(a.get('start_date') and b.get('end_date') and
+                re.fullmatch(r'\d{4}',a['start_date'][:4]) and a['start_date'][:4] > b['end_date'][:4])
 
 def unpack(raw):
     oid,kind,t,lat,lon=raw
@@ -76,19 +105,22 @@ def nearby(spots,raw,stats):
                 grid[int(spot[3]*50)+i,int(spot[4]*50)+j].append(spot)
     brands=collections.Counter()
     candidates=[]
-    excluded=set()
+    excluded=collections.defaultdict(list)
+    meta={}
     for item in raw:
         stats['raw']+=1
         if closed(item[2]):
             stats['excluded']+=1
             name=norm(item[2].get('name:ja') or item[2].get('name',''))
-            excluded.add((name,round(item[3],4),round(item[4],4)))
+            if shutdown(item[2]):
+                excluded[name].append((item[3],item[4],item[2]))
             continue
         parsed=unpack(item)
         if not parsed:
             stats['invalid']+=1
             continue
         row,brand=parsed
+        meta[row[0]]=item[2]
         if brand: brands[brand]+=1
         lat,lon=row[3]/1e6,row[4]/1e6
         links=[]
@@ -98,27 +130,45 @@ def nearby(spots,raw,stats):
         if links:
             candidates.append((row,brand,links))
     # Prefer the more informative record when a POI is mapped on both node and building.
-    candidates.sort(key=lambda x:(-sum(v is not None for v in x[0][5:]),x[0][0]))
+    def priority(candidate):
+        row=candidate[0]
+        tags=meta[row[0]]
+        # Removing a media URL must not change the representative map feature.
+        present=bool(tags.get('website') or tags.get('contact:website'))
+        return (-sum(v is not None for v in row[5:7]+row[8:])-present,row[0])
+    candidates.sort(key=priority)
     seen=collections.defaultdict(list)
     found={}
     for row,brand,links in candidates:
         oid,name=row[:2]
         key=norm(name)
         lat,lon=row[3]/1e6,row[4]/1e6
-        if (key,round(lat,4),round(lon,4)) in excluded:
+        tags=meta[oid]
+        if any(distance(lat,lon,y,x)<=12 and not separate(tags,old)
+               for y,x,old in excluded.get(key,())):
             stats['excluded_duplicate']+=1
             continue
-        if oid in found or any(distance(lat,lon,y,x)<=(160 if row[2]==5 else 35) for y,x in seen[key]):
+        if oid in found or any(distance(lat,lon,y,x)<=(160 if row[2]==5 else 35) and not separate(tags,other) for y,x,other in seen[key]):
             stats['duplicate']+=1
             continue
-        seen[key].append((lat,lon))
+        seen[key].append((lat,lon,tags))
         known=key.startswith(PREFIX)
         if key.startswith('松屋') and key!='松屋' and not key.endswith('店'):
             known=False
         chain=known or brand in PREFIX or brands[brand]>=4
-        if chain: row.append(1)
+        row.append(1 if chain else None)
+        year=tags.get('start_date','')
+        if re.fullmatch(r'[12]\d{3}(-\d{2}){0,2}',year) and 1000<=int(year[:4])<=int(CHECKED[:4]):
+            row.append(int(year[:4]))
         while row[-1] is None: row.pop()
         found[oid]=(row,links)
+    for a,name_a,b,name_b,keep,_ in json.loads((ROOT/'scripts/food-review.json').read_text()):
+        if not keep or a not in found or b not in found: continue
+        left,right=found[a][0],found[b][0]
+        if left[1]!=name_a or right[1]!=name_b or separate(meta[a],meta[b]): continue
+        if distance(left[3]/1e6,left[4]/1e6,right[3]/1e6,right[4]/1e6)>35: continue
+        del found[b if keep==a else a]
+        stats['reviewed_merge']+=1
     return found
 
 def load_spots():
@@ -157,11 +207,11 @@ def exclude_editorial(found,spots,stats):
                 stats['editorial']+=1
 
 def expand(row):
-    oid,name,k,y,x,c,h,u,w,ch=(row+[None]*5)[:10]
+    oid,name,k,y,x,c,h,u,w,ch,year=(row+[None]*6)[:11]
     return dict(osm=oid,name=name,kind=KIND[k],lat=y/1e6,lon=x/1e6,cuisine=c,hours=h,
                 website_candidate=u,wheelchair={0:'no',1:'yes',2:'limited'}.get(w),chain=True if ch else None,
                 source='https://www.openstreetmap.org/'+{'n':'node','w':'way','r':'relation'}[oid[0]]+'/'+oid[1:],
-                status='check',walk_min=None)
+                status='check',walk_min=None,since=year)
 
 def sample(spots,found,date):
     output={'license':CREDIT,'source':'https://www.openstreetmap.org/copyright','osm_file':date,
@@ -177,13 +227,25 @@ def sample(spots,found,date):
         output['areas'].append(area)
     return output
 
+@lru_cache(maxsize=1)
+def area_names():
+    return dict((s[0],s[1]) for s in json.loads(subprocess.check_output(['node','-e',"console.log(JSON.stringify(require('./data/spots-demo').PREFECTURES))"],cwd=ROOT)))
+
+@lru_cache(maxsize=47)
+def terms(pref):
+    src=(ROOT/'data/gourmet.js').read_text(encoding='utf8')
+    dishes=json.JSONDecoder().raw_decode(src[src.index('{'):])[0]
+    assert len(dishes)==47
+    area=area_names()[pref]
+    return [area]+[dish[0] for dish in dishes[area]]
+
 def packed(pref,points,items,date):
     # Geographic ordering improves compression. Keep each shop only once per shard.
     items=sorted(items,key=lambda r:(r[3]//2500,r[4]//2500,r[3],r[0]))
     return gzip.compress(enc(dict(version=1,pref=pref,osm_date=date,checked=CHECKED,
                     credit=CREDIT,license='https://opendatacommons.org/licenses/odbl/1-0/',
                     source='https://www.openstreetmap.org/copyright',status='check',
-                    kinds=KIND,spots=points,shops=items)),compresslevel=9,mtime=0)
+                    terms=terms(pref),kinds=KIND,spots=points,shops=items)),compresslevel=9,mtime=0)
 
 def shard(pref,points,found,date):
     rows={}
@@ -192,7 +254,7 @@ def shard(pref,points,found,date):
         for d,p,sid in links:
             if p!=pref: continue
             rows[oid]=row
-            queues[sid].append((len(row)==10,d,oid))
+            queues[sid].append((bool(row[9:10] and row[9]),d,oid))
     blob=packed(pref,points,rows.values(),date)
     if len(blob)<=LIMIT:
         return blob,set(rows),0
@@ -239,7 +301,7 @@ def generate(raw,out,date):
                 if pref==p:counts[sid]+=1
         report.append([p,len(points),sum(counts[s[0]]>0 for s in points),len(ids),cut,len(data)])
     result=dict(stats=dict(stats),before_cap=len(found),unique=len(chosen),spots=len(spots),covered=len(counts),
-                links=sum(counts.values()),chains=sum(len(found[i][0])==10 for i in chosen),
+                links=sum(counts.values()),chains=sum(bool(found[i][0][9:10] and found[i][0][9]) for i in chosen),
                 kinds=dict(collections.Counter(KIND[found[i][0][2]] for i in chosen)),
                 rows=report,empty=[[sid,name,p] for sid,name,p,*_ in spots if not counts[sid]])
     print(json.dumps(result,ensure_ascii=False))

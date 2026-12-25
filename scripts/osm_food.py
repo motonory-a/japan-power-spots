@@ -18,7 +18,10 @@ KINDS = {
     'amenity:ja': {'michi_no_eki':'market'},
     'michi_no_eki': {'yes':'market'},
 }
-KEEP = set(('name name:ja brand brand:ja brand:wikidata cuisine opening_hours wheelchair website '
+for state in ('disused','abandoned','demolished','closed'):
+    for key in ('amenity','shop'):
+        KINDS[state+':'+key] = KINDS[key]
+KEEP = set(('name name:ja level branch start_date name:en alt_name brand brand:ja brand:wikidata cuisine opening_hours wheelchair website '
             'contact:website access disused abandoned demolished construction closed vacant end_date '
             'removed opening_date temporarily_closed closed:amenity closed:shop demolished:shop demolished:amenity disused:amenity disused:shop was:shop was:amenity '
             'abandoned:amenity abandoned:shop description note brewery:product product brewery').split())
