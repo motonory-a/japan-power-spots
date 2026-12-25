@@ -139,7 +139,7 @@ test('日別の新しい表は同じ列のまま差し替わり、前の表の�
     assert.match(r.stdout,/補いと違う.*田中屋/);
     const now = readdirSync(join(box,'data/food-shops')).filter(f => f !== 'index.json').flatMap(f => JSON.parse(readFileSync(join(box,'data/food-shops',f),'utf8')).shops);
     const day = n => now.find(s => s.name === n).days;
-    assert.equal(day('そばじ アトレ川崎店')['2027-01-02'],undefined,'未確認に戻った日');
+    assert.equal(day('そばじ アトレ川崎店')?.['2027-01-02'],undefined,'未確認に戻った日');
     assert.deepEqual(day('フラゴラ')['2027-01-01'],[2]);
     assert.deepEqual(day('フラゴラ')['2026-12-31'],[1,'12:00–15:00']);
     assert.match(day('ふくすけ')['2026-12-29'][1],/^予定/);
