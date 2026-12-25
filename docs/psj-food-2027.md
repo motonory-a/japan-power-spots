@@ -52,3 +52,25 @@ for suite in tests/run-*.js; do node "$suite" || exit 1; done
 ブラウザ検査は既存のPlaywright環境を使う。必要に応じて `CHROMIUM_PATH` を指定する。実際のピン操作も検査する場合は `LEAFLET_DIR` に手元の leaflet.js と leaflet.css のあるディレクトリを指定する。検査用サーバーはループバックのみ。地図画像・公式サイト・本物のGAへ接続しない。
 
 採用案を反映したら実データで5地域の出典、距離、営業状況、表示速度と容量を点検し、実機で戻る・圏外・復帰を確認する。見本の店は試験専用。公開データに流用しない。
+
+## 量の層 #72 との接続確認
+
+#72 のデータがある環境では、上の例の regions を次に替える。画面側の処理はそのまま使える。#72 からファイルを複製したり、他の枝へ取り込んだりする必要はない。
+
+```js
+import {volumeRegions} from './assets/js/psj-food/volume.mjs';
+const regions = volumeRegions();
+```
+
+- 第1版の県コード順で、聖地の都道府県名を指定する。配信先は data/food-nearby/NN.json.gz。gzip自動展開あり・なしに対応。未展開のデータにはブラウザの DecompressionStream が必要。#72 の簡易読込部品と同時に呼ばず、画面側が保存・再試行を一括して扱う。
+- 聖地との直線距離900m以内を対象とし、複数の聖地に結び付いた候補は、条件一致後、同じOSM IDで最も近い1件を表示する。各聖地を選べばその起点で選び直す。地図にない聖地、調査済みで候補0件、通信失敗を区別する。広い境内では起点が実際に歩く場所とずれる。徒歩分数の推定は行わない。
+- 店舗候補はすべて要確認。確認日は地図照合日。店名・種類・料理の原表記・営業時間・位置と出典を使い、URL候補は使わない。車いすは明示的に可の時だけ絞り込みに含め、一部可・不明は含めない。店の独立性は推定せず、チェーン推定の候補を後ろに分ける。
+- 今回は量の層と編集用の形式をそれぞれ読み込める。紹介文付きの実ファイルが届いたら掲載前にIDと出典を照合し、同じ店なら編集側を優先する。OSM由来のデータには [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright) と [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/) の表示を残し、派生ファイルを入手できるようにする。
+- 照合した先端は 45156901a744f6f403cea394669913a7c4e9a780。47県、地図候補38,068件、聖地との組66,871件。別の作業場所のデータを直接渡せる。公開する前に、店舗が多い地域での地図描画と実端末のメモリも確認する。
+
+```sh
+node tests/psj-food/volume.mjs "$FOOD_VOLUME_DIR"
+FOOD_VOLUME_DIR="$FOOD_VOLUME_DIR" LEAFLET_DIR="$LEAFLET_DIR" node tests/psj-food/browser.mjs
+```
+
+FOOD_VOLUME_DIR は #72 の data/food-nearby ディレクトリ。点検用のブラウザはこのディレクトリ内の県ファイルだけをローカルで配信する。

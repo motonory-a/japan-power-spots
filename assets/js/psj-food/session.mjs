@@ -52,7 +52,7 @@ export function createSession({regions, dishes = new Map(), storage, online = ()
       const result = await regions.load(pref);
       if (request !== generation) return;
       state = {...state, rows:catalog(result.rows, pref, dishes), loading:false,
-        fallback:result.fallback, cached:result.cached};
+        fallback:result.fallback, cached:result.cached, coverage:result.coverage};
     } catch {
       if (request !== generation) return;
       state = {...state, error:true, loading:false};

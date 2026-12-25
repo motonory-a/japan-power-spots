@@ -27,7 +27,7 @@ export function savedShops(storage) {
 export function prefectures(files, {
   base = import.meta.url, fetcher = globalThis.fetch, online = () => navigator.onLine,
   getCache = () => caches.open('pilgrimage-food-v1'), timeout = 8000,
-  decode = data => data
+  readResponse = response => response.json(), decode = data => data
 } = {}) {
   const urls = new Map(Object.entries(files).map(([pref, path]) => {
     const url = new URL(path, base);
@@ -41,12 +41,14 @@ export function prefectures(files, {
     try { cache = await getCache(); } catch { /* Online-only mode. */ }
     async function parse(response) {
       if (!response?.ok || response.redirected) throw new Error('Bad response');
-      const rows = decode(await response.json(), pref);
+      const decoded = decode(await readResponse(response), pref);
+      const coverage = decoded?.coverage instanceof Map ? decoded.coverage : null;
+      const rows = coverage ? decoded.rows : decoded;
       // A disconnected service worker can return the home page in place of JSON.
       if (!Array.isArray(rows) || rows.some(row => !normalize(row, pref))) {
         throw new Error('Invalid shop or prefecture');
       }
-      return rows;
+      return {rows,coverage};
     }
     if (online()) {
       const controller = new AbortController();
@@ -54,17 +56,17 @@ export function prefectures(files, {
       try {
         const response = await fetcher(url, {signal:controller.signal, credentials:'omit', cache:'no-store'});
         const copy = cache && response.clone();
-        const rows = await parse(response);
+        const parsed = await parse(response);
         let cached = false;
         if (cache) {
           try { await cache.put(url, copy); cached = true; } catch { /* Quota full. */ }
         }
-        return { rows, fallback:false, cached };
+        return { ...parsed, fallback:false, cached };
       } catch { /* Fall through to the last validated copy. */ }
       finally { clearTimeout(timer); }
     }
     if (cache) {
-      try { return {rows:await parse(await cache.match(url)), fallback:true, cached:true}; }
+      try { return {...await parse(await cache.match(url)), fallback:true, cached:true}; }
       catch { /* No usable local data. */ }
     }
     throw new Error('Shop data unavailable');

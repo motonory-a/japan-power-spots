@@ -8,6 +8,8 @@ import {messages, languages} from '../../assets/js/psj-food/labels.mjs';
 const {chromium} = createRequire(import.meta.url)('playwright');
 
 // Loopback-only runner. GA, outgoing links, tiles and production data are never requested.
+const volume = process.env.FOOD_VOLUME_DIR;
+let simulateOutage = false;
 const leaflet = process.env.LEAFLET_DIR;
 const root = new URL('../../',import.meta.url);
 const files = Object.fromEntries(prefectures.map(([p],i)=>[p,'/test-'+i+'.json']));
@@ -33,6 +35,11 @@ const drawMap = window.L && ((canvas,pins,select) => {
   const remove = showPins(L,map,pins,select);
   return () => {remove();map.remove()};
 });
+window.showVolume = async initial => {
+  const {volumeRegions} = await import('/assets/js/psj-food/volume.mjs');
+  window.stopFood?.();
+  window.stopFood=mountFood(document.querySelector('main'),{regions:volumeRegions(),language:'ja',initial,drawMap});
+};
 window.start = (language='ja',initial={})=>{
   window.stopFood?.();
   window.stopFood=mountFood(document.querySelector('main'),{regions,history:true,language,initial,drawMap});
@@ -55,6 +62,10 @@ const server = createServer((req,res)=>{
     body=JSON.stringify(shops);
   } else if (/^\/(sw\.js|assets\/js\/analytics\.js|data\/gourmet(-zh|-ko|-fr|-es)?\.js|assets\/js\/psj-food\/[a-z]+\.mjs)$/.test(path)) {
     body=readFileSync(new URL(path.slice(1),root));
+  } else if(volume && /^\/data\/food-nearby\/\d{2}\.json\.gz$/.test(path)) {
+    if(simulateOutage) {res.writeHead(503).end();return;}
+    type='application/gzip';
+    body=readFileSync(join(volume,path.slice(-10)));
   } else if(leaflet && /^\/leaflet\.(css|js)$/.test(path)) {
     body=readFileSync(join(leaflet,path.slice(1)));
     if(path.endsWith('css')) type='text/css';
@@ -74,7 +85,7 @@ async function setup(width) {
   const requests=[];
   page.on('request',r=>{
     if(!r.url().startsWith(url)) errors.push('non-local request');
-    if(r.url().endsWith('.json')) requests.push(r.url());
+    if(/\.json(\.gz)?$/.test(r.url())) requests.push(r.url());
   });
   await page.goto(url);
   await page.waitForSelector('[name=pref]');
@@ -212,6 +223,40 @@ try {
     await ctx.setOffline(false);
     await btn(t.official).waitFor();
     await ctx.close(); console.log('OK service worker, offline reload, miss, cache, saved, reconnect'); runs++;
+  }
+  if (volume) {
+    const {ctx,page,btn,requests}=await setup(393);
+    assert.equal(requests.length,0);
+    simulateOutage=true;
+    await page.evaluate(()=>showVolume({pref:'三重県',spot_id:'osm-w555110597'}));
+    await btn(t.retry).waitFor();
+    simulateOutage=false;
+    await btn(t.retry).click();
+    await page.locator('article').first().waitFor();
+    for (const [pref,spot_id] of [['三重県','osm-w555110597'],['東京都','osm-w173154847'],
+      ['京都府','osm-w336641107'],['島根県','osm-w52958212'],['福岡県','osm-w1353165321']]) {
+      await page.evaluate(initial=>showVolume(initial),{pref,spot_id});
+      const first=page.locator('article').first();
+      await first.waitFor({timeout:15000});
+      const text=await first.textContent();
+      assert(text.includes(t.straight) && text.includes(t.mapDate) && text.includes(t.check));
+      assert(!text.includes(t.walk));
+      await first.locator('button').click();
+      assert.equal(await btn(t.official).count(),0);
+      assert.equal(await page.locator('a[href*="opendatacommons.org"]').count(),1);
+      assert.equal(await page.locator('a[href*="openstreetmap.org/copyright"]').count(),1);
+      await btn(t.map).click();
+      assert.equal(await page.locator('a[href*="mlat="]').count(),1);
+    }
+    assert.equal(new Set(requests).size,5);
+    await ctx.setOffline(true);
+    await page.evaluate(()=>showVolume({pref:'京都府',spot_id:'osm-w336641107'}));
+    await page.locator('article').first().waitFor();
+    await page.getByText(t.copy,{exact:true}).waitFor();
+    await page.evaluate(()=>showVolume({pref:'京都府',spot_id:'unknown'}));
+    await page.getByText(t.outside,{exact:true}).waitFor();
+    await ctx.close();
+    console.log('OK real gzip: outage, retry, 5 sites, credit, detail, pins, offline, unknown'); runs++;
   }
   assert.deepEqual(errors,[]);
   console.log(runs,'browser scenarios passed');

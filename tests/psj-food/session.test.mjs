@@ -73,3 +73,27 @@ test('two tabs can refresh saved places, even with all caches unavailable',async
     assert.equal(a.official(),null);
   }
 });
+
+test('version 1 map rows: straight distance only, real OSM ids, no guessed URLs or accessibility',async()=>{
+  const {decodeVolume}=await import('../../assets/js/psj-food/volume.mjs');
+  const {catalog,search}=await import('../../assets/js/psj-food/catalog.mjs');
+  const data={version:1,pref:'24',checked:'2026-12-26',status:'check',kinds:['meal'],
+    spots:[['a','甲',34.46,136.72],['b','乙',34.461,136.72],['c','丙',34.48,136.72]],
+    shops:[['w100','試験',0,34461000,136720000,'udon',null,'https://example.invalid',2,1]]};
+  assert.throws(()=>decodeVolume(data,'東京都'));
+  assert.throws(()=>decodeVolume({...data,version:2},pref));
+  const {rows,coverage}=decodeVolume(data,pref);
+  assert.equal(coverage.size,3);
+  assert.equal(rows.length,2);
+  const list=catalog(rows,pref);
+  assert.equal(search(list).length,1);
+  const [nearest]=search(list,{query:'udon'});
+  assert.equal(nearest.spot_id,'b');
+  assert.equal(nearest.chain,true);
+  assert.equal(nearest.url,null);
+  assert.equal(nearest.wheelchair,null);
+  assert.equal(nearest.straight_m,0);
+  assert.equal(nearest.source[0],'https://www.openstreetmap.org/way/100');
+  assert.equal(search(list,{spot_id:'a'})[0].straight_m,111);
+  assert.equal(search(list,{minutes:15}).length,0);
+});

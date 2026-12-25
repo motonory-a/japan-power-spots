@@ -66,6 +66,8 @@ export function normalize(raw, pref, today = jstDate()) {
     key, id:clean(raw.id), pref, name, spot_id, spot, kind:raw.kind, checked, status, osm, source, url,
     name_kana:clean(raw.name_kana), name_romaji:clean(raw.name_romaji),
     dish:strings(raw.dish), time:strings(raw.time).filter(t => times.includes(t)),
+    cuisine:clean(raw.cuisine),
+    straight_m:Number.isInteger(raw.straight_m) && raw.straight_m >= 0 ? raw.straight_m : null,
     walk_min:Number.isInteger(walk) && walk >= 0 ? walk : null,
     lat:point ? lat : null, lon:point ? lon : null,
     chain:typeof raw.chain === 'boolean' ? raw.chain : null,
@@ -100,7 +102,7 @@ export function catalog(rows, pref, dishes = new Map(), today = jstDate()) {
     if (!shop) continue;
     const old = shops.get(shop.key);
     if (old && (old.checked || '') >= (shop.checked || '')) continue;
-    const terms = [shop.name, shop.name_kana, shop.name_romaji, shop.pref, prefectureNames[pref], shop.spot, ...shop.dish];
+    const terms = [shop.name, shop.name_kana, shop.name_romaji, shop.cuisine, shop.pref, prefectureNames[pref], shop.spot, ...shop.dish];
     for (const dish of shop.dish) terms.push(...(dishes.get(dish)?.names || []));
     shop.search = terms.map(fold).join('\n');
     shops.set(shop.key, shop);
@@ -112,7 +114,7 @@ const section = s => s.chain === true ? 2 : s.chain === false ? 0 : 1;
 export function search(shops, filters = {}) {
   const {pref, spot, spot_id, kind, dish, time, minutes, flags = [], query} = filters;
   const words = clean(query).split(/\s+/u).map(fold).filter(Boolean);
-  return shops.filter(s => {
+  const matches = shops.filter(s => {
     if (pref && s.pref !== pref) return false;
     if (spot_id && s.spot_id) {
       if (s.spot_id !== spot_id) return false;
@@ -124,5 +126,14 @@ export function search(shops, filters = {}) {
       words.every(word => s.search.includes(word));
   }).sort((a,b) => section(a) - section(b) ||
     Number(a.status === 'check') - Number(b.status === 'check') ||
-    (a.walk_min ?? Infinity) - (b.walk_min ?? Infinity) || a.name.localeCompare(b.name,'ja'));
+    (a.walk_min ?? Infinity) - (b.walk_min ?? Infinity) ||
+    (a.straight_m ?? Infinity) - (b.straight_m ?? Infinity) || a.name.localeCompare(b.name,'ja'));
+  // A map shop may be near several sites. Keep the nearest matching association.
+  const seen = new Set();
+  return matches.filter(s => {
+    if (!s.osm || !s.id) return true;
+    if (seen.has(s.id)) return false;
+    seen.add(s.id);
+    return true;
+  });
 }

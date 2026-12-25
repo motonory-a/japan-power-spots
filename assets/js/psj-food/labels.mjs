@@ -53,6 +53,11 @@ const labels = {
   retry: ['再読み込み','Retry','重試','다시 시도','Réessayer','Reintentar'],
   back: ['戻る','Back','返回','뒤로','Retour','Volver'],
   more: ['続きを見る','Show more','查看更多','더 보기','Voir plus','Ver más'],
+  straight: ['直線距離（m）','Straight-line distance (m)','直線距離（公尺）','직선거리(m)','À vol d’oiseau (m)','En línea recta (m)'],
+  mapDate: ['地図照合日','Map checked','地圖核對日','지도 대조일','Carte vérifiée le','Mapa comprobado el'],
+  mapCheck: ['営業・移転・時間は要確認','Verify status, location and hours','請確認營業狀態、地點與時間','영업 여부·이전·시간 확인 필요','Vérifiez ouverture, adresse et horaires','Verifica apertura, ubicación y horario'],
+  outside: ['この聖地は地図調査の対象外です','This site is outside map coverage','此地點尚未調查','지도 조사 대상 외입니다','Site hors de la zone étudiée','Lugar fuera del área estudiada'],
+  noMapMatch: ['地図で確認できる候補はありません','No matching map entries','地圖上沒有相符的候選店家','지도에서 확인된 후보가 없습니다','Aucun lieu correspondant sur la carte','Sin resultados en el mapa'],
   none: ['該当する店はありません','No matching places','沒有符合的店家','해당 가게가 없습니다','Aucun résultat','Sin resultados']
 };
 

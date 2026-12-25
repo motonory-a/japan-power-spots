@@ -140,7 +140,7 @@ export function mountFood(root, {
           }
         }
       }
-      const spots = new Map(view.catalog.map(s => [s.spot_id || s.spot, s.spot]));
+      const spots = view.coverage || new Map(view.catalog.map(s => [s.spot_id || s.spot, s.spot]));
       if (f.pref && spots.size) {
         select('spot', spots, value => {
           const spot = spots.get(value);
@@ -180,9 +180,9 @@ export function mountFood(root, {
   function details(box, view) {
     const s = view.selected;
     box.append(element('p',s.spot + ' · ' + t[s.kind]), element('p',s.dish.map(dishLabel).join(' / ')));
-    for (const value of [s.why, s.tip]) if (value) box.append(element('p',value));
-    for (const [key,value] of [['walk',s.walk_min],['hours',s.hours],['closed',s.closed],
-      ['price',s.price],['checked',s.checked || t.unknown]]) {
+    for (const value of [s.cuisine, s.why, s.tip]) if (value) box.append(element('p',value));
+    for (const [key,value] of [['straight',s.straight_m],['walk',s.walk_min],['hours',s.hours],['closed',s.closed],
+      ['price',s.price],[s.osm ? 'mapDate' : 'checked',s.checked || t.unknown]]) {
       if (value !== null && value !== '') box.append(element('p',t[key] + ' · ' + value));
     }
     const features = [...s.time, ...needs.filter(k => s[k])];
@@ -206,8 +206,11 @@ export function mountFood(root, {
     controls(view,box);
     const status = element('p');
     status.setAttribute('role','status');
+    const outside = view.coverage && (filters.spot_id ? !view.coverage.has(filters.spot_id) :
+      filters.spot && ![...view.coverage.values()].includes(filters.spot));
+    const empty = outside ? t.outside : view.coverage ? t.noMapMatch : t.none;
     status.textContent = view.loading ? t.loading : view.error ? t.error :
-      view.scope === 'browse' && !filters.pref ? t.select : rows.length ? String(rows.length) : t.none;
+      view.scope === 'browse' && !filters.pref ? t.select : rows.length ? String(rows.length) : empty;
     box.append(status);
     if (view.error || view.fallback) box.append(button(t.retry, () => session.retry()));
     if (view.pins.length) box.append(button(t.map, () => go('map')));
@@ -219,11 +222,13 @@ export function mountFood(root, {
       }
       const item = element('article');
       item.append(button(s.name, () => go('detail',s.key)), element('p',s.spot + ' · ' + t[s.kind]));
+      if (s.straight_m != null) item.append(element('p',t.straight + ' · ' + s.straight_m));
+      if (s.cuisine) item.append(element('p',s.cuisine));
       if (s.walk_min != null) item.append(element('span',t.walk + ' · ' + s.walk_min));
       if (s.time.length) item.append(element('p',s.time.map(k => t[k]).join(' · ')));
       if (s.dish.length) item.append(element('p',s.dish.map(dishLabel).join(' / ')));
       if (s.why) item.append(element('p',s.why));
-      item.append(element('p',t.checked + ' · ' + (s.checked || t.unknown) +
+      item.append(element('p',(s.osm ? t.mapDate : t.checked) + ' · ' + (s.checked || t.unknown) +
         (s.status === 'check' ? ' · ' + t.check : '')));
       box.append(item);
     }
@@ -245,8 +250,11 @@ export function mountFood(root, {
     if (view.offline) box.append(element('p',t.offline));
     if (view.fallback || view.scope === 'saved') box.append(element('p',t.copy));
     if (view.cached === false) box.append(element('p',t.noCache));
-    if (view.selected?.osm || view.rows.some(s => s.osm) || view.view === 'map') {
+    const hasOsm = view.selected ? view.selected.osm : view.coverage || view.rows.some(s => s.osm);
+    if (hasOsm || view.view === 'map') {
       box.append(view.offline ? element('span',credit) : anchor(credit,copyright));
+      if (!view.offline) box.append(' · ',anchor('ODbL 1.0','https://opendatacommons.org/licenses/odbl/1-0/'));
+      if (hasOsm) box.append(element('p',t.mapCheck));
     }
     if (view.view === 'detail') details(box,view);
     else if (view.view === 'list') results(box,view);
