@@ -16,7 +16,7 @@ L = {
 
 
 # 画面の部品。先に一度に取らせて、順番待ちをなくす
-MODULES = ['page', 'near', 'settings', 'screen', 'screen-labels', 'labels', 'catalog', 'map', 'session', 'storage']
+MODULES = ['page', 'near', 'edition', 'settings', 'screen', 'screen-labels', 'labels', 'catalog', 'map', 'session', 'storage']
 # 部品が届く前から出す上の帯(screen.mjs と同じ形)
 SHELL = {'ja': ('パワスポ巡り', '読み込み中'), 'en': ('Power Spot Journey', 'Loading'), 'zh': ('能量景點之旅', '載入中'), 'ko': ('파워스폿 여행', '불러오는 중'),
          'fr': ('Power Spot Journey', 'Chargement'), 'es': ('Power Spot Journey', 'Cargando')}

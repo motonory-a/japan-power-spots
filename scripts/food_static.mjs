@@ -26,7 +26,7 @@ function card(s, first) {
     `<a class="pf-more" data-track="none" href="${esc(s.url)}" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">${esc(t.official)}${next}</a></div></article>`;
 }
 function block(id) {
-  const spot = index.spots[id], rows = catalog(read(index.prefs[spot.pref].file),spot.pref);
+  const spot = index.spots[id], rows = catalog(read(index.prefs[spot.pref].file).shops,spot.pref);
   let list = search(rows,{spot_id:id,time:'lunch'});
   const time = list.length ? 'lunch' : '';
   if (!time) list = search(rows,{spot_id:id});

@@ -203,7 +203,7 @@ const FOOT = `<footer class="en-foot">
 
 // 参拝グルメ(psj-food):店を確かめてある聖地のページだけに入口を入れる。ほかのページでは何も読まない。
 const FOOD = fs.existsSync(r('data/food-shops/index.json')) ? JSON.parse(fs.readFileSync(r('data/food-shops/index.json'), 'utf8')) : { spots: {}, prefs: {} };
-const FOOD_PARTS = ['spot-page', 'near', 'settings', 'screen', 'screen-labels', 'labels', 'catalog', 'map', 'session', 'storage'];
+const FOOD_PARTS = ['spot-page', 'near', 'edition', 'settings', 'screen', 'screen-labels', 'labels', 'catalog', 'map', 'session', 'storage'];
 // 最初の店はHTMLに書いておく。部品が届く前・動かない時にも見える
 const FOOD_HTML = Object.keys(FOOD.spots).length ? JSON.parse(require('child_process').execFileSync(process.execPath, [r('scripts/food_static.mjs')], { encoding: 'utf8', maxBuffer: 1 << 26 })) : {};
 function foodHead(s) {

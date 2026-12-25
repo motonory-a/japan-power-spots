@@ -1,4 +1,5 @@
 // 聖地のページの中に「近くで食べる」を出す入口。店の無い聖地では何も出さず、画面の部品も読まない。
+import edition from './edition.mjs';
 import settings from './settings.mjs';
 
 const siteRoot = new URL('../../../',import.meta.url);
@@ -14,13 +15,19 @@ export function shopIndex() {
     const parse = async r => {
       if (!r?.ok) throw new Error('index');
       const data = await r.json();
+      // この画面より古い版の一覧には、外した店が残っていることがある。
+      if (!(data.edition >= edition)) throw Object.assign(new Error('index'),{stale:true});
       if (!data.spots || !data.prefs || !data.dishes || !data.art) throw new Error('index');
       return data;
     };
     try {
-      const response = await request;
-      const copy = response.clone();
-      const data = await parse(response);
+      let response = await request, copy = response.clone(), data;
+      try { data = await parse(response); }
+      catch (error) {
+        if (!error.stale) throw error;
+        response = await fetch(url,{cache:'no-store'}); copy = response.clone();
+        data = await parse(response);
+      }
       opening.then(cache => cache?.put(url,copy)).catch(() => {}); // 控えは後から。表示を待たせない
       return data;
     } catch (error) {

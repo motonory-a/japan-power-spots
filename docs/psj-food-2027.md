@@ -9,11 +9,14 @@
 python3 scripts/build_food_shops.py --import 届いたフォルダ
 node scripts/build_en_pages.js          # 英語の聖地ページに書いてある店も作り直す
 node scripts/check_food_links.mjs       # 公式ページの異常(500・エラーの文・別サイトへの転送)を見る。外へつながる所で
-node --test tests/psj-food/*.test.mjs && node tests/psj-food/screen.mjs && node tests/psj-food/check74.mjs
+node --test tests/psj-food/*.test.mjs && node tests/psj-food/screen.mjs && node tests/psj-food/check74.mjs && node tests/psj-food/allshops.mjs
 ```
 
 - 出るのは `status: ok` で、`scripts/food_shops/rules.json` の `hold`(点検で直しを待つ店)に無い店だけ。徒歩の分は徒歩.csv に聖地からの起点がある店だけ。料理の絵は運用331.csv の「種類の例」だけで、「料理名と短文を優先」の品は絵なし。
-- 年末年始は `scripts/food_shops/days/*.csv`(店・日ごとの営業/休み)と `settings.mjs` の `holiday` で決まる。期間の前から営業時間より上に案内を出し、期間中は通常の時刻を出さない。書かれていない日は「公式の案内で確認」。時刻が館・区画・階のものしか無い行は「館の予定。店は公式で確認」と出して時刻は出さない。予約品の受け渡しだけの日は「今日は予約品の受け渡しだけ」に分ける(どちらも `build_food_shops.py` が時刻の言葉から見分ける)。新しい日別表を `--import` すると、その表にある店・日は前の表から消えて入れ替わる。手で足す分は `days/99_補い.csv`(最後に読むので勝つ。新しい表と違う時は取り込みの時に知らせる)。今日が休みの店は「今日はお休み」に分け、時間帯の候補に入れない。日付は端末の場所に関係なく日本時間。期限のある営業時間(平日の中休みなど)は `rules.json` の `periods`。
+- 年末年始は `scripts/food_shops/days/*.csv`(店・日ごとの営業/休み)と `settings.mjs` の `holiday` で決まる。期間の前から営業時間より上に案内を出し、期間中は通常の時刻を出さない。書かれていない日は「公式の案内で確認」。時刻が館・区画・階のものしか無い行は「館の予定。店は公式で確認」と出して時刻は出さない。予約品の受け渡しだけの日は「今日は予約品の受け渡しだけ」に、夜の図だけ・売店だけ・朝食だけなどの日は「今日は時間や使い方が限られます」に分け、昼の一覧の食べられる店には並べない(どれも `build_food_shops.py` が時刻の言葉から見分ける)。新しい日別表を `--import` すると、同じ名前で号だけ違う表(NEWYEAR-04→05)は丸ごと替わり、別の名前の表は、書いてある店・日だけ替わる。手で足す分は `days/99_補い.csv`(最後に読むので勝つ。新しい表と違う時は取り込みの時に知らせる)。今日が休みの店は「今日はお休み」に分け、時間帯の候補に入れない。日付は端末の場所に関係なく日本時間。期限のある営業時間(平日の中休みなど)は `rules.json` の `periods`。
+- 店データには配布の版(`edition`。中身が変わると1つ増える番号)があり、`assets/js/psj-food/edition.mjs` にも同じ番号が書かれる(`build_food_shops.py` が書く。3つは必ず一緒に出す)。画面は自分の版より古い店データを、通信でも控えでも使わない。お気に入りは消さず、今の店データと照らして出す。今の版に無い店は「掲載を休んでいます」と解除だけ。
+- 紹介・補足・定休日の文に時刻があると、作る時にその文を分ける(`tip` は時刻なし、`tip_full` は全文)。期間中は時刻なしの方だけ出す。
+- `tests/psj-food/allshops.mjs` は全店を機械で回す。「期間中、日別表に無い時刻がどこにも出ない」「外した店がどの経路からも出ない」を見る。`hold` に店を足したら、この試験の `where` に聖地を足す。
 - 題や説明文は `scripts/build_food_pages.py` で直して作り直す。
 - 地図の候補(#72)は `assets/js/psj-food/settings.mjs` の `mapCandidates` で切ってある。`data/food-nearby/` を入れてから true にすると、紹介とは別の折りたたみで出る。受け入れる版は `mapEdition` で決め、合わない控えは使わず消す(除いた店が古い控えから戻らないように)。お気に入りは消さない。地図のデータを入れ替えたら `mapEdition` も必ず直す。東京は `13/聖地ID.json.gz` を使う。
 - 計測は `food_view`(見た。`screen` は near / find)→ `food_shop_open`(店を押した)→ `food_shop_map` / `food_shop_official`(公式へ)。混ぜずに別々に数える。

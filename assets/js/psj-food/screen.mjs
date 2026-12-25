@@ -1,6 +1,6 @@
 // 代表が決めた画面。聖地の「近くで食べる」(near)と「参拝グルメを探す」(find)を同じ部品で描く。
 // 状態・検索・保存・計測は session.mjs にまかせ、ここは表示と戻る操作だけを受け持つ。
-import {closedOn, dishIndex, everywhere, fold, jstDate, kinds, needs, pickupOn, prefectureNames, search, times, untimed} from './catalog.mjs';
+import {closedOn, dishIndex, everywhere, fold, jstDate, kinds, limitedOn, needs, pickupOn, prefectureNames, search, times, untimed, weekdayOn} from './catalog.mjs';
 import {screenWords} from './screen-labels.mjs';
 import {credit, copyright, mapLink, showPins} from './map.mjs';
 import {createSession} from './session.mjs';
@@ -97,7 +97,7 @@ export function mountScreen(root, {
   let uncached = false;
   regions ||= shopRegions(index,{base:new URL('data/food-shops/',siteRoot), fetcher, showFirst:true,
     onUncached:() => { uncached = true; if (alive) render(view()); }});
-  const session = createSession({regions, dishes, storage, track, online, emptyMap:true, also:untimed, change:render});
+  const session = createSession({regions, dishes, storage, track, online, emptyMap:true, also:untimed, verify:true, change:render});
   const view = () => session.snapshot();
   // 店が読めて、見出しが画面に入った時に1回だけ「見た」とする(読み直し・戻るでは数えない)。
   let watching = restore ? null : new IntersectionObserver(entries => {
@@ -155,6 +155,9 @@ export function mountScreen(root, {
 
   // ---- 日ごとの営業 ----
   const holiday = settings.holiday || {from:'',until:''};
+  const inHoliday = (day = jstDate()) => day >= holiday.from && day <= holiday.until;
+  // 期間中は、時刻の入った文を除いた方を出す。
+  const words = (s,k) => !inHoliday() && s[k + '_full'] || s[k];
   const md = d => Number(d.slice(5,7)) + '/' + Number(d.slice(8));
   const next = d => new Date(Date.parse(d) + 86400000).toISOString().slice(0,10);
   // 続いた同じ内容の日を「1/2〜1/3」にまとめる。
@@ -175,12 +178,12 @@ export function mountScreen(root, {
     const now = s.days[today];
     if (now?.[0] === 2) return h('p',{class:'pf-rest'},t.hall);
     // 一部しか分かっていない日・予定の日は、一覧でも断りを出す。
-    if (now && /未確認|のみ|予定/.test(now[1])) return h('p',{class:'pf-rest'},md(today) + ' ',h('span',original,now[1]));
+    if (now && (now[0] === 4 || /未確認|のみ|予定|注文/.test(now[1]))) return h('p',{class:'pf-rest'},md(today) + ' ',h('span',original,now[1]));
     const on = code => runs(ahead(s,today).filter(([,v]) => v[0] === code).map(([d]) => [d,''])).map(r => r[0]).join('・');
     const off = [[t.resting,on(0)],[t.pickup,on(3)]].filter(([,days]) => days).map(x => x.join(' ')).join(' / ');
     return off ? h('p',{class:'pf-rest'},off) : '';
   }
-  const dayText = v => v[0] === 1 ? v[1] || t.openAsk : [t.resting,,t.hall,t.pickup][v[0]];
+  const dayText = v => v[0] === 1 || v[0] === 4 ? v[1] || t.openAsk : [t.resting,,t.hall,t.pickup][v[0]];
   function newYear(s) {
     const today = jstDate();
     if (today > holiday.until) return closedOn(s,today) ? h('p',{class:'pf-rest'},t.restToday) : '';
@@ -231,7 +234,7 @@ export function mountScreen(root, {
   function card(s,v,style) {
     const chosen = v.filters.dish && s.dish.includes(v.filters.dish) ? v.filters.dish : s.dish[0];
     const badge = s.condition && h('p',{class:'pf-cond'},icon('people'),conditionText(s));
-    const why = s.why && h('p',{class:'pf-why',...original},s.why);
+    const why = s.why && h('p',{class:'pf-why',...original},words(s,'why'));
     if (style === 'dish') return h('article',{class:'pf-card pf-card-dish'},
       h('p',{class:'pf-site'},icon('gate'),spotLabel(s.spot_id,s.spot)), h(H(3),{class:'pf-name',...original},s.name), saveButton(s,v),
       way(s),restLine(s),badge,why,foot(s,t.open));
@@ -246,8 +249,8 @@ export function mountScreen(root, {
   }
   const heading = (text,n,note) => h('div',{class:'pf-group'},h(H(2),{},text, n != null ? h('span',{class:'pf-n'},t.shops(n)) : ''),note ? h('p',{},note) : '');
 
-  // 地元の名物 → ほか → 休める店 → 足をのばして → 条件つき → 時間帯の記録が無い店 → 今日は受け渡しだけ → 今日は休み。混ぜない。
-  const away = s => closedOn(s) || pickupOn(s);
+  // 地元の名物 → ほか → 休める店 → 足をのばして → 条件つき → 時間帯の記録が無い店 → 今日は夜・売店・朝食だけなど → 今日は受け渡しだけ → 今日は休み。混ぜない。
+  const away = s => closedOn(s) || pickupOn(s) || limitedOn(s);
   function groups(all,unknown = []) {
     const rows = all.filter(s => !away(s)), both = [...all,...unknown];
     const open = rows.filter(s => !s.far && !s.condition);
@@ -258,6 +261,7 @@ export function mountScreen(root, {
       ['far',rows.filter(s => s.far && !s.condition)],
       ['limited',rows.filter(s => s.condition)],
       ['timeless',unknown.filter(s => !away(s))],
+      ['limitedToday',both.filter(s => limitedOn(s))],
       ['pickupToday',both.filter(s => pickupOn(s))],
       ['restToday',both.filter(s => closedOn(s))]
     ].filter(([,list]) => list.length);
@@ -377,7 +381,7 @@ export function mountScreen(root, {
     if (note) box.append(h('p',{class:'pf-note'},note));
     if (panel) box.append(filters(v));
     messagesFor(box,v,true);
-    const aside = ['far','limited','pickupToday','restToday'], g = groups(rows), main = g.filter(([k]) => !aside.includes(k));
+    const aside = ['far','limited','limitedToday','pickupToday','restToday'], g = groups(rows), main = g.filter(([k]) => !aside.includes(k));
     const sections = [];
     if (main.length) sections.push(['',v.filters.order === 'name' ? rows.filter(s => !s.far && !s.condition && !away(s)) : main.flatMap(([,list]) => list),'',true]);
     for (const [k,list] of g) if (aside.includes(k)) sections.push([t[k],list,k === 'far' ? t.farNote : '']);
@@ -453,7 +457,7 @@ export function mountScreen(root, {
     return label + (same ? ' ' + (same + 1) : '');
   }
   function detail(box,v) {
-    const today = jstDate(), off = closedOn(v.selected,today), inside = today >= holiday.from && today <= holiday.until, dated = v.selected.periods.filter(p => p.to >= today);
+    const today = jstDate(), off = closedOn(v.selected,today), inside = inHoliday(today), dated = v.selected.periods.filter(p => p.to >= today && (p.on !== 'weekday' || weekdayOn(today,p.not)));
     const s = v.selected, picked = !s.no_art && s.dish.find(d => picture(s.pref,d));
     box.append(h('div',{class:'pf-card pf-detail'},
       h('p',{class:'pf-site'},icon('gate'),prefLabel(s.pref) + '　' + spotLabel(s.spot_id,s.spot)),
@@ -462,11 +466,11 @@ export function mountScreen(root, {
       picked ? [art(s,picked,'pf-art-wide'),h('p',{class:'pf-credit'},t.pictures)] : '',
       way(s), s.far ? h('p',{class:'pf-note'},t.farNote + (ja || t.code === 'zh' ? '。' : '. ') + t.place) : '',
       s.condition ? h('p',{class:'pf-cond'},icon('people'),conditionText(s)) : '',
-      s.why ? h('p',{class:'pf-why',...original},s.why) : '',
-      s.tip ? h('div',{class:'pf-tip'},h('b',{},t.tip),h('p',original,s.tip)) : '',
+      words(s,'why') ? h('p',{class:'pf-why',...original},words(s,'why')) : '',
+      words(s,'tip') ? h('div',{class:'pf-tip'},h('b',{},t.tip),h('p',original,words(s,'tip'))) : '',
       newYear(s),
       h('dl',{},[...(off || inside ? [] : dated).map(p => [t.fill(p.on === 'weekday' ? 'weekdays' : 'everyday',{a:md(p.from),b:md(p.to)}),p.hours,1]),
-        [today <= holiday.until || dated.length ? t.usualHours : t.hours,off || inside ? '' : s.hours,1],[t.closed,s.closed,1],[t.price,s.price && s.price + '（' + date(s.checked) + '）',1],[t.since,s.since],
+        [dated.some(p => p.on === 'weekday' && p.from <= today) ? t.weekend : today <= holiday.until || dated.length ? t.usualHours : t.hours,off || inside ? '' : s.hours,1],[t.closed,words(s,'closed'),1],[t.price,s.price && s.price + '（' + date(s.checked) + '）',1],[t.since,s.since],
         ['',[...needs.filter(k => s[k])].map(k => t[k]).join(' · ')],[t.checked,date(s.checked) + (s.status === 'check' ? ' · ' + t.check : '')]]
         .filter(([,x]) => x).map(([k,x,jp]) => [h('dt',{},k || t.filter),h('dd',jp ? original : {},String(x))])),
       h('p',{class:'pf-notice'},t.change),
@@ -505,13 +509,20 @@ export function mountScreen(root, {
   }
 
   function saved(box,v) {
-    box.append(h(H(1),{class:'pf-title', 'data-title':'', tabindex:-1},h('span',{},t.saved)),h('p',{class:'pf-sub'},t.copy));
-    if (!v.rows.length) box.append(h('p',{class:'pf-status', role:'status'},t.none));
+    box.append(h(H(1),{class:'pf-title', 'data-title':'', tabindex:-1},h('span',{},t.saved)),v.offline || v.savedCopy ? h('p',{class:'pf-sub'},t.copy) : '',
+      v.checking ? h('p',{class:'pf-status', role:'status'},t.loading) : '');
+    if (!v.rows.length && !v.gone.length && !v.unsure.length && !v.checking) box.append(h('p',{class:'pf-status', role:'status'},t.none));
     list(box,v,[['',v.rows,'',true]],'find');
+    // 外した店・確かめられない店は、名前と解除だけ。店の案内やリンクは出さない。
+    for (const [rows,text] of [[v.gone,t.suspended],[v.unsure,t.unsure]]) for (const s of rows)
+      box.append(h('div',{class:'pf-card pf-away'},h('p',{class:'pf-shop',...original},s.name),h('p',{class:'pf-note'},text),
+        h('button',{class:'pf-wide', key:'drop:' + s.key, 'aria-label':t.remove + ' · ' + s.name, on:{click:() => session.toggle(s.key)}},t.remove)));
   }
 
+  let day = jstDate();
   function render(v) {
     if (!alive) return;
+    day = jstDate();
     if (!ready && !v.loading && v.catalog.length) {
       // 最初は昼。昼の店が無い聖地では、時間で絞らずに見せる。
       ready = true;
@@ -562,6 +573,13 @@ export function mountScreen(root, {
   window.addEventListener(...mine);
   const refresh = () => session.refresh();
   for (const e of ['online','offline','storage']) window.addEventListener(e,refresh);
+  // 日本の0時をまたいだ時と、画面に戻った時に、日付が変わっていれば出し直す。
+  const newDay = () => { if (alive && document.visibilityState !== 'hidden' && jstDate() !== day) refresh(); };
+  const wakes = [[document,'visibilitychange'],[window,'pageshow'],[window,'focus']];
+  for (const [on,e] of wakes) on.addEventListener(e,newDay);
+  let midnight;
+  const arm = () => { midnight = setTimeout(() => { newDay(); arm(); },86400000 - (Date.now() + 32400000) % 86400000 + 500); };
+  arm();
   let loading;
   if (mode === 'near') {
     if (restore) ready = true;
@@ -591,6 +609,8 @@ export function mountScreen(root, {
       if (!embedded) window.history.scrollRestoration = oldScroll;
       window.removeEventListener(...mine);
       for (const e of ['online','offline','storage']) window.removeEventListener(e,refresh);
+      for (const [on,e] of wakes) on.removeEventListener(e,newDay);
+      clearTimeout(midnight);
       root.replaceChildren();
     }
   };

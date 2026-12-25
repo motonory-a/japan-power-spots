@@ -9,14 +9,15 @@ export function savedShops(storage) {
     if (items.some(item => !item)) throw new Error('Unreadable saved shop');
     return items;
   }
+  const write = rows => rows.length ? storage.setItem(savedKey, JSON.stringify(rows)) : storage.removeItem(savedKey);
   return {
     read,
+    replace(rows) { write([...new Map(rows.map(r => [r.key, normalize(r, r.pref)])).values()]); },
     toggle(shop) {
       const rows = read();
       const found = rows.some(r => r.key === shop.key);
       const next = found ? rows.filter(r => r.key !== shop.key) : [...rows, normalize(shop, shop.pref)];
-      if (next.length) storage.setItem(savedKey, JSON.stringify(next));
-      else storage.removeItem(savedKey);
+      write(next);
       return next;
     }
   };
@@ -55,7 +56,9 @@ export function prefectures(files, {
       }
       return {rows,coverage};
     }
-    if (online()) {
+    // 途中の置き場から古い版が返った時は、もう1回だけ取り直す。
+    for (let turn = 0, again = true; again && turn < 2 && online(); turn++) {
+      again = false;
       const controller = new AbortController();
       const timer = setTimeout(() => controller.abort(), timeout);
       try {
@@ -71,7 +74,7 @@ export function prefectures(files, {
           try { await cache.put(url, copy); cached = true; } catch { /* Quota full. */ }
         }
         return { ...parsed, fallback:false, cached };
-      } catch { /* Fall through to the last validated copy. */ }
+      } catch (error) { again = error?.stale === true; /* Fall through to the last validated copy. */ }
       finally { clearTimeout(timer); }
     }
     cache ||= await opening;
@@ -94,8 +97,14 @@ export function prefectures(files, {
 }
 
 // 質の層。県ごとのファイルは今までどおり1つずつ、全国を選んだ時だけ残りも読む。
+// ファイルの中に書いてある版が一覧(index)より古い物・版の無い物は、控えでも通信でも使わない。
+function stale() { return Object.assign(new Error('Old shop edition'),{stale:true}); }
 export function shopRegions(index, options = {}) {
-  const inner = prefectures(Object.fromEntries(Object.entries(index.prefs).map(([p,v]) => [p,v.file])), options);
+  const decode = data => {
+    if (!Number.isInteger(data?.edition) || data.edition < index.edition || !Array.isArray(data.shops)) throw stale();
+    return data.shops;
+  };
+  const inner = prefectures(Object.fromEntries(Object.entries(index.prefs).map(([p,v]) => [p,v.file])), {...options, decode});
   return {
     names:inner.names,
     async load(pref) {

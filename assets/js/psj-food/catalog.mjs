@@ -46,16 +46,18 @@ function validDate(s) {
 }
 
 const isDay = s => /^\d{4}-\d{2}-\d{2}$/.test(s) && !Number.isNaN(Date.parse(s));
-// 日ごとの営業。[0]=休み、[1,時刻]=営業、[2]=館の予定だけ(店は未確認)、[3]=予約品の受け渡しだけ。書かれていない日は「分からない」で、休みとも営業とも言わない。
+// 日ごとの営業。[0]=休み、[1,時刻]=営業、[2]=館の予定だけ(店は未確認)、[3]=予約品の受け渡しだけ、[4,断り]=夜・売店・朝食だけなど。書かれていない日は「分からない」で、休みとも営業とも言わない。
 function dayTable(days) {
   const table = {};
   for (const [d,v] of Object.entries(days && typeof days === 'object' ? days : {})) {
-    if (isDay(d) && Array.isArray(v) && [0,1,2,3].includes(v[0])) table[d] = v[0] === 1 ? [1,clean(v[1])] : [v[0]];
+    if (isDay(d) && Array.isArray(v) && [0,1,2,3,4].includes(v[0])) table[d] = v[0] === 1 || v[0] === 4 ? [v[0],clean(v[1])] : [v[0]];
   }
   return table;
 }
 export const closedOn = (shop, day = jstDate()) => shop.days?.[day]?.[0] === 0;
+export const weekdayOn = (day, skip = []) => ![0,6].includes(new Date(day).getUTCDay()) && !skip.includes(day);
 export const pickupOn = (shop, day = jstDate()) => shop.days?.[day]?.[0] === 3;
+export const limitedOn = (shop, day = jstDate()) => shop.days?.[day]?.[0] === 4;
 // 時間帯で絞った時に、時間帯の記録が無いため別の見出しで出す店。ほかの条件はそのまま守る。
 export const untimed = (rows, filters) => filters.time ? search(rows,{...filters,time:''}).filter(s => !s.time.length) : [];
 
@@ -87,7 +89,7 @@ export function normalize(raw, pref, today = jstDate()) {
     walk_min:Number.isInteger(walk) && walk >= 0 ? walk : null,
     lat:point ? lat : null, lon:point ? lon : null,
     chain:typeof raw.chain === 'boolean' ? raw.chain : null,
-    why:clean(raw.why), tip:clean(raw.tip), hours:clean(raw.hours), closed:clean(raw.closed),
+    why:clean(raw.why), tip:clean(raw.tip), why_full:clean(raw.why_full), tip_full:clean(raw.tip_full), closed_full:clean(raw.closed_full), hours:clean(raw.hours), closed:clean(raw.closed),
     price:status === 'ok' && officialSource && !osm ? clean(raw.price) : '',
     reserve_url:status === 'ok' && url && !osm ? webLink(raw.reserve_url) : null,
     // 歩いて行けない店と、だれでも入れるわけではない店。画面で分けて出す。
@@ -95,7 +97,7 @@ export function normalize(raw, pref, today = jstDate()) {
     days_source:strings(raw.days_source).map(webLink).filter(Boolean),
     use:['takeout','goods','bar'].includes(raw.use) ? raw.use : '',
     periods:(Array.isArray(raw.periods) ? raw.periods : []).filter(p => isDay(p?.from) && isDay(p?.to) && clean(p.hours))
-      .map(p => ({from:p.from, to:p.to, on:p.on === 'weekday' ? 'weekday' : 'all', hours:clean(p.hours), source:webLink(p.source)})),
+      .map(p => ({from:p.from, to:p.to, on:p.on === 'weekday' ? 'weekday' : 'all', not:strings(p.not).filter(isDay), hours:clean(p.hours), source:webLink(p.source)})),
     condition:['group','guest','reserve'].includes(raw.condition?.type) ? {type:raw.condition.type,
       min:Number.isInteger(raw.condition.min) ? raw.condition.min : null} : null,
     since:Number.isInteger(raw.since) && raw.since > 0 ? raw.since : null

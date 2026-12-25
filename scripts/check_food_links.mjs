@@ -33,7 +33,7 @@ export async function inspect(shop, get = fetch) {
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const dir = new URL('../data/food-shops/',import.meta.url);
-  const shops = readdirSync(dir).filter(f => f !== 'index.json').flatMap(f => JSON.parse(readFileSync(new URL(f,dir))));
+  const shops = readdirSync(dir).filter(f => f !== 'index.json').flatMap(f => JSON.parse(readFileSync(new URL(f,dir))).shops);
   const queue = [...shops], results = [];
   await Promise.all(Array.from({length:6},async () => { while (queue.length) results.push(await inspect(queue.shift())); }));
   for (const level of ['NG','要確認']) for (const r of results.filter(r => r.level === level)) console.log(level,r.name,r.url,r.notes.join(' / '));

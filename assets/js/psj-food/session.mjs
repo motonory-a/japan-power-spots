@@ -1,16 +1,63 @@
-import {catalog, everywhere, search, webLink} from './catalog.mjs';
+import {catalog, everywhere, fold, search, webLink} from './catalog.mjs';
 import {savedCatalog, savedShops} from './storage.mjs';
 
 const events = {detail:'food_shop_open', map:'food_shop_map', official:'food_shop_official'};
 
 // Pure data for either design. Rows, text, coordinates and IDs never go to analytics.
 export function createSession({regions, dishes = new Map(), storage, online = () => navigator.onLine,
-  track = name => globalThis.track?.(name), change = () => {}, emptyMap = false, also = () => []}) {
+  track = name => globalThis.track?.(name), change = () => {}, emptyMap = false, also = () => [],
+  verify = false}) { // verify=true なら、保存した店を今の店データと照らしてから見せる
   const saved = savedShops(storage);
   let favorites = [], storageError = false;
+  // 公式リンクが変わると鍵も変わるので、同じ店かどうかは県・聖地・店名で見る。
+  const same = s => JSON.stringify([s.pref,s.spot_id || s.spot,s.id || fold(s.name)]);
+  const fresh = new Map(); // 県 → 今の版の店
+  function renew() {
+    if (!verify) return;
+    let changed = false;
+    const next = favorites.map(f => {
+      const now = fresh.get(f.pref)?.get(same(f));
+      if (!now) return f;
+      const {search:_, ...row} = now;
+      if (JSON.stringify(row) === JSON.stringify(f)) return f;
+      changed = true;
+      return row;
+    });
+    if (!changed) return;
+    favorites = next;
+    try { saved.replace(next); } catch { /* 書けなくても、見せるのは今の店。 */ }
+  }
+  function learn(rows) {
+    if (!verify) return;
+    const byPref = new Map();
+    for (const s of rows) byPref.set(s.pref,(byPref.get(s.pref) || new Map()).set(same(s),s));
+    for (const [p,list] of byPref) fresh.set(p,list);
+    renew();
+  }
+  const savedRows = () => verify ? favorites.map(f => fresh.get(f.pref)?.get(same(f))).filter(Boolean) : savedCatalog(favorites,dishes);
+  const checkedPref = p => fresh.has(p) || !regions.names.includes(p);
+  // 今の版に無い店(掲載を休んでいる)と、今の版を読めず確かめられない店。どちらも店の案内は出さない。
+  const lost = known => verify ? favorites.filter(f => checkedPref(f.pref) === known && !fresh.get(f.pref)?.has(same(f))).map(({key,name}) => ({key,name})) : [];
+  let checking = 0, savedCopy = false;
+  async function checkSaved() {
+    if (!verify) return;
+    const prefs = [...new Set(favorites.map(f => f.pref))].filter(p => !checkedPref(p));
+    if (!prefs.length) return;
+    checking++;
+    emit();
+    await Promise.allSettled(prefs.map(async p => {
+      const got = await regions.load(p);
+      savedCopy ||= got.fallback;
+      learn(catalog(got.rows,p,dishes));
+    }));
+    checking--;
+    if (state.scope === 'saved' && state.view === 'list') state.rows = savedRows();
+    emit();
+  }
   function refresh() {
     try { favorites = saved.read(); storageError = false; }
     catch { storageError = true; }
+    renew();
   }
   refresh();
   let generation = 0;
@@ -24,7 +71,9 @@ export function createSession({regions, dishes = new Map(), storage, online = ()
     const rows = search(state.rows, state.filters);
     // 画面が別の見出しで足して見せる店。一覧に見えている店(rows と also)だけを開ける。
     const extra = also(state.rows, state.filters).filter(s => !rows.includes(s));
-    return {...state, rows, also:extra, catalog:state.rows, saved:new Set(favorites.map(s => s.key)), storageError,
+    const inSaved = state.scope === 'saved';
+    return {...state, rows, also:extra, gone:inSaved ? lost(true) : [], unsure:inSaved && !checking ? lost(false) : [],
+      checking:inSaved && checking > 0, savedCopy, catalog:state.rows, saved:new Set(favorites.map(s => s.key)), storageError,
       offline:!online(), canBack:history.length > 0, depth:history.length,
       pins:[...rows,...extra].filter(s => s.lat != null).map(({key,name,lat,lon}) => ({key,name,lat,lon}))};
   }
@@ -42,7 +91,7 @@ export function createSession({regions, dishes = new Map(), storage, online = ()
     generation++;
     forward.push(state);
     state = history.pop();
-    if (state.scope === 'saved' && state.view === 'list') state.rows = savedCatalog(favorites, dishes);
+    if (state.scope === 'saved' && state.view === 'list') state.rows = savedRows();
     emit();
     return true;
   }
@@ -53,8 +102,9 @@ export function createSession({regions, dishes = new Map(), storage, online = ()
     try {
       const result = await regions.load(pref);
       if (request !== generation) return;
-      state = {...state, rows:pref === everywhere ? savedCatalog(result.rows, dishes) :
-        catalog(result.rows, pref, dishes), loading:false,
+      const rows = pref === everywhere ? savedCatalog(result.rows, dishes) : catalog(result.rows, pref, dishes);
+      learn(rows);
+      state = {...state, rows, loading:false,
         fallback:result.fallback, cached:result.cached, coverage:result.coverage, partial:result.partial};
     } catch {
       if (request !== generation) return;
@@ -78,7 +128,8 @@ export function createSession({regions, dishes = new Map(), storage, online = ()
     if (view === 'saved') {
       if (state.scope === 'saved') return false;
       refresh();
-      push({...start(), scope:'saved', rows:savedCatalog(favorites,dishes)});
+      push({...start(), scope:'saved', rows:savedRows()});
+      checkSaved();
       return true;
     }
     const now = snapshot(), rows = [...now.rows,...now.also], {pins} = now;
@@ -105,7 +156,7 @@ export function createSession({regions, dishes = new Map(), storage, online = ()
     },
     refresh() {
       refresh();
-      if (state.scope === 'saved' && state.view === 'list') state.rows = savedCatalog(favorites,dishes);
+      if (state.scope === 'saved' && state.view === 'list') { state.rows = savedRows(); if (online()) checkSaved(); }
       emit();
     },
     close() { generation++; history.length = forward.length = 0; },
@@ -129,11 +180,11 @@ export function createSession({regions, dishes = new Map(), storage, online = ()
     retry() { return select(state.filters.pref, state.filters); },
     // 一覧のしおりからは店の鍵を渡す。
     toggle(key) {
-      const shop = key ? state.rows.find(s => s.key === key) : state.view === 'detail' ? state.selected : null;
+      const shop = key ? state.rows.find(s => s.key === key) || favorites.find(s => s.key === key) : state.view === 'detail' ? state.selected : null;
       if (!shop) return;
       try { favorites = saved.toggle(shop); storageError = false; }
       catch { storageError = true; }
-      if (state.scope === 'saved' && state.view === 'list') state.rows = savedCatalog(favorites,dishes);
+      if (state.scope === 'saved' && state.view === 'list') state.rows = savedRows();
       emit();
     },
     official() {

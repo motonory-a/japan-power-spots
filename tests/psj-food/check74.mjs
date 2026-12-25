@@ -34,13 +34,13 @@ const server = createServer((req,res) => {
     old.shops.push([REMOVED,'除いた店',0,Math.round(at[2]*1e6),Math.round(at[3]*1e6)]);
     body = gzipSync(JSON.stringify(old));
   }
-  if (shopPatch && /\/data\/food-shops\/\d\d\.json$/.test(path)) body = JSON.stringify(JSON.parse(body).map(shopPatch));
+  if (shopPatch && /\/data\/food-shops\/\d\d\.json$/.test(path)) { const file = JSON.parse(body); body = JSON.stringify({...file,shops:file.shops.map(shopPatch)}); }
   res.writeHead(200,{'Content-Type':(types[extname(file)] || 'application/octet-stream') + (/\.(html|js|mjs|css|json)$/.test(file) ? ';charset=utf-8' : ''),'Cache-Control':'no-store'}).end(body);
 });
 await new Promise(done => server.listen(0,'127.0.0.1',done));
 const base = 'http://127.0.0.1:' + server.address().port + '/';
 const browser = await chromium.launch({executablePath:process.env.CHROMIUM_PATH,args:['--no-sandbox']});
-const data = readdirSync(join(root,'data/food-shops')).filter(f => f !== 'index.json').flatMap(f => JSON.parse(readFileSync(join(root,'data/food-shops',f))));
+const data = readdirSync(join(root,'data/food-shops')).filter(f => f !== 'index.json').flatMap(f => JSON.parse(readFileSync(join(root,'data/food-shops',f))).shops);
 const failed = [];
 let runs = 0;
 async function setup({at, width = 360, height = 640, zoom = 1, sw = 'block'} = {}) {
@@ -186,7 +186,7 @@ await check('年末年始 田中屋の大晦日は受け渡しだけで、昼の
   } finally { await ctx.close(); }
 });
 await check('年末年始 夜だけ分かっている日と予定の日は、一覧でも断りを出す',async () => {
-  for (const [at,spot,name,want] of [['2026-12-31','osm-w555110597','五十鈴川カフェ',/21:00–翌5:00.*昼.*未確認/],['2026-12-29','wd-Q917195','峰道レストラン',/予定.*10:00–15:30/],['2027-01-07','wd-Q917195','峰道レストラン',/今日はお休み/]]) {
+  for (const [at,spot,name,want] of [['2026-12-31','osm-w555110597','五十鈴川カフェ',/21時〜翌5時.*昼.*未確認/],['2026-12-29','wd-Q917195','峰道レストラン',/予定.*10:00–15:30/],['2027-01-07','wd-Q917195','峰道レストラン',/今日はお休み/]]) {
     const {ctx,page} = await setup({at:at + 'T12:00:00+09:00'});
     try {
       await open(page,'food.html#spot=' + spot);

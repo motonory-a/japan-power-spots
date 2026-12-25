@@ -16,12 +16,13 @@
   *.zip/png   GPTの料理の絵(PSJ-FOOD-ART-01)。zip の中の png/NN.png を小さな webp に直して置く(描き変えない)。
 出る物: data/food-shops/index.json と NN.json(県ごと)、assets/img/food/art/NN.webp
 """
-import argparse, csv, datetime, glob, io, json, os, re, subprocess, sys, zipfile
+import argparse, csv, datetime, glob, hashlib, io, json, os, re, subprocess, sys, zipfile
 from urllib.parse import urlsplit
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
 SRC = os.path.join(ROOT, 'scripts/food_shops')
 OUT = os.path.join(ROOT, 'data/food-shops')
+EDITION = os.path.join(ROOT, 'assets/js/psj-food/edition.mjs')
 ART = os.path.join(ROOT, 'assets/img/food/art')
 KINDS = {'meal', 'cafe', 'sweets', 'bakery', 'sake', 'market', 'souvenir'}
 TIMES = ['morning', 'lunch', 'snack', 'dinner']
@@ -38,14 +39,23 @@ PREFS = ['北海道', '青森県', '岩手県', '宮城県', '秋田県', '山�
 USES = {'持ち帰り': 'takeout', '物販': 'goods', '夜のバー': 'bar'}
 STATES = {'営業': 'open', '通常営業': 'open', '通常': 'open', '特別営業': 'open', '短縮': 'open', '短縮営業': 'open', '時間変更': 'open', '販売のみ': 'open', '一部営業': 'open',
           '短縮予定': 'plan', '短縮の予定': 'plan', '営業予定': 'plan',
-          '館の予定': 'hall', '施設の予定': 'hall', '施設の予定・個店は未確認': 'hall', '館のみ確認': 'hall',
+          '館の予定': 'hall', '施設の予定': 'hall', '施設の予定・個店は未確認': 'hall', '館の予定・店は未確認': 'hall', '館のみ確認': 'hall',
           '受渡のみ': 'pickup', '予約受渡のみ': 'pickup', '予約品の受け渡しのみ': 'pickup',
           '休業': 'closed', '休み': 'closed', '休館': 'closed', '定休': 'closed', '定休日': 'closed', '未確認': '', '公式で未確認': '', '不明': '', '公式で確認': '', '': ''}
 
 # 時刻の言葉から分かる、店の営業時刻ではない行。館・区画・階だけの時刻と、予約品の受け渡しだけの日
 HALL = re.compile(r'区画|館の|館基本|館通常|館短縮|全館枠|モール枠|変更店一覧の対象外|階(?:の)?(?:基本枠|通常枠|枠|物販)|（\d+階）|レストラン枠|うまいもん処|（道の駅）|フードコート')
 PICKUP = re.compile(r'受(?:け)?(?:渡し?|取り?)(?:のみ|だけ)')
-DAY_CODE = {'closed': 0, 'open': 1, 'plan': 1, 'hall': 2, 'pickup': 3}
+# 営業でも、昼の食事には使えない日(夜の図だけ・前夜からの分だけ・売店だけ・朝食だけ)
+LIMITED = re.compile(r'営業図(?:に)?掲載|終夜分のみ|(?:販売|売店|物販|朝食)(?:のみ|だけ)|日中(?:は)?未確認')
+DAY_CODE = {'closed': 0, 'open': 1, 'plan': 1, 'hall': 2, 'pickup': 3, 'limited': 4}
+
+# 営業の時刻と読める言葉(「2時間」「一時間後」は除く)。年末年始の期間中は、これを含む文を画面に出さない
+CLOCK = re.compile(r'\d{1,2}\s*[:：]\s*\d{2}|(?:\d{1,2}|[一二三四五六七八九十]+)\s*時(?!間)')
+
+
+def without_clock(text):
+    return ''.join(t for t in re.findall(r'[^。]+。?', text) if not CLOCK.search(t)).strip()
 
 
 def day_state(r):
@@ -56,7 +66,9 @@ def day_state(r):
     if state in ('open', 'plan') and PICKUP.search(hours):
         return 'pickup'
     # 状態が未確認でも、館の予定だけは分かっている行は「館の予定」として残す
-    return 'hall' if HALL.search(hours) or state == 'hall' else state
+    if HALL.search(hours) or state == 'hall':
+        return 'hall'
+    return 'limited' if state == 'open' and (LIMITED.search(hours) or (r.get('状態') or '').strip() == '販売のみ') else state
 
 
 def day_key(r):
@@ -88,7 +100,7 @@ def read_days(shops, today):
                 row['hours'] = (row['hours'] + '（販売のみ）').strip()
             if row['state'] == 'plan' and not row['hours'].startswith('予定'):
                 row['hours'] = ('予定 ' + row['hours']).strip()
-            if row['state'] not in ('open', 'plan'):
+            if row['state'] not in ('open', 'plan', 'limited'):
                 row['hours'] = ''  # 館の時刻や受け渡しの時刻を、店の営業時刻として出さない
             if row['state'] and not re.match(r'https?://', row['source']):
                 errors.append(f'{at}: 出典が無い'); continue
@@ -140,6 +152,10 @@ def replace_days(name, table):
                 n = new.get(day_key(r))
                 if n and (n.get('状態') or '').strip() in STATES and (day_state(n) != day_state(r) or n.get('時刻') != r.get('時刻')):
                     print(f'補いと違う {"/".join(day_key(r)[1:])}: 補い「{r["状態"]} {r["時刻"]}」/ 新しい表「{n["状態"]} {n["時刻"]}」。補いを使う(要らなければ {os.path.basename(path)} の行を消す)')
+        elif re.sub(r'\d+', '#', os.path.basename(path), count=1) == re.sub(r'\d+', '#', name, count=1) and os.path.basename(path) != name:
+            # 同じ表の新しい号(NEWYEAR-04 → 05)は丸ごと替える。前の号の営業を1行も残さない
+            os.remove(path)
+            print(f'前の日別 {os.path.basename(path)}: {len(old)}行を全部はずした(新しい表に無い {sum(day_key(r) not in new for r in old)}行も)')
         elif os.path.basename(path) != name:
             rest = [r for r in old if day_key(r) not in new]
             if rest:
@@ -314,6 +330,10 @@ def build():
                 row['periods'] = RULES['periods'][r['name']]
             if r['spot_id'] + '|' + r['name'] in use:
                 row['use'] = use[r['spot_id'] + '|' + r['name']]
+            for k in ('why', 'tip', 'closed'):
+                # 時刻のある文を分ける。k は時刻なし(いつ出してもよい)、k_full は元の全文(期間の外だけで出す)
+                if CLOCK.search(row.get(k, '')):
+                    row[k + '_full'], row[k] = row[k], without_clock(row[k])
             if r['name'] in RULES['ask_hours']:
                 row.pop('hours', None); row.pop('closed', None)  # 通常の営業の根拠が古い・合わない店は、公式の案内へ
             if r['name'] in RULES['no_art']:
@@ -324,7 +344,7 @@ def build():
     days, bad_days = read_days(shops, today)
     errors += bad_days
     for key, table in days.items():
-        # 日付 → [0]休み / [1, 時刻]営業 / [2]館の予定だけ / [3]予約品の受け渡しだけ。出典は店ごとにまとめる
+        # 日付 → [0]休み / [1, 時刻]営業 / [2]館の予定だけ / [3]予約品の受け渡しだけ / [4, 時刻と断り]夜・売店・朝食だけなど。出典は店ごとにまとめる
         shops[key]['days'] = {d: [DAY_CODE[v['state']], *([v['hours']] if v['hours'] else [])] for d, v in sorted(table.items())}
         shops[key]['days_source'] = list(dict.fromkeys(re.sub(r'\?doing_wp_cron=[\d.]+$', '', v['source']) for v in table.values()))
     rows = sorted(shops.values(), key=lambda r: (PREFS.index(r['pref']), r['spot_id'], r['name']))
@@ -365,9 +385,16 @@ def build():
                    for p in PREFS if any(q == p for q, _ in used)},
         'art': {p: a for p, a in art.items() if any(r['pref'] == p for r in rows)},
     }
-    out = {f: '[\n' + ',\n'.join(json.dumps(r, ensure_ascii=False, separators=(',', ':')) for r in p) + '\n]\n' for f, p in files.items()}
+    body = {f: '[\n' + ',\n'.join(json.dumps(r, ensure_ascii=False, separators=(',', ':')) for r in p) + '\n]' for f, p in files.items()}
+    # 配布の版。中身が変わるたびに1つ増える番号で、画面は自分の版より古い店データ・控えを使わない(外した店を戻さないため)
+    digest = hashlib.sha256(json.dumps([body, index], ensure_ascii=False, sort_keys=True).encode()).hexdigest()[:12]
+    path = os.path.join(OUT, 'index.json')
+    old = json.load(open(path, encoding='utf-8')) if os.path.exists(path) else {}
+    edition = old.get('edition', 0) + (old.get('digest') != digest)
+    index = {'edition': edition, 'digest': digest, **index}
+    out = {f: '{"edition":%d,"shops":%s}\n' % (edition, text) for f, text in body.items()}
     out['index.json'] = json.dumps(index, ensure_ascii=False, separators=(',', ':')) + '\n'
-    return out, rows
+    return out, rows, '// scripts/build_food_shops.py が書く。店データの配布の版(手で直さない)。\nexport default %d;\n' % edition
 
 
 def main():
@@ -378,16 +405,18 @@ def main():
     a = a.parse_args()
     if a.folder:
         take_in(a.folder, a.replace)
-    out, rows = build()
+    out, rows, edition = build()
     now = {os.path.basename(p): open(p, encoding='utf-8').read() for p in glob.glob(os.path.join(OUT, '*.json'))}
-    if a.check:
-        sys.exit(0 if now == out else 'data/food-shops が古いです。python3 scripts/build_food_shops.py を実行してください')
+    if a.check and not a.folder:  # --import と一緒なら、取り込んで作り直した所まで行う(取り込みの間違いは build が止める)
+        sys.exit(0 if now == out and os.path.exists(EDITION) and open(EDITION, encoding='utf-8').read() == edition else 'data/food-shops が古いです。python3 scripts/build_food_shops.py を実行してください')
     os.makedirs(OUT, exist_ok=True)
     for f in set(now) - set(out):
         os.remove(os.path.join(OUT, f))
     for f, text in out.items():
         with open(os.path.join(OUT, f), 'w', encoding='utf-8') as h:
             h.write(text)
+    with open(EDITION, 'w', encoding='utf-8') as h:
+        h.write(edition)
     print(f'{len(rows)}店 / {len({r["spot_id"] for r in rows})}聖地 / {len(out) - 1}都道府県 / 足をのばして {sum("far" in r for r in rows)}店 / '
           f'条件つき {sum("condition" in r for r in rows)}店 / 徒歩の分あり {sum("walk_min" in r for r in rows)}店 / 位置あり {sum("lat" in r for r in rows)}店 / 日別あり {sum("days" in r for r in rows)}店')
 

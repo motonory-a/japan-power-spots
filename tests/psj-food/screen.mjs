@@ -29,7 +29,7 @@ const server = createServer((req,res) => {
 await new Promise(done => server.listen(0,'127.0.0.1',done));
 const base = 'http://127.0.0.1:' + server.address().port + '/';
 const browser = await chromium.launch({executablePath:process.env.CHROMIUM_PATH,args:['--no-sandbox']});
-const data = readdirSync(join(root,'data/food-shops')).filter(f => f !== 'index.json').flatMap(f => JSON.parse(readFileSync(join(root,'data/food-shops',f))));
+const data = readdirSync(join(root,'data/food-shops')).filter(f => f !== 'index.json').flatMap(f => JSON.parse(readFileSync(join(root,'data/food-shops',f))).shops);
 const index = JSON.parse(readFileSync(join(root,'data/food-shops/index.json')));
 const ISE = 'osm-w555110597';
 const errors = [];
