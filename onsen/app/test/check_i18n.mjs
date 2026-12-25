@@ -31,7 +31,7 @@ const app = fs.readFileSync(p("App.js"), "utf8");
 const used = [...new Set([...app.matchAll(/\bt\(lang, "(\w+)"/g)].map((m) => m[1]))];
 const usedMissing = used.filter((k) => !keys.includes(k));
 check(`App.js で使う文言(${used.length} 個)が全部ある`, usedMissing.length === 0, ` (${usedMissing.join(", ")})`);
-const indirect = ["statusOk", "statusCover", "statusPrivate", "statusNg", "statusUnverified", "bought", "buyFailed", "restored", "nothingToRestore", "restoreFailed", "tabPlaces", "tabCards", "tabManners", "tabSprings"];
+const indirect = ["statusOk", "statusConditional", "statusCover", "statusPrivate", "statusNg", "statusUnverified", "bought", "buyFailed", "restored", "nothingToRestore", "restoreFailed", "tabPlaces", "tabCards", "tabManners", "tabSprings"];
 const unused = keys.filter((k) => !app.includes(`"${k}"`) && !indirect.includes(k));
 check("使われていない文言がない", unused.length === 0, ` (${unused.join(", ")})`);
 check("端末の言語から選ぶ:日本語", pickLang([{ languageTag: "ja-JP" }]) === "ja");

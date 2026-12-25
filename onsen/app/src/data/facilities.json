@@ -4,6 +4,7 @@
  "checked_by": "Claude (2026-12-20)",
  "statuses": [
   "ok",
+  "conditional",
   "cover",
   "private_only",
   "ng",
@@ -321,8 +322,8 @@
    "name_ja": "天山湯治郷",
    "type": "day_onsen",
    "address_ja": "神奈川県足柄下郡箱根町湯本茶屋208",
-   "tattoo": "ok",
-   "note_en": "The official Q&A says a guest with tattoos is not refused when visiting alone; groups of tattooed guests are refused. One small private bath in a suite is excluded.",
+   "tattoo": "conditional",
+   "note_en": "The official Q&A says a guest with tattoos is not refused when visiting alone; groups of tattooed guests are refused. Oku-no-Yu in the private room area is excluded.",
    "source": "https://tenzan.jp/qa/",
    "checked": "2026-12-20",
    "address_source": "https://tenzan.jp/qa/",

@@ -1,6 +1,7 @@
 // タトゥーの扱いの表示。決まり:「未確認」を OK と見せない。知らない値はすべて「未確認」として扱う。
 export const STATUS = {
   ok: { key: "statusOk", color: "#2E7D32", icon: "✓" },
+  conditional: { key: "statusConditional", color: "#B26A00", icon: "◐" },
   cover: { key: "statusCover", color: "#B26A00", icon: "◐" },
   private_only: { key: "statusPrivate", color: "#5E35B1", icon: "◐" },
   ng: { key: "statusNg", color: "#C62828", icon: "✕" },

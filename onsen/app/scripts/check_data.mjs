@@ -9,7 +9,7 @@ import fs from "fs";
 import path from "path";
 import { fileURLToPath, pathToFileURL } from "url";
 
-export const STATUSES = ["ok", "cover", "private_only", "ng", "unverified"];
+export const STATUSES = ["ok", "conditional", "cover", "private_only", "ng", "unverified"];
 export const SOURCE_KINDS = ["facility", "operator", "municipal", "tourism_official"];
 export const TYPES = ["sento", "day_onsen", "public_bath", "resort_onsen", "outdoor"];
 const FIELDS = ["id", "region", "name_en", "name_ja", "type", "address_ja", "tattoo", "note_en", "source", "checked", "address_source", "address_from"];

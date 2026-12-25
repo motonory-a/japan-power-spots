@@ -40,6 +40,12 @@ function Chip({ label, on, onPress }) {
 }
 function Badge({ lang, f }) {
   const st = statusOf(f);
+  if (st === STATUS.conditional) return (
+    <View style={{ flexShrink: 1 }}>
+      <Text style={[s.badgeText, { color: st.color }]}>{st.icon} {t(lang, st.key)}</Text>
+      {f.id === "hakone-tenzan" && <Text style={s.body}>{t(lang, "tenzanRule")}</Text>}
+    </View>
+  );
   return (
     <View style={[s.badge, { borderColor: st.color }]}>
       <Text style={[s.badgeText, { color: st.color }]}>{st.icon} {t(lang, st.key)}</Text>
@@ -71,8 +77,8 @@ function Places({ lang, pur, region, setRegion, setFacility, query, setQuery, sa
       <Btn kind="sub" label={t(lang,"back")} onPress={() => { setQuery(""); setSavedOnly(false); }} />
       {!list.length && <Text style={s.body}>{t(lang,"noPlaces")}</Text>}
       {list.map(f => <View style={s.card} key={f.id}>
-        <Pressable accessibilityRole="button" style={s.row} onPress={() => setFacility(f.id)}>
-          <View style={{flex:1}}><Text style={s.rowTitle}>{f.name_en}</Text><Text style={s.note}>{f.name_ja}</Text></View>
+        <Pressable accessibilityRole="button" style={[s.row, statusOf(f) === STATUS.conditional && { flexDirection: "column", alignItems: "stretch" }]} onPress={() => setFacility(f.id)}>
+          <View style={statusOf(f) === STATUS.conditional ? null : {flex:1}}><Text style={s.rowTitle}>{f.name_en}</Text><Text style={s.note}>{f.name_ja}</Text></View>
           <Badge lang={lang} f={f} />
         </Pressable>
         <Btn kind="sub" label={t(lang,"openAppleMaps")} onPress={() => open(appleMaps(f))} />
@@ -130,8 +136,8 @@ function Places({ lang, pur, region, setRegion, setFacility, query, setQuery, sa
         <Chip label={t(lang, "filterTattooOk")} on={onlyOk} onPress={() => setOnlyOk(true)} />
       </View>
       {list.map((f) => (
-        <Pressable key={f.id} accessibilityRole="button" style={s.row} onPress={() => setFacility(f.id)}>
-          <View style={{ flex: 1 }}>
+        <Pressable key={f.id} accessibilityRole="button" style={[s.row, statusOf(f) === STATUS.conditional && { flexDirection: "column", alignItems: "stretch" }]} onPress={() => setFacility(f.id)}>
+          <View style={statusOf(f) === STATUS.conditional ? null : { flex: 1 }}>
             <Text style={s.rowTitle}>{f.name_en}</Text>
             <Text style={s.note}>{f.name_ja}</Text>
           </View>
