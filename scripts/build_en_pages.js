@@ -373,9 +373,10 @@ const EDITION_URLS = fs.readdirSync(r('data/editions')).filter((f) => f.endsWith
     .concat(ed.cities.filter((c) => ed.buildCities.indexOf(c.key) !== -1).map((c) => ed.lang + '/cities/' + c.slug + '/')))
   .map((u) => [SITE + u, 'weekly']);
 // 特集一覧に掲載した記事だけを登録。下書きのHTMLは列挙しない。
-const seasonIndex = fs.readFileSync(r('season/index.html'), 'utf8');
-const articles = new Set(Array.from(seasonIndex.matchAll(/\bhref=["'](?:\.\/)?(\d{4}-\d{2}\.html)["']/gi), m => m[1]));
-if (!articles.size) throw new Error('特集一覧のリンクを確認してください');
+// The en-pages job already uses Python 3. Parse attributes, never markup in comments.
+const articles = JSON.parse(require('child_process').execFileSync('python3',
+  [r('scripts/season_links.py'), r('season/index.html')], {encoding:'utf8'}));
+if (!articles.length) throw new Error('特集一覧のリンクを確認してください');
 const seasonUrls = [[SITE + 'season/', 'weekly']];
 for (const name of articles) {
   const html = fs.readFileSync(r('season/' + name), 'utf8');
