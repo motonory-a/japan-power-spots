@@ -231,10 +231,25 @@ export function mountScreen(root, {
       h('span',{class:'pf-date'},t.checked + ' ' + date(s.checked), s.status === 'check' ? h('b',{},' · ' + t.check) : ''),
       h('button',{class:'pf-more', key:'open:' + s.key, 'aria-label':label + ' · ' + s.name, on:{click:() => go('detail',s.key)}},label,icon('next')));
   }
+  // 説明と食材の注意は同じカードに置く。店名と営業上の原文は残す。
+  function introduction(s) {
+    const local = s.world?.[t.code];
+    if (!local) return [
+      s.why && h('p',{class:'pf-why',...original},words(s,'why')),
+      !ja && t.original ? h('p',{class:'pf-note'},t.original) : ''
+    ];
+    const intro = inHoliday() && local.holidayIntro || local.intro;
+    const note = local.note || (!inHoliday() && local.regularNote);
+    return h('div',{class:'pf-world'},
+      h('p',{class:'pf-shop',lang:'ja-Latn'},s.reading),
+      h('p',{class:'pf-why'},intro),
+      local.description ? h('p',{class:'pf-food-info'},local.description) : '',
+      note ? h('p',{class:'pf-food-note'},note) : '');
+  }
   function card(s,v,style) {
     const chosen = v.filters.dish && s.dish.includes(v.filters.dish) ? v.filters.dish : s.dish[0];
     const badge = s.condition && h('p',{class:'pf-cond'},icon('people'),conditionText(s));
-    const why = s.why && h('p',{class:'pf-why',...original},words(s,'why'));
+    const why = introduction(s);
     if (style === 'dish') return h('article',{class:'pf-card pf-card-dish'},
       h('p',{class:'pf-site'},icon('gate'),spotLabel(s.spot_id,s.spot)), h(H(3),{class:'pf-name',...original},s.name), saveButton(s,v),
       way(s),restLine(s),badge,why,foot(s,t.open));
@@ -466,7 +481,7 @@ export function mountScreen(root, {
       picked ? [art(s,picked,'pf-art-wide'),h('p',{class:'pf-credit'},t.pictures)] : '',
       way(s), s.far ? h('p',{class:'pf-note'},t.farNote + (ja || t.code === 'zh' ? '。' : '. ') + t.place) : '',
       s.condition ? h('p',{class:'pf-cond'},icon('people'),conditionText(s)) : '',
-      words(s,'why') ? h('p',{class:'pf-why',...original},words(s,'why')) : '',
+      introduction(s),
       words(s,'tip') ? h('div',{class:'pf-tip'},h('b',{},t.tip),h('p',original,words(s,'tip'))) : '',
       newYear(s),
       h('dl',{},[...(off || inside ? [] : dated).map(p => [t.fill(p.on === 'weekday' ? 'weekdays' : 'everyday',{a:md(p.from),b:md(p.to)}),p.hours,1]),
@@ -546,7 +561,7 @@ export function mountScreen(root, {
     else if (v.scope === 'saved') saved(main,v);
     else if (mode === 'near') near(main,v);
     else find(main,v);
-    main.append(h('div',{class:'pf-end'}, v.view === 'detail' || v.view === 'map' ? '' : [h('p',{},t.pictures),h('p',{},t.change)], h('p',{},t.noAds), t.original ? h('p',{},t.original) : ''));
+    main.append(h('div',{class:'pf-end'}, v.view === 'detail' || v.view === 'map' ? '' : [h('p',{},t.pictures),h('p',{},t.change)], h('p',{},t.noAds)));
     const head = embedded ? '' : h('header',{class:'pf-head'},
       v.canBack ? h('button',{class:'pf-back', key:'back','aria-label':t.back, on:{click:back}},icon('back')) :
         h('a',{class:'pf-back', key:'back','aria-label':t.back, href:mode === 'near' ? new URL('food.html',langRoot).href : langRoot.href},icon('back')),

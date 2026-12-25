@@ -347,6 +347,8 @@ def build():
         # 日付 → [0]休み / [1, 時刻]営業 / [2]館の予定だけ / [3]予約品の受け渡しだけ / [4, 時刻と断り]夜・売店・朝食だけなど。出典は店ごとにまとめる
         shops[key]['days'] = {d: [DAY_CODE[v['state']], *([v['hours']] if v['hours'] else [])] for d, v in sorted(table.items())}
         shops[key]['days_source'] = list(dict.fromkeys(re.sub(r'\?doing_wp_cron=[\d.]+$', '', v['source']) for v in table.values()))
+    from food_shops.world_pack import apply
+    apply(shops)
     rows = sorted(shops.values(), key=lambda r: (PREFS.index(r['pref']), r['spot_id'], r['name']))
     asked = sorted({r['spot_id'] for r in rows})
     spots = json.loads(subprocess.run(['node', os.path.join(ROOT, 'scripts/food_shop_spots.cjs')], input=json.dumps(asked), capture_output=True, text=True, check=True).stdout)

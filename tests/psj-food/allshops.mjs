@@ -67,7 +67,13 @@ function readAll({spots,language,siteRoot}) {
     const index = await (await fetch('/data/food-shops/index.json')).json();
     const memo = window.memo ||= new Map(), out = [], lunch = [];
     const fetcher = async url => { if (!memo.has(url)) memo.set(url,await (await fetch(url)).text()); return new Response(memo.get(url)); };
+    // 全組の文言試験では、履歴の待機を省く。実ブラウザーの戻る・位置はscreen.mjsで別に検査。
     const box = document.body.appendChild(document.createElement('div'));
+    box.hidden = true;
+    let baseState;
+    history.replaceState = state => { baseState = state; };
+    history.pushState = () => {};
+    history.back = () => dispatchEvent(new PopStateEvent('popstate',{state:baseState}));
     const until = async ok => { for (let i = 0; !ok(); i++) { if (i > 4000) throw new Error('待ちきれない'); await new Promise(r => setTimeout(r,2)); } };
     for (const id of spots) {
       let v;
@@ -99,6 +105,7 @@ function readAll({spots,language,siteRoot}) {
       screen.unmount();
     }
     box.remove();
+    for (const method of ["replaceState","pushState","back"]) delete history[method];
     return {out,lunch};
   })();
 }
@@ -107,23 +114,38 @@ const all = Object.keys(index.spots);
 const find = r => { const [pref,id] = JSON.parse(r.key); return shops.find(s => s.pref === pref && s.spot_id === id && s.name === r.name); };
 const holiday = ['2026-12-29','2026-12-30','2026-12-31','2027-01-01','2027-01-02','2027-01-03','2027-01-04','2027-01-05','2027-01-06','2027-01-07'];
 const plain = s => s.replace(/\s+/g,'');
-await check('A 期間中の全店×10日:日別表に無い時刻が、一覧にも、くわしい画面にも出ない',async () => {
+await check('A 期間中の全店×前後を含む12日×6言語:日別表に無い時刻が、一覧にも、くわしい画面にも出ない',async () => {
   const {ctx,page} = await setup({at:'2026-12-29T00:00:01+09:00'});
   const bad = [];
   try {
     await page.goto(base + 'robots.txt');
-    for (const day of holiday) for (const language of day === '2027-01-01' ? ['ja','en','zh','ko','fr','es'] : ['ja']) {
+    for (const day of ['2026-12-28', ...holiday, '2027-01-08']) for (const language of ['ja','en','zh','ko','fr','es']) {
       await page.clock.setFixedTime(new Date(day + (day === holiday[0] ? 'T00:00:01+09:00' : day === holiday.at(-1) ? 'T23:59:58+09:00' : 'T12:00:00+09:00')));
+      console.log(day,language);
       const {out:rows,lunch} = await page.evaluate(readAll,{spots:all,language,siteRoot:base});
       if (language === 'ja') for (const x of lunch) {
         const s = shops.find(s => s.spot_id === x.id && x.shop.endsWith(' · ' + s.name)), code = s.days?.[day]?.[0];
         const want = {0:'今日はお休み',3:'今日は予約品の受け渡しだけ',4:'今日は時間や使い方が限られます'}[code];
         if (want ? !x.title.startsWith(want) : /^今日は/.test(x.title)) bad.push(day + ' 昼の一覧の見出し ' + s.name + ' ' + x.title);
       }
+      const held = ['三峯神社 興雲閣（昼会席）','休暇村能登千里浜 レストラン日本海'];
+      assert.equal(new Set(rows.map(r => r.key)).size + held.length,422);
+      for (const name of held) assert(!rows.some(r => r.name === name), name);
       assert.equal(rows.length,shops.length,day + ' 全店を開けていない');
       for (const r of rows) {
         const s = find(r), at = day + ' ' + language + ' ' + (s?.name || r.key), table = s?.days || {}, now = table[day];
         if (!s) { bad.push(at + ' 店が合わない'); continue; }
+        if (language !== 'ja') {
+          const local = s.world[language], special = holiday.includes(day);
+          const intro = special && local.holidayIntro || local.intro;
+          const note = local.note || (!special && local.regularNote);
+          const description = local.description;
+          if (special && [local.regularNote, local.holidayIntro && local.intro].some(x => x && (r.card.includes(x) || r.detail.includes(x)))) bad.push(at + ' 通常時刻');
+          for (const word of [intro, description, note, s.reading].filter(Boolean)) {
+            if (!r.card.includes(word) || !r.detail.includes(word)) bad.push(at + ' 翻訳・読みの欠落 ' + word);
+          }
+        }
+        if (!holiday.includes(day)) continue;
         if (!r.ruled) bad.push(at + ' 年末年始の欄が無い');
         const outside = r.detail.replaceAll(s.name,'').match(CLOCK) || r.card.replaceAll(s.name,'').replace(r.rest,'').match(CLOCK);
         if (outside) bad.push(at + ' 表の外の時刻:' + outside[0]);

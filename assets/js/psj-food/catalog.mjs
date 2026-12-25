@@ -80,7 +80,13 @@ export function normalize(raw, pref, today = jstDate()) {
   const officialSource = url && source.some(s => new URL(s).hostname === new URL(url).hostname);
   const key = JSON.stringify([pref, spot_id || spot, clean(raw.id) ||
     [fold(name), point ? lat : null, point ? lon : null, point ? null : url]]);
+  const days = dayTable(raw.days);
+  // TEXT-PACK-08 #345。公式の曜日に不一致。元の日別表は残し、営業確定としては扱わない。
+  if (spot_id === 'osm-w509411458' && name === 'オールデイダイニング「ORIGAMI」') {
+    delete days['2026-12-30'];
+  }
   const shop = {
+    world:raw.world, reading:clean(raw.reading),
     key, id:clean(raw.id), pref, name, spot_id, spot, kind:raw.kind, checked, status, osm, source, url,
     name_kana:clean(raw.name_kana), name_romaji:clean(raw.name_romaji),
     spot_names:strings(raw.spot_names), dish:strings(raw.dish), time:strings(raw.time).filter(t => times.includes(t)),
@@ -93,7 +99,7 @@ export function normalize(raw, pref, today = jstDate()) {
     price:status === 'ok' && officialSource && !osm ? clean(raw.price) : '',
     reserve_url:status === 'ok' && url && !osm ? webLink(raw.reserve_url) : null,
     // 歩いて行けない店と、だれでも入れるわけではない店。画面で分けて出す。
-    far:raw.far === true, no_art:raw.no_art === true, walk_from:clean(raw.walk_from), days:dayTable(raw.days),
+    far:raw.far === true, no_art:raw.no_art === true, walk_from:clean(raw.walk_from), days,
     days_source:strings(raw.days_source).map(webLink).filter(Boolean),
     use:['takeout','goods','bar'].includes(raw.use) ? raw.use : '',
     periods:(Array.isArray(raw.periods) ? raw.periods : []).filter(p => isDay(p?.from) && isDay(p?.to) && clean(p.hours))
