@@ -38,8 +38,9 @@ for(let i=1;i<=47;i++){
   const all=new Set(shops.map(r=>r[0]));
   assert.equal(all.size,shops.length);
   const seen=new Set();
+  const before=requests.length;
   const views=await Promise.all(points.map(s=>nearbyFood(i,s[0],{all:true})));
-  assert.equal(requests.length,i+1);
+  assert.equal(requests.length-before,i===13 ? points.length : 1);
   assert.equal((await nearbyFood(code,'missing')).covered,false);
   for(const [j,v] of views.entries()){
     assert(v.covered && v.spot_id===points[j][0] && v.credit.includes('OpenStreetMap'));

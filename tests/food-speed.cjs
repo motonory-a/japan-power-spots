@@ -2,7 +2,7 @@ const {chromium}=require('playwright'),fs=require('node:fs'),http=require('node:
 const root=process.argv[2]||'.';
 const srv=http.createServer((r,s)=>{
  if(r.url==='/'){s.setHeader('Content-Type','text/html');return s.end('<meta name="viewport" content="width=device-width"><div id="credit"></div><div id="list"></div>')}
- if(!/^\/(assets\/js\/food-(nearby|matches)\.mjs|data\/food-nearby\/\d\d.json.gz)$/.test(r.url)){s.writeHead(404);return s.end()}
+ if(!/^\/(assets\/js\/food-(nearby|matches)\.mjs|data\/food-nearby\/\d\d(\/(osm-[nwr]|wd-Q)\d+)?\.json\.gz)$/.test(r.url)){s.writeHead(404);return s.end()}
  s.setHeader('Content-Type',r.url.endsWith('mjs')?'text/javascript':'application/gzip');
  s.setHeader('Cache-Control','no-store');s.end(fs.readFileSync(root+r.url));
 });

@@ -1,6 +1,6 @@
 import {matches} from './food-matches.mjs';
 // Importing this module performs no network or storage access.
-// One compressed prefecture per explicit open. Only the last request is retained.
+// Cache only the current prefecture. Tokyo is fetched by spot.
 let cached;
 const radius = 900;
 function metres(lat, lon, y, x) {
@@ -10,47 +10,57 @@ function metres(lat, lon, y, x) {
   return 12742000*Math.asin(Math.sqrt(h));
 }
 
-async function read(pref) {
-  const url = new URL('../../data/food-nearby/'+pref+'.json.gz',import.meta.url);
+async function read(pref,key) {
+  const url = new URL('../../data/food-nearby/'+key+'.json.gz',import.meta.url);
   const response = await fetch(url);
+  if (response.status===404 && key!==pref) return read(pref,pref);
   if (!response.ok) throw new Error('food data: '+response.status);
   const bytes = new Uint8Array(await response.arrayBuffer());
   // A host may already have decoded Content-Encoding:gzip.
   const body = bytes[0] === 31 && bytes[1] === 139
     ? await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).json()
     : JSON.parse(new TextDecoder().decode(bytes));
-  if (body.version !== 1 || body.pref !== pref || body.status !== 'check' ||
+  if (body.version !== 1 || body.screened !== 2 || body.pref !== pref || body.status !== 'check' ||
       !Array.isArray(body.spots) || !Array.isArray(body.shops)) throw new Error('invalid food shard');
+  if (key!==pref && (body.spots.length!==1 || '13/'+body.spots[0][0]!==key))
+    throw Error('wrong Tokyo shard');
   return body;
 }
 
 export async function nearbyFood(code, spotId, {all=false, editorial=[], locale="ja"}={}) {
   const pref = String(code).padStart(2,'0');
   if (!/^(0[1-9]|[1-3][0-9]|4[0-7])$/.test(pref)) throw new RangeError('prefecture');
-  if (cached?.pref !== pref) {
-    const promise = read(pref);
-    cached = {pref,promise};
-    promise.catch(()=>{ if (cached?.promise === promise) cached = undefined; });
+  const key=pref==='13' && /^(osm-[nwr]\d+|wd-Q\d+)$/.test(spotId) ? '13/'+spotId : pref;
+  if(cached?.pref!==pref)cached={pref,requests:new Map()};
+  const requests=cached.requests;
+  if(!requests.has(key)){
+    const promise=read(pref,key);
+    requests.set(key,promise);
+    promise.catch(()=>requests.delete(key));
   }
-  const data = await cached.promise;
+  const data=await requests.get(key);
   const spot = data.spots.find(s=>s[0] === spotId);
   const result = {pref, spot_id:spotId, covered:!!spot, shops:[], credit:data.credit,
     source:data.source, license:data.license, checked:data.checked, osm_date:data.osm_date};
-  if (!spot) return {...result,total:0};
+  if (!spot) return {...result,total:0,available:0};
+  result.total=0;
   for (const [osm,name,k,y,x,cuisine,hours,url,wc,chain,since] of data.shops) {
     const lat = y/1e6, lon = x/1e6;
     if (Math.abs(lat-spot[2])>.009 || Math.abs(lon-spot[3])>.013) continue;
     const distance = metres(spot[2],spot[3],lat,lon);
     if (distance > radius) continue;
+    result.total++;
+    if(held.has(osm))continue;
     const type = {n:'node',w:'way',r:'relation'}[osm[0]];
     result.shops.push({spot_id:spotId,spot:spot[1],pref,osm,name,kind:data.kinds[k],lat,lon,since:since??null,
       straight_m:Math.round(distance),walk_min:null,cuisine:cuisine??null,hours:hours??null,
-      website_candidate:url??null,wheelchair:['no','yes','limited'][wc]??null,
+      website_candidate:null,wheelchair:['no','yes','limited'][wc]??null,
       chain:chain === 1 ? true : null,status:'check',checked:data.checked,
       source:'https://www.openstreetmap.org/'+type+'/'+osm.slice(1)});
   }
   result.shops = preferEditorial(result.shops,editorial);
-  result.total=result.shops.length;
+
+  result.available=result.shops.length;
   if (!all) result.shops=shortlist(result.shops,data.terms,Number(data.checked.slice(0,4)));
   else result.shops.sort((a,b)=>Number(a.chain)-Number(b.chain)||a.straight_m-b.straight_m||a.osm.localeCompare(b.osm));
   for (const s of result.shops) s.kind_label=foodKind(s.kind,locale);
@@ -98,7 +108,7 @@ export function localSignals(shop, terms, year) {
   };
   return {score:Object.values(points).reduce((a,b)=>a+b,0),match:match??null,points};
 }
-export const held=new Set(['n7278459965','w103997786']); // Unclear spelling and parking feature, pending review.
+export const held=new Set(['n7278459965','w103997786','n5509694424']); // Unclear spelling and parking feature, pending review.
 export function shortlist(shops,terms,year){
   // Keep chains separate; take at most 20 nearby candidates, then order by distance band.
   const close=shops.filter(s=>!held.has(s.osm)).sort((a,b)=>Number(a.chain)-Number(b.chain)||a.straight_m-b.straight_m||a.osm.localeCompare(b.osm)).slice(0,20);

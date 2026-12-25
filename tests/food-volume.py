@@ -80,12 +80,23 @@ def release():
     assert not selected and len(by_id)>=30000
     blank=json.loads((b.ROOT/'tests/food-blank.json').read_text())
     assert len(set(blank))==192
-    assert all(i in by_id and not b.expand(by_id[i])['website_candidate'] for i in blank)
+    # 1p has an independent relocation warning. Never restore it for a URL test.
+    assert set(blank)-by_id.keys()=={'n7518225442'}
+    assert not any(b.expand(row)['website_candidate'] for row in by_id.values())
+    review=json.loads((b.ROOT/'tests/food-recheck.json').read_text())
+    assert set(review['media'].values())-by_id.keys()=={'n3591609128'} # 5e
+    assert not set(by_id).intersection(b.REVIEW_HOLD)
+    assert all(i in by_id for i in ('w103997824','w347727785','n3735576224','n4994365435','n3889963757'))
+    assert b.expand(by_id['n14456898507'])['hours'] is None
+
     assert not set(by_id).intersection(('n5333270433','n8913920618','n13824677462'))
     pairs=json.loads((b.ROOT/'scripts/food-review.json').read_text())
     assert len(pairs)==92
     for a,_,other,_,keep,_ in pairs:
-        assert {a,other}.intersection(by_id)==({keep} if keep else {a,other})
+        if keep:assert {a,other}.intersection(by_id)=={keep}
+    assert len(b.PAIR_ROWS)==170
+    for ref,a,_,_,other,_,_,_,keep,_ in b.PAIR_ROWS:
+        assert {a,other}.intersection(by_id)==({keep} if keep!='both' else {a,other}),ref
     print('independent distances:',len(counts),sum(counts.values()),len(by_id))
 
 if __name__=='__main__':

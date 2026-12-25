@@ -1,5 +1,6 @@
 """Build ODbL-only prefecture shards. Never mix editorial copy into the OSM export."""
 import argparse
+from food_state import signals, aliases
 import datetime
 import collections
 import gzip
@@ -32,7 +33,7 @@ def distance(a,b,c,d):
     return 12742000*math.asin(math.sqrt(h))
 
 # Host-only test. Do not request aggregator pages, even to validate a URL.
-MEDIA = frozenset("""gorp.jp gnavi.co.jp gurunavi.com owst.jp hotpepper.jp tabelog.com retty.me
+MEDIA = frozenset("""favy.jp foodre.jp goope.jp jbplt.jp lit.link machipeta.site shop-pro.jp stores.jp thebase.in therestaurant.jp tumblr.com gorp.jp gnavi.co.jp gurunavi.com owst.jp hotpepper.jp tabelog.com retty.me
     ikyu.com tablecheck.com tablecheck.jp epark.jp epark.co.jp ozmall.co.jp toreta.in
     pocket-concierge.jp omakase.in omakaseje.com restaurant-board.com yoyaku.toreta.in
     kdash-yoyaku.com reserva.be airrsv.net select-type.com supleks.jp hitosara.com
@@ -61,7 +62,7 @@ def clean(s,limit):
     return s.strip() or None
 
 def closed(t):
-    return (t.get('_flag') or t.get('access') in ('no','private','employees')
+    return (signals(t) or t.get('_flag') or t.get('access') in ('no','private','employees')
             or any(t.get(k,'no').lower() not in ('no','false','0','') for k in
                    'temporarily_closed closed:amenity closed:shop demolished:shop closed removed disused abandoned demolished construction vacant end_date disused:amenity disused:shop abandoned:amenity abandoned:shop demolished:amenity'.split())
             or (t.get('opening_date','')[:10] > CHECKED and re.match(r'^\d{4}',t.get('opening_date','')))
@@ -71,8 +72,9 @@ def closed(t):
 def shutdown(t):
     # Temporary holidays, private access and construction do not establish closure.
     keys = ('closed','disused','removed','abandoned','demolished','end_date')
-    return any(t.get(k,'no').lower() not in ('no','0','false','') for k in t
-               if k.split(':')[0] in keys) or bool(t.get('_flag')) or t.get('opening_hours','').lower()=='permanently closed' or bool(
+    return signals(t) in ('state','review','building') or any(
+        t.get(k,'no').lower() not in ('no','0','false','') for k in t
+        if k in keys or (k.split(':')[0] in keys and k.endswith((':amenity',':shop',':building')))) or bool(t.get('_flag')) or t.get('opening_hours','').lower()=='permanently closed' or bool(
         re.search('閉店|閉業|廃業|移転|permanently closed', t.get('name',''), re.I))
 
 def separate(a,b):
@@ -91,11 +93,18 @@ def unpack(raw):
     brand=norm(t.get('brand:ja') or t.get('brand',''))
     wc={'yes':1,'limited':2,'no':0}.get(t.get('wheelchair'))
     row=[oid,name,KIND.index(kind),round(lat*1e6),round(lon*1e6),clean(t.get('cuisine'),80),
-         clean(t.get('opening_hours'),150),url(t.get('website') or t.get('contact:website')),wc]
+         clean(t.get('opening_hours'),150),None,wc]  # No unverified links in releases.
+    if row[6] and any(unicodedata.category(ch)=='Co' for ch in row[6]):
+        row[6]=None
     return row,brand
 
 def enc(obj):
     return json.dumps(obj,ensure_ascii=False,separators=(',',':')).encode()
+
+REVIEW_HOLD=set(json.loads((ROOT/'scripts/food-hold.json').read_text()).values())
+PAIR_ROWS=[line.split('\t') for line in (ROOT/'scripts/food-pairs.tsv').read_text().splitlines()[1:]]
+# Do not backfill Tokyo with candidates outside the reviewed snapshot.
+DEFERRED=set((ROOT/'scripts/food-deferred.txt').read_text().split())
 
 def nearby(spots,raw,stats):
     grid=collections.defaultdict(list)
@@ -111,9 +120,12 @@ def nearby(spots,raw,stats):
         stats['raw']+=1
         if closed(item[2]):
             stats['excluded']+=1
-            name=norm(item[2].get('name:ja') or item[2].get('name',''))
             if shutdown(item[2]):
-                excluded[name].append((item[3],item[4],item[2]))
+                for name in set(map(norm,aliases(item[2]))):
+                    if name:excluded[name].append((item[3],item[4],item[2]))
+            continue
+        if item[0] in REVIEW_HOLD:
+            stats['pending']+=1
             continue
         parsed=unpack(item)
         if not parsed:
@@ -145,7 +157,7 @@ def nearby(spots,raw,stats):
         lat,lon=row[3]/1e6,row[4]/1e6
         tags=meta[oid]
         if any(distance(lat,lon,y,x)<=12 and not separate(tags,old)
-               for y,x,old in excluded.get(key,())):
+               for alias in set(map(norm,aliases(tags))) if alias for y,x,old in excluded.get(alias,())):
             stats['excluded_duplicate']+=1
             continue
         if oid in found or any(distance(lat,lon,y,x)<=(160 if row[2]==5 else 35) and not separate(tags,other) for y,x,other in seen[key]):
@@ -169,6 +181,19 @@ def nearby(spots,raw,stats):
         if distance(left[3]/1e6,left[4]/1e6,right[3]/1e6,right[4]/1e6)>35: continue
         del found[b if keep==a else a]
         stats['reviewed_merge']+=1
+    for ref,a,_,_,b,_,_,_,keep,why in PAIR_ROWS:
+        if keep=='both' or why=='前回同定' or a not in found or b not in found:continue
+        left,right=found[a][0],found[b][0]
+        if separate(meta[a],meta[b]):continue
+        if distance(left[3]/1e6,left[4]/1e6,right[3]/1e6,right[4]/1e6)>35:continue
+        assert keep in (a,b),ref
+        del found[b if keep==a else a]
+        stats['pair_hold']+=1
+    # Apply the snapshot boundary after choosing representatives, never promote
+    # a second mapped copy merely because its first ID missed the size cut.
+    for oid in DEFERRED.intersection(found):
+        del found[oid]
+        stats['deferred']+=1
     return found
 
 def load_spots():
@@ -177,7 +202,13 @@ def load_spots():
 def build(spots,raw):
     stats=collections.Counter()
     with gzip.open(raw,'rt',encoding='utf8') as stream:
-        found=nearby(spots,map(json.loads,stream),stats)
+        def reviewed():
+            for line in stream:
+                item=json.loads(line)
+                if '_review' not in item[2]:
+                    raise ValueError('Re-extract PBF: missing pre-filter state')
+                yield item
+        found=nearby(spots,reviewed(),stats)
     return found,stats
 
 def editorial(spots):
@@ -242,7 +273,7 @@ def terms(pref):
 def packed(pref,points,items,date):
     # Geographic ordering improves compression. Keep each shop only once per shard.
     items=sorted(items,key=lambda r:(r[3]//2500,r[4]//2500,r[3],r[0]))
-    return gzip.compress(enc(dict(version=1,pref=pref,osm_date=date,checked=CHECKED,
+    return gzip.compress(enc(dict(version=1,screened=2,pref=pref,osm_date=date,checked=CHECKED,
                     credit=CREDIT,license='https://opendatacommons.org/licenses/odbl/1-0/',
                     source='https://www.openstreetmap.org/copyright',status='check',
                     terms=terms(pref),kinds=KIND,spots=points,shops=items)),compresslevel=9,mtime=0)
@@ -295,6 +326,13 @@ def generate(raw,out,date):
         data,ids,cut=shard(p,points,found,date)
         assert len(data)<=LIMIT
         (out/(p+'.json.gz')).write_bytes(data)
+        if p=='13':
+            folder=out/p
+            folder.mkdir(exist_ok=True)
+            for point in points:
+                sid=point[0]
+                local=[found[i][0] for i in ids if any(q==p and s==sid for _,q,s in found[i][1])]
+                (folder/(sid+'.json.gz')).write_bytes(packed(p,[point],local,date))
         chosen.update(ids)
         for oid in ids:
             for _,pref,sid in found[oid][1]:

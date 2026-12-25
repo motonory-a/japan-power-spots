@@ -6,6 +6,7 @@ import sys
 import subprocess
 from pathlib import Path
 import osmium as osm
+from food_state import signals
 
 KINDS = {
     'amenity': {'restaurant':'meal','fast_food':'meal','food_court':'meal','cafe':'cafe',
@@ -47,7 +48,10 @@ def shops(path, out):
             return
         if kind=='sake' and not any(s in name+' '+tags.get('product','') for s in ['酒造','酒蔵','清酒','醸造','sake','銘醸']):
             return
-        return [obj.type_str()+str(obj.id),kind,{k:v for k,v in tags.items() if k in KEEP}]
+        reason=signals(tags)
+        kept={k:v for k,v in tags.items() if k in KEEP and k not in ('description','note')}
+        kept['_review']=reason
+        return [obj.type_str()+str(obj.id),kind,kept]
     # Keep geometry references for matching ways only. No national location index.
     relations, outer, ways, stores = {}, set(), {}, {}
     for r in candidates(osm.osm.RELATION):
@@ -75,10 +79,6 @@ def shops(path, out):
         if (int(lat*50),int(lon*50)) not in cells:
             return
         counts[item[1]]+=1
-        # Only retain a closure indicator from free text; never export notes.
-        t=item[2]
-        memo=(t.pop('description','')+' '+t.pop('note','')).lower()
-        t['_flag']=any(x in memo for x in ('閉店','廃業','移転','閉業','permanently closed','demolished','閉鎖','休業','閉館','営業終了','shut down','no longer exists','out of business','permanent closure'))
         out.write(json.dumps([*item,lat,lon],ensure_ascii=False)+'\n')
     def center(item,refs):
         if not refs or not all(n in coords for n in refs):
