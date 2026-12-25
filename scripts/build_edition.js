@@ -525,7 +525,7 @@ ${hero || `<header class="ed-hero">
       <p>${T.akkiLinks}</p>
     </div>
   </section>
-  ${heroCredits || cardCredits ? heroCredits + cardCredits + '\n  ' : ''}<p class="ed-credits" data-credits hidden></p>
+  ${LANG === 'en' ? '<link rel="stylesheet" href="../assets/css/store-tile.css">\n  <script src="../assets/js/store-tile.js" defer></script>\n  ' : ''}${heroCredits || cardCredits ? heroCredits + cardCredits + '\n  ' : ''}<p class="ed-credits" data-credits hidden></p>
 </main>
 ` + foot(depth);
 }

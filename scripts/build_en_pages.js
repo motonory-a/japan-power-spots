@@ -372,7 +372,16 @@ const EDITION_URLS = fs.readdirSync(r('data/editions')).filter((f) => f.endsWith
   .filter((ed) => ed.live).flatMap((ed) => [ed.lang + '/cities/', ed.lang + '/guide/', ed.lang + '/finder/', ed.lang + '/plan/']
     .concat(ed.cities.filter((c) => ed.buildCities.indexOf(c.key) !== -1).map((c) => ed.lang + '/cities/' + c.slug + '/')))
   .map((u) => [SITE + u, 'weekly']);
-const urls = [[SITE, 'daily'], [SITE + 'onsen/', 'monthly'], [SITE + 'privacy/', 'monthly'], [SITE + 'en/', 'weekly']].concat(EDITION_URLS, [ [SITE + 'zh/', 'weekly'], [SITE + 'ko/', 'weekly'], [SITE + 'fr/', 'weekly'], [SITE + 'es/', 'weekly'], [SITE + 'en/spots/', 'weekly']]).concat(
+// 特集一覧に掲載した記事だけを登録。下書きのHTMLは列挙しない。
+const seasonIndex = fs.readFileSync(r('season/index.html'), 'utf8');
+const articles = new Set(Array.from(seasonIndex.matchAll(/\bhref=["'](?:\.\/)?(\d{4}-\d{2}\.html)["']/gi), m => m[1]));
+if (!articles.size) throw new Error('特集一覧のリンクを確認してください');
+const seasonUrls = [[SITE + 'season/', 'weekly']];
+for (const name of articles) {
+  const html = fs.readFileSync(r('season/' + name), 'utf8');
+  if (!/<meta\b[^>]*\bnoindex\b/i.test(html)) seasonUrls.push([SITE + 'season/' + name, 'monthly']);
+}
+const urls = [[SITE, 'daily'], [SITE + 'onsen/', 'monthly'], [SITE + 'privacy/', 'monthly'], [SITE + 'en/', 'weekly']].concat(seasonUrls, EDITION_URLS, [ [SITE + 'zh/', 'weekly'], [SITE + 'ko/', 'weekly'], [SITE + 'fr/', 'weekly'], [SITE + 'es/', 'weekly'], [SITE + 'en/spots/', 'weekly']]).concat(
   ['', 'en/', 'zh/', 'ko/', 'fr/', 'es/'].flatMap((l) => ['gourmet', 'gourmet-guide', 'gourmet-shrine', 'ranking'].map((g) => [SITE + l + g + '.html', 'monthly'])),
   pages.map((p) => [SITE + 'en/spots/' + p.slug + '.html', 'monthly']));
 fs.writeFileSync(r('sitemap.xml'), '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
