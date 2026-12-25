@@ -3,7 +3,7 @@
 // AIは使わない。データはアプリの中だけ(電波なしで読める)。外へ何も送らない。地図・公式ページ・メールは外のアプリで開く。
 // 無料:一部の地域と受付カード2枚。買い切り:全地域と受付カードすべて。
 import React, { useState, useMemo } from "react";
-import { SafeAreaView, ScrollView, View, Text, Pressable, StyleSheet, Linking } from "react-native";
+import { SafeAreaView, ScrollView, View, Text, TextInput, Pressable, StyleSheet, Linking } from "react-native";
 import { StatusBar } from "expo-status-bar";
 import * as Localization from "expo-localization";
 import * as Speech from "expo-speech";
@@ -16,6 +16,9 @@ import { CARDS, SPEECH_LANG } from "./src/data/cards.js";
 import { STEPS } from "./src/data/etiquette.js";
 import DATA from "./src/data/facilities.json";
 import SPRINGS from "./src/data/springs.json";
+
+import { loadIds, storeIds } from "./src/favorites";
+import { matches, validIds } from "./src/placeFilter.js";
 
 const C = { teal: "#0F5E63", paper: "#F6F3EC", ink: "#1D2321", sub: "#5C6461", line: "#DCD6C8", white: "#FFFFFF" };
 const open = (url) => Linking.openURL(url).catch(() => {});
@@ -58,12 +61,36 @@ function Unlock({ lang, pur }) {
   );
 }
 
-function Places({ lang, pur, region, setRegion, setFacility }) {
+function Places({ lang, pur, region, setRegion, setFacility, query, setQuery, saved, savedOnly, setSavedOnly }) {
   const [onlyOk, setOnlyOk] = useState(false);
   const canSee = (r) => pur.own || FREE_REGIONS.includes(r);
+  if (!region && (query.trim() || savedOnly)) {
+    const list = matches(DATA, query, savedOnly, saved, canSee);
+    return <View>
+      {searchBar()}
+      <Btn kind="sub" label={t(lang,"back")} onPress={() => { setQuery(""); setSavedOnly(false); }} />
+      {!list.length && <Text style={s.body}>{t(lang,"noPlaces")}</Text>}
+      {list.map(f => <View style={s.card} key={f.id}>
+        <Pressable accessibilityRole="button" style={s.row} onPress={() => setFacility(f.id)}>
+          <View style={{flex:1}}><Text style={s.rowTitle}>{f.name_en}</Text><Text style={s.note}>{f.name_ja}</Text></View>
+          <Badge lang={lang} f={f} />
+        </Pressable>
+        <Btn kind="sub" label={t(lang,"openAppleMaps")} onPress={() => open(appleMaps(f))} />
+      </View>)}
+    </View>;
+  }
+  function searchBar() {
+    return <View>
+      <TextInput style={[s.card,s.body]} accessibilityLabel={t(lang,"searchPlaces")}
+        placeholder={t(lang,"searchPlaces")} value={query} onChangeText={setQuery}
+        maxLength={90} autoCorrect={false} autoCapitalize="none" />
+      <Chip label={t(lang,"savedPlaces")} on={savedOnly} onPress={()=>setSavedOnly(!savedOnly)} />
+    </View>;
+  }
   if (!region) {
     return (
       <View>
+        {searchBar()}
         <Text style={s.lead}>{t(lang, "tagline")}</Text>
         <Text style={s.h2}>{t(lang, "regionsTitle")}</Text>
         {DATA.regions.map((r) => {
@@ -115,7 +142,7 @@ function Places({ lang, pur, region, setRegion, setFacility }) {
   );
 }
 
-function Facility({ lang, f, onBack }) {
+function Facility({ lang, f, onBack, selected, toggle }) {
   const st = statusOf(f);
   const src = DATA.sources[hostOf(f.source)] || {};
   return (
@@ -123,6 +150,7 @@ function Facility({ lang, f, onBack }) {
       <Btn kind="sub" label={t(lang, "back")} onPress={onBack} />
       <Text style={s.h1}>{f.name_en}</Text>
       <Text style={s.jaName}>{f.name_ja}</Text>
+      <Btn kind="sub" label={t(lang,selected?"removeSaved":"saveHere")} onPress={toggle} />
       <Text style={s.h2}>{t(lang, "policyTitle")}</Text>
       <Badge lang={lang} f={f} />
       {st === STATUS.unverified && <Text style={s.body}>{t(lang, "statusUnverifiedHelp")}</Text>}
@@ -246,16 +274,29 @@ export default function App() {
   const [tab, setTab] = useState("places");
   const [region, setRegion] = useState(null);
   const [facilityId, setFacility] = useState(null);
+  const [query,setQuery] = useState("");
+  const [savedOnly,setSavedOnly] = useState(false);
+  const [saved,setSaved] = useState(() => {
+    try { return validIds(DATA,loadIds()); } catch { return null; }
+  });
+  const [failed,setFailed] = useState(false);
+  function toggle() {
+    if (!saved || !facility) return;
+    const ids = saved.includes(facility.id) ? saved.filter(id=>id!==facility.id) : [...saved,facility.id];
+    try { storeIds(ids); setSaved(ids); setFailed(false); }
+    catch { setFailed(true); }
+  }
   const pur = usePurchases();
   const facility = useMemo(() => DATA.facilities.find((f) => f.id === facilityId) || null, [facilityId]);
   const go = (x) => { setTab(x); setFacility(null); if (x !== "places") Speech.stop(); };
   return (
     <SafeAreaView style={s.safe}>
       <StatusBar style="dark" />
-      <ScrollView contentContainerStyle={s.page}>
-        {tab === "places" && (facility
-          ? <Facility lang={lang} f={facility} onBack={() => setFacility(null)} />
-          : <Places lang={lang} pur={pur} region={region} setRegion={setRegion} setFacility={setFacility} />)}
+      <ScrollView key={facilityId || region || tab} keyboardShouldPersistTaps="handled" contentContainerStyle={s.page}>
+        {(failed || !saved) && <Text accessibilityRole="alert" style={s.warn}>{t(lang,"saveError")}</Text>}
+        {tab === "places" && (facility && (pur.own || FREE_REGIONS.includes(facility.region))
+          ? <Facility lang={lang} f={facility} selected={saved?.includes(facility.id)} toggle={toggle} onBack={() => setFacility(null)} />
+          : <Places lang={lang} pur={pur} region={region} setRegion={setRegion} setFacility={setFacility} query={query} setQuery={setQuery} saved={saved || []} savedOnly={savedOnly} setSavedOnly={setSavedOnly} />)}
         {tab === "cards" && <Cards lang={lang} pur={pur} />}
         {tab === "manners" && <Manners lang={lang} />}
         {tab === "springs" && <Springs lang={lang} />}
