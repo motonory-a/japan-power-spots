@@ -114,8 +114,9 @@ try {
     await page.locator('.pf-card').first().waitFor();
     while (await key('more').count()) await key('more').click();
     assert.equal(await page.locator('.pf-card').count(),data.length);
-    const cards = await names(page);
-    for (const s of data) assert.equal(cards.filter(c => c.includes(s.name) && c.includes(s.why)).length,1,s.name);
+    const cards = await names(page), now = new Date(Date.now() + 324e5).toISOString().slice(0,10);
+    const inHoliday = now >= '2026-12-29' && now <= '2027-01-07'; // 期間中は時刻の無い文だけ
+    for (const s of data) assert.equal(cards.filter(c => c.includes(s.name) && c.includes(inHoliday ? s.why : s.why_full || s.why)).length,1,s.name);
     assert.equal(data.filter(s => s.status !== 'ok').length,0);
     assert(data.filter(s => s.walk_min != null).every(s => s.walk_from),'起点の無い分は出さない');
     assert.equal(await page.locator('.pf-way:not(.pf-way-none)').filter({hasText:/徒歩/}).count(),data.filter(s => s.walk_min != null).length);
@@ -235,7 +236,7 @@ try {
     await page.locator('.pf-save').first().click();
     await page.waitForFunction(async () => {
       const c = await caches.open('psj-v1');
-      const need = ['food.html','assets/css/psj-food.css','data/gourmet.js?v=3.23.0',...['page','near','settings','screen','screen-labels','labels','catalog','map','session','storage'].map(m => 'assets/js/psj-food/' + m + '.mjs')];
+      const need = ['food.html','assets/css/psj-food.css','data/gourmet.js?v=3.23.0',...['page','near','edition','settings','screen','screen-labels','labels','catalog','map','session','storage'].map(m => 'assets/js/psj-food/' + m + '.mjs')];
       return (await Promise.all(need.map(u => c.match(u)))).every(Boolean);
     },null,{timeout:20000});
     await page.waitForTimeout(2000); // sw.js の書き込みの途中で切ると、その控えは捨てられる
