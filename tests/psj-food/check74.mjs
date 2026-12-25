@@ -57,6 +57,7 @@ async function setup({at, width = 360, height = 640, zoom = 1, sw = 'block'} = {
   return {ctx,page,key:k => page.locator('[data-key="' + k + '"]')};
 }
 async function check(name,fn) {
+  if (process.env.ONLY && !name.includes(process.env.ONLY)) return;
   try { await fn(); runs++; console.log('OK',name); }
   catch (e) { failed.push(name); console.log('NG',name,'\n  ',String(e.message).split('\n').slice(0,6).join('\n   ')); }
 }
@@ -150,6 +151,50 @@ await check('3 日別が分からない店は「公式の案内で確認」を�
     const inside = await detailOf(page,'osm-w173154847','舟和 浅草本店');
     assert(inside.includes('年末年始は公式の案内で確認') && !inside.includes('10:00～19:00'),'分からない日に通常の時刻を出さない');
   } finally { shopPatch = null; await ctx.close(); }
+});
+// 点検NEWYEAR-04。館の時刻は店の営業時刻として出さず、受け渡しだけの日は食べられる店に並べない。
+await check('年末年始 館の時刻だけの元日は「館の予定」(6言語)',async () => {
+  const words = {'':'館の予定。店は公式で確認',en:'Building hours only',zh:'僅確認商場時間',ko:'건물 일정만 확인',fr:'Horaires du bâtiment',es:'Solo consta el horario del edificio'};
+  for (const [lang,word] of Object.entries(words)) {
+    const {ctx,page} = await setup({at:'2027-01-01T12:00:00+09:00'});
+    try {
+      await open(page,(lang && lang + '/') + 'food.html#spot=osm-w303929291');
+      const card = page.locator('.pf-card',{hasText:'フラゴラ'});
+      await card.waitFor();
+      assert((await card.locator('.pf-rest').innerText()).startsWith(word),lang);
+      await card.locator('.pf-more').click();
+      const text = await page.locator('.pf-newyear').innerText();
+      assert(text.includes(word) && !/\d:\d\d/.test(text),lang + text);
+      assert(!(await page.locator('.pf-detail dl').innerText()).match(/\d:\d\d/),'通常の時刻も出さない');
+    } finally { await ctx.close(); }
+  }
+});
+await check('年末年始 田中屋の大晦日は受け渡しだけで、昼の店に並べない',async () => {
+  const {ctx,page} = await setup({at:'2026-12-31T12:00:00+09:00'});
+  try {
+    await open(page,'food.html#spot=osm-w52958212');
+    const group = page.locator('.pf-group',{hasText:'今日は予約品の受け渡しだけ'}), bar = page.locator('.pf-bar',{hasText:'今日は予約品の受け渡しだけ'});
+    assert.equal(await group.count() + await bar.count(),1);
+    const names = await page.locator('.pf-card').allInnerTexts();
+    const at = names.findIndex(n => n.includes('田中屋'));
+    assert(at > -1 && names.slice(at).every(n => /田中屋|今日は/.test(n)),'受け渡しだけ・休みの店は後ろ');
+    const text = await detailOf(page,'osm-w52958212','そば処 田中屋');
+    assert(/12\/31\s*予約品の受け渡しだけ/.test(text) && !/営業（時刻/.test(text));
+    await page.clock.setFixedTime(new Date('2026-12-29T12:00:00+09:00'));
+    await open(page,'food.html#spot=osm-w52958212');
+    assert.match(await page.locator('.pf-card',{hasText:'田中屋'}).locator('.pf-rest').innerText(),/予約品の受け渡しだけ 12\/31/);
+  } finally { await ctx.close(); }
+});
+await check('年末年始 夜だけ分かっている日と予定の日は、一覧でも断りを出す',async () => {
+  for (const [at,spot,name,want] of [['2026-12-31','osm-w555110597','五十鈴川カフェ',/21:00–翌5:00.*昼.*未確認/],['2026-12-29','wd-Q917195','峰道レストラン',/予定.*10:00–15:30/],['2027-01-07','wd-Q917195','峰道レストラン',/今日はお休み/]]) {
+    const {ctx,page} = await setup({at:at + 'T12:00:00+09:00'});
+    try {
+      await open(page,'food.html#spot=' + spot);
+      await page.locator('.pf-card').first().waitFor();
+      if (!await page.locator('.pf-card',{hasText:name}).count()) await page.locator('[data-key="alltimes"]').click();
+      assert.match(await page.locator('.pf-card',{hasText:name}).locator('.pf-rest').innerText(),want,name);
+    } finally { await ctx.close(); }
+  }
 });
 // 4 期間つきの中休み
 await check('4 すし哲の平日の中休み',async () => {

@@ -46,15 +46,16 @@ function validDate(s) {
 }
 
 const isDay = s => /^\d{4}-\d{2}-\d{2}$/.test(s) && !Number.isNaN(Date.parse(s));
-// 日ごとの営業。[0]=休み、[1,時刻]=営業。書かれていない日は「分からない」で、休みとも営業とも言わない。
+// 日ごとの営業。[0]=休み、[1,時刻]=営業、[2]=館の予定だけ(店は未確認)、[3]=予約品の受け渡しだけ。書かれていない日は「分からない」で、休みとも営業とも言わない。
 function dayTable(days) {
   const table = {};
   for (const [d,v] of Object.entries(days && typeof days === 'object' ? days : {})) {
-    if (isDay(d) && Array.isArray(v) && (v[0] === 0 || v[0] === 1)) table[d] = v[0] ? [1,clean(v[1])] : [0];
+    if (isDay(d) && Array.isArray(v) && [0,1,2,3].includes(v[0])) table[d] = v[0] === 1 ? [1,clean(v[1])] : [v[0]];
   }
   return table;
 }
 export const closedOn = (shop, day = jstDate()) => shop.days?.[day]?.[0] === 0;
+export const pickupOn = (shop, day = jstDate()) => shop.days?.[day]?.[0] === 3;
 // 時間帯で絞った時に、時間帯の記録が無いため別の見出しで出す店。ほかの条件はそのまま守る。
 export const untimed = (rows, filters) => filters.time ? search(rows,{...filters,time:''}).filter(s => !s.time.length) : [];
 

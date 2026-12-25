@@ -1,6 +1,6 @@
 // 代表が決めた画面。聖地の「近くで食べる」(near)と「参拝グルメを探す」(find)を同じ部品で描く。
 // 状態・検索・保存・計測は session.mjs にまかせ、ここは表示と戻る操作だけを受け持つ。
-import {closedOn, dishIndex, everywhere, fold, jstDate, kinds, needs, prefectureNames, search, times, untimed} from './catalog.mjs';
+import {closedOn, dishIndex, everywhere, fold, jstDate, kinds, needs, pickupOn, prefectureNames, search, times, untimed} from './catalog.mjs';
 import {screenWords} from './screen-labels.mjs';
 import {credit, copyright, mapLink, showPins} from './map.mjs';
 import {createSession} from './session.mjs';
@@ -171,9 +171,16 @@ export function mountScreen(root, {
   function restLine(s) {
     const today = jstDate();
     if (closedOn(s,today)) return h('p',{class:'pf-rest'},t.restToday);
-    const off = runs(ahead(s,today).filter(([,v]) => !v[0]).map(([d]) => [d,'']));
-    return off.length ? h('p',{class:'pf-rest'},t.resting + ' ' + off.map(r => r[0]).join('・')) : '';
+    if (pickupOn(s,today)) return h('p',{class:'pf-rest'},t.pickupToday);
+    const now = s.days[today];
+    if (now?.[0] === 2) return h('p',{class:'pf-rest'},t.hall);
+    // 一部しか分かっていない日・予定の日は、一覧でも断りを出す。
+    if (now && /未確認|のみ|予定/.test(now[1])) return h('p',{class:'pf-rest'},md(today) + ' ',h('span',original,now[1]));
+    const on = code => runs(ahead(s,today).filter(([,v]) => v[0] === code).map(([d]) => [d,''])).map(r => r[0]).join('・');
+    const off = [[t.resting,on(0)],[t.pickup,on(3)]].filter(([,days]) => days).map(x => x.join(' ')).join(' / ');
+    return off ? h('p',{class:'pf-rest'},off) : '';
   }
+  const dayText = v => v[0] === 1 ? v[1] || t.openAsk : [t.resting,,t.hall,t.pickup][v[0]];
   function newYear(s) {
     const today = jstDate();
     if (today > holiday.until) return closedOn(s,today) ? h('p',{class:'pf-rest'},t.restToday) : '';
@@ -182,8 +189,8 @@ export function mountScreen(root, {
     for (let d = today > holiday.from ? today : holiday.from; d <= holiday.until; d = next(d)) if (!s.days[d]) missing = true;
     return h('div',{class:'pf-newyear'},h('b',{},t.fill('newYear',{a:md(holiday.from),b:md(holiday.until)})),
       closedOn(s,today) ? h('p',{class:'pf-rest'},t.restToday) : '',
-      known.length ? h('ul',{},runs(known.map(([d,v]) => [d,v[0] ? v[1] || t.openAsk : t.resting])).map(([d,text]) =>
-        h('li',{},h('span',{},d),h('span',text === t.resting || text === t.openAsk ? {} : original,text)))) : '',
+      known.length ? h('ul',{},runs(known.map(([d,v]) => [d,dayText(v)])).map(([d,text]) =>
+        h('li',{},h('span',{},d),h('span',[t.resting,t.openAsk,t.hall,t.pickup].includes(text) ? {} : original,text)))) : '',
       missing ? h('p',{},known.length ? t.otherDays : t.newYearAsk) : '',
       s.days_source.length && !view().offline ? h('p',{class:'pf-credit'},s.days_source.map((u,i) => h('a',{href:u,...outside},t.srcNews + (i ? ' ' + (i + 1) : '')))) : '');
   }
@@ -239,9 +246,10 @@ export function mountScreen(root, {
   }
   const heading = (text,n,note) => h('div',{class:'pf-group'},h(H(2),{},text, n != null ? h('span',{class:'pf-n'},t.shops(n)) : ''),note ? h('p',{},note) : '');
 
-  // 地元の名物 → ほか → 休める店 → 足をのばして → 条件つき → 今日は休み。混ぜない。
-  function groups(all) {
-    const today = jstDate(), rows = all.filter(s => !closedOn(s,today));
+  // 地元の名物 → ほか → 休める店 → 足をのばして → 条件つき → 時間帯の記録が無い店 → 今日は受け渡しだけ → 今日は休み。混ぜない。
+  const away = s => closedOn(s) || pickupOn(s);
+  function groups(all,unknown = []) {
+    const rows = all.filter(s => !away(s)), both = [...all,...unknown];
     const open = rows.filter(s => !s.far && !s.condition);
     return [
       ['famous',open.filter(s => s.dish.length)],
@@ -249,7 +257,9 @@ export function mountScreen(root, {
       ['chains',open.filter(s => !s.dish.length && s.chain === true)],
       ['far',rows.filter(s => s.far && !s.condition)],
       ['limited',rows.filter(s => s.condition)],
-      ['restToday',all.filter(s => closedOn(s,today))]
+      ['timeless',unknown.filter(s => !away(s))],
+      ['pickupToday',both.filter(s => pickupOn(s))],
+      ['restToday',both.filter(s => closedOn(s))]
     ].filter(([,list]) => list.length);
   }
   function list(box,v,sections,style) {
@@ -305,12 +315,7 @@ export function mountScreen(root, {
     box.append(h('div',{class:'pf-seg', role:'group', 'aria-label':t.time},times.map(k => h('button',{key:'t:' + k, 'aria-pressed':String(f.time === k),
       on:{click:() => filter({time:f.time === k ? '' : k})}},t[k]))));
     const all = search(v.catalog,{...f,time:''});
-    const unknown = v.also, sections = groups(v.rows);
-    // 時間帯の記録が無い店は別の見出しで。今日が休みの店はさらに後ろへ。
-    const resting = [...(sections.at(-1)?.[0] === 'restToday' ? sections.pop()[1] : []),...unknown.filter(s => closedOn(s))];
-    const awake = unknown.filter(s => !closedOn(s));
-    if (awake.length) sections.push(['timeless',awake]);
-    if (resting.length) sections.push(['restToday',resting]);
+    const unknown = v.also, sections = groups(v.rows,unknown);
     const first = sections[0];
     box.append(h('div',{class:'pf-bar'},h(H(2),{role:'status'}, v.loading ? t.loading : !first ? t.shops(0) : t[first[0]],first ? h('span',{class:'pf-n'},t.shops(first[1].length)) : ''),tools(v)));
     if (panel) box.append(filters(v));
@@ -372,9 +377,9 @@ export function mountScreen(root, {
     if (note) box.append(h('p',{class:'pf-note'},note));
     if (panel) box.append(filters(v));
     messagesFor(box,v,true);
-    const aside = ['far','limited','restToday'], g = groups(rows), main = g.filter(([k]) => !aside.includes(k));
+    const aside = ['far','limited','pickupToday','restToday'], g = groups(rows), main = g.filter(([k]) => !aside.includes(k));
     const sections = [];
-    if (main.length) sections.push(['',v.filters.order === 'name' ? rows.filter(s => !s.far && !s.condition && !closedOn(s)) : main.flatMap(([,list]) => list),'',true]);
+    if (main.length) sections.push(['',v.filters.order === 'name' ? rows.filter(s => !s.far && !s.condition && !away(s)) : main.flatMap(([,list]) => list),'',true]);
     for (const [k,list] of g) if (aside.includes(k)) sections.push([t[k],list,k === 'far' ? t.farNote : '']);
     list(box,v,sections,style);
   }

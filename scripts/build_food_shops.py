@@ -37,14 +37,40 @@ PREFS = ['北海道', '青森県', '岩手県', '宮城県', '秋田県', '山�
 # 飲食のほかの使い方。画面では店の種類の代わりに出す
 USES = {'持ち帰り': 'takeout', '物販': 'goods', '夜のバー': 'bar'}
 STATES = {'営業': 'open', '通常営業': 'open', '通常': 'open', '特別営業': 'open', '短縮': 'open', '短縮営業': 'open', '時間変更': 'open', '販売のみ': 'open', '一部営業': 'open',
+          '短縮予定': 'plan', '短縮の予定': 'plan', '営業予定': 'plan',
+          '館の予定': 'hall', '施設の予定': 'hall', '施設の予定・個店は未確認': 'hall', '館のみ確認': 'hall',
+          '受渡のみ': 'pickup', '予約受渡のみ': 'pickup', '予約品の受け渡しのみ': 'pickup',
           '休業': 'closed', '休み': 'closed', '休館': 'closed', '定休': 'closed', '定休日': 'closed', '未確認': '', '公式で未確認': '', '不明': '', '公式で確認': '', '': ''}
+
+# 時刻の言葉から分かる、店の営業時刻ではない行。館・区画・階だけの時刻と、予約品の受け渡しだけの日
+HALL = re.compile(r'区画|館の|館基本|館通常|館短縮|全館枠|モール枠|変更店一覧の対象外|階(?:の)?(?:基本枠|通常枠|枠|物販)|（\d+階）|レストラン枠|うまいもん処|（道の駅）|フードコート')
+PICKUP = re.compile(r'受(?:け)?(?:渡し?|取り?)(?:のみ|だけ)')
+DAY_CODE = {'closed': 0, 'open': 1, 'plan': 1, 'hall': 2, 'pickup': 3}
+
+
+def day_state(r):
+    """日別の1行の扱い。知らない言葉は KeyError。未確認は ''。"""
+    state, hours = STATES[(r.get('状態') or '').strip()], (r.get('時刻') or '').strip()
+    if state == 'closed':
+        return state
+    if state in ('open', 'plan') and PICKUP.search(hours):
+        return 'pickup'
+    # 状態が未確認でも、館の予定だけは分かっている行は「館の予定」として残す
+    return 'hall' if HALL.search(hours) or state == 'hall' else state
+
+
+def day_key(r):
+    m = re.fullmatch(r'(\d{4})-(\d{1,2})-(\d{1,2})', (r.get('日付') or '').strip().replace('/', '-'))
+    day = '%s-%02d-%02d' % (m[1], int(m[2]), int(m[3])) if m else ''
+    return re.sub(r'^osm-wd:', 'wd-', (r.get('spot_id') or '').strip()), (r.get('店名') or '').strip(), day
 
 
 def read_days(shops, today):
     """日別表。知らない言葉・無い店・正しくない日付は止める(休みを営業と読み違えないため)。"""
     days, errors = {}, []
     names = {k: s for k, s in shops.items()}
-    for path in sorted(glob.glob(os.path.join(SRC, 'days/*.csv'))):
+    # 99_ の補いは必ず最後(名前の順だけだと、数字は英字の表より先になって負ける)
+    for path in sorted(glob.glob(os.path.join(SRC, 'days/*.csv')), key=lambda p: (os.path.basename(p).startswith('99_'), p)):
         seen = {}
         for n, r in enumerate(read_csv(path), 2):
             at = f'{os.path.basename(path)}:{n} {r.get("店名")}'
@@ -57,9 +83,13 @@ def read_days(shops, today):
                 errors.append(f'{at}: 日付が正しくない「{day}」'); continue
             if state not in STATES:
                 errors.append(f'{at}: 状態の言葉が分からない「{state}」'); continue
-            row = {'state': STATES[state], 'hours': (r.get('時刻') or '').strip(), 'source': (r.get('出典URL') or r.get('出典') or '').strip().split(' ')[0].split('｜')[0], 'checked': (r.get('確認日') or '').strip()}
+            row = {'state': day_state(r), 'hours': (r.get('時刻') or '').strip(), 'source': (r.get('出典URL') or r.get('出典') or '').strip().split(' ')[0].split('｜')[0], 'checked': (r.get('確認日') or '').strip()}
             if state in ('販売のみ',) and '販売' not in row['hours']:
                 row['hours'] = (row['hours'] + '（販売のみ）').strip()
+            if row['state'] == 'plan' and not row['hours'].startswith('予定'):
+                row['hours'] = ('予定 ' + row['hours']).strip()
+            if row['state'] not in ('open', 'plan'):
+                row['hours'] = ''  # 館の時刻や受け渡しの時刻を、店の営業時刻として出さない
             if row['state'] and not re.match(r'https?://', row['source']):
                 errors.append(f'{at}: 出典が無い'); continue
             if seen.get((key, day), row) != row:
@@ -99,6 +129,29 @@ def save_art(name, data):
     img.save(os.path.join(ART, os.path.splitext(os.path.basename(name))[0] + '.webp'), quality=86, method=4)
 
 
+
+def replace_days(name, table):
+    """新しい日別表にある店・日を、前の表から除く(未確認に戻った日を、前の表の行で生き返らせない)。99_ の補いは残し、違いだけ知らせる。"""
+    new = {day_key(r): r for r in table}
+    for path in sorted(glob.glob(os.path.join(SRC, 'days/*.csv'))):
+        old = read_csv(path)
+        if os.path.basename(path).startswith('99_'):
+            for r in old:
+                n = new.get(day_key(r))
+                if n and (n.get('状態') or '').strip() in STATES and (day_state(n) != day_state(r) or n.get('時刻') != r.get('時刻')):
+                    print(f'補いと違う {"/".join(day_key(r)[1:])}: 補い「{r["状態"]} {r["時刻"]}」/ 新しい表「{n["状態"]} {n["時刻"]}」。補いを使う(要らなければ {os.path.basename(path)} の行を消す)')
+        elif os.path.basename(path) != name:
+            rest = [r for r in old if day_key(r) not in new]
+            if rest:
+                with open(path, 'w', encoding='utf-8', newline='') as g:
+                    w = csv.DictWriter(g, list(old[0]), lineterminator='\n')
+                    w.writeheader()
+                    w.writerows(rest)
+            else:
+                os.remove(path)
+            print(f'前の日別 {os.path.basename(path)}: {len(old) - len(rest)}行を新しい表に替え、{len(rest)}行を残した')
+
+
 def take_in(folder, replace=False):
     os.makedirs(SRC, exist_ok=True)
     if replace:
@@ -134,7 +187,8 @@ def take_in(folder, replace=False):
     for path in glob.glob(os.path.join(folder, '*日別.csv')):
         os.makedirs(os.path.join(SRC, 'days'), exist_ok=True)
         table = read_csv(path)
-        keep = [r for r in table if STATES.get((r.get('状態') or '').strip(), 'x')]  # 未確認の行は写さない(書かれていない日=未確認)
+        keep = [r for r in table if (r.get('状態') or '').strip() not in STATES or day_state(r)]  # 未確認の行は写さない(書かれていない日=未確認)
+        replace_days(os.path.basename(path), table)
         with open(os.path.join(SRC, 'days', os.path.basename(path)), 'w', encoding='utf-8', newline='') as g:
             w = csv.DictWriter(g, list(table[0]), lineterminator='\n')
             w.writeheader()
@@ -260,6 +314,8 @@ def build():
                 row['periods'] = RULES['periods'][r['name']]
             if r['spot_id'] + '|' + r['name'] in use:
                 row['use'] = use[r['spot_id'] + '|' + r['name']]
+            if r['name'] in RULES['ask_hours']:
+                row.pop('hours', None); row.pop('closed', None)  # 通常の営業の根拠が古い・合わない店は、公式の案内へ
             if r['name'] in RULES['no_art']:
                 row['no_art'] = True
             if condition(r):
@@ -268,8 +324,8 @@ def build():
     days, bad_days = read_days(shops, today)
     errors += bad_days
     for key, table in days.items():
-        # 日付 → [休みなら0・営業なら1, 時刻]。出典は店ごとにまとめる
-        shops[key]['days'] = {d: [int(v['state'] == 'open'), *([v['hours']] if v['hours'] else [])] for d, v in sorted(table.items())}
+        # 日付 → [0]休み / [1, 時刻]営業 / [2]館の予定だけ / [3]予約品の受け渡しだけ。出典は店ごとにまとめる
+        shops[key]['days'] = {d: [DAY_CODE[v['state']], *([v['hours']] if v['hours'] else [])] for d, v in sorted(table.items())}
         shops[key]['days_source'] = list(dict.fromkeys(re.sub(r'\?doing_wp_cron=[\d.]+$', '', v['source']) for v in table.values()))
     rows = sorted(shops.values(), key=lambda r: (PREFS.index(r['pref']), r['spot_id'], r['name']))
     asked = sorted({r['spot_id'] for r in rows})
