@@ -44,4 +44,14 @@ function prefWords(pref, englishName) {
   return [englishName || "", full, short, regionWords(pref)].join(" ");
 }
 
-module.exports = { JA_PREFS, REGIONS, regionWords, prefWords };
+// 検索欄の言葉を、比べる形にそろえる(2026-12-25 品質テスト係)
+// 「東京都」は上の理由で検索の言葉に入れていないため、そのままでは0件になる。
+// 入力が都道府県の正式名(「東京都」「三重県」など)ちょうどのときだけ、「都」「府」「県」を外して探す。
+// 「京都」のような短い形はそのまま(「京」にはしない)。
+function searchTerm(query) {
+  const q = String(query || "").trim();
+  const isPref = Object.values(JA_PREFS).includes(q) && q !== "北海道";
+  return (isPref ? q.replace(/[都府県]$/, "") : q).toLowerCase();
+}
+
+module.exports = { JA_PREFS, REGIONS, regionWords, prefWords, searchTerm };

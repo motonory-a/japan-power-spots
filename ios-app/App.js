@@ -30,7 +30,7 @@ import { editions, spots, planner, bitePhotos } from "./content.json";
 import bitePhotoFiles from "./bitePhotos";
 import { plan, wishesFor, LENGTHS } from "./planner";
 import etiquette from "./etiquette";
-import { prefWords } from "./regions";
+import { prefWords, searchTerm } from "./regions";
 
 // 色は Android 版(サイトの assets/css/edition.css の .ed と style.css)と同じ値。DESIGN.md を参照
 const pu = "#4B2D7E", // 紫:名前・矢印・紫のボタン・選んでいるタブ
@@ -481,7 +481,7 @@ function Journey({ fontReady }) {
           ]
             .join(" ")
             .toLowerCase()
-            .includes(query.trim().toLowerCase()),
+            .includes(searchTerm(query)),
         );
         return (
           <>
