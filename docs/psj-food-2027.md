@@ -1,6 +1,23 @@
 # 参拝グルメを画面につなぐ手順
 
-代表が案を選ぶまで、既存ページ、CSS、地図、計測のタグ、サービスワーカーは変更しない。今回の変更だけでは入口は表示されず、店データの転送も発生しない。
+## 公開する画面と店データの作り直し(2026-12-26 代表が決めた A・B)
+
+- 画面は `food.html`(6言語。最初は「料理から」、「県・聖地から」に切りかえ)と、聖地のページの「近くで食べる」。`food.html#spot=聖地ID` でも開ける。本体は `assets/js/psj-food/screen.mjs`、見た目は `assets/css/psj-food.css`。`mount.mjs` は前からある試験用の画面で、公開ページでは使わない。
+- 店が届いたら、jsonl・確認表.csv・徒歩.csv・絵のzip・運用331.csv を1つのフォルダに置いて次を実行する。同じ名前のファイルは差し替え、新しい名前は追加。版が丸ごと替わった時だけ `--replace` を付ける。
+
+```sh
+python3 scripts/build_food_shops.py --import 届いたフォルダ
+node --test tests/psj-food/*.test.mjs && node tests/psj-food/screen.mjs
+```
+
+- 出るのは `status: ok` で、`scripts/food_shops/rules.json` の `hold`(点検で直しを待つ店)に無い店だけ。徒歩の分は徒歩.csv に聖地からの起点がある店だけ。料理の絵は運用331.csv の「種類の例」だけで、「料理名と短文を優先」の品は絵なし。
+- 題や説明文は `scripts/build_food_pages.py` で直して作り直す。
+- 地図の候補(#72)は `assets/js/psj-food/settings.mjs` の `mapCandidates` で切ってある。`data/food-nearby/` を入れてから true にすると、紹介とは別の折りたたみで出る。
+- 計測は `food_view`(見た。`screen` は near / find)→ `food_shop_open`(店を押した)→ `food_shop_map` / `food_shop_official`(公式へ)。混ぜずに別々に数える。
+
+以下は部品(検索・保存・地図・量の層)の約束。
+
+(部品だけを作った時の記録)
 
 ## 接続する人へ
 

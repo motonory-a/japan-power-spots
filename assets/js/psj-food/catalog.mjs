@@ -1,6 +1,8 @@
 // Shop facts are supplied by editors. A missing fact is never a positive match.
 export const kinds = ['meal', 'cafe', 'sweets', 'bakery', 'sake', 'market', 'souvenir'];
 export const times = ['morning', 'lunch', 'snack', 'dinner'];
+// 全国をまとめて探す時の印。県名ではない。
+export const everywhere = '*';
 export const needs = ['solo', 'kids', 'wheelchair', 'veg', 'english_menu'];
 // Same canonical labels as the existing gourmet index.
 export const prefectureNames = {
@@ -65,7 +67,7 @@ export function normalize(raw, pref, today = jstDate()) {
   const shop = {
     key, id:clean(raw.id), pref, name, spot_id, spot, kind:raw.kind, checked, status, osm, source, url,
     name_kana:clean(raw.name_kana), name_romaji:clean(raw.name_romaji),
-    dish:strings(raw.dish), time:strings(raw.time).filter(t => times.includes(t)),
+    spot_names:strings(raw.spot_names), dish:strings(raw.dish), time:strings(raw.time).filter(t => times.includes(t)),
     cuisine:clean(raw.cuisine),
     straight_m:Number.isInteger(raw.straight_m) && raw.straight_m >= 0 ? raw.straight_m : null,
     walk_min:Number.isInteger(walk) && walk >= 0 ? walk : null,
@@ -74,6 +76,10 @@ export function normalize(raw, pref, today = jstDate()) {
     why:clean(raw.why), tip:clean(raw.tip), hours:clean(raw.hours), closed:clean(raw.closed),
     price:status === 'ok' && officialSource && !osm ? clean(raw.price) : '',
     reserve_url:status === 'ok' && url && !osm ? webLink(raw.reserve_url) : null,
+    // 歩いて行けない店と、だれでも入れるわけではない店。画面で分けて出す。
+    far:raw.far === true, no_art:raw.no_art === true, walk_from:clean(raw.walk_from),
+    condition:['group','guest','reserve'].includes(raw.condition?.type) ? {type:raw.condition.type,
+      min:Number.isInteger(raw.condition.min) ? raw.condition.min : null} : null,
     since:Number.isInteger(raw.since) && raw.since > 0 ? raw.since : null
   };
   for (const flag of needs) shop[flag] = typeof raw[flag] === 'boolean' ? raw[flag] : null;
@@ -102,7 +108,7 @@ export function catalog(rows, pref, dishes = new Map(), today = jstDate()) {
     if (!shop) continue;
     const old = shops.get(shop.key);
     if (old && (old.checked || '') >= (shop.checked || '')) continue;
-    const terms = [shop.name, shop.name_kana, shop.name_romaji, shop.cuisine, shop.pref, prefectureNames[pref], shop.spot, ...shop.dish];
+    const terms = [shop.name, shop.name_kana, shop.name_romaji, shop.cuisine, shop.pref, prefectureNames[pref], shop.spot, ...shop.spot_names, ...shop.dish];
     for (const dish of shop.dish) terms.push(...(dishes.get(dish)?.names || []));
     shop.search = terms.map(fold).join('\n');
     shops.set(shop.key, shop);
@@ -115,7 +121,7 @@ export function search(shops, filters = {}) {
   const {pref, spot, spot_id, kind, dish, time, minutes, flags = [], query} = filters;
   const words = clean(query).split(/\s+/u).map(fold).filter(Boolean);
   const matches = shops.filter(s => {
-    if (pref && s.pref !== pref) return false;
+    if (pref && pref !== everywhere && s.pref !== pref) return false;
     if (spot_id && s.spot_id) {
       if (s.spot_id !== spot_id) return false;
     } else if (spot ? s.spot !== spot : !!spot_id) return false;

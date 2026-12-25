@@ -1,4 +1,4 @@
-import { catalog, normalize } from './catalog.mjs';
+import { catalog, everywhere, normalize } from './catalog.mjs';
 
 export const savedKey = 'psj.food.saved.v1';
 export function savedShops(storage) {
@@ -79,6 +79,22 @@ export function prefectures(files, {
         pending.set(pref, read(pref, urls.get(pref)).finally(() => pending.delete(pref)));
       }
       return pending.get(pref);
+    }
+  };
+}
+
+// 質の層。県ごとのファイルは今までどおり1つずつ、全国を選んだ時だけ残りも読む。
+export function shopRegions(index, options = {}) {
+  const inner = prefectures(Object.fromEntries(Object.entries(index.prefs).map(([p,v]) => [p,v.file])), options);
+  return {
+    names:inner.names,
+    async load(pref) {
+      if (pref !== everywhere) return inner.load(pref);
+      const all = await Promise.allSettled(inner.names.map(inner.load));
+      const got = all.filter(r => r.status === 'fulfilled').map(r => r.value);
+      if (!got.length) throw new Error('Shop data unavailable');
+      return {rows:got.flatMap(r => r.rows), coverage:null, partial:got.length < all.length,
+        fallback:got.some(r => r.fallback), cached:got.every(r => r.cached)};
     }
   };
 }

@@ -1,11 +1,11 @@
-import {catalog, search, webLink} from './catalog.mjs';
+import {catalog, everywhere, search, webLink} from './catalog.mjs';
 import {savedCatalog, savedShops} from './storage.mjs';
 
 const events = {detail:'food_shop_open', map:'food_shop_map', official:'food_shop_official'};
 
 // Pure data for either design. Rows, text, coordinates and IDs never go to analytics.
 export function createSession({regions, dishes = new Map(), storage, online = () => navigator.onLine,
-  track = name => globalThis.track?.(name), change = () => {}}) {
+  track = name => globalThis.track?.(name), change = () => {}, emptyMap = false}) {
   const saved = savedShops(storage);
   let favorites = [], storageError = false;
   function refresh() {
@@ -51,8 +51,9 @@ export function createSession({regions, dishes = new Map(), storage, online = ()
     try {
       const result = await regions.load(pref);
       if (request !== generation) return;
-      state = {...state, rows:catalog(result.rows, pref, dishes), loading:false,
-        fallback:result.fallback, cached:result.cached, coverage:result.coverage};
+      state = {...state, rows:pref === everywhere ? savedCatalog(result.rows, dishes) :
+        catalog(result.rows, pref, dishes), loading:false,
+        fallback:result.fallback, cached:result.cached, coverage:result.coverage, partial:result.partial};
     } catch {
       if (request !== generation) return;
       state = {...state, error:true, loading:false};
@@ -81,7 +82,7 @@ export function createSession({regions, dishes = new Map(), storage, online = ()
     const {rows,pins} = snapshot();
     const selected = key ? rows.find(s => s.key === key) : null;
     if (key && !selected || view === 'detail' && !selected ||
-        view === 'map' && (!pins.length || key && selected.lat == null)) return false;
+        view === 'map' && (!pins.length && !(emptyMap && rows.length) || key && selected.lat == null)) return false;
     if (state.view === view && state.selected === selected) return false;
     // Going back to the map/detail that launched us must not inflate the stack or GA counts.
     const last = history.at(-1);
@@ -124,10 +125,13 @@ export function createSession({regions, dishes = new Map(), storage, online = ()
       emit();
     },
     retry() { return select(state.filters.pref, state.filters); },
-    toggle() {
-      if (state.view !== 'detail') return;
-      try { favorites = saved.toggle(state.selected); storageError = false; }
+    // 一覧のしおりからは店の鍵を渡す。
+    toggle(key) {
+      const shop = key ? state.rows.find(s => s.key === key) : state.view === 'detail' ? state.selected : null;
+      if (!shop) return;
+      try { favorites = saved.toggle(shop); storageError = false; }
       catch { storageError = true; }
+      if (state.scope === 'saved' && state.view === 'list') state.rows = savedCatalog(favorites,dishes);
       emit();
     },
     official() {

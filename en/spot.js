@@ -37,6 +37,14 @@
     L.marker([S.lat, S.lon]).addTo(map).bindTooltip(S.n);
   }
 
+  // places to eat nearby (psj-food/near.mjs). Shown only for sites with checked places.
+  (function () {
+    var before = document.getElementById('lucky'), src = document.querySelector('script[src*="assets/js/config.js"]');
+    if (!before || !src) return;
+    var slot = el('div', 'food-near'); slot.hidden = true; before.before(slot);
+    import(src.src.replace(/config\.js(\?.*)?$/, 'psj-food/near.mjs')).then(function (m) { return m.mountNear(slot, { spot: { q: S.q }, language: 'en' }); }).catch(function () { slot.remove(); });
+  })();
+
   // lucky days
   var sel = $('lk-city');
   var nearest = EN.cities.map(function (c) { return { c: c, km: D.distanceKm(c.lat, c.lon, S.lat, S.lon) }; }).sort(function (a, b) { return a.km - b.km; });

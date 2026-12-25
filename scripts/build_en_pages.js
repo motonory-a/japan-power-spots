@@ -383,7 +383,7 @@ for (const name of articles) {
   if (!/<meta\b[^>]*\bnoindex\b/i.test(html)) seasonUrls.push([SITE + 'season/' + name, 'monthly']);
 }
 const urls = [[SITE, 'daily'], [SITE + 'onsen/', 'monthly'], [SITE + 'privacy/', 'monthly'], [SITE + 'en/', 'weekly']].concat(seasonUrls, EDITION_URLS, [ [SITE + 'zh/', 'weekly'], [SITE + 'ko/', 'weekly'], [SITE + 'fr/', 'weekly'], [SITE + 'es/', 'weekly'], [SITE + 'en/spots/', 'weekly']]).concat(
-  ['', 'en/', 'zh/', 'ko/', 'fr/', 'es/'].flatMap((l) => ['gourmet', 'gourmet-guide', 'gourmet-shrine', 'ranking'].map((g) => [SITE + l + g + '.html', 'monthly'])),
+  ['', 'en/', 'zh/', 'ko/', 'fr/', 'es/'].flatMap((l) => ['food', 'gourmet', 'gourmet-guide', 'gourmet-shrine', 'ranking'].map((g) => [SITE + l + g + '.html', 'monthly'])),
   pages.map((p) => [SITE + 'en/spots/' + p.slug + '.html', 'monthly']));
 fs.writeFileSync(r('sitemap.xml'), '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
   urls.map(([u, f]) => `  <url>\n    <loc>${u}</loc>\n    <lastmod>${today}</lastmod>\n    <changefreq>${f}</changefreq>\n  </url>`).join('\n') + '\n</urlset>\n');
