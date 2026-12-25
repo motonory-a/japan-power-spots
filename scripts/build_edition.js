@@ -540,6 +540,11 @@ function write(rel, html) {
       html = fast.finder(html, LANG, rel.split("/")[0]);
     }
   }
+  if (LANG === 'en' && rel === 'index.html') {
+    html = html.replace('  <p class="ed-hero-credit">', `  <link rel="stylesheet" href="../assets/css/store-tile.css">
+  <script src="../assets/js/store-tile.js" defer></script>
+  <p class="ed-hero-credit">`);
+  }
   const p = r(path.join(OUT, rel));
   fs.mkdirSync(path.dirname(p), { recursive: true });
   fs.writeFileSync(p, html);
