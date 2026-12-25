@@ -1,0 +1,87 @@
+import { catalog, normalize } from './catalog.mjs';
+
+export const savedKey = 'psj.food.saved.v1';
+export function savedShops(storage) {
+  function read() {
+    const entries = JSON.parse(storage.getItem(savedKey) ?? '[]');
+    if (!Array.isArray(entries)) throw new Error('Unreadable saved shops');
+    const items = entries.map(entry => normalize(entry, entry?.pref));
+    if (items.some(item => !item)) throw new Error('Unreadable saved shop');
+    return items;
+  }
+  return {
+    read,
+    toggle(shop) {
+      const rows = read();
+      const found = rows.some(r => r.key === shop.key);
+      const next = found ? rows.filter(r => r.key !== shop.key) : [...rows, normalize(shop, shop.pref)];
+      if (next.length) storage.setItem(savedKey, JSON.stringify(next));
+      else storage.removeItem(savedKey);
+      return next;
+    }
+  };
+}
+
+// The manifest is build-time data, never a path composed from user input.
+// One selected prefecture per request. No background country-wide download.
+export function prefectures(files, {
+  base = import.meta.url, fetcher = globalThis.fetch, online = () => navigator.onLine,
+  getCache = () => caches.open('pilgrimage-food-v1'), timeout = 8000,
+  decode = data => data
+} = {}) {
+  const urls = new Map(Object.entries(files).map(([pref, path]) => {
+    const url = new URL(path, base);
+    if (url.origin !== new URL(base).origin || !/^https?:$/.test(url.protocol) ||
+        url.username || url.password || url.search || url.hash) throw new Error('Invalid prefecture URL');
+    return [pref, url.href];
+  }));
+  const pending = new Map();
+  async function read(pref, url) {
+    let cache;
+    try { cache = await getCache(); } catch { /* Online-only mode. */ }
+    async function parse(response) {
+      if (!response?.ok || response.redirected) throw new Error('Bad response');
+      const rows = decode(await response.json(), pref);
+      // A disconnected service worker can return the home page in place of JSON.
+      if (!Array.isArray(rows) || rows.some(row => !normalize(row, pref))) {
+        throw new Error('Invalid shop or prefecture');
+      }
+      return rows;
+    }
+    if (online()) {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), timeout);
+      try {
+        const response = await fetcher(url, {signal:controller.signal, credentials:'omit', cache:'no-store'});
+        const copy = cache && response.clone();
+        const rows = await parse(response);
+        let cached = false;
+        if (cache) {
+          try { await cache.put(url, copy); cached = true; } catch { /* Quota full. */ }
+        }
+        return { rows, fallback:false, cached };
+      } catch { /* Fall through to the last validated copy. */ }
+      finally { clearTimeout(timer); }
+    }
+    if (cache) {
+      try { return {rows:await parse(await cache.match(url)), fallback:true, cached:true}; }
+      catch { /* No usable local data. */ }
+    }
+    throw new Error('Shop data unavailable');
+  }
+  return {
+    names:[...urls.keys()],
+    load(pref) {
+      if (!urls.has(pref)) return Promise.reject(new Error('Unknown prefecture'));
+      if (!pending.has(pref)) {
+        pending.set(pref, read(pref, urls.get(pref)).finally(() => pending.delete(pref)));
+      }
+      return pending.get(pref);
+    }
+  };
+}
+
+export function savedCatalog(rows, dishes) {
+  return [...new Set(rows.map(r => r.pref))].flatMap(pref =>
+    catalog(rows.filter(r => r.pref === pref), pref, dishes));
+}

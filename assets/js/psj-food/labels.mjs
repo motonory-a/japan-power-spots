@@ -1,0 +1,63 @@
+// Same language keys as gourmet.html (zh = Traditional Chinese).
+export const languages = ['ja', 'en', 'zh', 'ko', 'fr', 'es'];
+const labels = {
+  title: ['参拝グルメを探す','Food on your visit','參拜美食搜尋','참배길 먹거리 찾기','Où manger en chemin','Dónde comer durante la visita'],
+  nearby: ['近くで食べる','Eat nearby','附近美食','근처 맛집','Manger à proximité','Comer cerca'],
+  search: ['店・聖地・料理名','Shop, site or dish','店名、聖地或料理','가게·성지·음식 이름','Adresse, site ou plat','Local, lugar o plato'],
+  select: ['都道府県か料理を選んでください','Choose a prefecture or dish','請選擇都道府縣或料理','지역이나 음식을 선택하세요','Choisissez une préfecture ou un plat','Elige una prefectura o un plato'],
+  pref: ['都道府県','Prefecture','都道府縣','지역','Préfecture','Prefectura'],
+  spot: ['聖地','Sacred site','聖地','성지','Lieu sacré','Lugar sagrado'],
+  dish: ['料理','Dish','料理','음식','Plat','Plato'],
+  time: ['時間帯','Time of day','時段','시간대','Moment','Momento'],
+  kind: ['店の種類','Category','店家類別','가게 종류','Catégorie','Categoría'],
+  all: ['すべて','All','全部','전체','Tout','Todo'],
+  meal: ['食事','Restaurant','餐廳','식사','Restaurant','Restaurante'],
+  cafe: ['喫茶','Café','咖啡店','카페','Café','Cafetería'],
+  sweets: ['甘味','Sweets','甜點','디저트','Pâtisserie','Dulces'],
+  bakery: ['パン','Bakery','麵包店','빵집','Boulangerie','Panadería'],
+  sake: ['酒蔵','Sake brewery','酒藏','양조장','Brasserie de saké','Bodega de sake'],
+  market: ['市場・道の駅','Market or roadside station','市場或道之驛','시장·휴게소','Marché ou aire routière','Mercado o área de descanso'],
+  souvenir: ['おみやげ','Souvenirs','伴手禮','기념품','Souvenirs','Recuerdos'],
+  morning: ['朝','Morning','早上','아침','Matin','Mañana'],
+  lunch: ['昼','Lunch','午餐','점심','Déjeuner','Almuerzo'],
+  snack: ['おやつ','Snack','點心','간식','Goûter','Merienda'],
+  dinner: ['夜','Dinner','晚餐','저녁','Dîner','Cena'],
+  walk: ['徒歩の目安（分）','Walk (min, approx.)','步行約（分鐘）','도보 약(분)','Marche (min env.)','A pie (min aprox.)'],
+  solo: ['ひとり','Solo','單人','혼자','En solo','Individual'],
+  kids: ['子ども連れ','With children','親子','아이 동반','Avec enfants','Con niños'],
+  wheelchair: ['車いす','Wheelchair access','輪椅通行','휠체어 이용','Accès fauteuil roulant','Acceso en silla de ruedas'],
+  veg: ['肉・魚なし','No meat or fish','無肉無魚','육류·생선 제외','Sans viande ni poisson','Sin carne ni pescado'],
+  english_menu: ['英語メニュー','English menu','英文菜單','영어 메뉴','Menu en anglais','Menú en inglés'],
+  local: ['地元の店','Local places','在地店家','지역 가게','Adresses locales','Locales de la zona'],
+  other: ['区分未確認','Type unconfirmed','類別未確認','구분 미확인','Type à confirmer','Tipo sin confirmar'],
+  rest: ['休める店（チェーン）','Rest stops (chains)','休息處（連鎖店）','쉬어 가는 곳(체인점)','Pause (chaînes)','Descanso (cadenas)'],
+  checked: ['確認日','Checked','查核日期','확인일','Vérifié le','Verificado'],
+  check: ['要確認','Please verify','請再確認','확인 필요','À vérifier','Por confirmar'],
+  unknown: ['未確認','Unknown','未確認','미확인','Non confirmé','Sin confirmar'],
+  source: ['出典','Source','資料來源','출처','Source','Fuente'],
+  hours: ['営業時間','Hours','營業時間','영업시간','Horaires','Horario'],
+  closed: ['定休日','Closed','公休日','휴무일','Fermeture','Cierre'],
+  price: ['価格','Price','價格','가격','Prix','Precio'],
+  map: ['地図','Map','地圖','지도','Carte','Mapa'],
+  noPin: ['位置未確認','Location unknown','位置未確認','위치 미확인','Position inconnue','Ubicación desconocida'],
+  official: ['公式サイト','Official website','官方網站','공식 사이트','Site officiel','Web oficial'],
+  saved: ['保存した店','Saved places','已儲存的店','저장한 가게','Adresses enregistrées','Guardados'],
+  save: ['端末に保存','Save on device','儲存到裝置','기기에 저장','Enregistrer sur cet appareil','Guardar en el dispositivo'],
+  remove: ['保存を解除','Remove from saved','取消儲存','저장 해제','Retirer des favoris','Quitar de guardados'],
+  failed: ['端末に保存できません','Device storage unavailable','裝置無法儲存','기기에 저장할 수 없습니다','Stockage indisponible','Almacenamiento no disponible'],
+  offline: ['圏外です','Offline','目前離線','오프라인','Hors ligne','Sin conexión'],
+  copy: ['保存時の情報です','Showing a saved copy','顯示已儲存的資料','저장 당시 정보입니다','Copie enregistrée','Copia guardada'],
+  noCache: ['圏外用に保存できませんでした','Could not cache for offline use','無法儲存離線資料','오프라인 저장 실패','Sauvegarde hors ligne impossible','No se guardó la copia sin conexión'],
+  error: ['お店の情報を読み込めません','Cannot load places','無法載入店家','가게 정보를 불러올 수 없습니다','Chargement impossible','No se pueden cargar los locales'],
+  loading: ['読み込み中','Loading','載入中','불러오는 중','Chargement','Cargando'],
+  retry: ['再読み込み','Retry','重試','다시 시도','Réessayer','Reintentar'],
+  back: ['戻る','Back','返回','뒤로','Retour','Volver'],
+  more: ['続きを見る','Show more','查看更多','더 보기','Voir plus','Ver más'],
+  none: ['該当する店はありません','No matching places','沒有符合的店家','해당 가게가 없습니다','Aucun résultat','Sin resultados']
+};
+
+export function messages(language) {
+  const code = String(language).toLowerCase().split('-')[0];
+  const idx = languages.includes(code) ? languages.indexOf(code) : 1;
+  return Object.fromEntries(Object.entries(labels).map(([key, values]) => [key, values[idx]]));
+}
