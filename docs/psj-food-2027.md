@@ -3,16 +3,19 @@
 ## 公開する画面と店データの作り直し(2026-12-26 代表が決めた A・B)
 
 - 画面は `food.html`(6言語。最初は「料理から」、「県・聖地から」に切りかえ)と、聖地のページの「近くで食べる」。`food.html#spot=聖地ID` でも開ける。本体は `assets/js/psj-food/screen.mjs`、見た目は `assets/css/psj-food.css`。`mount.mjs` は前からある試験用の画面で、公開ページでは使わない。
-- 店が届いたら、jsonl・確認表.csv・徒歩.csv・絵のzip・運用331.csv を1つのフォルダに置いて次を実行する。同じ名前のファイルは差し替え、新しい名前は追加。版が丸ごと替わった時だけ `--replace` を付ける。
+- 店が届いたら、jsonl・確認表.csv・徒歩.csv・日別.csv・絵のzip・運用331.csv を1つのフォルダに置いて次を実行する。確認表に「旧店名」がある行は差し替えになり、前の店は出なくなる(QUALITY-03 の形)。同じ名前のファイルは差し替え、新しい名前は追加。版が丸ごと替わった時だけ `--replace` を付ける。
 
 ```sh
 python3 scripts/build_food_shops.py --import 届いたフォルダ
-node --test tests/psj-food/*.test.mjs && node tests/psj-food/screen.mjs
+node scripts/build_en_pages.js          # 英語の聖地ページに書いてある店も作り直す
+node scripts/check_food_links.mjs       # 公式ページの異常(500・エラーの文・別サイトへの転送)を見る。外へつながる所で
+node --test tests/psj-food/*.test.mjs && node tests/psj-food/screen.mjs && node tests/psj-food/check74.mjs
 ```
 
 - 出るのは `status: ok` で、`scripts/food_shops/rules.json` の `hold`(点検で直しを待つ店)に無い店だけ。徒歩の分は徒歩.csv に聖地からの起点がある店だけ。料理の絵は運用331.csv の「種類の例」だけで、「料理名と短文を優先」の品は絵なし。
+- 年末年始は `scripts/food_shops/days/*.csv`(店・日ごとの営業/休み)と `settings.mjs` の `holiday` で決まる。期間の前から営業時間より上に案内を出し、期間中は通常の時刻を出さない。書かれていない日は「公式の案内で確認」。今日が休みの店は「今日はお休み」に分け、時間帯の候補に入れない。日付は端末の場所に関係なく日本時間。期限のある営業時間(平日の中休みなど)は `rules.json` の `periods`。
 - 題や説明文は `scripts/build_food_pages.py` で直して作り直す。
-- 地図の候補(#72)は `assets/js/psj-food/settings.mjs` の `mapCandidates` で切ってある。`data/food-nearby/` を入れてから true にすると、紹介とは別の折りたたみで出る。
+- 地図の候補(#72)は `assets/js/psj-food/settings.mjs` の `mapCandidates` で切ってある。`data/food-nearby/` を入れてから true にすると、紹介とは別の折りたたみで出る。受け入れる版は `mapEdition` で決め、合わない控えは使わず消す(除いた店が古い控えから戻らないように)。お気に入りは消さない。地図のデータを入れ替えたら `mapEdition` も必ず直す。東京は `13/聖地ID.json.gz` を使う。
 - 計測は `food_view`(見た。`screen` は near / find)→ `food_shop_open`(店を押した)→ `food_shop_map` / `food_shop_official`(公式へ)。混ぜずに別々に数える。
 
 以下は部品(検索・保存・地図・量の層)の約束。

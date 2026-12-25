@@ -28,10 +28,38 @@ test('公開用は ok の店だけ。保留の店・使わないサイト・根�
     assert(!/tabelog|hotpepper|gnavi|retty|google\.|tripadvisor/.test([s.url,s.reserve_url,...s.source].join()),s.name);
     assert.equal(s.walk_min == null,!s.walk_from,s.name);
     assert(!(s.far && s.walk_min != null),s.name);
+    assert(s.days === undefined || Object.keys(s.days).every(d => /^202\d-\d\d-\d\d$/.test(d)) && s.days_source.length,s.name);
     if (/徒歩圏外|^足をのばして/.test(s.tip || '')) assert(s.far,s.name);
   }
   for (const f of readdirSync(join(root,'scripts/food_shops')).filter(f => f.endsWith('.jsonl')))
     for (const line of read('scripts/food_shops/' + f).trim().split('\n')) assert.equal(JSON.parse(line).status,'ok','要確認の店はリポジトリに入れない');
+});
+test('点検74で外した店と、すし哲の中休み',() => {
+  for (const n of ['荒木屋','そば処 八雲','喫茶きっちん','食堂 暁316','お茶処 花結び','くろゆりの里','食彩館せせらぎ','道の駅 瀬女']) assert(!shops.some(s => s.name === n),n);
+  assert.deepEqual(shops.find(s => s.name.includes('すし哲')).periods[0].hours,'11:00～15:00、16:30～22:00');
+  const day = n => shops.find(s => s.name === n).days;
+  assert.deepEqual(day('鍵善良房 四条本店')['2027-01-02'],[0]);
+  assert.deepEqual(day('あつた蓬莱軒 本店（陣屋）')['2027-01-06'],[0]);
+  assert.match(day('九州味噌物語 マル㊁味噌らーめん')['2027-01-01'][1],/^11:00–18:00/);
+  assert.deepEqual(day('塩竈 すし哲')['2027-01-01'],[0]);
+  assert.deepEqual(day('比叡山峰道レストラン')['2026-12-31'],[0]);
+});
+test('英語の聖地ページに書いてある店が、今の店データと合う',() => {
+  const seen = new Set();
+  for (const f of readdirSync(join(root,'en/spots'))) {
+    const html = read('en/spots/' + f), id = html.match(/data-food="([^"]+)"/)?.[1];
+    assert.equal(!!id,html.includes('id="food-near"'),f);
+    if (!id) continue;
+    seen.add(id);
+    assert(index.spots[id],f + ' の聖地に店が無い(node scripts/build_en_pages.js で作り直す)');
+    assert(html.includes('data-file="' + index.prefs[index.spots[id].pref].file + '"'),f);
+    const block = html.slice(html.indexOf('id="food-near"'),html.indexOf('id="lucky"'));
+    const links = [...block.matchAll(/class="pf-more"[^>]*href="([^"]+)"/g)].map(m => m[1].replaceAll('&amp;','&'));
+    assert(links.length,f);
+    for (const u of links) assert(shops.some(s => s.spot_id === id && s.url === u),f + ' ' + u);
+    assert(!/\d:\d\d/.test(block),f + ' に時刻が書いてある');
+  }
+  assert(seen.size > 40);
 });
 test('料理の絵は「種類の例」の品だけで、ファイルがある',() => {
   const no = new Set(read('scripts/food_shops/art.csv').split('\n').filter(l => l.includes('料理名と短文を優先')).map(l => l.split(',').slice(0,2).join()));

@@ -45,6 +45,19 @@ function validDate(s) {
     new Date(s).toISOString().slice(0, 10) === s;
 }
 
+const isDay = s => /^\d{4}-\d{2}-\d{2}$/.test(s) && !Number.isNaN(Date.parse(s));
+// 日ごとの営業。[0]=休み、[1,時刻]=営業。書かれていない日は「分からない」で、休みとも営業とも言わない。
+function dayTable(days) {
+  const table = {};
+  for (const [d,v] of Object.entries(days && typeof days === 'object' ? days : {})) {
+    if (isDay(d) && Array.isArray(v) && (v[0] === 0 || v[0] === 1)) table[d] = v[0] ? [1,clean(v[1])] : [0];
+  }
+  return table;
+}
+export const closedOn = (shop, day = jstDate()) => shop.days?.[day]?.[0] === 0;
+// 時間帯で絞った時に、時間帯の記録が無いため別の見出しで出す店。ほかの条件はそのまま守る。
+export const untimed = (rows, filters) => filters.time ? search(rows,{...filters,time:''}).filter(s => !s.time.length) : [];
+
 // The same shop can have different walks from two shrines. Keep the associations separate.
 export function normalize(raw, pref, today = jstDate()) {
   if (!raw || !clean(raw.name) || !clean(raw.spot) || !clean(pref) || raw.pref !== pref ||
@@ -77,7 +90,11 @@ export function normalize(raw, pref, today = jstDate()) {
     price:status === 'ok' && officialSource && !osm ? clean(raw.price) : '',
     reserve_url:status === 'ok' && url && !osm ? webLink(raw.reserve_url) : null,
     // 歩いて行けない店と、だれでも入れるわけではない店。画面で分けて出す。
-    far:raw.far === true, no_art:raw.no_art === true, walk_from:clean(raw.walk_from),
+    far:raw.far === true, no_art:raw.no_art === true, walk_from:clean(raw.walk_from), days:dayTable(raw.days),
+    days_source:strings(raw.days_source).map(webLink).filter(Boolean),
+    use:['takeout','goods','bar'].includes(raw.use) ? raw.use : '',
+    periods:(Array.isArray(raw.periods) ? raw.periods : []).filter(p => isDay(p?.from) && isDay(p?.to) && clean(p.hours))
+      .map(p => ({from:p.from, to:p.to, on:p.on === 'weekday' ? 'weekday' : 'all', hours:clean(p.hours), source:webLink(p.source)})),
     condition:['group','guest','reserve'].includes(raw.condition?.type) ? {type:raw.condition.type,
       min:Number.isInteger(raw.condition.min) ? raw.condition.min : null} : null,
     since:Number.isInteger(raw.since) && raw.since > 0 ? raw.since : null

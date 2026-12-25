@@ -26,6 +26,20 @@
 <link rel="stylesheet" href="../en.css">
 <link rel="stylesheet" href="../../assets/css/edition.css">
 <link rel="manifest" href="../../manifest.webmanifest">
+<link rel="preload" as="fetch" crossorigin href="../../data/food-shops/index.json">
+<link rel="preload" as="fetch" crossorigin href="../../data/food-shops/20.json">
+<link rel="stylesheet" data-pf href="../../assets/css/psj-food.css">
+<link rel="modulepreload" href="../../assets/js/psj-food/spot-page.mjs">
+<link rel="modulepreload" href="../../assets/js/psj-food/near.mjs">
+<link rel="modulepreload" href="../../assets/js/psj-food/settings.mjs">
+<link rel="modulepreload" href="../../assets/js/psj-food/screen.mjs">
+<link rel="modulepreload" href="../../assets/js/psj-food/screen-labels.mjs">
+<link rel="modulepreload" href="../../assets/js/psj-food/labels.mjs">
+<link rel="modulepreload" href="../../assets/js/psj-food/catalog.mjs">
+<link rel="modulepreload" href="../../assets/js/psj-food/map.mjs">
+<link rel="modulepreload" href="../../assets/js/psj-food/session.mjs">
+<link rel="modulepreload" href="../../assets/js/psj-food/storage.mjs">
+<script type="module" async src="../../assets/js/psj-food/spot-page.mjs" data-food="osm-w220401982" data-file="20.json"></script>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"TouristAttraction","name":"Zenkō-ji Temple","alternateName":"善光寺","url":"https://motonory-a.github.io/japan-power-spots/en/spots/zenko-ji-temple.html","description":"Zenkō-ji  is a Buddhist temple located in the city of Nagano, Japan. The temple was built in the 7th century. It is one of the few remaining pilgrimage sites in Japan. The modern city of Nagano began as a town built around the temple.","geo":{"@type":"GeoCoordinates","latitude":36.66142,"longitude":138.18766},"address":{"@type":"PostalAddress","addressRegion":"Nagano","addressCountry":"JP"},"sameAs":["https://www.wikidata.org/wiki/Q189640","https://en.wikipedia.org/wiki/Zenk%C5%8D-ji","https://www.zenkoji.jp/"]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Japan Power Spot Journey","item":"https://motonory-a.github.io/japan-power-spots/en/"},{"@type":"ListItem","position":2,"name":"All spots","item":"https://motonory-a.github.io/japan-power-spots/en/spots/"},{"@type":"ListItem","position":3,"name":"Zenkō-ji Temple","item":"https://motonory-a.github.io/japan-power-spots/en/spots/zenko-ji-temple.html"}]}</script>
@@ -75,7 +89,7 @@
       <p><a class="btn-sub en-btn" href="https://www.google.com/maps/search/?api=1&query=36.66142,138.18766" target="_blank" rel="noopener">Open in Google Maps</a></p>
       <div id="spot-map" class="en-spot-map" aria-label="Map of Zenkō-ji Temple"></div>
     </section>
-    <section class="en-spot-sec en-lucky" id="lucky">
+    <div class="food-near pf pf-embedded pf-static" id="food-near"><section class="pf-main" aria-label="Eat nearby"><p class="pf-place">Zenkō-ji Temple</p><h3 class="pf-title"><span>Eat nearby</span></h3><p class="pf-sub">Places to stop before or after your visit</p><div class="pf-seg" aria-hidden="true"><button type="button" disabled aria-pressed="false">Morning</button><button type="button" disabled aria-pressed="true">Lunch</button><button type="button" disabled aria-pressed="false">Snack</button><button type="button" disabled aria-pressed="false">Dinner</button></div><div class="pf-bar"><h4>Local specialties<span class="pf-n">1 place</span></h4><div class="pf-tools" style="min-height:44px"></div></div><article class="pf-card pf-card-near"><div class="pf-top"><div class="pf-art" data-tone="3"><img src="../../assets/img/food/art/63.webp" alt="" width="360" height="360" decoding="async"><small class="pf-image">Illustration</small></div><div class="pf-text"><p class="pf-way pf-way-none"><span class="pf-i" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 21.5s-6.8-6.3-6.8-11.3a6.8 6.8 0 0113.6 0c0 5-6.8 11.3-6.8 11.3z"/><circle cx="12" cy="10" r="2.4"/></svg></span>See official site for location</p><h4 class="pf-name">Oyaki dumplings</h4><p class="pf-shop"><span lang="ja">いろは堂 善光寺仲見世店</span></p></div></div><p class="pf-why" lang="ja">善光寺の仲見世で信州のおやきを持ち帰るなら、参拝の帰り道に寄れる専門の売場へ。店内での食事時間を取らずに、土産と軽食を一緒に選べる。</p><div class="pf-foot"><span class="pf-date">Checked 2026.12.26</span><a class="pf-more" data-track="none" href="https://irohado.com/pages/nakamise" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">Official website<span class="pf-i" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M9 5l7 7-7 7"/></svg></span></a></div></article><div class="pf-end"><p>Dish pictures are illustrations</p><p>Hours and closing days may change. Please check the official site before you go.</p></div></section></div><section class="en-spot-sec en-lucky" id="lucky">
       <h2>Your lucky days to visit</h2>
       <p>In Japanese Nine Star Ki, the direction you travel from where you stay matters. Enter your birthday and where you will stay to see good days in the next three months.</p>
       <div class="en-lucky-form">

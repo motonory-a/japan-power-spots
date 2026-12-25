@@ -1,6 +1,6 @@
 // 代表が決めた画面。聖地の「近くで食べる」(near)と「参拝グルメを探す」(find)を同じ部品で描く。
 // 状態・検索・保存・計測は session.mjs にまかせ、ここは表示と戻る操作だけを受け持つ。
-import {dishIndex, everywhere, fold, kinds, needs, prefectureNames, search, times} from './catalog.mjs';
+import {closedOn, dishIndex, everywhere, fold, jstDate, kinds, needs, prefectureNames, search, times, untimed} from './catalog.mjs';
 import {screenWords} from './screen-labels.mjs';
 import {credit, copyright, mapLink, showPins} from './map.mjs';
 import {createSession} from './session.mjs';
@@ -68,7 +68,7 @@ export function mountScreen(root, {
   mode = 'find', spot = null, dish = '', index, siteRoot, embedded = false, restore = null,
   language = document.documentElement.dataset.glang || document.documentElement.lang,
   gourmet = window.GOURMET, translated = window.GOURMET_T, settings = {},
-  regions = shopRegions(index,{base:new URL('data/food-shops/',siteRoot)}), scroller = null, track = report,
+  regions = null, fetcher, scroller = null, track = report,
   tiles = 'https://tile.openstreetmap.org/{z}/{x}/{y}.png', storage, online, onView = () => {}
 }) {
   const t = screenWords(language);
@@ -80,10 +80,11 @@ export function mountScreen(root, {
   const id = Math.random().toString(36).slice(2);
   const positions = new Map();
   let limit = PAGE, panel = false, detach = null, alive = true, pending = false, drawn = null, before = null;
+  let pictured = false;
   let ready = mode !== 'near', saveList = null;
   const osm = new Map();
 
-  const dishLabel = name => ja ? name : translated?.[name]?.[0] || [...(dishes.get(name)?.names || [])][1] || name;
+  const dishLabel = name => ja ? name : translated?.[name]?.[0] || [...(dishes.get(name)?.names || [])][1] || index.dish_en?.[name] || name;
   const prefLabel = p => p === everywhere ? t.japan : ja ? p : prefectureNames[p] || p;
   const spotLabel = (sid,fallback) => {
     const s = index.spots[sid];
@@ -93,7 +94,10 @@ export function mountScreen(root, {
   const original = ja ? {} : {lang:'ja'};
   const date = d => d ? d.replaceAll('-','.') : t.unknown;
 
-  const session = createSession({regions, dishes, storage, track, online, emptyMap:true, change:render});
+  let uncached = false;
+  regions ||= shopRegions(index,{base:new URL('data/food-shops/',siteRoot), fetcher, showFirst:true,
+    onUncached:() => { uncached = true; if (alive) render(view()); }});
+  const session = createSession({regions, dishes, storage, track, online, emptyMap:true, also:untimed, change:render});
   const view = () => session.snapshot();
   // 店が読めて、見出しが画面に入った時に1回だけ「見た」とする(読み直し・戻るでは数えない)。
   let watching = restore ? null : new IntersectionObserver(entries => {
@@ -149,6 +153,41 @@ export function mountScreen(root, {
   }
   function filter(patch) { limit = PAGE; session.filter(patch); }
 
+  // ---- 日ごとの営業 ----
+  const holiday = settings.holiday || {from:'',until:''};
+  const md = d => Number(d.slice(5,7)) + '/' + Number(d.slice(8));
+  const next = d => new Date(Date.parse(d) + 86400000).toISOString().slice(0,10);
+  // 続いた同じ内容の日を「1/2〜1/3」にまとめる。
+  function runs(list) {
+    const joined = [];
+    for (const [d,text] of list) {
+      const last = joined.at(-1);
+      if (last && last.text === text && next(last.to) === d) last.to = d;
+      else joined.push({from:d,to:d,text});
+    }
+    return joined.map(r => [r.from === r.to ? md(r.from) : md(r.from) + '〜' + md(r.to),r.text]);
+  }
+  const ahead = (s,today) => Object.entries(s.days).filter(([d]) => d >= today).sort();
+  function restLine(s) {
+    const today = jstDate();
+    if (closedOn(s,today)) return h('p',{class:'pf-rest'},t.restToday);
+    const off = runs(ahead(s,today).filter(([,v]) => !v[0]).map(([d]) => [d,'']));
+    return off.length ? h('p',{class:'pf-rest'},t.resting + ' ' + off.map(r => r[0]).join('・')) : '';
+  }
+  function newYear(s) {
+    const today = jstDate();
+    if (today > holiday.until) return closedOn(s,today) ? h('p',{class:'pf-rest'},t.restToday) : '';
+    const known = ahead(s,today);
+    let missing = false;
+    for (let d = today > holiday.from ? today : holiday.from; d <= holiday.until; d = next(d)) if (!s.days[d]) missing = true;
+    return h('div',{class:'pf-newyear'},h('b',{},t.fill('newYear',{a:md(holiday.from),b:md(holiday.until)})),
+      closedOn(s,today) ? h('p',{class:'pf-rest'},t.restToday) : '',
+      known.length ? h('ul',{},runs(known.map(([d,v]) => [d,v[0] ? v[1] || t.openAsk : t.resting])).map(([d,text]) =>
+        h('li',{},h('span',{},d),h('span',text === t.resting || text === t.openAsk ? {} : original,text)))) : '',
+      missing ? h('p',{},known.length ? t.otherDays : t.newYearAsk) : '',
+      s.days_source.length && !view().offline ? h('p',{class:'pf-credit'},s.days_source.map((u,i) => h('a',{href:u,...outside},t.srcNews + (i ? ' ' + (i + 1) : '')))) : '');
+  }
+
   // ---- 店のカード ----
   function conditionText(s) {
     if (!s.condition) return '';
@@ -162,8 +201,9 @@ export function mountScreen(root, {
   function art(s,name,cls) {
     const file = name && !s.no_art && picture(s.pref,name);
     if (!file) return null;
+    const first = !pictured; pictured = true; // 長い一覧でも、最初の絵のそばでイメージと分かるように
     const img = h('img',{src:new URL('assets/img/food/art/' + file,siteRoot).href, alt:'', width:360, height:360, loading:'lazy', decoding:'async'});
-    const box = h('div',{class:'pf-art ' + (cls || ''), 'data-tone':tone(name)},img);
+    const box = h('div',{class:'pf-art ' + (cls || ''), 'data-tone':tone(name)},img,first ? h('small',{class:'pf-image'},t.image) : '');
     img.onerror = () => box.remove(); // 絵が無くても料理名と文で成り立つ
     return box;
   }
@@ -187,27 +227,29 @@ export function mountScreen(root, {
     const why = s.why && h('p',{class:'pf-why',...original},s.why);
     if (style === 'dish') return h('article',{class:'pf-card pf-card-dish'},
       h('p',{class:'pf-site'},icon('gate'),spotLabel(s.spot_id,s.spot)), h(H(3),{class:'pf-name',...original},s.name), saveButton(s,v),
-      way(s),badge,why,foot(s,t.open));
+      way(s),restLine(s),badge,why,foot(s,t.open));
     const title = chosen ? dishLabel(chosen) : s.name;
     const head = h('div',{class:'pf-text'}, style === 'near' ? way(s) : '',
       h(H(3),{class:'pf-name', lang:chosen ? null : original.lang},title),
-      h('p',{class:'pf-shop'}, chosen ? h('span',original,s.name) : t[s.kind], v.scope === 'saved' || v.filters.pref === everywhere || (style === 'find' && !v.filters.spot_id) ?
+      h('p',{class:'pf-shop'}, chosen ? h('span',original,s.name) : t[s.use || s.kind], v.scope === 'saved' || v.filters.pref === everywhere || (style === 'find' && !v.filters.spot_id) ?
         h('span',{class:'pf-at'},spotLabel(s.spot_id,s.spot)) : ''),
       style === 'near' ? '' : way(s));
-    return h('article',{class:'pf-card pf-card-' + style},h('div',{class:'pf-top'},art(s,chosen),head),saveButton(s,v),badge,why,
+    return h('article',{class:'pf-card pf-card-' + style},h('div',{class:'pf-top'},art(s,chosen),head),saveButton(s,v),restLine(s),badge,why,
       foot(s,style === 'near' ? t.open : t.detail));
   }
   const heading = (text,n,note) => h('div',{class:'pf-group'},h(H(2),{},text, n != null ? h('span',{class:'pf-n'},t.shops(n)) : ''),note ? h('p',{},note) : '');
 
-  // 地元の名物 → ほか → 休める店 → 足をのばして → 条件つき。混ぜない。
-  function groups(rows) {
+  // 地元の名物 → ほか → 休める店 → 足をのばして → 条件つき → 今日は休み。混ぜない。
+  function groups(all) {
+    const today = jstDate(), rows = all.filter(s => !closedOn(s,today));
     const open = rows.filter(s => !s.far && !s.condition);
     return [
       ['famous',open.filter(s => s.dish.length)],
       ['others',open.filter(s => !s.dish.length && s.chain !== true)],
       ['chains',open.filter(s => !s.dish.length && s.chain === true)],
       ['far',rows.filter(s => s.far && !s.condition)],
-      ['limited',rows.filter(s => s.condition)]
+      ['limited',rows.filter(s => s.condition)],
+      ['restToday',all.filter(s => closedOn(s,today))]
     ].filter(([,list]) => list.length);
   }
   function list(box,v,sections,style) {
@@ -226,7 +268,7 @@ export function mountScreen(root, {
     const n = (v.filters.flags?.length || 0) + (v.filters.kind ? 1 : 0) + (v.filters.minutes ? 1 : 0);
     return h('div',{class:'pf-tools'},
       h('button',{class:'pf-pill' + (n ? ' on' : ''), key:'filter', 'aria-expanded':String(panel), on:{click:() => { panel = !panel; render(view()); }}},icon('filter'),t.filter,n ? h('b',{},String(n)) : ''),
-      h('button',{class:'pf-pill', key:'map', disabled:!v.rows.length, on:{click:() => go('map')}},icon('map'),t.map));
+      h('button',{class:'pf-pill', key:'map', disabled:!v.rows.length && !v.also.length, on:{click:() => go('map')}},icon('map'),t.map));
   }
   function filters(v) {
     const f = v.filters, flags = f.flags || [];
@@ -263,15 +305,18 @@ export function mountScreen(root, {
     box.append(h('div',{class:'pf-seg', role:'group', 'aria-label':t.time},times.map(k => h('button',{key:'t:' + k, 'aria-pressed':String(f.time === k),
       on:{click:() => filter({time:f.time === k ? '' : k})}},t[k]))));
     const all = search(v.catalog,{...f,time:''});
-    const unknown = f.time ? all.filter(s => !s.time.length) : [];
-    const sections = groups(v.rows);
+    const unknown = v.also, sections = groups(v.rows);
+    // 時間帯の記録が無い店は別の見出しで。今日が休みの店はさらに後ろへ。
+    const resting = [...(sections.at(-1)?.[0] === 'restToday' ? sections.pop()[1] : []),...unknown.filter(s => closedOn(s))];
+    const awake = unknown.filter(s => !closedOn(s));
+    if (awake.length) sections.push(['timeless',awake]);
+    if (resting.length) sections.push(['restToday',resting]);
     const first = sections[0];
     box.append(h('div',{class:'pf-bar'},h(H(2),{role:'status'}, v.loading ? t.loading : !first ? t.shops(0) : t[first[0]],first ? h('span',{class:'pf-n'},t.shops(first[1].length)) : ''),tools(v)));
     if (panel) box.append(filters(v));
     messagesFor(box,v);
     const shown = sections.map(([k,rows],i) => [t[k],rows,k === 'far' ? t.farNote : '',i === 0]);
     if (first?.[0] === 'far') box.append(h('p',{class:'pf-note'},t.farNote));
-    if (unknown.length) shown.push([t.timeless,unknown,'']);
     list(box,v,shown,'near');
     const rest = all.length - v.rows.length - unknown.length;
     if (f.time && rest > 0 && !v.loading) box.append(h('p',{class:'pf-note'},t.fill('hidden',{n:rest}),' ',h('button',{class:'pf-text-button', key:'alltimes', on:{click:() => filter({time:''})}},t.showAll)));
@@ -327,10 +372,10 @@ export function mountScreen(root, {
     if (note) box.append(h('p',{class:'pf-note'},note));
     if (panel) box.append(filters(v));
     messagesFor(box,v,true);
-    const g = groups(rows), main = g.filter(([k]) => k !== 'far' && k !== 'limited');
+    const aside = ['far','limited','restToday'], g = groups(rows), main = g.filter(([k]) => !aside.includes(k));
     const sections = [];
-    if (main.length) sections.push(['',v.filters.order === 'name' ? rows.filter(s => !s.far && !s.condition) : main.flatMap(([,list]) => list),'',true]);
-    for (const [k,list] of g) if (k === 'far' || k === 'limited') sections.push([t[k],list,k === 'far' ? t.farNote : '']);
+    if (main.length) sections.push(['',v.filters.order === 'name' ? rows.filter(s => !s.far && !s.condition && !closedOn(s)) : main.flatMap(([,list]) => list),'',true]);
+    for (const [k,list] of g) if (aside.includes(k)) sections.push([t[k],list,k === 'far' ? t.farNote : '']);
     list(box,v,sections,style);
   }
   function ask(query) {
@@ -352,8 +397,9 @@ export function mountScreen(root, {
   }
 
   function messagesFor(box,v,count) {
-    const text = v.loading ? t.loading : v.error ? t.error : !v.rows.length ? t.none : count ? t.shops(v.rows.length) : '';
-    box.append(h('p',{class:'pf-status' + (!v.loading && !v.error && v.rows.length ? ' pf-hide' : ''), role:'status'},text));
+    const some = v.rows.length || v.also.length;
+    const text = v.loading ? t.loading : v.error ? t.error : !some ? t.none : count ? t.shops(v.rows.length) : '';
+    box.append(h('p',{class:'pf-status' + (!v.loading && !v.error && some ? ' pf-hide' : ''), role:'status'},text));
     if (v.partial) box.append(h('p',{class:'pf-note'},t.partial));
     if (v.error || v.fallback || v.partial) box.append(h('button',{class:'pf-wide', key:'retry', on:{click:() => session.retry()}},t.retry));
   }
@@ -364,19 +410,20 @@ export function mountScreen(root, {
     if (!osm.has(sid)) {
       const inside = h('div',{});
       const details = h('details',{class:'pf-osm', on:{toggle:() => details.open && !details.dataset.done && fill()}},h('summary',{key:'osm'},t.osmTitle,icon('down')),inside);
-      const known = v.catalog.map(s => fold(s.name));
       async function fill() {
         details.dataset.done = '1';
         inside.replaceChildren(h('p',{role:'status'},t.loading));
         try {
-          const {volumeRegions} = await import('./volume.mjs');
-          const {rows} = await volumeRegions({base:new URL('data/food-nearby/',siteRoot)}).load(pref);
+          const {loadSpot} = await import('./volume.mjs');
+          const {rows, fallback} = await loadSpot(pref,sid,{base:new URL('data/food-nearby/',siteRoot)});
+          // 紹介した店の名前は、読み終わった今の一覧で見る(読み込みの順番で重なりが出ないように)。
+          const known = view().catalog.filter(s => s.spot_id === sid).map(s => fold(s.name));
           // 紹介した店と同じ名前は出さない(紹介のほうが確かなため)。
           const found = rows.filter(s => s.spot_id === sid && !known.some(n => fold(s.name).includes(n) || n.includes(fold(s.name))))
             .sort((a,b) => Number(a.chain === true) - Number(b.chain === true) || a.straight_m - b.straight_m);
           let n = 20;
           const draw = () => {
-            inside.replaceChildren(h('p',{},t.osmNote),
+            inside.replaceChildren(h('p',{},t.osmNote),fallback ? h('p',{},t.copy) : '',
               h('ul',{},found.slice(0,n).map(s => h('li',{},h('a',{href:s.source[0],...outside,...original},s.name),h('span',{},t[s.kind] + ' · ' + t.fill('metres',{n:s.straight_m}))))),
               found.length > n ? h('button',{class:'pf-text-button', on:{click:() => { n += 20; draw(); }}},t.more) : '',
               found.length ? '' : h('p',{},t.noMapMatch), attribution());
@@ -384,7 +431,7 @@ export function mountScreen(root, {
           draw();
         } catch {
           delete details.dataset.done;
-          inside.replaceChildren(h('p',{role:'status'},t.error),h('button',{class:'pf-text-button', on:{click:fill}},t.retry));
+          inside.replaceChildren(h('p',{role:'status'},t.osmStale),h('button',{class:'pf-text-button', on:{click:fill}},t.retry));
         }
       }
       osm.set(sid,details);
@@ -394,32 +441,41 @@ export function mountScreen(root, {
   const attribution = () => h('p',{class:'pf-credit'},h('a',{href:copyright,...outside},credit.split(' · ')[0]),' · ',h('a',{href:'https://opendatacommons.org/licenses/odbl/1-0/',...outside},'ODbL 1.0'));
 
   // ---- 店のくわしい画面 ----
+  // 同じサイト名が並ばないよう、何の案内かで呼び分ける。
+  function sourceName(s,i) {
+    const name = u => u === s.url ? t.srcShop : s.days_source.includes(u) || /news|info|blog|topics|\.pdf|nenmatsu/i.test(u) ? t.srcNews : new URL(u).hostname;
+    const label = name(s.source[i]), same = s.source.slice(0,i).filter(u => name(u) === label).length;
+    return label + (same ? ' ' + (same + 1) : '');
+  }
   function detail(box,v) {
+    const today = jstDate(), off = closedOn(v.selected,today), inside = today >= holiday.from && today <= holiday.until, dated = v.selected.periods.filter(p => p.to >= today);
     const s = v.selected, picked = !s.no_art && s.dish.find(d => picture(s.pref,d));
     box.append(h('div',{class:'pf-card pf-detail'},
       h('p',{class:'pf-site'},icon('gate'),prefLabel(s.pref) + '　' + spotLabel(s.spot_id,s.spot)),
       h(H(1),{class:'pf-name', 'data-title':'', tabindex:-1,...original},s.name), saveButton(s,v),
-      h('p',{class:'pf-shop'},[t[s.kind],...s.dish.map(dishLabel)].join(' · ')),
+      h('p',{class:'pf-shop'},[t[s.use || s.kind],...s.dish.map(dishLabel)].join(' · ')),
       picked ? [art(s,picked,'pf-art-wide'),h('p',{class:'pf-credit'},t.pictures)] : '',
       way(s), s.far ? h('p',{class:'pf-note'},t.farNote + (ja || t.code === 'zh' ? '。' : '. ') + t.place) : '',
       s.condition ? h('p',{class:'pf-cond'},icon('people'),conditionText(s)) : '',
       s.why ? h('p',{class:'pf-why',...original},s.why) : '',
       s.tip ? h('div',{class:'pf-tip'},h('b',{},t.tip),h('p',original,s.tip)) : '',
-      h('dl',{},[[t.hours,s.hours,1],[t.closed,s.closed,1],[t.price,s.price && s.price + '（' + date(s.checked) + '）',1],[t.since,s.since],
+      newYear(s),
+      h('dl',{},[...(off || inside ? [] : dated).map(p => [t.fill(p.on === 'weekday' ? 'weekdays' : 'everyday',{a:md(p.from),b:md(p.to)}),p.hours,1]),
+        [today <= holiday.until || dated.length ? t.usualHours : t.hours,off || inside ? '' : s.hours,1],[t.closed,s.closed,1],[t.price,s.price && s.price + '（' + date(s.checked) + '）',1],[t.since,s.since],
         ['',[...needs.filter(k => s[k])].map(k => t[k]).join(' · ')],[t.checked,date(s.checked) + (s.status === 'check' ? ' · ' + t.check : '')]]
         .filter(([,x]) => x).map(([k,x,jp]) => [h('dt',{},k || t.filter),h('dd',jp ? original : {},String(x))])),
       h('p',{class:'pf-notice'},t.change),
       s.url && !v.offline ? h('a',{class:'pf-cta', key:'official', href:s.url,...outside, on:{click:() => session.official()}},t.officialGo,icon('next')) : '',
       s.reserve_url && !v.offline ? h('a',{class:'pf-wide', href:s.reserve_url,...outside},t.booking) : '',
       s.lat != null ? h('button',{class:'pf-wide', key:'pin', on:{click:() => go('map',s.key)}},t.map) : '',
-      h('p',{class:'pf-credit'},t.source + '：',s.source.map((u,i) => [i ? ' · ' : '', v.offline ? new URL(u).hostname : h('a',{href:u,...outside},new URL(u).hostname)]))));
+      h('p',{class:'pf-credit'},t.source + '：',s.source.map((u,i) => [i ? ' · ' : '', v.offline ? new URL(u).hostname : h('a',{href:u,...outside},sourceName(s,i))]))));
     if (mode === 'find' && ja) box.append(h('a',{class:'pf-wide', href:new URL('./#spot=' + encodeURIComponent(s.spot_id),siteRoot).href},t.spotPage));
   }
 
   // ---- 地図。位置を確かめた店だけ点にし、聖地は聖地として示す ----
   function map(box,v) {
     const pins = v.pins.filter(p => !v.selected || p.key === v.selected.key);
-    const rows = v.selected ? [v.selected] : v.rows;
+    const rows = v.selected ? [v.selected] : [...v.rows,...v.also];
     const sites = [...new Set(rows.map(s => s.spot_id))].filter(k => index.spots[k]).map(k => ({key:'',name:spotLabel(k),lat:index.spots[k].lat,lon:index.spots[k].lon}));
     box.append(h(H(1),{class:'pf-title', 'data-title':'', tabindex:-1},h('span',{},t.map)));
     if (!v.offline) {
@@ -458,6 +514,7 @@ export function mountScreen(root, {
     }
     const active = root.contains(document.activeElement) ? document.activeElement : null;
     const key = active?.dataset.key;
+    pictured = false;
     const draft = root.querySelector('[name=query]')?.value;
     detach?.(); detach = null; drawn = null;
     const main = embedded ? h('section',{class:'pf-main','aria-label':t.nearby}) : h('main',{class:'pf-main'});
@@ -467,7 +524,7 @@ export function mountScreen(root, {
     if (v.storageError) main.append(h('p',{class:'pf-status', role:'status'},t.failed));
     if (v.offline) main.append(h('p',{class:'pf-status', role:'status'},t.offline));
     if (v.fallback) main.append(h('p',{class:'pf-status'},t.copy));
-    if (v.cached === false) main.append(h('p',{class:'pf-status'},t.noCache));
+    if (v.cached === false || uncached) main.append(h('p',{class:'pf-status'},t.noCache));
     if (v.view === 'detail') detail(main,v);
     else if (v.view === 'map') map(main,v);
     else if (v.scope === 'saved') saved(main,v);
@@ -486,7 +543,7 @@ export function mountScreen(root, {
     // 打ちかけの検索は、保存などで描き直しても消さない。
     if (key === 'query' && draft != null) root.querySelector('[name=query]').value = draft;
     if (v.view === 'list' && v.scope === 'browse') saveList = {filters:v.filters, before};
-    if (watching) { watching.disconnect(); const seen = v.rows.length && root.querySelector('[data-title]'); if (seen) watching.observe(seen); }
+    if (watching) { watching.disconnect(); const seen = (v.rows.length || v.also.length) && root.querySelector('[data-title]'); if (seen) watching.observe(seen); }
     onView(v);
   }
 

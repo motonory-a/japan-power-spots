@@ -5,7 +5,7 @@ const events = {detail:'food_shop_open', map:'food_shop_map', official:'food_sho
 
 // Pure data for either design. Rows, text, coordinates and IDs never go to analytics.
 export function createSession({regions, dishes = new Map(), storage, online = () => navigator.onLine,
-  track = name => globalThis.track?.(name), change = () => {}, emptyMap = false}) {
+  track = name => globalThis.track?.(name), change = () => {}, emptyMap = false, also = () => []}) {
   const saved = savedShops(storage);
   let favorites = [], storageError = false;
   function refresh() {
@@ -22,9 +22,11 @@ export function createSession({regions, dishes = new Map(), storage, online = ()
   const emit = () => change(snapshot());
   function snapshot() {
     const rows = search(state.rows, state.filters);
-    return {...state, rows, catalog:state.rows, saved:new Set(favorites.map(s => s.key)), storageError,
+    // 画面が別の見出しで足して見せる店。一覧に見えている店(rows と also)だけを開ける。
+    const extra = also(state.rows, state.filters).filter(s => !rows.includes(s));
+    return {...state, rows, also:extra, catalog:state.rows, saved:new Set(favorites.map(s => s.key)), storageError,
       offline:!online(), canBack:history.length > 0, depth:history.length,
-      pins:rows.filter(s => s.lat != null).map(({key,name,lat,lon}) => ({key,name,lat,lon}))};
+      pins:[...rows,...extra].filter(s => s.lat != null).map(({key,name,lat,lon}) => ({key,name,lat,lon}))};
   }
   function event(type) {
     if (online()) try { track(events[type]); } catch { /* Analytics is optional. */ }
@@ -79,7 +81,7 @@ export function createSession({regions, dishes = new Map(), storage, online = ()
       push({...start(), scope:'saved', rows:savedCatalog(favorites,dishes)});
       return true;
     }
-    const {rows,pins} = snapshot();
+    const now = snapshot(), rows = [...now.rows,...now.also], {pins} = now;
     const selected = key ? rows.find(s => s.key === key) : null;
     if (key && !selected || view === 'detail' && !selected ||
         view === 'map' && (!pins.length && !(emptyMap && rows.length) || key && selected.lat == null)) return false;

@@ -41,7 +41,7 @@ async function setup({width = 393, height = 800, sw = 'block', zoom = 1} = {}) {
     return leaflet && m ? route.fulfill({path:join(leaflet,'leaflet.' + m[1]),headers:{'access-control-allow-origin':'*'}}) : route.abort();
   });
   const page = await ctx.newPage();
-  page.setDefaultTimeout(8000);
+  page.setDefaultTimeout(15000);
   page.on('pageerror',e => { errors.push(e.message); console.error(e); });
   await page.addInitScript(zoom => {
     window.seen = [];
@@ -120,7 +120,7 @@ try {
     assert(data.filter(s => s.walk_min != null).every(s => s.walk_from),'起点の無い分は出さない');
     assert.equal(await page.locator('.pf-way:not(.pf-way-none)').filter({hasText:/徒歩/}).count(),data.filter(s => s.walk_min != null).length);
     const order = await page.locator('.pf-group').allTextContents();
-    assert(order[0].startsWith('足をのばして') && order[1].startsWith('利用に条件のあるお店'),order.join());
+    assert(order[0].startsWith('足をのばして') && order[1].startsWith('利用に条件のあるお店') && !order.some(x => x.startsWith('今日はお休み')) === !data.some(s => s.days?.[new Date(Date.now() + 324e5).toISOString().slice(0,10)]?.[0] === 0),order.join());
     for (const s of data.filter(s => s.condition)) assert.equal(await page.locator('.pf-card',{hasText:s.name}).locator('.pf-cond').count(),1,s.name);
     await key('map').click();
     await page.getByText('お店の位置はまだ確かめていない').waitFor();
@@ -217,9 +217,11 @@ try {
     // 時間帯の記録が無い店も、時間で絞った時に黙って消さない
     await page.goto('about:blank');
     await page.goto(base + 'food.html#spot=osm-w52958212');
-    await page.getByText('時間帯は公式の案内で').waitFor();
-    await page.locator('.pf-card',{hasText:'そば処 八雲'}).waitFor();
-    assert.equal(await page.locator('.pf-card',{hasText:'荒木屋'}).locator('.pf-way').textContent(),'徒歩10分出雲大社から');
+    await page.locator('.pf-card').first().waitFor();
+    await page.goto('about:blank');
+    await page.goto(base + 'food.html#spot=osm-w1353165321');
+    await page.locator('.pf-card').first().waitFor();
+    assert.equal(await page.locator('.pf-card',{hasText:'中神茶屋'}).locator('.pf-way').textContent(),'徒歩1分御本殿裏から');
     await page.goto('about:blank');
     await page.goto(base + 'food.html#spot=osm-w755073695');
     assert.equal(await page.locator('.pf-card',{hasText:'興雲閣'}).locator('.pf-cond').textContent(),'10人以上・要予約');

@@ -7,8 +7,10 @@ let pending;
 export function shopIndex() {
   pending ||= (async () => {
     const url = new URL('data/food-shops/index.json',siteRoot).href;
-    let cache;
-    try { cache = await caches.open('pilgrimage-food-v1'); } catch { /* 控えなしで動く。 */ }
+    // head の先読み(preload)を使えるよう、条件を付けずにすぐ取りに行く。
+    const request = fetch(url);
+    request.catch(() => {});
+    const opening = (async () => caches.open('pilgrimage-food-v1'))().catch(() => undefined); // 無ければ控えなしで動く
     const parse = async r => {
       if (!r?.ok) throw new Error('index');
       const data = await r.json();
@@ -16,12 +18,13 @@ export function shopIndex() {
       return data;
     };
     try {
-      const response = await fetch(url,{credentials:'omit',cache:'no-cache'});
+      const response = await request;
       const copy = response.clone();
       const data = await parse(response);
-      try { await cache?.put(url,copy); } catch { /* 容量不足。 */ }
+      opening.then(cache => cache?.put(url,copy)).catch(() => {}); // 控えは後から。表示を待たせない
       return data;
     } catch (error) {
+      const cache = await opening;
       if (!cache) throw error;
       return parse(await cache.match(url));
     }
@@ -36,14 +39,6 @@ function style() {
   css.href = new URL('assets/css/psj-food.css',siteRoot).href;
   return new Promise(done => { css.onload = css.onerror = done; document.head.append(css); });
 }
-function script(path) {
-  return new Promise((done,fail) => {
-    const s = document.createElement('script');
-    s.src = new URL(path,siteRoot).href; s.onload = done; s.onerror = fail;
-    document.head.append(s);
-  });
-}
-
 let current = null, turn = 0;
 export function leaveNear() {
   turn++;
@@ -52,19 +47,35 @@ export function leaveNear() {
   current = null;
   return depth;
 }
-// spot は {id,name,pref} か、英語版の {q(Wikidata)}。
-export async function mountNear(root, {spot, scroller = null, language}) {
+// spot は {id,name,pref}。file(県の店のファイル名)を渡すと、一覧(index)を待たずに画面の部品と店を同時に取りに行く。
+export async function mountNear(root, {spot, file, scroller = null, language, placed = null}) {
   leaveNear();
   const mine = turn;
+  const parts = () => Promise.all([import('./screen.mjs'), style()]);
+  let early, ready;
+  if (file) {
+    const url = new URL('data/food-shops/' + file,siteRoot).href;
+    early = {url, response:fetch(url)};
+    early.response.catch(() => {});
+    ready = parts();
+    ready.catch(() => {});
+  }
   const index = await shopIndex();
-  const id = spot.id || Object.keys(index.spots).find(k => spot.q && index.spots[k].q === spot.q);
+  const id = spot.id;
   const known = index.spots[id];
   if (!known && !(settings.mapCandidates && spot.id) || mine !== turn) return false;
-  // 見た目・料理名・画面を、順番待ちせずに一度に取る。
-  const [{mountScreen}] = await Promise.all([import('./screen.mjs'), style(),
-    window.GOURMET ? null : script('data/gourmet.js').catch(() => {})]);
-  if (mine !== turn || !root.isConnected) return false;
+  const [{mountScreen}] = await (ready || parts());
+  // 先に取り始めた店のファイルは1回だけ使い、読み直しの時は普通に取り直す。
+  const fetcher = (url,options) => {
+    const first = early?.url === url && early.response;
+    early = null;
+    return first || fetch(url,options);
+  };
+  await placed;
+  if (typeof root === 'function') root = root();
+  if (mine !== turn || !root?.isConnected) return false;
+  root.classList.remove('pf-static');
   root.hidden = false;
-  current = mountScreen(root,{mode:'near', spot:{id, name:known?.name || spot.name, pref:known?.pref || spot.pref}, index, siteRoot, settings, language, scroller, embedded:true});
+  current = mountScreen(root,{mode:'near', spot:{id, name:known?.name || spot.name, pref:known?.pref || spot.pref}, index, siteRoot, settings, fetcher, language, scroller, embedded:true});
   return true;
 }

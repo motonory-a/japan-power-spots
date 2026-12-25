@@ -10,6 +10,8 @@
               status が ok の行だけを scripts/food_shops/ に写す(check の行はリポジトリに入れない)。
   *確認表.csv 「動線」(前の版は「移動の扱い」)が別行程の店を「足をのばして」に分ける。
   *徒歩.csv   聖地から店への徒歩の分の起点。ここに起点のある店だけ分を出す(駅からの分は使わない)。
+  *日別.csv   年末年始の日ごとの営業(通番・spot_id・店名・日付・状態・時刻・出典・確認日)。scripts/food_shops/days/ に写す。
+              同じ店・同じ日は、名前の順で後のファイルが勝つ(99_ は、店の休み欄などで分かっている分の補い)。
   *運用331.csv GPTの絵と名物の対応。「種類の例」の品だけ絵を出し、「料理名と短文を優先」の品は絵なしにする。
   *.zip/png   GPTの料理の絵(PSJ-FOOD-ART-01)。zip の中の png/NN.png を小さな webp に直して置く(描き変えない)。
 出る物: data/food-shops/index.json と NN.json(県ごと)、assets/img/food/art/NN.webp
@@ -30,6 +32,46 @@ PREFS = ['北海道', '青森県', '岩手県', '宮城県', '秋田県', '山�
          '新潟県', '富山県', '石川県', '福井県', '山梨県', '長野県', '岐阜県', '静岡県', '愛知県', '三重県', '滋賀県', '京都府', '大阪府', '兵庫県', '奈良県',
          '和歌山県', '鳥取県', '島根県', '岡山県', '広島県', '山口県', '徳島県', '香川県', '愛媛県', '高知県', '福岡県', '佐賀県', '長崎県', '熊本県', '大分県',
          '宮崎県', '鹿児島県', '沖縄県']
+
+
+# 飲食のほかの使い方。画面では店の種類の代わりに出す
+USES = {'持ち帰り': 'takeout', '物販': 'goods', '夜のバー': 'bar'}
+STATES = {'営業': 'open', '通常営業': 'open', '通常': 'open', '特別営業': 'open', '短縮': 'open', '短縮営業': 'open', '時間変更': 'open', '販売のみ': 'open', '一部営業': 'open',
+          '休業': 'closed', '休み': 'closed', '休館': 'closed', '定休': 'closed', '定休日': 'closed', '未確認': '', '公式で未確認': '', '不明': '', '公式で確認': '', '': ''}
+
+
+def read_days(shops, today):
+    """日別表。知らない言葉・無い店・正しくない日付は止める(休みを営業と読み違えないため)。"""
+    days, errors = {}, []
+    names = {k: s for k, s in shops.items()}
+    for path in sorted(glob.glob(os.path.join(SRC, 'days/*.csv'))):
+        seen = {}
+        for n, r in enumerate(read_csv(path), 2):
+            at = f'{os.path.basename(path)}:{n} {r.get("店名")}'
+            key = (re.sub(r'^osm-wd:', 'wd-', (r.get('spot_id') or '').strip()), (r.get('店名') or '').strip())
+            day, state = (r.get('日付') or '').strip().replace('/', '-'), (r.get('状態') or '').strip()
+            m = re.fullmatch(r'(\d{4})-(\d{1,2})-(\d{1,2})', day)
+            try:
+                day = datetime.date(*map(int, m.groups())).isoformat()
+            except (AttributeError, ValueError):
+                errors.append(f'{at}: 日付が正しくない「{day}」'); continue
+            if state not in STATES:
+                errors.append(f'{at}: 状態の言葉が分からない「{state}」'); continue
+            row = {'state': STATES[state], 'hours': (r.get('時刻') or '').strip(), 'source': (r.get('出典URL') or r.get('出典') or '').strip().split(' ')[0].split('｜')[0], 'checked': (r.get('確認日') or '').strip()}
+            if state in ('販売のみ',) and '販売' not in row['hours']:
+                row['hours'] = (row['hours'] + '（販売のみ）').strip()
+            if row['state'] and not re.match(r'https?://', row['source']):
+                errors.append(f'{at}: 出典が無い'); continue
+            if seen.get((key, day), row) != row:
+                errors.append(f'{at}: 同じ日に違う行がある'); continue
+            seen[(key, day)] = row
+            if key not in names:
+                continue  # 出していない店
+            if row['state']:
+                days.setdefault(key, {})[day] = row
+            else:
+                days.get(key, {}).pop(day, None)  # 後の表で「未確認」に戻った日
+    return days, errors
 
 
 def read_csv(path):
@@ -60,10 +102,10 @@ def save_art(name, data):
 def take_in(folder, replace=False):
     os.makedirs(SRC, exist_ok=True)
     if replace:
-        for path in glob.glob(os.path.join(SRC, '*.jsonl')) + [os.path.join(SRC, n) for n in ('far.json', 'walk.json')]:
+        for path in glob.glob(os.path.join(SRC, '*.jsonl')) + [os.path.join(SRC, n) for n in ('far.json', 'walk.json', 'gone.json', 'use.json')]:
             if os.path.exists(path):
                 os.remove(path)
-    far, walk = kept('far.json', []), kept('walk.json', {})
+    far, walk, gone, use = kept('far.json', []), kept('walk.json', {}), kept('gone.json', {}), kept('use.json', {})
     for path in sorted(glob.glob(os.path.join(folder, '*.jsonl'))):
         rows = [r for _, r in lines(path)]
         ok = [r for r in rows if r.get('status') == 'ok' and r['name'] not in RULES['hold']]
@@ -73,15 +115,31 @@ def take_in(folder, replace=False):
     # 店名だけだと別の県の同名店と混ざるので、聖地IDと店名の組で覚える
     for path in glob.glob(os.path.join(folder, '*確認表.csv')):
         table = read_csv(path)
-        here = {re.sub(r'^osm-wd:', 'wd-', r.get('spot_id') or r.get('サイトID')) + '|' + r['店名']: r.get('動線') or r.get('移動の扱い') or '' for r in table}
+        here = {re.sub(r'^osm-wd:', 'wd-', r.get('spot_id') or r.get('サイトID')) + '|' + r['店名']: r.get('動線') or r.get('移動の扱い') or r.get('位置の根拠') or '' for r in table}
         far = sorted((set(far) - set(here)) | {k for k, v in here.items() if '別行程' in v or '足をのばして' in v})
+        for r in table:
+            key = re.sub(r'^osm-wd:', 'wd-', r.get('spot_id') or r.get('サイトID')) + '|'
+            # 旧店名のある行は差し替え。前の店は出さない(QUALITY-03 の形)
+            if r.get('旧店名') and r['旧店名'] != r['店名']:
+                gone[key + r['旧店名']] = r['店名']
+            if USES.get(r.get('利用区分')):
+                use[key + r['店名']] = USES[r['利用区分']]
     for path in glob.glob(os.path.join(folder, '*徒歩.csv')):
         for r in read_csv(path):
-            if r['取扱'] == 'walk_min':
+            if r.get('取扱') == 'walk_min':  # 駅などからの表(別起点)には、この列が無い
                 walk[r['店名'] + '|' + r['参拝先']] = r['起点']
-    for name, value in (('far.json', far), ('walk.json', walk)):
+    for name, value in (('far.json', far), ('walk.json', walk), ('gone.json', gone), ('use.json', use)):
         with open(os.path.join(SRC, name), 'w', encoding='utf-8') as f:
             f.write(json.dumps(value, ensure_ascii=False, indent=1, sort_keys=True) + '\n')
+    for path in glob.glob(os.path.join(folder, '*日別.csv')):
+        os.makedirs(os.path.join(SRC, 'days'), exist_ok=True)
+        table = read_csv(path)
+        keep = [r for r in table if STATES.get((r.get('状態') or '').strip(), 'x')]  # 未確認の行は写さない(書かれていない日=未確認)
+        with open(os.path.join(SRC, 'days', os.path.basename(path)), 'w', encoding='utf-8', newline='') as g:
+            w = csv.DictWriter(g, list(table[0]), lineterminator='\n')
+            w.writeheader()
+            w.writerows(keep)
+        print(f'日別 {os.path.basename(path)}: {len(table)}行のうち、営業・休みの {len(keep)}行')
     pictures = {}
     for path in glob.glob(os.path.join(folder, '*.zip')):
         with zipfile.ZipFile(path) as z:
@@ -149,7 +207,7 @@ def is_far(r, listed):
 def build():
     today = (datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=9)).date().isoformat()
     errors, shops = [], {}
-    listed, walk = set(kept('far.json', [])), kept('walk.json', {})
+    listed, walk, gone, use = set(kept('far.json', [])), kept('walk.json', {}), kept('gone.json', {}), kept('use.json', {})
     for path in sorted(glob.glob(os.path.join(SRC, '*.jsonl'))):
         for n, r in lines(path):
             at = f'{os.path.basename(path)}:{n} {r.get("name")}'
@@ -159,6 +217,8 @@ def build():
             r['spot_id'] = re.sub(r'^osm-wd:', 'wd-', r.get('spot_id') or '')
             if r['name'] in RULES['hold']:
                 print(f'保留 {at}: {RULES["hold"][r["name"]]}'); continue
+            if r['spot_id'] + '|' + r['name'] in gone:
+                continue
             bad = [k for k in ('spot', 'spot_id', 'pref', 'name', 'why', 'url', 'checked') if not r.get(k)]
             if bad:
                 errors.append(f'{at}: 空の欄 {bad}'); continue
@@ -166,6 +226,11 @@ def build():
                 errors.append(f'{at}: 県か種類が決まりと違う'); continue
             if not re.fullmatch(r'\d{4}-\d\d-\d\d', r['checked']) or r['checked'] > today:
                 errors.append(f'{at}: 確かめた日が正しくない'); continue
+            better = RULES['url'].get(r['spot_id'] + '|' + r['name'])
+            if better:
+                # http の出典も、開けると確かめた https に直す
+                r['source'] = [better if u.split('://')[-1] == better.split('://')[-1] else u for u in r.get('source') or []]
+                r['source'], r['url'] = [better, *r['source']], better
             links = [r['url'], *(r.get('source') or []), *([r['reserve_url']] if r.get('reserve_url') else [])]
             hosts = [urlsplit(u) for u in links]
             if not r.get('source') or any(h.scheme not in ('http', 'https') or BANNED.search(h.hostname or '') for h in hosts):
@@ -191,11 +256,21 @@ def build():
                 row.pop('walk_min', None)
                 # 画面の見出しで分けて出すので、頭の目印は消す
                 row['tip'] = re.sub(r'^足をのばして[｜。]\s*', '', row.get('tip', ''))
+            if r['name'] in RULES['periods']:
+                row['periods'] = RULES['periods'][r['name']]
+            if r['spot_id'] + '|' + r['name'] in use:
+                row['use'] = use[r['spot_id'] + '|' + r['name']]
             if r['name'] in RULES['no_art']:
                 row['no_art'] = True
             if condition(r):
                 row['condition'] = condition(r)
             shops[key] = row
+    days, bad_days = read_days(shops, today)
+    errors += bad_days
+    for key, table in days.items():
+        # 日付 → [休みなら0・営業なら1, 時刻]。出典は店ごとにまとめる
+        shops[key]['days'] = {d: [int(v['state'] == 'open'), *([v['hours']] if v['hours'] else [])] for d, v in sorted(table.items())}
+        shops[key]['days_source'] = list(dict.fromkeys(re.sub(r'\?doing_wp_cron=[\d.]+$', '', v['source']) for v in table.values()))
     rows = sorted(shops.values(), key=lambda r: (PREFS.index(r['pref']), r['spot_id'], r['name']))
     asked = sorted({r['spot_id'] for r in rows})
     spots = json.loads(subprocess.run(['node', os.path.join(ROOT, 'scripts/food_shop_spots.cjs')], input=json.dumps(asked), capture_output=True, text=True, check=True).stdout)
@@ -227,6 +302,8 @@ def build():
         'prefs': {p[0]['pref']: {'file': f, 'count': len(p)} for f, p in files.items()},
         'spots': {i: {'name': spots[i]['name'], 'pref': spots[i]['pref'], 'lat': spots[i]['lat'], 'lon': spots[i]['lon'], 'q': spots[i]['q'],
                       'en': spots[i]['en'][0] if spots[i]['en'] else '', 'count': sum(r['spot_id'] == i for r in rows)} for i in asked},
+        # 店のある名物の英語名。英語の聖地ページで図鑑のデータを読まずに済ませる
+        'dish_en': {d: spots['_dishes'][d] for d in sorted({d for _, d in used}) if spots['_dishes'].get(d)},
         # 県 → 店のある名物(店の多い順)
         'dishes': {p: sorted({d for q, d in used if q == p}, key=lambda d: (-sum(d in r['dish'] and r['pref'] == p for r in rows), d))
                    for p in PREFS if any(q == p for q, _ in used)},
@@ -256,7 +333,7 @@ def main():
         with open(os.path.join(OUT, f), 'w', encoding='utf-8') as h:
             h.write(text)
     print(f'{len(rows)}店 / {len({r["spot_id"] for r in rows})}聖地 / {len(out) - 1}都道府県 / 足をのばして {sum("far" in r for r in rows)}店 / '
-          f'条件つき {sum("condition" in r for r in rows)}店 / 徒歩の分あり {sum("walk_min" in r for r in rows)}店 / 位置あり {sum("lat" in r for r in rows)}店')
+          f'条件つき {sum("condition" in r for r in rows)}店 / 徒歩の分あり {sum("walk_min" in r for r in rows)}店 / 位置あり {sum("lat" in r for r in rows)}店 / 日別あり {sum("days" in r for r in rows)}店')
 
 
 if __name__ == '__main__':

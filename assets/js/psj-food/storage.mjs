@@ -27,18 +27,23 @@ export function savedShops(storage) {
 export function prefectures(files, {
   base = import.meta.url, fetcher = globalThis.fetch, online = () => navigator.onLine,
   getCache = () => caches.open('pilgrimage-food-v1'), timeout = 8000,
-  readResponse = response => response.json(), decode = data => data
+  readResponse = response => response.json(), decode = data => data, version = '',
+  showFirst = false // true なら控えの書き込みを待たずに返す(失敗した時は onUncached で知らせる)
+  , onUncached = () => {}
 } = {}) {
   const urls = new Map(Object.entries(files).map(([pref, path]) => {
     const url = new URL(path, base);
     if (url.origin !== new URL(base).origin || !/^https?:$/.test(url.protocol) ||
         url.username || url.password || url.search || url.hash) throw new Error('Invalid prefecture URL');
+    // 版は URL に付ける。版が違えば控えも(sw.js の分も)別物になり、古い中身を読まない。
+    if (version) url.search = '?r=' + encodeURIComponent(version);
     return [pref, url.href];
   }));
   const pending = new Map();
   async function read(pref, url) {
     let cache;
-    try { cache = await getCache(); } catch { /* Online-only mode. */ }
+    const opening = (async () => getCache())().catch(() => undefined); // Online-only mode.
+    if (!showFirst) cache = await opening;
     async function parse(response) {
       if (!response?.ok || response.redirected) throw new Error('Bad response');
       const decoded = decode(await readResponse(response), pref);
@@ -55,8 +60,12 @@ export function prefectures(files, {
       const timer = setTimeout(() => controller.abort(), timeout);
       try {
         const response = await fetcher(url, {signal:controller.signal, credentials:'omit', cache:'no-store'});
-        const copy = cache && response.clone();
+        const copy = (cache || showFirst) && response.clone();
         const parsed = await parse(response);
+        if (showFirst) {
+          opening.then(c => c ? c.put(url,copy) : onUncached()).catch(onUncached);
+          return {...parsed, fallback:false, cached:true};
+        }
         let cached = false;
         if (cache) {
           try { await cache.put(url, copy); cached = true; } catch { /* Quota full. */ }
@@ -65,6 +74,7 @@ export function prefectures(files, {
       } catch { /* Fall through to the last validated copy. */ }
       finally { clearTimeout(timer); }
     }
+    cache ||= await opening;
     if (cache) {
       try { return {...await parse(await cache.match(url)), fallback:true, cached:true}; }
       catch { /* No usable local data. */ }

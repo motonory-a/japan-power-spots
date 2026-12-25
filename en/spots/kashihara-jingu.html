@@ -26,6 +26,20 @@
 <link rel="stylesheet" href="../en.css">
 <link rel="stylesheet" href="../../assets/css/edition.css">
 <link rel="manifest" href="../../manifest.webmanifest">
+<link rel="preload" as="fetch" crossorigin href="../../data/food-shops/index.json">
+<link rel="preload" as="fetch" crossorigin href="../../data/food-shops/29.json">
+<link rel="stylesheet" data-pf href="../../assets/css/psj-food.css">
+<link rel="modulepreload" href="../../assets/js/psj-food/spot-page.mjs">
+<link rel="modulepreload" href="../../assets/js/psj-food/near.mjs">
+<link rel="modulepreload" href="../../assets/js/psj-food/settings.mjs">
+<link rel="modulepreload" href="../../assets/js/psj-food/screen.mjs">
+<link rel="modulepreload" href="../../assets/js/psj-food/screen-labels.mjs">
+<link rel="modulepreload" href="../../assets/js/psj-food/labels.mjs">
+<link rel="modulepreload" href="../../assets/js/psj-food/catalog.mjs">
+<link rel="modulepreload" href="../../assets/js/psj-food/map.mjs">
+<link rel="modulepreload" href="../../assets/js/psj-food/session.mjs">
+<link rel="modulepreload" href="../../assets/js/psj-food/storage.mjs">
+<script type="module" async src="../../assets/js/psj-food/spot-page.mjs" data-food="osm-w1134500300" data-file="29.json"></script>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"TouristAttraction","name":"Kashihara Jingū","alternateName":"橿原神宮","url":"https://motonory-a.github.io/japan-power-spots/en/spots/kashihara-jingu.html","description":"The Kashihara Shrine  is a Shinto shrine located in the city of Kashihara, Nara Prefecture, Japan. The shrine was built in April 2, 1890 at the site of the Kashihara-gū, which is situated on the southeastern side of Mount Unebi of Yamato Sanzan. Japan's first Emperor, Emperor Jimmu, is said to have ","geo":{"@type":"GeoCoordinates","latitude":34.4878,"longitude":135.7885},"address":{"@type":"PostalAddress","addressRegion":"Nara","addressCountry":"JP"},"sameAs":["https://www.wikidata.org/wiki/Q710333","https://en.wikipedia.org/wiki/Kashihara_Shrine","https://kashiharajingu.or.jp/"]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Japan Power Spot Journey","item":"https://motonory-a.github.io/japan-power-spots/en/"},{"@type":"ListItem","position":2,"name":"All spots","item":"https://motonory-a.github.io/japan-power-spots/en/spots/"},{"@type":"ListItem","position":3,"name":"Kashihara Jingū","item":"https://motonory-a.github.io/japan-power-spots/en/spots/kashihara-jingu.html"}]}</script>
@@ -62,7 +76,7 @@
       <p><a class="btn-sub en-btn" href="https://www.google.com/maps/search/?api=1&query=34.4878,135.7885" target="_blank" rel="noopener">Open in Google Maps</a></p>
       <div id="spot-map" class="en-spot-map" aria-label="Map of Kashihara Jingū"></div>
     </section>
-    <section class="en-spot-sec en-lucky" id="lucky">
+    <div class="food-near pf pf-embedded pf-static" id="food-near"><section class="pf-main" aria-label="Eat nearby"><p class="pf-place">Kashihara Jingū</p><h3 class="pf-title"><span>Eat nearby</span></h3><p class="pf-sub">Places to stop before or after your visit</p><div class="pf-seg" aria-hidden="true"><button type="button" disabled aria-pressed="false">Morning</button><button type="button" disabled aria-pressed="false">Lunch</button><button type="button" disabled aria-pressed="false">Snack</button><button type="button" disabled aria-pressed="false">Dinner</button></div><div class="pf-bar"><h4>Local specialties<span class="pf-n">1 place</span></h4><div class="pf-tools" style="min-height:44px"></div></div><article class="pf-card pf-card-near"><div class="pf-top"><div class="pf-art" data-tone="1"><img src="../../assets/img/food/art/44.webp" alt="" width="360" height="360" decoding="async"><small class="pf-image">Illustration</small></div><div class="pf-text"><p class="pf-way pf-way-none"><span class="pf-i" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 21.5s-6.8-6.3-6.8-11.3a6.8 6.8 0 0113.6 0c0 5-6.8 11.3-6.8 11.3z"/><circle cx="12" cy="10" r="2.4"/></svg></span>See official site for location</p><h4 class="pf-name">Kakinoha-zushi</h4><p class="pf-shop"><span lang="ja">新ゐざさ 橿原神宮前駅店</span></p></div></div><p class="pf-why" lang="ja">橿原神宮にお参りした帰りに、近鉄橿原神宮前駅へ。初詣の帰りに奈良の柿の葉寿司を持って帰りたい人に。駅の売店なら買ってから電車に乗る順にできる。</p><div class="pf-foot"><span class="pf-date">Checked 2026.12.26</span><a class="pf-more" data-track="none" href="https://www.izasa.co.jp/blog/news/nenmatsu-5134/" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">Official website<span class="pf-i" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M9 5l7 7-7 7"/></svg></span></a></div></article><div class="pf-end"><p>Dish pictures are illustrations</p><p>Hours and closing days may change. Please check the official site before you go.</p></div></section></div><section class="en-spot-sec en-lucky" id="lucky">
       <h2>Your lucky days to visit</h2>
       <p>In Japanese Nine Star Ki, the direction you travel from where you stay matters. Enter your birthday and where you will stay to see good days in the next three months.</p>
       <div class="en-lucky-form">

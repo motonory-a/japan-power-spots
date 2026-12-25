@@ -49,7 +49,7 @@ window.start();
 `;
 
 const server = createServer((req,res)=>{
-  const path=req.url;
+  const path=req.url.split('?')[0]; // 地図の候補は ?r=版 が付く
   let type='text/javascript', body;
   if(path==='/') {
     type='text/html'; body=harness;
@@ -85,7 +85,7 @@ async function setup(width) {
   const requests=[];
   page.on('request',r=>{
     if(!r.url().startsWith(url)) errors.push('non-local request');
-    if(/\.json(\.gz)?$/.test(r.url())) requests.push(r.url());
+    if(/\.json(\.gz)?$/.test(r.url().split("?")[0])) requests.push(r.url());
   });
   await page.goto(url);
   await page.waitForSelector('[name=pref]');
