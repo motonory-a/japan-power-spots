@@ -8,6 +8,17 @@
 (function (root) {
   'use strict';
   var ui = null, dlg = null, lastFocus = null;
+  // 「近くで食べる」(psj-food/near.mjs)。店を確かめてある聖地だけに出る。読めない時は何も出さず、ほかの欄はそのまま使える
+  var foodUrl = typeof document !== 'undefined' && document.currentScript && document.currentScript.src ? document.currentScript.src.replace(/detail\.js(\?.*)?$/, 'psj-food/near.mjs') : '';
+  var food = null, foodSlot = null;
+  function showFood(s) {
+    var slot = foodSlot;
+    if (!foodUrl || !slot) return;
+    import(foodUrl).then(function (m) {
+      food = m;
+      if (slot === foodSlot && dlg.open) return m.mountNear(slot, { spot: { id: s.id, name: s.name, pref: s.prefecture }, scroller: dlg, language: 'ja' });
+    }).catch(function () { slot.hidden = true; });
+  }
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
   function link(text, href) { var a = el('a', null, text); a.href = href; a.target = '_blank'; a.rel = 'noopener noreferrer'; return a; }
   function dateJ(str) { var p = (str || '').split('-').map(Number); return p.length === 3 ? p[0] + '年' + p[1] + '月' + p[2] + '日' : str; }
@@ -86,6 +97,7 @@
     if (objTags.length) body.append(el('p', 'small', '特徴：' + objTags.join('・')));
     if (s.wishesInferred && s.wishesInferred.length) body.append(el('p', 'small', 'ご利益（祭神・名称からの一般的な推定）：' + s.wishesInferred.join('・')));
     if (root.Nearby) { var dst = el('p', 'small station-line'); body.append(dst); Nearby.station(dst, s, 'ja'); }
+    foodSlot = el('div', 'food-near'); foodSlot.hidden = true; body.append(foodSlot);
     if (root.Food) {
       var meib = Food.meibutsu(s.prefecture);
       if (meib.length) {
@@ -161,13 +173,25 @@
     var h = dlg.querySelector('.detail-close');
     if (h) h.focus({ preventScroll: true });
     try { history.replaceState(null, '', '#spot=' + encodeURIComponent(s.id)); } catch (e) { /* 無視 */ }
+    showFood(s);
   }
   function closeDlg() {
     if (!dlg) return;
     if (dlg.close) dlg.close(); else dlg.removeAttribute('open');
   }
-  function onClosed() {
+  function clearHash() {
     try { if (/^#spot=/.test(root.location.hash)) history.replaceState(null, '', root.location.pathname + root.location.search); } catch (e) { /* 無視 */ }
+  }
+  function onClosed() {
+    foodSlot = null;
+    var depth = food ? food.leaveNear() : 0;
+    if (depth) {
+      // 店のくわしい画面を開いたまま閉じた時は、その分の「戻る」を片づけてから住所の #spot= を消す
+      var mode = history.scrollRestoration;
+      history.scrollRestoration = 'manual';
+      root.addEventListener('popstate', function () { clearHash(); history.scrollRestoration = mode; }, { once: true });
+      history.go(-depth);
+    } else clearHash();
     if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
   }
 

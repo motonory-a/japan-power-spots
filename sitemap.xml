@@ -446,6 +446,11 @@
     <changefreq>weekly</changefreq>
   </url>
   <url>
+    <loc>https://motonory-a.github.io/japan-power-spots/food.html</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
     <loc>https://motonory-a.github.io/japan-power-spots/gourmet.html</loc>
     <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
@@ -463,6 +468,11 @@
   <url>
     <loc>https://motonory-a.github.io/japan-power-spots/ranking.html</loc>
     <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://motonory-a.github.io/japan-power-spots/en/food.html</loc>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
   </url>
   <url>
@@ -486,6 +496,11 @@
     <changefreq>monthly</changefreq>
   </url>
   <url>
+    <loc>https://motonory-a.github.io/japan-power-spots/zh/food.html</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
     <loc>https://motonory-a.github.io/japan-power-spots/zh/gourmet.html</loc>
     <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
@@ -503,6 +518,11 @@
   <url>
     <loc>https://motonory-a.github.io/japan-power-spots/zh/ranking.html</loc>
     <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://motonory-a.github.io/japan-power-spots/ko/food.html</loc>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
   </url>
   <url>
@@ -526,6 +546,11 @@
     <changefreq>monthly</changefreq>
   </url>
   <url>
+    <loc>https://motonory-a.github.io/japan-power-spots/fr/food.html</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
     <loc>https://motonory-a.github.io/japan-power-spots/fr/gourmet.html</loc>
     <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
@@ -543,6 +568,11 @@
   <url>
     <loc>https://motonory-a.github.io/japan-power-spots/fr/ranking.html</loc>
     <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://motonory-a.github.io/japan-power-spots/es/food.html</loc>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
   </url>
   <url>
