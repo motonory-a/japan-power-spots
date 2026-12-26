@@ -1,6 +1,6 @@
 site|開運パワースポット巡り|Japan Power Spots|日本能量景點巡禮|일본 파워 스폿 여행|Lieux sacrés du Japon|Lugares sagrados de Japón
-series|冬の寺社めぐり|Winter shrine and temple walks|冬遊神社與寺院|겨울 신사와 사찰 산책|Balades d’hiver aux temples et sanctuaires|Paseos de invierno por templos y santuarios
-intro|初詣から早咲きの桜まで。境内の見どころと、お出かけ前に確認したいことをまとめました。|From the first visit of the year to early cherry blossoms, discover what to look for and what to check before you go.|從新年初詣到早開的櫻花，看看各地特色與行前注意事項。|새해 첫 참배부터 이른 벚꽃까지, 볼거리와 출발 전 확인할 내용을 모았어요.|De la première visite de l’année aux premiers cerisiers en fleurs, découvrez les lieux et préparez votre promenade.|Desde la primera visita del año hasta los primeros cerezos en flor, descubre qué ver y qué consultar antes de salir.
+series|冬と春の寺社めぐり|Winter and spring shrine walks|冬春寺社巡禮|겨울과 봄의 사찰과 신사|Sanctuaires en hiver et au printemps|Templos y santuarios en invierno y primavera
+intro|初詣から春の花まで。参拝前に日程や見学の決まりを確かめましょう。|From New Year visits to spring flowers, check dates and access before you go.|從初詣到春花，先看日期和參觀須知。|새해 참배부터 봄꽃까지, 방문 전 일정과 관람 수칙을 살펴보세요.|Du Nouvel An aux fleurs du printemps, vérifiez les dates et les accès.|Del Año Nuevo a las flores de primavera, consulta fechas y acceso.
 back|特集一覧|All walks|特集一覽|전체 특집|Tous les itinéraires|Todos los paseos
 faq|よくある質問|Common questions|常見問題|자주 묻는 질문|Questions fréquentes|Preguntas frecuentes
 related|あわせて読む|More walks|延伸閱讀|함께 읽기|Autres balades|Más paseos
@@ -17,3 +17,14 @@ language|言語|Language|語言|언어|Langue|Idioma
 07|成田山と浅草寺の時刻、各寺の見物場所と入場条件。|Times at Naritasan and Sensōji, viewing areas and entry rules at each temple.|成田山和淺草寺的時間、各寺觀賞區及入場條件。|나리타산과 센소지 시각, 각 절 관람 구역과 입장 조건.|Horaires à Naritasan et Sensōji, zones réservées au public et conditions d’accès.|Horarios en Naritasan y Sensōji, zonas para el público y condiciones de acceso.
 08|伏見の祭日と杉の授与時間・初穂料、王子の凧市の日程と道順。|Fushimi dates, cedar hours and offerings, Ōji kite market dates and directions.|伏見祭日、杉枝授予時間與初穗料、王子風箏市日期及路線。|후시미 행사일, 삼나무 수여 시간과 금액, 오지 연 시장 일정과 길.|Dates à Fushimi, horaires et don pour le cèdre, dates et accès au marché d’Ōji.|Fechas en Fushimi, horario y donativo del cedro, fechas y acceso al mercado de Ōji.
 16|各社の開花状況と、桜神宮の御朱印・花帯の授与期間と初穂料。|Bloom updates at each shrine, availability and offerings for seals and ribbons at Sakura Jingū.|各社花況及桜神宮御朱印與花帶的授予期間、初穗料。|각 신사 개화 소식과 사쿠라진구 고슈인과 꽃띠 수여 기간과 금액.|Floraison dans chaque sanctuaire, disponibilité et dons pour les sceaux et rubans à Sakura Jingū.|Floración en cada santuario, fechas y donativos de sellos y cintas en Sakura Jingū.
+09|見物区域と入山制限|Viewing areas and mountain access|觀賞區與入山限制|관람 구역과 입산 제한|Zones de visite et accès au mont|Zonas de observación y acceso al monte
+10|亀戸の会期と各地の開花|Kameido dates and bloom reports|龜戶會期與各地花況|가메이도 일정과 각지의 개화|Dates à Kameido et floraison|Fechas en Kameido y floración
+11|梅苑の開苑日・夜間公開・茶券|Garden dates, evenings and tea tickets|梅苑日期、夜間開放、茶券|정원 개장일과 야간 개장, 다회 입장권|Jardin, soirées et billets de thé|Apertura del jardín, noches y entradas para el té
+12|当日の誘導と拝観制限|Access and crowd controls|當日動線和參觀限制|당일 동선과 제한|Circulation et restrictions|Recorrido y restricciones
+13|見学時刻・持込の受付日|Viewing times and intake dates|觀賞時間與收件日期|관람 시각과 접수일|Horaires et dates de dépôt|Horarios y días de recepción
+14|見学場所・整理券・荒天時の変更|Viewing area, tickets and weather changes|觀賞區、整理券和天候變更|관람 구역과 정리권, 기상 변경|Zone publique, billets et météo|Zona pública, pases y cambios por mal tiempo
+15|一般観覧席・通行規制|Public seating and access restrictions|一般觀賞席和通行限制|일반 관람석과 통행 제한|Places publiques et accès|Plazas públicas y restricciones
+17|花供会式・開花・交通規制|Ceremony, blossoms and road restrictions|花供會式、花況與交通管制|행사, 개화, 교통 통제|Cérémonie, floraison et circulation|Ceremonia, floración y tráfico
+18|各寺の日程・甘茶のふるまい|Temple dates and tea service|各寺日期與甘茶供應|사찰별 일정과 감차 제공|Dates et service du thé|Fechas y servicio de té
+19|当年の日程・規制図・神苑の料金|Festival dates, closures and garden admission|當年日期、管制與神苑費用|올해 일정과 통제, 신원 입장료|Dates, circulation et tarif du jardin|Fechas, cortes y precio del jardín
+20|開花・入苑時間・寄進料|Bloom, garden hours and donations|花況、入苑時間與奉納金|개화, 입장 시간, 기부금|Floraison, horaires et dons|Floración, horarios y donativos

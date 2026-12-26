@@ -147,5 +147,158 @@
       "https://kanko.city.kita.lg.jp/event/593-2/": "北区 · Ōji",
       "https://toyokawainari-tokyo.jp/wp/?p=1530": "豊川稲荷東京別院 · Toyokawa Inari"
     }
+  },
+  "09": {
+    "spots": {
+      "#spot=osm-w500803106": "神倉神社"
+    },
+    "related": [
+      "07",
+      "11"
+    ],
+    "sources": {
+      "https://www.wakayama-kanko.or.jp/events/detail_2996.html": "和歌山県 Wakayama",
+      "https://kumanohayatama.jp/gotobiki/": "熊野速玉大社 Kumano Hayatama"
+    }
+  },
+  "10": {
+    "spots": {
+      "#spot=osm-w516751953": "湯島天満宮",
+      "#spot=osm-n1501305695": "谷保天満宮",
+      "#spot=osm-w100599675": "亀戸天神社"
+    },
+    "related": [
+      "11",
+      "20"
+    ],
+    "sources": {
+      "https://www.city.bunkyo.lg.jp/bunka/kanko/event/matsuri/ume.html": "文京区 Bunkyo",
+      "https://www.yabotenmangu.or.jp/festival-thisyear/": "谷保天満宮 Yaho",
+      "https://koto-kanko.jp/tourism/detail_spot.php?sid=S00056": "江東区観光協会 Koto"
+    }
+  },
+  "11": {
+    "spots": {
+      "#spot=osm-w432120699": "北野天満宮"
+    },
+    "related": [
+      "10",
+      "16"
+    ],
+    "sources": {
+      "https://ja.kyoto.travel/event/single.php?event_id=2595": "京都市 Kyoto · 梅花祭",
+      "https://ja.kyoto.travel/event/single.php?event_id=15878": "京都市 Kyoto · 梅苑"
+    }
+  },
+  "12": {
+    "spots": {
+      "#spot=osm-w354993353": "二月堂",
+      "#spot=osm-w1134669589": "東大寺"
+    },
+    "related": [
+      "10",
+      "16"
+    ],
+    "sources": {
+      "https://narashikanko.or.jp/event/detail_10278.html": "奈良市観光協会 Nara",
+      "https://www.todaiji.or.jp/annual/event/shunie/otaimatsu/": "東大寺 Tōdai-ji"
+    }
+  },
+  "13": {
+    "spots": {
+      "#spot=osm-w1053833785": "淡嶋神社"
+    },
+    "related": [
+      "10",
+      "16"
+    ],
+    "sources": {
+      "https://www.city.wakayama.wakayama.jp/kankou/nenkangyoji/1006607.html": "和歌山市 City",
+      "https://www.wakayama-kanko.or.jp/events/detail_3136.html": "和歌山県 Prefecture",
+      "https://www.kada.jp/awashima/event/index.html": "淡嶋神社 Awashima"
+    }
+  },
+  "14": {
+    "spots": {
+      "#spot=osm-w180186057": "高尾山薬王院"
+    },
+    "related": [
+      "10",
+      "16"
+    ],
+    "sources": {
+      "https://www.hkc.or.jp/event/detail.php?id=264": "八王子 Hachioji",
+      "https://www.takaosan.or.jp/taiken/hiwatari.html": "薬王院 Yakuō-in"
+    }
+  },
+  "15": {
+    "spots": {
+      "#spot=osm-r11211626": "宮地嶽神社",
+      "#spot=osm-w579077537": "四天王寺"
+    },
+    "related": [
+      "10",
+      "16"
+    ],
+    "sources": {
+      "https://www.miyajidake.or.jp/news/topics/%E5%85%89%E3%81%AE%E9%81%93-6": "宮地嶽神社 Miyajidake",
+      "https://eco.mtk.nao.ac.jp/koyomi/yoko/2027/rekiyou271.html": "国立天文台 NAOJ",
+      "https://www.shitennoji.or.jp/%E6%97%A5%E6%83%B3%E8%A6%B3/": "四天王寺 Shitennō-ji"
+    }
+  },
+  "17": {
+    "spots": {
+      "#spot=osm-w1340388235": "金峯山寺"
+    },
+    "related": [
+      "10",
+      "16"
+    ],
+    "sources": {
+      "https://yoshino-kankou.jp/news/news-001/002579.html": "吉野 Yoshino",
+      "https://www.kinpusen.or.jp/event/hanaku.html": "金峯山寺 Kinpusen-ji"
+    }
+  },
+  "18": {
+    "spots": {
+      "#spot=osm-w173154847": "浅草寺"
+    },
+    "related": [
+      "10",
+      "16"
+    ],
+    "sources": {
+      "https://www.senso-ji.jp/annual_event/09.html": "浅草寺 Sensō-ji",
+      "https://t-navi.city.taito.lg.jp/event/1453": "台東区 Taito",
+      "https://www.zojoji.or.jp/event/": "増上寺 Zōjōji"
+    }
+  },
+  "19": {
+    "spots": {
+      "#spot=osm-w388017140": "二荒山神社"
+    },
+    "related": [
+      "10",
+      "16"
+    ],
+    "sources": {
+      "https://www.nikko-kankou.org/event/26": "日光市 Nikkō",
+      "https://bunkazai.pref.tochigi.lg.jp/cultural/%E3%80%90%E6%97%A5%E5%85%89%E5%BC%A5%E7%94%9F%E7%A5%AD%E4%BB%98%E7%A5%AD%E5%AE%B6%E4%BD%93%E7%8C%AE%E5%82%99%E8%A1%8C%E4%BA%8B%E3%80%91/": "栃木県 Tochigi"
+    }
+  },
+  "20": {
+    "spots": {
+      "#spot=osm-w464629204": "根津神社",
+      "#spot=osm-w100599675": "亀戸天神社"
+    },
+    "related": [
+      "10",
+      "16"
+    ],
+    "sources": {
+      "https://nedujinja.or.jp/tsutsuji/": "根津神社 Nezu",
+      "https://www.city.bunkyo.lg.jp/b014/p003947.html": "文京区 Bunkyo",
+      "https://koto-kanko.jp/tourism/detail_spot.php?sid=S00056": "江東区観光協会 Koto"
+    }
   }
 }

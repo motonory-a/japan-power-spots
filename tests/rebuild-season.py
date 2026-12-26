@@ -8,12 +8,12 @@ from xml.etree import ElementTree as ET
 
 root = Path(__file__).resolve().parents[1]
 base = 'https://motonory-a.github.io/japan-power-spots/season/'
-expected = Counter([base] + [base + f'2027-{n:02}.html' for n in (*range(1, 9), 16)])
+expected = Counter([base] + [base + f'2027-{n:02}.html' for n in range(1, 21)])
 
 for locale in ('en', 'zh', 'ko', 'fr', 'es'):
     prefix = base + locale + '/'
     expected.update([prefix + 'index.html'] + [
-        prefix + f'2027-{n:02}.html' for n in (*range(1, 9), 16)])
+        prefix + f'2027-{n:02}.html' for n in range(1, 21)])
 
 
 def urls(path):
