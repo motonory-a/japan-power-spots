@@ -9,17 +9,17 @@ import fs from "fs";
 import path from "path";
 import { fileURLToPath, pathToFileURL } from "url";
 
-export const STATUSES = ["ok", "cover", "private_only", "ng", "unverified"];
+export const STATUSES = ["ok", "conditional", "cover", "private_only", "ng", "unverified"];
 export const SOURCE_KINDS = ["facility", "operator", "municipal", "tourism_official"];
 export const TYPES = ["sento", "day_onsen", "public_bath", "resort_onsen", "outdoor"];
-const FIELDS = ["id", "region", "name_en", "name_ja", "type", "address_ja", "tattoo", "note_en", "source", "checked", "address_source", "address_from"];
+const FIELDS = ["id", "region", "name_en", "name_ja", "type", "address_ja", "tattoo", "note_en", "source", "checked", "address_source", "address_from", "visit"];
 // 出典にしてはいけない場所(口コミ・ブログ・まとめ・予約サイト・地図)
 export const BAD_HOSTS = /(nifty|jorudan|tripadvisor|ameblo|note\.com|hatena|livedoor|fc2|blogspot|wordpress\.com|klook|japanese-onsen\.com|onedayawaytravel|japan-experience|tsunagujapan|gltjp|aumo|rurubu|jalan|rakuten|booking\.com|expedia|google\.|goo\.gl|timeout|matcha-jp|japankuru|umetravel|haniseoul|sakuramobile|yukoyuko|4travel|tabi-mag|asahi-net|honichi|san-tatsu|mapfan|tokubai|instagram|facebook|x\.com|twitter|youtube|tiktok|reddit)/i;
 const PREF = /^(北海道|東京都|大阪府|京都府|.{2,3}県)/;
 const host = (u) => (String(u).match(/^https:\/\/([^/?#:]+)/) || [])[1] || "";
 const isDate = (s) => /^\d{4}-\d{2}-\d{2}$/.test(s) && !Number.isNaN(Date.parse(s + "T00:00:00Z")) && new Date(s + "T00:00:00Z").toISOString().slice(0, 10) === s;
 
-export function validate(data, { today = new Date().toISOString().slice(0, 10) } = {}) {
+export function validate(data, { today = new Date(Date.now() + 9 * 3600000).toISOString().slice(0, 10) } = {}) {
   const errors = [], warnings = [];
   const E = (id, m) => errors.push(`${id}: ${m}`), W = (id, m) => warnings.push(`${id}: ${m}`);
   if (JSON.stringify(data.statuses) !== JSON.stringify(STATUSES)) E("statuses", "状態の種類が決まりと違う");
@@ -57,6 +57,12 @@ export function validate(data, { today = new Date().toISOString().slice(0, 10) }
     if (!h) E(id, "公式の出典URL(https)が無い");
     else if (!data.sources?.[h]) E(id, `出典の場所 ${h} が sources(公式の一覧)に登録されていない`);
     if (BAD_HOSTS.test(f.source || "")) E(id, "口コミ・ブログ・まとめは出典にできない");
+    const v = f.visit;
+    if (!Number.isInteger(v?.row) || v.row < 1 ||
+        !["hours", "closed", "adult", "asOf", "source"].every(k => typeof v[k] === "string" && v[k].trim()) ||
+        !["dayVisit", "guestsOnly", "dayPaused", "closedNow", "packageVisit", "winterPrivate", "janPause", "bookPrivate", "outdoorOnly"].includes(v.access))
+      E(id, "日帰り・営業・料金の情報が不完全");
+    if (!data.sources?.[host(v?.source)] || BAD_HOSTS.test(v?.source || "")) E(id, "料金の出典が不正");
     // 確認日
     if (!isDate(f.checked || "")) E(id, `最終確認日の形が不正: ${f.checked}`);
     else {
@@ -72,6 +78,8 @@ export function validate(data, { today = new Date().toISOString().slice(0, 10) }
     } else if (f.address_from === "public_listing") {
       if ("address_source" in f) E(id, "public_listing のときは address_source を書かない");
       W(id, "住所は公式で確かめられず、公開の施設案内で確認(タトゥーの扱いは公式で確認済み)");
+    } else if (f.address_from === "municipality") {
+      if ("address_source" in f || !/[市区町村]/.test(f.address_ja)) E(id, "市区町村の確認が必要");
     } else E(id, `address_from が不正: ${f.address_from}`);
     // 文章
     if ((f.note_en || "").length > 240) E(id, "説明が長すぎる(公式ページを丸写ししない。240字まで)");
