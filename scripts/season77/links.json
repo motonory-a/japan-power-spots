@@ -1,0 +1,151 @@
+{
+  "01": {
+    "spots": {
+      "#spot=osm-w273746634": "成田山新勝寺（成田市）",
+      "#spot=osm-w186423245": "住吉大社（大阪市）",
+      "#spot=osm-w363304259": "大阪天満宮（大阪市）"
+    },
+    "related": [
+      "02",
+      "05"
+    ],
+    "sources": {
+      "https://www.naritasan.or.jp/lp_special/qa/": "成田山 · Naritasan FAQ",
+      "https://www.naritasan.or.jp/lp_special/event_info/": "成田山 · Naritasan",
+      "https://sumiyoshitaisha.net/newyear/": "住吉大社 · Sumiyoshi Taisha",
+      "https://osakatemmangu.or.jp/4442": "大阪天満宮 · Osaka Tenmangū"
+    }
+  },
+  "02": {
+    "spots": {
+      "#spot=osm-n2258202675": "小網神社（中央区）",
+      "#spot=osm-w98402891": "水天宮（中央区）",
+      "#spot=osm-w243504821": "東覚寺（北区）"
+    },
+    "related": [
+      "01",
+      "16"
+    ],
+    "sources": {
+      "https://t-navi.city.taito.lg.jp/spot/1082": "台東区 · Yanaka",
+      "https://www.nihonbashi-shichifukujin.gr.jp/": "日本橋七福神 · Nihonbashi",
+      "https://www.suitengu.or.jp/post/hatsumode": "水天宮 · Suitengū",
+      "https://www.tokyo-walkingmap.metro.tokyo.lg.jp/map/detail/289": "東京都 · Sumida"
+    }
+  },
+  "03": {
+    "spots": {
+      "#spot=osm-w447890316": "今宮戎神社（大阪市）",
+      "#spot=osm-w581912257": "西宮神社（西宮市）",
+      "#spot=osm-w484247133": "京都ゑびす神社（京都市）"
+    },
+    "related": [
+      "01",
+      "08"
+    ],
+    "sources": {
+      "https://www.imamiya-ebisu.jp/archives/2726": "今宮戎神社 · Imamiya Ebisu",
+      "https://www.imamiya-ebisu.jp/archives/4457": "今宮戎神社 · Imamiya Ebisu 授与時間",
+      "https://nishinomiya-ebisu.com/event/mutsuki/": "西宮神社 · Nishinomiya",
+      "https://nishinomiya-ebisu.jp/tookaebisu/item.html": "西宮神社 · Nishinomiya 福笹",
+      "https://www.kyoto-ebisu.jp/": "京都ゑびす神社 · Kyoto Ebisu",
+      "https://www.kyoto-ebisu.jp/tooka.html": "京都ゑびす神社 · Tōka Ebisu"
+    }
+  },
+  "04": {
+    "spots": {
+      "#spot=osm-w100599675": "亀戸天神社（江東区）",
+      "#spot=osm-w1353165321": "太宰府天満宮（太宰府市）",
+      "#spot=osm-w363304259": "大阪天満宮（大阪市）"
+    },
+    "related": [
+      "03",
+      "07"
+    ],
+    "sources": {
+      "https://www.city.taito.lg.jp/event/kanko/usokaenosinzi.html": "台東区 · Gojō Tenjin",
+      "https://www.dazaifutenmangu.or.jp/omatsuri/usokae-onisube": "太宰府天満宮 · Dazaifu",
+      "https://osakatemmangu.or.jp/4442": "大阪天満宮 · Osaka Tenmangū 通り抜け",
+      "https://osakatemmangu.or.jp/saijireki": "大阪天満宮 · Osaka Tenmangū 年中行事"
+    }
+  },
+  "05": {
+    "spots": {
+      "#spot=osm-w391885723": "高来神社（大磯町）",
+      "#spot=osm-w1185690212": "延台寺（大磯町）"
+    },
+    "related": [
+      "01",
+      "04"
+    ],
+    "sources": {
+      "https://www.town.oiso.kanagawa.jp/isotabi/meguru/pagedate/14419.html": "大磯町 · Ōiso",
+      "https://www.town.oiso.kanagawa.jp/soshiki/kyoiku/shogaigakushu/tanto/syogai_gakusyu/culture/18534.html": "大磯町文化財 · Ōiso Sagichō",
+      "https://kodaira-shinmeigu.jp/furufuda.html": "小平神明宮 · Kodaira Shinmeigū"
+    }
+  },
+  "06": {
+    "spots": {
+      "#spot=osm-w182516539": "諏訪大社上社本宮（諏訪市）",
+      "#spot=osm-n1389203060": "諏訪大社下社春宮（下諏訪町）"
+    },
+    "related": [
+      "05",
+      "07"
+    ],
+    "sources": {
+      "https://www.pref.nagano.lg.jp/suwachi/suwachi-shokan/kanko/omiwatari.html": "長野県 · Nagano",
+      "https://www.city.suwa.lg.jp/site/enjoy/36684.html": "諏訪市 · Suwa"
+    }
+  },
+  "16": {
+    "spots": {
+      "#spot=osm-w325692055": "荏原神社（品川区）"
+    },
+    "related": [
+      "02",
+      "04"
+    ],
+    "sources": {
+      "https://shinagawa-kanko.or.jp/spot/ebarajinja/": "しながわ観光協会 · Ebara",
+      "https://www.sakura.jingu.net/news.html": "桜神宮 · Sakura Jingū",
+      "https://www.sakura.jingu.net/access.html": "桜神宮 · Sakurashinmachi",
+      "https://t-navi.city.taito.lg.jp/spot/1018": "台東区 · Kuramae"
+    }
+  },
+  "07": {
+    "spots": {
+      "#spot=osm-w273746634": "成田山新勝寺（成田市）",
+      "#spot=osm-n593986658": "池上本門寺（大田区）",
+      "#spot=osm-w173154847": "浅草寺（台東区）",
+      "#spot=osm-w744348814": "増上寺（港区）"
+    },
+    "related": [
+      "04",
+      "08"
+    ],
+    "sources": {
+      "https://www.zojoji.or.jp/pdf/r9_mamemaki_form.pdf": "増上寺 · Zōjōji (PDF)",
+      "https://honmonji.jp/news/img/schedule/setsubun.pdf": "池上本門寺 · Ikegami Honmonji (PDF)",
+      "https://honmonji.jp/news/schedule.html": "池上本門寺 · Ikegami Honmonji",
+      "https://www.senso-ji.jp/annual_event/05.html": "浅草寺 · Sensōji",
+      "https://www.naritasan.or.jp/lp_special/access/": "成田山 · Naritasan (Access)"
+    }
+  },
+  "08": {
+    "spots": {
+      "#spot=osm-w96291583": "伏見稲荷大社（京都市）",
+      "#spot=osm-w598060366": "王子稲荷神社（北区）",
+      "#spot=osm-w145127482": "豊川稲荷東京別院（港区）"
+    },
+    "related": [
+      "03",
+      "07"
+    ],
+    "sources": {
+      "https://inari.jp/rite/%E5%88%9D%E5%8D%88%E5%A4%A7%E7%A5%AD/": "伏見稲荷大社 · Fushimi Inari",
+      "https://kanko.city.kita.lg.jp/event/593-2/": "北区 · Ōji",
+      "https://toyokawainari-tokyo.jp/wp/?p=1530": "豊川稲荷東京別院 · Toyokawa Inari"
+    }
+  }
+}
