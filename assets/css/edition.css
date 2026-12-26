@@ -250,3 +250,7 @@
 .ed-en .en-leg label,.ed-en .en-plan-top label{max-width:100%;min-width:0}
 .ed-en .ed-spot,.ed-en .ed-chip{min-width:0;overflow-wrap:anywhere}
 .ed-en .ed-akki>div{min-width:0;overflow-wrap:anywhere}
+
+/* The Spanish title and byline can span two lines on narrow screens. */
+.ed-es .ed-brand span{min-width:0;overflow-wrap:anywhere}
+.ed-es .ed-brand b,.ed-es .ed-brand small{white-space:normal}
