@@ -71,6 +71,11 @@ def apply(shops):
             shop['visit'] = notice
     add_reviews(shops, keys)
     apply_visit_translations(shops, keys)
+    for line in (ROOT / 'regular89.psv').read_text(encoding='utf-8').splitlines():
+        no, *labels = line.split('|')
+        require(len(labels) == 5 and all(labels), no)
+        for code, label in zip(('en','zh','ko','fr','es'), labels):
+            shops[keys[int(no)]]['world'][code]['hours89'] = label
     for n in HELD:
         del shops[keys[n]]
 
@@ -106,12 +111,12 @@ def add_reviews(shops, keys):
                     not re.search(r'(?:^|\.)(?:gnavi\.co\.jp|gorp\.jp|tabelog\.com|hotpepper\.jp)$',p.hostname), n)
         # Reuse the same source list for all six locales.
         shop['review'] = {'facts':review['facts'], 'refs':list(dict.fromkeys(refs))}
-        if n in (94, 203, 318, 412):
+        if n in (94, 203, 318):
             if n in (94,318):
                 shop.pop('days', None)
                 shop.pop('days_source', None)
             else:
-                for day in (['2027-01-01'] if n == 203 else ['2027-01-02','2027-01-03']):
+                for day in ['2027-01-01']:
                     shop.get('days', {}).pop(day, None)
         if n in (65,120,126,127,412):
             shop.pop('hours', None)
@@ -137,7 +142,7 @@ def add_reviews(shops, keys):
             shop['why'] = '豊国神社の参拝後に。年始の営業時間は店に確認。'
         if n in (364,365,413,251) and review['facts']:
             shop['closed'] = {413:'日曜・祝日',251:'火曜'}.get(n,'水曜')
-        if n in (94,120,126,127,203,207,318,411,412,65,315,47,231):
+        if n in (164,297,94,120,126,127,203,207,318,411,412,65,315,47,231):
             shop['review']['ask'] = True
         if n == 94:
             # The source picture has no year. Replace both note and description.
