@@ -8,13 +8,13 @@ import { StatusBar } from "expo-status-bar";
 import * as Localization from "expo-localization";
 import * as Speech from "expo-speech";
 import { LANGS, LANG_LABEL, t, pickLang } from "./src/i18n.js";
-import { STATUS, statusOf, isTattooOk } from "./src/status.js";
+import { visibleCatalog, STATUS, statusOf, isTattooOk } from "./src/status.js";
 import { appleMaps, googleMaps, reportMail, hostOf } from "./src/links.js";
-import { PRIVACY_URL, TERMS_URL, CONTACT_EMAIL, FREE_REGIONS } from "./src/config.js";
+import { PRIVACY_URL, TERMS_URL, CONTACT_EMAIL, SHOW_TATTOO_NG, FREE_REGIONS } from "./src/config.js";
 import { usePurchases } from "./src/purchases.js";
 import { CARDS, SPEECH_LANG } from "./src/data/cards.js";
 import { STEPS } from "./src/data/etiquette.js";
-import DATA from "./src/data/facilities.json";
+import ALL_PLACES from "./src/data/facilities.json";
 import SPRINGS from "./src/data/springs.json";
 
 import { loadIds, storeIds } from "./src/favorites";
@@ -38,11 +38,23 @@ function Chip({ label, on, onPress }) {
     </Pressable>
   );
 }
+const DATA = visibleCatalog(ALL_PLACES, SHOW_TATTOO_NG);
+
 function Badge({ lang, f }) {
+  return (
+    <View style={{ flexShrink: 1, alignItems: "flex-start" }}>
+      <Policy lang={lang} f={f} />
+      <Text style={f.visit.access === "dayVisit" ? s.note : s.warn}>{t(lang, f.visit.access)}</Text>
+    </View>
+  );
+}
+
+function Policy({ lang, f }) {
   const st = statusOf(f);
   if (st === STATUS.conditional) return (
     <View style={{ flexShrink: 1 }}>
       <Text style={[s.badgeText, { color: st.color }]}>{st.icon} {t(lang, st.key)}</Text>
+      {f.id === "tokyo-thermaeyu" && <Text style={s.body}>{t(lang, "shinjukuRule")}</Text>}
       {f.id === "hakone-tenzan" && <Text style={s.body}>{t(lang, "tenzanRule")}</Text>}
     </View>
   );
@@ -77,8 +89,8 @@ function Places({ lang, pur, region, setRegion, setFacility, query, setQuery, sa
       <Btn kind="sub" label={t(lang,"back")} onPress={() => { setQuery(""); setSavedOnly(false); }} />
       {!list.length && <Text style={s.body}>{t(lang,"noPlaces")}</Text>}
       {list.map(f => <View style={s.card} key={f.id}>
-        <Pressable accessibilityRole="button" style={[s.row, statusOf(f) === STATUS.conditional && { flexDirection: "column", alignItems: "stretch" }]} onPress={() => setFacility(f.id)}>
-          <View style={statusOf(f) === STATUS.conditional ? null : {flex:1}}><Text style={s.rowTitle}>{f.name_en}</Text><Text style={s.note}>{f.name_ja}</Text></View>
+        <Pressable accessibilityRole="button" style={[s.row, { flexDirection: "column", alignItems: "stretch" }]} onPress={() => setFacility(f.id)}>
+          <View><Text style={s.rowTitle}>{f.name_en}</Text><Text style={s.note}>{f.name_ja}</Text></View>
           <Badge lang={lang} f={f} />
         </Pressable>
         <Btn kind="sub" label={t(lang,"openAppleMaps")} onPress={() => open(appleMaps(f))} />
@@ -136,8 +148,8 @@ function Places({ lang, pur, region, setRegion, setFacility, query, setQuery, sa
         <Chip label={t(lang, "filterTattooOk")} on={onlyOk} onPress={() => setOnlyOk(true)} />
       </View>
       {list.map((f) => (
-        <Pressable key={f.id} accessibilityRole="button" style={[s.row, statusOf(f) === STATUS.conditional && { flexDirection: "column", alignItems: "stretch" }]} onPress={() => setFacility(f.id)}>
-          <View style={statusOf(f) === STATUS.conditional ? null : { flex: 1 }}>
+        <Pressable key={f.id} accessibilityRole="button" style={[s.row, { flexDirection: "column", alignItems: "stretch" }]} onPress={() => setFacility(f.id)}>
+          <View>
             <Text style={s.rowTitle}>{f.name_en}</Text>
             <Text style={s.note}>{f.name_ja}</Text>
           </View>
@@ -168,8 +180,17 @@ function Facility({ lang, f, onBack, selected, toggle }) {
         <Text style={s.note}>{t(lang, "checkedLabel", { date: f.checked })}</Text>
         <Btn kind="sub" label={t(lang, "openSource")} onPress={() => open(f.source)} />
       </View>
+      <View style={s.card}>
+        <Text style={s.h3}>{t(lang, "visitInfo")}</Text>
+        <Text style={s.body}>{f.visit.hours}</Text>
+        <Text style={s.body}>{f.visit.closed}</Text>
+        <Text style={s.body}>{f.visit.adult}</Text>
+        <Text style={s.note}>{f.visit.asOf}</Text>
+        <Btn kind="sub" label={t(lang, "visitLink")} onPress={() => open(f.visit.source)} />
+      </View>
       <Text style={s.warn}>{t(lang, "changeWarning")}</Text>
       <Text style={s.h3}>{t(lang, "addressLabel")}</Text>
+      {f.address_from === "municipality" && <Text style={s.note}>{t(lang, "cityOnly")}</Text>}
       <Text style={s.body} selectable>{f.address_ja}</Text>
       <Btn label={t(lang, "openAppleMaps")} onPress={() => open(appleMaps(f))} />
       <Btn kind="sub" label={t(lang, "openGoogleMaps")} onPress={() => open(googleMaps(f))} />
@@ -283,7 +304,7 @@ export default function App() {
   const [query,setQuery] = useState("");
   const [savedOnly,setSavedOnly] = useState(false);
   const [saved,setSaved] = useState(() => {
-    try { return validIds(DATA,loadIds()); } catch { return null; }
+    try { return validIds(ALL_PLACES,loadIds()); } catch { return null; }
   });
   const [failed,setFailed] = useState(false);
   function toggle() {

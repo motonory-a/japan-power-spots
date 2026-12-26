@@ -11,3 +11,6 @@ export const ENTITLEMENT = "full";
 export const PRICE_FALLBACK = "$5.99";
 // 無料で見られる地域。ほかの地域と、受付カードの全部は買い切りで使える。
 export const FREE_REGIONS = ["tokyo", "hakone"];
+
+// 代表の選択待ち。false の版ではタトゥー不可の施設を全画面から除く。
+export const SHOW_TATTOO_NG = true;
