@@ -3,6 +3,7 @@ import { spawnSync } from "child_process";
 import path from "path";
 const dir = path.dirname(new URL(import.meta.url).pathname);
 const runs = [
+  ["施設検索・保存・地図", "check_places.mjs"],
   ["施設データ(全件に公式の出典と確認日・推測で埋めない・写真なし・形)", "check_data.mjs"],
   ["タトゥーの表示(「未確認」を OK と見せない)", "check_status.mjs"],
   ["効能・情報の言い切りの禁止(画面・データ・規約、各言語)", "check_wording.mjs"],

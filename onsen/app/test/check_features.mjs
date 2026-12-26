@@ -24,7 +24,7 @@ const m = L.reportMail(f);
 check("「情報が古い」はメールのアプリを開くだけ(宛先 info@ryuride.co.jp)", m.startsWith("mailto:info@ryuride.co.jp?subject="));
 check("知らせるメールに施設の id・名前・最終確認日が入る", decodeURIComponent(m).includes("tokyo-test") && decodeURIComponent(m).includes("Test Bath") && decodeURIComponent(m).includes("2026-12-20"));
 check("ホスト名の取り出し", L.hostOf("https://www.example.jp/a?b=1") === "www.example.jp" && L.hostOf("http://x.jp/") === "");
-check("投稿機能(UGC)が無い(文字を入力する欄が無い)", !/TextInput/.test(app));
+check("入力は端末内の施設検索1欄のみ", (app.match(/<TextInput/g)||[]).length===1 && /value=\{query\} onChangeText=\{setQuery\}/.test(app) && !/onSubmitEditing/.test(app));
 
 // アプリの全ファイル(App.js と src/)
 const files = ["App.js"];
@@ -35,14 +35,15 @@ const find = (rx) => files.filter((x) => rx.test(src[x]));
 check("鍵らしき文字列(appl_…・sk-…・AIza…・秘密鍵)が無い", find(/appl_[A-Za-z0-9]{6,}|\bsk-[A-Za-z0-9]{8,}|AIza[0-9A-Za-z_-]{10,}|-----BEGIN/).length === 0);
 check("外へ送る処理(fetch・XMLHttpRequest・WebSocket・axios)が無い", find(/\bfetch\s*\(|XMLHttpRequest|WebSocket|axios/).length === 0, ` (${find(/\bfetch\s*\(|XMLHttpRequest|WebSocket|axios/).join(", ")})`);
 check("AI(Anthropic・OpenAI・Gemini など)を使っていない", find(/anthropic|openai|gemini|api\.claude/i).length === 0);
-check("保存する処理(AsyncStorage・SecureStore・ファイル書き込み)が無い", find(/AsyncStorage|SecureStore|writeAsStringAsync|FileSystem\./).length === 0);
+check("別の保存APIは追加しない", find(/AsyncStorage|SecureStore|writeAsStringAsync|FileSystem\./).length === 0);
 const code = files.filter((x) => x.endsWith(".js"));
 const urls = code.flatMap((x) => [...src[x].matchAll(/https?:\/\/[^\s"'`)$]+/g)].map((mm) => `${x}:${mm[0]}`));
 const OKURL = [/^src\/config\.js:https:\/\/motonory-a\.github\.io\/japan-power-spots\/onsen\/legal\/$/, /^src\/links\.js:https:\/\/maps\.apple\.com\/\?q=$/, /^src\/links\.js:https:\/\/www\.google\.com\/maps\/search\/\?api=1&query=$/];
 check("コードに書いた住所はポリシー・規約・地図だけ", urls.every((u) => OKURL.some((r) => r.test(u))), ` (${urls.join(", ")})`);
+check("保存は施設IDの専用ファイルだけ", src["src/favorites.js"].includes("f.write(JSON.stringify(ids))") && !/query|address|name_/.test(src["src/favorites.js"]) && find(/\.write\(|localStorage\.setItem/).every(x => /^src[\/]favorites(\.web)?\.js$/.test(x)));
 const deps = Object.keys(pkg.dependencies || {});
 const BAD = /firebase|admob|google-mobile-ads|tracking-transparency|amplitude|segment|mixpanel|sentry|appsflyer|adjust|facebook|branch|analytics|async-storage|secure-store|camera|image-picker|location|contacts|maps|webview/i;
-check("広告・分析・追跡・保存・位置・地図の部品を入れていない(地図は外のアプリ)", deps.filter((d) => BAD.test(d)).length === 0, ` (${deps.filter((d) => BAD.test(d)).join(", ")})`);
+check("広告・分析・追跡・汎用ストレージ・位置・地図の部品を入れていない(地図は外のアプリ)", deps.filter((d) => BAD.test(d)).length === 0, ` (${deps.filter((d) => BAD.test(d)).join(", ")})`);
 const imgs = [];
 const walk2 = (d) => { for (const x of fs.readdirSync(d)) { if (x === "node_modules" || x.startsWith(".")) continue; const y = path.join(d, x); if (fs.statSync(y).isDirectory()) walk2(y); else if (/\.(png|jpe?g|gif|webp|heic|svg)$/i.test(x)) imgs.push(y); } };
 walk2(p(""));
