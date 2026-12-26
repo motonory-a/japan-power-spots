@@ -1,3 +1,4 @@
+import { localDay } from '../../assets/js/psj-food/screen-labels.mjs';
 // 全店を機械で回す試験。人の抜き取りより先に見つけるための2本。
 //   A 期間中の画面のどこにも、その店の日別表に無い時刻が出ない(全店×全日)
 //   B 配布から外した店が、どの経路(一覧・検索・保存・直リンク・圏外・古い控え)からも出ない
@@ -67,7 +68,13 @@ function readAll({spots,language,siteRoot}) {
     const index = await (await fetch('/data/food-shops/index.json')).json();
     const memo = window.memo ||= new Map(), out = [], lunch = [];
     const fetcher = async url => { if (!memo.has(url)) memo.set(url,await (await fetch(url)).text()); return new Response(memo.get(url)); };
+    // 全組の文言試験では、履歴の待機を省く。実ブラウザーの戻る・位置はscreen.mjsで別に検査。
     const box = document.body.appendChild(document.createElement('div'));
+    box.hidden = true;
+    let baseState;
+    history.replaceState = state => { baseState = state; };
+    history.pushState = () => {};
+    history.back = () => dispatchEvent(new PopStateEvent('popstate',{state:baseState}));
     const until = async ok => { for (let i = 0; !ok(); i++) { if (i > 4000) throw new Error('待ちきれない'); await new Promise(r => setTimeout(r,2)); } };
     for (const id of spots) {
       let v;
@@ -92,49 +99,102 @@ function readAll({spots,language,siteRoot}) {
         const detail = box.querySelector('.pf-detail'), copy = detail.cloneNode(true);
         const days = [...detail.querySelectorAll('.pf-newyear li')].map(li => [...li.children].map(x => x.textContent));
         copy.querySelector('.pf-newyear ul')?.remove();
-        out.push({key:key.slice(5),name:detail.querySelector('.pf-name').textContent,card:group,rest,days,ruled:!!detail.querySelector('.pf-newyear'),detail:copy.textContent});
+        const review = detail.querySelector('details[data-review]');
+        let proof = null;
+        if (review) {
+          review.open = true;
+          review.dispatchEvent(new Event('toggle'));
+          proof = {
+            notes:[...review.querySelectorAll('dd')].map(x => x.textContent),
+            links:[...review.querySelectorAll('a')].map(a => a.href)
+          };
+        }
+        out.push({proof,key:key.slice(5),name:detail.querySelector('.pf-name').textContent,card:group,rest,days,ruled:!!detail.querySelector('.pf-newyear'),detail:copy.textContent});
         box.querySelector('[data-key=back]').click();
         await until(() => box.querySelector('[data-key="' + CSS.escape(key) + '"]'));
       }
       screen.unmount();
     }
     box.remove();
+    for (const method of ["replaceState","pushState","back"]) delete history[method];
     return {out,lunch};
   })();
+}
+import {screenWords} from '../../assets/js/psj-food/screen-labels.mjs';
+function checkReservation(shop,row,lang) {
+  const expected = new Map([['地酒と和食 三十三間堂','reserveDinner'],['鉄板焼 石心亭','reserve'],['和田屋','reserve']]).get(shop.name);
+  if (expected) {
+    const label=screenWords(lang)[expected];
+    assert.equal(shop.condition?.type,expected,shop.name);
+    assert.ok(row.card.includes(label) && row.detail.includes(label),shop.name+' '+lang+' '+label);
+  }
+  if (['夢香台 駿河屋','ロビーラウンジ グランジュール'].includes(shop.name)) {
+    assert.ok(!shop.condition,shop.name);
+  }
 }
 const CLOCK = /(?:\d{1,2}|[一二三四五六七八九十]+)\s*(?:[:：]\s*\d{2}|時(?!間))/;
 const all = Object.keys(index.spots);
 const find = r => { const [pref,id] = JSON.parse(r.key); return shops.find(s => s.pref === pref && s.spot_id === id && s.name === r.name); };
 const holiday = ['2026-12-29','2026-12-30','2026-12-31','2027-01-01','2027-01-02','2027-01-03','2027-01-04','2027-01-05','2027-01-06','2027-01-07'];
 const plain = s => s.replace(/\s+/g,'');
-await check('A 期間中の全店×10日:日別表に無い時刻が、一覧にも、くわしい画面にも出ない',async () => {
+await check('A 期間中の全店×前後を含む12日×6言語:日別表に無い時刻が、一覧にも、くわしい画面にも出ない',async () => {
   const {ctx,page} = await setup({at:'2026-12-29T00:00:01+09:00'});
   const bad = [];
   try {
     await page.goto(base + 'robots.txt');
-    for (const day of holiday) for (const language of day === '2027-01-01' ? ['ja','en','zh','ko','fr','es'] : ['ja']) {
+    for (const day of ['2026-12-28', ...holiday, '2027-01-08']) for (const language of ['ja','en','zh','ko','fr','es']) {
       await page.clock.setFixedTime(new Date(day + (day === holiday[0] ? 'T00:00:01+09:00' : day === holiday.at(-1) ? 'T23:59:58+09:00' : 'T12:00:00+09:00')));
+      console.log(day,language);
       const {out:rows,lunch} = await page.evaluate(readAll,{spots:all,language,siteRoot:base});
       if (language === 'ja') for (const x of lunch) {
         const s = shops.find(s => s.spot_id === x.id && x.shop.endsWith(' · ' + s.name)), code = s.days?.[day]?.[0];
         const want = {0:'今日はお休み',3:'今日は予約品の受け渡しだけ',4:'今日は時間や使い方が限られます'}[code];
         if (want ? !x.title.startsWith(want) : /^今日は/.test(x.title)) bad.push(day + ' 昼の一覧の見出し ' + s.name + ' ' + x.title);
       }
+      const held = ['三峯神社 興雲閣（昼会席）','休暇村能登千里浜 レストラン日本海'];
+      assert.equal(new Set(rows.map(r => r.key)).size + held.length,422);
+      for (const name of held) assert(!rows.some(r => r.name === name), name);
       assert.equal(rows.length,shops.length,day + ' 全店を開けていない');
       for (const r of rows) {
         const s = find(r), at = day + ' ' + language + ' ' + (s?.name || r.key), table = s?.days || {}, now = table[day];
         if (!s) { bad.push(at + ' 店が合わない'); continue; }
+        checkReservation(s,r,language);
+        if (s.review) {
+          // 同じ番号の原稿と全文照合し、価格や締切だけの違いも検出。
+          const fields = ['food','booking','kids','dress','visit','dates'];
+          assert.deepEqual(r.proof?.notes, fields.map(k => s.review.facts[k]).filter(Boolean), at);
+          assert.deepEqual(r.proof.links, s.review.refs.map(u => new URL(u).href), at);
+        }
+        if (language !== 'ja') {
+          const local = s.world[language], special = holiday.includes(day);
+          const intro = special && local.holidayIntro || local.intro;
+          const note = local.note || (!special && local.regularNote);
+          const description = local.description;
+          if (special && [local.regularNote, local.holidayIntro && local.intro].some(x => x && (r.card.includes(x) || r.detail.includes(x)))) bad.push(at + ' 通常時刻');
+          for (const word of [intro, description, note, s.reading].filter(Boolean)) {
+            if (!r.card.includes(word) || !r.detail.includes(word)) bad.push(at + ' 翻訳・読みの欠落 ' + word);
+          }
+        }
+        if (!holiday.includes(day)) continue;
         if (!r.ruled) bad.push(at + ' 年末年始の欄が無い');
-        const outside = r.detail.replaceAll(s.name,'').match(CLOCK) || r.card.replaceAll(s.name,'').replace(r.rest,'').match(CLOCK);
+        // 予約締切などの個別条件だけを除き、通常営業時間の混入は引き続き検出する。
+        const visit = language === 'ja' ? s.visit : s.visit && (s.world[language].note || s.world[language].description);
+        if (visit) assert(r.detail.includes(visit) && r.card.includes(visit), at + ' 来店条件');
+        const outside = [r.detail, r.card.replace(r.rest,'')].map(text =>
+          text.replaceAll(s.name,'').replace(visit || '', '').match(CLOCK)).find(Boolean);
         if (outside) bad.push(at + ' 表の外の時刻:' + outside[0]);
-        if (CLOCK.test(r.rest) && !([1,4].includes(now?.[0]) && plain(r.rest).endsWith(plain(now[1])))) bad.push(at + ' 札の時刻が今日の表と違う:' + r.rest);
-        const allowed = new Set(Object.entries(table).filter(([d,v]) => d >= day && [1,4].includes(v[0])).map(([,v]) => v[1]));
+        if (CLOCK.test(r.rest) && !([1,4].includes(now?.[0]) && plain(r.rest).endsWith(plain(localDay(now[1],language))))) bad.push(at + ' 札の時刻が今日の表と違う:' + r.rest);
+        const allowed = new Set(Object.entries(table).filter(([d,v]) => d >= day && [1,4].includes(v[0])).map(([,v]) => localDay(v[1],language)));
         for (const [,text] of r.days) if (CLOCK.test(text) && !allowed.has(text)) bad.push(at + ' 欄の時刻が表に無い:' + text);
+        if (r.proof && s.name === 'あつた蓬莱軒 神宮店') {
+          const compact = (r.detail + r.proof.notes.join('')).replace(/[, .]/g,'');
+          assert(/16500/.test(compact) && /10[%％]/.test(compact) && !/2027|11:00|19:00/.test((s.world[language]?.description || '') + r.proof.notes.join('')), at);
+        }
         if (language !== 'ja') continue;
         if ((now?.[0] === 0) !== r.detail.includes('今日はお休み')) bad.push(at + ' 今日はお休み、が表と違う');
         if (now?.[0] === 2 && !/^館の予定/.test(r.rest)) bad.push(at + ' 館の予定');
         // 夜・売店・朝食だけなどの日は、断りを一覧の札にもくわしい画面にも出す。
-        if (now?.[0] === 4 && !(plain(r.rest).endsWith(plain(now[1])) && r.days.some(([,x]) => x === now[1]))) bad.push(at + ' 断りが出ていない');
+        if (now?.[0] === 4 && !(plain(r.rest).endsWith(plain(localDay(now[1],language))) && r.days.some(([,x]) => x === now[1]))) bad.push(at + ' 断りが出ていない');
         // 今日が営業と分かっていない店を、営業と言わない。
         if (now?.[0] !== 1 && /営業（|今日は営業/.test(r.card)) bad.push(at + ' 営業と出ている');
       }
@@ -183,7 +243,7 @@ async function routes(page,key,at) {
     await none(page,at + ' 直リンク');
     if (await key('t:lunch').count() && await key('t:lunch').getAttribute('aria-pressed') === 'true') await key('t:lunch').click();
     await none(page,at + ' 聖地の一覧');
-    if (await key('map').isEnabled().catch(() => false)) { await key('map').click(); await none(page,at + ' 地図の一覧'); }
+    if (await key('map').count() && await key('map').isEnabled().catch(() => false)) { await key('map').click(); await none(page,at + ' 地図の一覧'); }
   }
   await go(page,'food.html');
   if (!await key('query').count()) return; // 一覧ごと取得できない時は、店を1つも出さない
@@ -292,3 +352,4 @@ await browser.close();
 server.close();
 console.log(runs + '件合格',failed.length + '件不合格',failed.join(' / '));
 process.exit(failed.length ? 1 : 0);
+

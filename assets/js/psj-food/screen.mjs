@@ -1,3 +1,4 @@
+import { localDay } from './screen-labels.mjs';
 // 代表が決めた画面。聖地の「近くで食べる」(near)と「参拝グルメを探す」(find)を同じ部品で描く。
 // 状態・検索・保存・計測は session.mjs にまかせ、ここは表示と戻る操作だけを受け持つ。
 import {closedOn, dishIndex, everywhere, fold, jstDate, kinds, limitedOn, needs, pickupOn, prefectureNames, search, times, untimed, weekdayOn} from './catalog.mjs';
@@ -178,12 +179,12 @@ export function mountScreen(root, {
     const now = s.days[today];
     if (now?.[0] === 2) return h('p',{class:'pf-rest'},t.hall);
     // 一部しか分かっていない日・予定の日は、一覧でも断りを出す。
-    if (now && (now[0] === 4 || /未確認|のみ|予定|注文/.test(now[1]))) return h('p',{class:'pf-rest'},md(today) + ' ',h('span',original,now[1]));
+    if (now && (now[0] === 4 || /未確認|のみ|予定|注文/.test(now[1]))) return h('p',{class:'pf-rest'},md(today) + ' ',h('span',{},localDay(now[1],t.code)));
     const on = code => runs(ahead(s,today).filter(([,v]) => v[0] === code).map(([d]) => [d,''])).map(r => r[0]).join('・');
     const off = [[t.resting,on(0)],[t.pickup,on(3)]].filter(([,days]) => days).map(x => x.join(' ')).join(' / ');
     return off ? h('p',{class:'pf-rest'},off) : '';
   }
-  const dayText = v => v[0] === 1 || v[0] === 4 ? v[1] || t.openAsk : [t.resting,,t.hall,t.pickup][v[0]];
+  const dayText = v => v[0] === 1 || v[0] === 4 ? localDay(v[1],t.code) || t.openAsk : [t.resting,,t.hall,t.pickup][v[0]];
   function newYear(s) {
     const today = jstDate();
     if (today > holiday.until) return closedOn(s,today) ? h('p',{class:'pf-rest'},t.restToday) : '';
@@ -193,7 +194,7 @@ export function mountScreen(root, {
     return h('div',{class:'pf-newyear'},h('b',{},t.fill('newYear',{a:md(holiday.from),b:md(holiday.until)})),
       closedOn(s,today) ? h('p',{class:'pf-rest'},t.restToday) : '',
       known.length ? h('ul',{},runs(known.map(([d,v]) => [d,dayText(v)])).map(([d,text]) =>
-        h('li',{},h('span',{},d),h('span',[t.resting,t.openAsk,t.hall,t.pickup].includes(text) ? {} : original,text)))) : '',
+        h('li',{},h('span',{},d),h('span',{},text)))) : '',
       missing ? h('p',{},known.length ? t.otherDays : t.newYearAsk) : '',
       s.days_source.length && !view().offline ? h('p',{class:'pf-credit'},s.days_source.map((u,i) => h('a',{href:u,...outside},t.srcNews + (i ? ' ' + (i + 1) : '')))) : '');
   }
@@ -231,10 +232,26 @@ export function mountScreen(root, {
       h('span',{class:'pf-date'},t.checked + ' ' + date(s.checked), s.status === 'check' ? h('b',{},' · ' + t.check) : ''),
       h('button',{class:'pf-more', key:'open:' + s.key, 'aria-label':label + ' · ' + s.name, on:{click:() => go('detail',s.key)}},label,icon('next')));
   }
+  // 説明と食材の注意は同じカードに置く。店名と営業上の原文は残す。
+  function introduction(s) {
+    const local = s.world?.[t.code];
+    if (!local) return [
+      ja && s.visit ? h('p',{class:'pf-food-note'},s.visit) : '',
+      s.why && h('p',{class:'pf-why',...original},words(s,'why')),
+      !ja && t.original ? h('p',{class:'pf-note'},t.original) : ''
+    ];
+    const intro = inHoliday() && local.holidayIntro || local.intro;
+    const note = local.note || (!inHoliday() && local.regularNote);
+    return h('div',{class:'pf-world'},
+      h('p',{class:'pf-shop',lang:'ja-Latn'},s.reading),
+      h('p',{class:'pf-why'},intro),
+      local.description ? h('p',{class:'pf-food-info'},local.description) : '',
+      note ? h('p',{class:'pf-food-note'},note) : '');
+  }
   function card(s,v,style) {
     const chosen = v.filters.dish && s.dish.includes(v.filters.dish) ? v.filters.dish : s.dish[0];
     const badge = s.condition && h('p',{class:'pf-cond'},icon('people'),conditionText(s));
-    const why = s.why && h('p',{class:'pf-why',...original},words(s,'why'));
+    const why = introduction(s);
     if (style === 'dish') return h('article',{class:'pf-card pf-card-dish'},
       h('p',{class:'pf-site'},icon('gate'),spotLabel(s.spot_id,s.spot)), h(H(3),{class:'pf-name',...original},s.name), saveButton(s,v),
       way(s),restLine(s),badge,why,foot(s,t.open));
@@ -466,9 +483,11 @@ export function mountScreen(root, {
       picked ? [art(s,picked,'pf-art-wide'),h('p',{class:'pf-credit'},t.pictures)] : '',
       way(s), s.far ? h('p',{class:'pf-note'},t.farNote + (ja || t.code === 'zh' ? '。' : '. ') + t.place) : '',
       s.condition ? h('p',{class:'pf-cond'},icon('people'),conditionText(s)) : '',
-      words(s,'why') ? h('p',{class:'pf-why',...original},words(s,'why')) : '',
+      introduction(s),
       words(s,'tip') ? h('div',{class:'pf-tip'},h('b',{},t.tip),h('p',original,words(s,'tip'))) : '',
       newYear(s),
+      holdNotice(s,t.code),
+      visitReview(s,t.code,v.offline),
       h('dl',{},[...(off || inside ? [] : dated).map(p => [t.fill(p.on === 'weekday' ? 'weekdays' : 'everyday',{a:md(p.from),b:md(p.to)}),p.hours,1]),
         [dated.some(p => p.on === 'weekday' && p.from <= today) ? t.weekend : today <= holiday.until || dated.length ? t.usualHours : t.hours,off || inside ? '' : s.hours,1],[t.closed,words(s,'closed'),1],[t.price,s.price && s.price + '（' + date(s.checked) + '）',1],[t.since,s.since],
         ['',[...needs.filter(k => s[k])].map(k => t[k]).join(' · ')],[t.checked,date(s.checked) + (s.status === 'check' ? ' · ' + t.check : '')]]
@@ -546,7 +565,7 @@ export function mountScreen(root, {
     else if (v.scope === 'saved') saved(main,v);
     else if (mode === 'near') near(main,v);
     else find(main,v);
-    main.append(h('div',{class:'pf-end'}, v.view === 'detail' || v.view === 'map' ? '' : [h('p',{},t.pictures),h('p',{},t.change)], h('p',{},t.noAds), t.original ? h('p',{},t.original) : ''));
+    main.append(h('div',{class:'pf-end'}, v.view === 'detail' || v.view === 'map' ? '' : [h('p',{},t.pictures),h('p',{},t.change)], h('p',{},t.noAds)));
     const head = embedded ? '' : h('header',{class:'pf-head'},
       v.canBack ? h('button',{class:'pf-back', key:'back','aria-label':t.back, on:{click:back}},icon('back')) :
         h('a',{class:'pf-back', key:'back','aria-label':t.back, href:mode === 'near' ? new URL('food.html',langRoot).href : langRoot.href},icon('back')),
@@ -614,4 +633,46 @@ export function mountScreen(root, {
       root.replaceChildren();
     }
   };
+}
+
+// Shared facts are the shop-specific Japanese notes. Keep times and days in one source.
+const reviewWords = {
+  ja: ['ご来店前に','材料・アレルギー','予約','お子さま','服装','営業・設備','年末年始','記載のない条件は店に確認','店に確認','水曜定休','日曜・祝日休み', '火曜定休', '水・木曜定休', '水・日曜定休'],
+  en: ['Before visiting · details in Japanese','Ingredients & allergies','Reservations','Children','Dress code','Hours & facilities','New Year','Ask the shop about unlisted conditions','Check with the shop','Closed Wednesdays','Closed Sundays and public holidays', 'Closed Tuesdays', 'Closed Wednesdays and Thursdays', 'Closed Wednesdays and Sundays'],
+  zh: ['到店前須知（日文）','食材與過敏原','預約','兒童','服裝','營業與設施','年末年初','未列事項請向店家確認','請向店家確認','週三公休','週日及國定假日公休', '週二公休', '週三、四公休', '週三、日公休'],
+  ko: ['방문 전 안내 (일본어)','재료 및 알레르기','예약','어린이','복장','영업 및 시설','연말연시','미기재 사항은 매장에 문의','매장에 문의','수요일 휴무','일요일·공휴일 휴무', '화요일 휴무', '수·목요일 휴무', '수·일요일 휴무'],
+  fr: ['Avant la visite · détails en japonais','Ingrédients et allergies','Réservation','Enfants','Tenue','Horaires et services','Nouvel An','Pour les conditions non précisées, contactez le commerce','À confirmer auprès du commerce','Fermé le mercredi','Fermé le dimanche et les jours fériés', 'Fermé le mardi', 'Fermé le mercredi et le jeudi', 'Fermé le mercredi et le dimanche'],
+  es: ['Antes de ir · detalles en japonés','Ingredientes y alergias','Reservas','Niños','Vestimenta','Horario y servicios','Año Nuevo','Consulta al local sobre las condiciones no indicadas','Consulta al local','Cierra los miércoles','Cierra domingos y festivos', 'Cierra los martes', 'Cierra miércoles y jueves', 'Cierra miércoles y domingos']
+};
+function visitReview(s, code, offline) {
+  if (!s.review) return '';
+  const words = reviewWords[code] || reviewWords.ja;
+  const {facts,refs} = s.review;
+  const keys = ['food','booking','kids','dress','visit','dates'];
+  const box = h('details',{class:'pf-tip','data-review':''});
+  const summary = h('summary', {style:'padding-block:12px;cursor:pointer'},words[0]);
+  box.append(summary);
+  const weekday = {'水曜':9,'日曜・祝日':10,'火曜':11,'水・木':12,'水・日':13}[s.closed];
+  if (weekday) box.append(h('p',{},words[weekday]));
+  box.append(h('p',{},words[Object.keys(facts).length && !s.review.ask ? 7 : 8]));
+  box.addEventListener('toggle', () => {
+    if (!box.open || box.querySelector('dl')) return;
+    box.append(h('dl',{},keys.filter(k => facts[k]).map(k => [
+      h('dt',{},words[keys.indexOf(k)+1]),h('dd',{lang:'ja'},facts[k])
+    ])));
+    if (!offline) box.append(h('p',{class:'pf-credit'}, refs.map((u,i) =>
+      [i ? ' · ' : '', h('a',{href:u,...outside,style:'overflow-wrap:anywhere'},new URL(u).hostname + ' ('+(i+1)+')')])));
+  });
+  return box;
+}
+function holdNotice(s,code) {
+  if (!s.review?.ask) return '';
+  return h('p',{class:'pf-notice'},({
+    ja:'営業時間・休業日・予約条件の未確定部分は店に確認',
+    en:'Confirm uncertain hours, closures and booking conditions with the shop.',
+    zh:'營業時間、公休日及預約條件如有疑問，請向店家確認。',
+    ko:'영업시간, 휴무일 및 예약 조건은 매장에 확인하세요.',
+    fr:'Confirmez les horaires, fermetures et réservations auprès du commerce.',
+    es:'Confirma horarios, cierres y condiciones de reserva con el local.'
+  })[code]);
 }

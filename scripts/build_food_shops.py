@@ -47,7 +47,7 @@ STATES = {'営業': 'open', '通常営業': 'open', '通常': 'open', '特別営
 HALL = re.compile(r'区画|館の|館基本|館通常|館短縮|全館枠|モール枠|変更店一覧の対象外|階(?:の)?(?:基本枠|通常枠|枠|物販)|（\d+階）|レストラン枠|うまいもん処|（道の駅）|フードコート')
 PICKUP = re.compile(r'受(?:け)?(?:渡し?|取り?)(?:のみ|だけ)')
 # 営業でも、昼の食事には使えない日(夜の図だけ・前夜からの分だけ・売店だけ・朝食だけ)
-LIMITED = re.compile(r'営業図(?:に)?掲載|終夜分のみ|(?:販売|売店|物販|朝食)(?:のみ|だけ)|日中(?:は)?未確認')
+LIMITED = re.compile(r'営業図(?:に)?掲載|終夜分のみ|(?:販売|売店|物販|朝食)(?:のみ|だけ)|昼夜は別途確認|日中(?:は)?未確認')
 DAY_CODE = {'closed': 0, 'open': 1, 'plan': 1, 'hall': 2, 'pickup': 3, 'limited': 4}
 
 # 営業の時刻と読める言葉(「2時間」「一時間後」は除く)。年末年始の期間中は、これを含む文を画面に出さない
@@ -347,6 +347,8 @@ def build():
         # 日付 → [0]休み / [1, 時刻]営業 / [2]館の予定だけ / [3]予約品の受け渡しだけ / [4, 時刻と断り]夜・売店・朝食だけなど。出典は店ごとにまとめる
         shops[key]['days'] = {d: [DAY_CODE[v['state']], *([v['hours']] if v['hours'] else [])] for d, v in sorted(table.items())}
         shops[key]['days_source'] = list(dict.fromkeys(re.sub(r'\?doing_wp_cron=[\d.]+$', '', v['source']) for v in table.values()))
+    from food_shops.world_pack import apply
+    apply(shops)
     rows = sorted(shops.values(), key=lambda r: (PREFS.index(r['pref']), r['spot_id'], r['name']))
     asked = sorted({r['spot_id'] for r in rows})
     spots = json.loads(subprocess.run(['node', os.path.join(ROOT, 'scripts/food_shop_spots.cjs')], input=json.dumps(asked), capture_output=True, text=True, check=True).stdout)

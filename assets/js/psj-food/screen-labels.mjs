@@ -15,6 +15,7 @@ const words = {
   group: ['団体の予約だけ','Group bookings only','僅限團體預約','단체 예약만 가능','Groupes sur réservation uniquement','Solo grupos con reserva'],
   groupMin: ['{n}人以上・要予約','Groups of {n} or more, by reservation','{n}人以上・需預約','{n}명 이상·예약 필요','Groupes de {n} personnes ou plus, sur réservation','Grupos de {n} o más, con reserva'],
   guest: ['宿泊者だけ','Overnight guests only','僅限住宿客人','숙박객만 이용 가능','Clients de l’hôtel uniquement','Solo huéspedes'],
+  reserveDinner: ['夕食は完全予約制','Dinner by reservation only','晚餐須預約','저녁은 예약 필수','Dîner sur réservation uniquement','Cena solo con reserva'],
   reserve: ['予約が必要','Reservation needed','需預約','예약 필요','Réservation nécessaire','Reserva necesaria'],
   walkN: ['徒歩{n}分','{n} min walk','步行{n}分鐘','도보 {n}분','{n} min à pied','{n} min a pie'],
   place: ['場所は公式の案内で','See official site for location','位置請見官方資訊','위치는 공식 안내 참조','Lieu : voir le site officiel','Ubicación: ver web oficial'],
@@ -95,4 +96,89 @@ export function screenWords(language) {
   t.shops = n => n === 1 ? t.one : t.fill('count',{n});
   t.code = languages[i];
   return t;
+}
+
+// 確認済みの日別表だけに適用。複合語を先に照合し、訳文を再置換しない。
+const dayTerms = {
+  "朝食7:00–10:00（正月特別メニュー）・昼夜は別途確認": ["Breakfast 07:00–10:00 (New Year menu). Check lunch and dinner separately.", "早餐7:00–10:00（新年特別菜單），午晚餐另查。", "아침 7:00–10:00(새해 특별 메뉴), 점심·저녁 별도 확인", "Petit déjeuner 7:00–10:00 (menu du Nouvel An). Vérifier midi et soir.", "Desayuno 7:00–10:00 (menú de Año Nuevo). Consultar almuerzo y cena."],
+  "0時〜5時の営業図に掲載。個店の開閉時刻・昼は未確認": ["On the 00:00–05:00 map. Shop hours and daytime unknown.", "列於0:00–5:00營業圖，店家時間及白天待確認。", "0:00~5:00 안내도에 표시. 매장 시간과 낮 미확인", "Plan 00:00–05:00. Horaires de la boutique et journée à vérifier.", "En el plano de 0:00 a 5:00. Horario del local y día sin confirmar."],
+  "朝食7:00–10:00（おせち）・昼夜は別途確認": ["Breakfast 07:00–10:00 (osechi). Check lunch and dinner separately.", "早餐7:00–10:00（御節料理），午晚餐另查。", "아침 7:00–10:00(오세치), 점심·저녁 별도 확인", "Petit déjeuner 7:00–10:00 (osechi). Vérifier midi et soir.", "Desayuno 7:00–10:00 (osechi). Consultar almuerzo y cena."],
+  "21時〜翌5時の営業図に掲載。開店時刻・昼は未確認": ["Listed on the 21:00–05:00 overnight map. Opening and daytime unknown.", "列於21:00至隔日5:00營業圖，開店及白天待確認。", "21:00~다음 날 5:00 안내도에 표시. 개점 및 낮 미확인", "Plan de nuit 21:00–05:00. Ouverture et journée à vérifier.", "En el plano nocturno de 21:00 a 5:00. Apertura y día sin confirmar."],
+  "前夜からの終夜分のみ確認。日中未確認": ["Only overnight service confirmed. Daytime unknown.", "僅確認前夜通宵營業，白天待確認。", "전날 밤샘 영업만 확인. 낮 미확인", "Seule la nuit précédente est confirmée. Journée à vérifier.", "Solo se confirma el servicio nocturno anterior. Día sin confirmar."],
+  "年末年始メニューあり、提供時刻未確認": ["New Year menu, hours unknown", "年末年初菜單，時間待確認", "연말연시 메뉴, 시간 미확인", "menu du Nouvel An, horaires à vérifier", "menú de Año Nuevo, horario sin confirmar"],
+  "売店のみ・時刻未確認（甘味処休み）": ["Shop only, hours unknown. Café closed.", "僅商店，時間待確認。甜品店休息。", "매점만 운영, 시간 미확인. 찻집 휴무", "Boutique seule, horaires inconnus. Salon fermé.", "Solo tienda, horario sin confirmar. Cafetería cerrada."],
+  "時刻未確認（年内無休・3日再開）": ["Open through Dec 31, reopens Jan 3. Hours unknown.", "年底前無休，1月3日恢復，時間待確認。", "연말까지 무휴, 1월 3일 재개. 시간 미확인", "Ouvert jusqu’au 31 décembre, reprise le 3 janvier. Horaires à vérifier.", "Abierto hasta el 31 de diciembre, vuelve el 3 de enero. Horario sin confirmar."],
+  "の営業図掲載（昼は未確認）": [" map only, daytime unknown", "營業圖，白天待確認", " 안내도, 낮 미확인", " sur le plan, journée à vérifier", " en el plano, día sin confirmar"],
+  "積雪・道路規制に注意": ["watch for snow and road restrictions", "留意積雪和交通管制", "적설·도로 통제 주의", "attention à la neige et aux restrictions routières", "atención a la nieve y los cortes de tráfico"],
+  "年始は一品料理なし。": [" No à la carte at New Year.", "新年無單點。", " 연초 단품 불가", " Pas de plats à la carte au Nouvel An.", " Sin platos a la carta en Año Nuevo."],
+  "昼のコースは要予約。": [" Reserve lunch courses in advance.", "午間套餐須預約。", " 점심 코스 예약 필수", " Réserver le menu du midi.", " El menú de almuerzo requiere reserva."],
+  "まで（開店未確認）": [" closing, opening unknown", "結束，開店待確認", " 마감, 개점 미확인", " fermeture, ouverture à vérifier", " cierre, apertura sin confirmar"],
+  "から（閉店未確認）": [" opening, closing unknown", "開始，打烊待確認", " 개점, 마감 미확인", " ouverture, fermeture à vérifier", " apertura, cierre sin confirmar"],
+  "注文各30分前まで": ["last orders 30 min before each close", "各時段結束前30分鐘停止點餐", "각 마감 30분 전 주문 종료", "dernière commande 30 min avant chaque fermeture", "último pedido 30 min antes de cada cierre"],
+  "宿泊者・同伴者限定": ["hotel guests and companions only", "限住客及同行者", "투숙객 및 동반자만", "clients de l’hôtel et accompagnants uniquement", "solo huéspedes y acompañantes"],
+  "17時はコースのみ": ["set menu only at 17:00", "17:00僅套餐", "17:00 코스만", "menu imposé à 17:00", "solo menú a las 17:00"],
+  "正月特別メニュー": ["New Year menu", "新年特別菜單", "새해 특별 메뉴", "menu du Nouvel An", "menú de Año Nuevo"],
+  "注文1時間前まで": ["last orders 1 h before closing", "結束前1小時停止點餐", "마감 1시간 전 주문 종료", "dernière commande 1 h avant fermeture", "último pedido 1 h antes del cierre"],
+  "注文60分前まで": ["last orders 60 min before closing", "結束前60分鐘停止點餐", "마감 60분 전 주문 종료", "dernière commande 60 min avant fermeture", "último pedido 60 min antes del cierre"],
+  "注文30分前まで": ["last orders 30 min before closing", "結束前30分鐘停止點餐", "마감 30분 전 주문 종료", "dernière commande 30 min avant fermeture", "último pedido 30 min antes del cierre"],
+  "10時からセット": ["set meals from 10:00", "10:00起套餐", "10:00부터 세트", "menus dès 10:00", "menús desde las 10:00"],
+  "ケーキ10時から": ["cakes from 10:00", "10:00起供應蛋糕", "케이크 10:00부터", "gâteaux dès 10:00", "pasteles desde las 10:00"],
+  "レストラン再開": ["restaurant reopens", "餐廳恢復營業", "레스토랑 재개", "réouverture du restaurant", "reapertura del restaurante"],
+  "店内席7時から": ["seating from 07:00", "座位7:00開放", "좌석 7:00부터", "places dès 7:00", "mesas desde las 7:00"],
+  "食事11時から": ["meals from 11:00", "11:00開始供餐", "식사 11:00부터", "repas dès 11:00", "comidas desde las 11:00"],
+  "道路規制に注意": ["check road restrictions", "留意交通管制", "도로 통제 주의", "vérifier les restrictions routières", "consultar cortes de tráfico"],
+  "オードブル受渡": ["platter pickup by ", "拼盤取貨截止", "모둠 요리 수령 마감 ", "retrait des plateaux avant ", "recogida de bandejas hasta "],
+  "火曜の特別営業": ["special Tuesday opening", "週二特別營業", "화요일 특별 영업", "ouverture exceptionnelle mardi", "apertura especial el martes"],
+  "開始の二部制。": [" (two seatings)", "（兩梯次）", " (2부제)", " (deux services)", " (dos turnos)"],
+  "ラウンジ内販売": ["sold in lounge", "於休息廳販售", "라운지 판매", "vente au salon", "venta en el salón"],
+  "飲物・ソフト": ["drinks and soft serve ", "飲料和霜淇淋", "음료·소프트아이스크림 ", "boissons et glaces ", "bebidas y helados "],
+  "年始営業開始": ["reopens", "恢復營業", "영업 재개", "réouverture", "reapertura"],
+  "ブッフェ実施": ["buffet", "自助餐", "뷔페", "buffet", "bufé"],
+  "ソフト休止": ["no soft serve", "暫停霜淇淋", "소프트아이스크림 중단", "sans glace à l’italienne", "sin helado de máquina"],
+  "カフェのみ": ["café only", "僅咖啡廳", "카페만", "café seul", "solo cafetería"],
+  "注文は食事": ["last food orders ", "餐點最後點餐", "음식 마감 ", "derniers plats ", "último pedido de comida "],
+  "各注文締切": ["each end time is last order", "各時段末為最後點餐", "각 종료 시각은 주문 마감", "fin de créneau = dernière commande", "fin de turno = último pedido"],
+  "コース注文": ["last set menu order ", "套餐最後點餐", "코스 주문 마감 ", "dernière commande de menu ", "último pedido de menú "],
+  "予約不可。": [" No reservations.", "無法預約。", " 예약 불가", " Sans réservation possible.", " No se reserva."],
+  "年越しそば": ["New Year’s Eve soba ", "跨年蕎麥麵", "섣달그믐 소바 ", "soba du réveillon ", "soba de Nochevieja "],
+  "時刻未確認": ["hours unconfirmed", "時間待確認", "시간 미확인", "horaires à vérifier", "horario sin confirmar"],
+  "から終夜": [" onwards, all night", "起通宵", "부터 밤새", " puis toute la nuit", " y toda la noche"],
+  "案内休止": [" no seating", "暫停帶位", " 입장 중단", " pas de placement", " sin admisión"],
+  "最終入店": ["last entry ", "最後入店", "입장 마감 ", "dernière entrée ", "última entrada "],
+  "通常営業": ["regular service", "正常營業", "정상 영업", "service habituel", "servicio habitual"],
+  "注文締切": ["last order", "最後點餐", "주문 마감", "dernière commande", "último pedido"],
+  "短縮予定": ["planned shorter hours ", "預計縮時", "단축 예정 ", "horaires réduits prévus ", "horario reducido previsto "],
+  "販売のみ": ["retail only", "僅販售", "판매만", "vente seule", "solo venta"],
+  "持ち帰り": ["takeout ", "外帶", "포장 ", "à emporter ", "para llevar "],
+  "朝食のみ": ["breakfast only ", "僅早餐", "아침만 ", "petit déjeuner seul ", "solo desayuno "],
+  "各2時間": ["2 h per seating", "每場2小時", "각 2시간", "2 h par service", "2 h por turno"],
+  "昼は通常": ["regular lunch", "午餐照常", "점심 정상", "midi habituel", "almuerzo habitual"],
+  "昼のみ": ["lunch only", "僅午餐", "점심만", "midi seulement", "solo almuerzo"],
+  "通常枠": ["regular slot", "一般時段", "일반 시간대", "créneau habituel", "turno habitual"],
+  "昼通常": ["regular lunch", "午餐照常", "점심 정상", "midi habituel", "almuerzo habitual"],
+  "閉門": ["gate closing", "關門", "폐문", "fermeture du portail", "cierre del recinto"],
+  "ほか": ["other orders ", "其他", "기타 ", "autres ", "otros "],
+  "注文": ["last order ", "最後點餐", "주문 마감 ", "dernière commande ", "último pedido "],
+  "飲物": ["drinks ", "飲料", "음료 ", "boissons ", "bebidas "],
+  "料理": ["food ", "餐點", "음식 ", "plats ", "comida "],
+  "食事": ["food ", "餐點", "식사 ", "plats ", "comida "],
+  "販売": ["shop ", "販售", "판매 ", "vente ", "venta "],
+  "喫茶": ["café ", "茶室", "카페 ", "café ", "cafetería "],
+  "売店": ["shop", "商店", "매점", "boutique", "tienda"],
+  "店内": ["dine in ", "內用", "매장 ", "sur place ", "en sala "],
+  "開始": [" start", "開始", " 시작", " début", " inicio"],
+  "時半": [":30", ":30", ":30", ":30", ":30"],
+  "まで": ["", "", "", "", ""],
+  "朝": ["breakfast ", "早餐", "아침 ", "matin ", "desayuno "],
+  "昼": ["lunch ", "午餐", "점심 ", "midi ", "almuerzo "],
+  "夜": ["dinner ", "晚餐", "저녁 ", "soir ", "cena "],
+  "時": [":00", ":00", ":00", ":00", ":00"]
+};
+const termPattern = new RegExp(Object.keys(dayTerms).map(k => k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|'), 'gu');
+export function localDay(text, code) {
+  const i = ['en','zh','ko','fr','es'].indexOf(code);
+  if (i < 0 || !text) return text;
+  return text.replace(termPattern, k => dayTerms[k][i])
+    .replace(/[～／]/g, c => c === '～' ? '–' : ' / ')
+    .replace(/[、・]/g, ', ').replace(/。/g, '. ').replace(/（/g,' (').replace(/）/g,')').trim();
 }

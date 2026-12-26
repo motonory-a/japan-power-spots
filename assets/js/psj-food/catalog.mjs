@@ -80,7 +80,13 @@ export function normalize(raw, pref, today = jstDate()) {
   const officialSource = url && source.some(s => new URL(s).hostname === new URL(url).hostname);
   const key = JSON.stringify([pref, spot_id || spot, clean(raw.id) ||
     [fold(name), point ? lat : null, point ? lon : null, point ? null : url]]);
+  const days = dayTable(raw.days);
+  // TEXT-PACK-08 #345。公式の曜日に不一致。元の日別表は残し、営業確定としては扱わない。
+  if (spot_id === 'osm-w509411458' && name === 'オールデイダイニング「ORIGAMI」') {
+    delete days['2026-12-30'];
+  }
   const shop = {
+    review:raw.review, world:raw.world, reading:clean(raw.reading),
     key, id:clean(raw.id), pref, name, spot_id, spot, kind:raw.kind, checked, status, osm, source, url,
     name_kana:clean(raw.name_kana), name_romaji:clean(raw.name_romaji),
     spot_names:strings(raw.spot_names), dish:strings(raw.dish), time:strings(raw.time).filter(t => times.includes(t)),
@@ -89,16 +95,16 @@ export function normalize(raw, pref, today = jstDate()) {
     walk_min:Number.isInteger(walk) && walk >= 0 ? walk : null,
     lat:point ? lat : null, lon:point ? lon : null,
     chain:typeof raw.chain === 'boolean' ? raw.chain : null,
-    why:clean(raw.why), tip:clean(raw.tip), why_full:clean(raw.why_full), tip_full:clean(raw.tip_full), closed_full:clean(raw.closed_full), hours:clean(raw.hours), closed:clean(raw.closed),
+    visit:clean(raw.visit), why:clean(raw.why), tip:clean(raw.tip), why_full:clean(raw.why_full), tip_full:clean(raw.tip_full), closed_full:clean(raw.closed_full), hours:clean(raw.hours), closed:clean(raw.closed),
     price:status === 'ok' && officialSource && !osm ? clean(raw.price) : '',
     reserve_url:status === 'ok' && url && !osm ? webLink(raw.reserve_url) : null,
     // 歩いて行けない店と、だれでも入れるわけではない店。画面で分けて出す。
-    far:raw.far === true, no_art:raw.no_art === true, walk_from:clean(raw.walk_from), days:dayTable(raw.days),
+    far:raw.far === true, no_art:raw.no_art === true, walk_from:clean(raw.walk_from), days,
     days_source:strings(raw.days_source).map(webLink).filter(Boolean),
     use:['takeout','goods','bar'].includes(raw.use) ? raw.use : '',
     periods:(Array.isArray(raw.periods) ? raw.periods : []).filter(p => isDay(p?.from) && isDay(p?.to) && clean(p.hours))
       .map(p => ({from:p.from, to:p.to, on:p.on === 'weekday' ? 'weekday' : 'all', not:strings(p.not).filter(isDay), hours:clean(p.hours), source:webLink(p.source)})),
-    condition:['group','guest','reserve'].includes(raw.condition?.type) ? {type:raw.condition.type,
+    condition:['group','guest','reserve','reserveDinner'].includes(raw.condition?.type) ? {type:raw.condition.type,
       min:Number.isInteger(raw.condition.min) ? raw.condition.min : null} : null,
     since:Number.isInteger(raw.since) && raw.since > 0 ? raw.since : null
   };
@@ -163,3 +169,4 @@ export function search(shops, filters = {}) {
     return true;
   });
 }
+
