@@ -47,6 +47,8 @@ def catalog():
             s = json.loads(raw)
             n = numbers.get(identity(s['spot_id'], s['name']))
             if n in HELD:
+                from build_food_shops import is_far, kept
+                s["far"] = is_far(s, set(kept("far.json", [])))
                 shops[n] = s
     require(len(numbers) == len(shops) == 422, '番号と店舗数')
     require(sum(n <= 300 for n in shops) == 290, '既存の店')

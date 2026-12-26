@@ -1,3 +1,4 @@
+import { localDay } from '../../assets/js/psj-food/screen-labels.mjs';
 // 全店を機械で回す試験。人の抜き取りより先に見つけるための2本。
 //   A 期間中の画面のどこにも、その店の日別表に無い時刻が出ない(全店×全日)
 //   B 配布から外した店が、どの経路(一覧・検索・保存・直リンク・圏外・古い控え)からも出ない
@@ -160,16 +161,20 @@ await check('A 期間中の全店×前後を含む12日×6言語:日別表に無
         }
         if (!holiday.includes(day)) continue;
         if (!r.ruled) bad.push(at + ' 年末年始の欄が無い');
-        const outside = r.detail.replaceAll(s.name,'').match(CLOCK) || r.card.replaceAll(s.name,'').replace(r.rest,'').match(CLOCK);
+        // 予約締切などの個別条件だけを除き、通常営業時間の混入は引き続き検出する。
+        const visit = language === 'ja' ? s.visit : s.visit && (s.world[language].note || s.world[language].description);
+        if (visit) assert(r.detail.includes(visit) && r.card.includes(visit), at + ' 来店条件');
+        const outside = [r.detail, r.card.replace(r.rest,'')].map(text =>
+          text.replaceAll(s.name,'').replace(visit || '', '').match(CLOCK)).find(Boolean);
         if (outside) bad.push(at + ' 表の外の時刻:' + outside[0]);
-        if (CLOCK.test(r.rest) && !([1,4].includes(now?.[0]) && plain(r.rest).endsWith(plain(now[1])))) bad.push(at + ' 札の時刻が今日の表と違う:' + r.rest);
-        const allowed = new Set(Object.entries(table).filter(([d,v]) => d >= day && [1,4].includes(v[0])).map(([,v]) => v[1]));
+        if (CLOCK.test(r.rest) && !([1,4].includes(now?.[0]) && plain(r.rest).endsWith(plain(localDay(now[1],language))))) bad.push(at + ' 札の時刻が今日の表と違う:' + r.rest);
+        const allowed = new Set(Object.entries(table).filter(([d,v]) => d >= day && [1,4].includes(v[0])).map(([,v]) => localDay(v[1],language)));
         for (const [,text] of r.days) if (CLOCK.test(text) && !allowed.has(text)) bad.push(at + ' 欄の時刻が表に無い:' + text);
         if (language !== 'ja') continue;
         if ((now?.[0] === 0) !== r.detail.includes('今日はお休み')) bad.push(at + ' 今日はお休み、が表と違う');
         if (now?.[0] === 2 && !/^館の予定/.test(r.rest)) bad.push(at + ' 館の予定');
         // 夜・売店・朝食だけなどの日は、断りを一覧の札にもくわしい画面にも出す。
-        if (now?.[0] === 4 && !(plain(r.rest).endsWith(plain(now[1])) && r.days.some(([,x]) => x === now[1]))) bad.push(at + ' 断りが出ていない');
+        if (now?.[0] === 4 && !(plain(r.rest).endsWith(plain(localDay(now[1],language))) && r.days.some(([,x]) => x === now[1]))) bad.push(at + ' 断りが出ていない');
         // 今日が営業と分かっていない店を、営業と言わない。
         if (now?.[0] !== 1 && /営業（|今日は営業/.test(r.card)) bad.push(at + ' 営業と出ている');
       }

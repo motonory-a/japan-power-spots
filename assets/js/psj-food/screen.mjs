@@ -1,3 +1,4 @@
+import { localDay } from './screen-labels.mjs';
 // 代表が決めた画面。聖地の「近くで食べる」(near)と「参拝グルメを探す」(find)を同じ部品で描く。
 // 状態・検索・保存・計測は session.mjs にまかせ、ここは表示と戻る操作だけを受け持つ。
 import {closedOn, dishIndex, everywhere, fold, jstDate, kinds, limitedOn, needs, pickupOn, prefectureNames, search, times, untimed, weekdayOn} from './catalog.mjs';
@@ -178,12 +179,12 @@ export function mountScreen(root, {
     const now = s.days[today];
     if (now?.[0] === 2) return h('p',{class:'pf-rest'},t.hall);
     // 一部しか分かっていない日・予定の日は、一覧でも断りを出す。
-    if (now && (now[0] === 4 || /未確認|のみ|予定|注文/.test(now[1]))) return h('p',{class:'pf-rest'},md(today) + ' ',h('span',original,now[1]));
+    if (now && (now[0] === 4 || /未確認|のみ|予定|注文/.test(now[1]))) return h('p',{class:'pf-rest'},md(today) + ' ',h('span',{},localDay(now[1],t.code)));
     const on = code => runs(ahead(s,today).filter(([,v]) => v[0] === code).map(([d]) => [d,''])).map(r => r[0]).join('・');
     const off = [[t.resting,on(0)],[t.pickup,on(3)]].filter(([,days]) => days).map(x => x.join(' ')).join(' / ');
     return off ? h('p',{class:'pf-rest'},off) : '';
   }
-  const dayText = v => v[0] === 1 || v[0] === 4 ? v[1] || t.openAsk : [t.resting,,t.hall,t.pickup][v[0]];
+  const dayText = v => v[0] === 1 || v[0] === 4 ? localDay(v[1],t.code) || t.openAsk : [t.resting,,t.hall,t.pickup][v[0]];
   function newYear(s) {
     const today = jstDate();
     if (today > holiday.until) return closedOn(s,today) ? h('p',{class:'pf-rest'},t.restToday) : '';
@@ -193,7 +194,7 @@ export function mountScreen(root, {
     return h('div',{class:'pf-newyear'},h('b',{},t.fill('newYear',{a:md(holiday.from),b:md(holiday.until)})),
       closedOn(s,today) ? h('p',{class:'pf-rest'},t.restToday) : '',
       known.length ? h('ul',{},runs(known.map(([d,v]) => [d,dayText(v)])).map(([d,text]) =>
-        h('li',{},h('span',{},d),h('span',[t.resting,t.openAsk,t.hall,t.pickup].includes(text) ? {} : original,text)))) : '',
+        h('li',{},h('span',{},d),h('span',{},text)))) : '',
       missing ? h('p',{},known.length ? t.otherDays : t.newYearAsk) : '',
       s.days_source.length && !view().offline ? h('p',{class:'pf-credit'},s.days_source.map((u,i) => h('a',{href:u,...outside},t.srcNews + (i ? ' ' + (i + 1) : '')))) : '');
   }
@@ -235,6 +236,7 @@ export function mountScreen(root, {
   function introduction(s) {
     const local = s.world?.[t.code];
     if (!local) return [
+      ja && s.visit ? h('p',{class:'pf-food-note'},s.visit) : '',
       s.why && h('p',{class:'pf-why',...original},words(s,'why')),
       !ja && t.original ? h('p',{class:'pf-note'},t.original) : ''
     ];

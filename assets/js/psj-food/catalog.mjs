@@ -95,7 +95,7 @@ export function normalize(raw, pref, today = jstDate()) {
     walk_min:Number.isInteger(walk) && walk >= 0 ? walk : null,
     lat:point ? lat : null, lon:point ? lon : null,
     chain:typeof raw.chain === 'boolean' ? raw.chain : null,
-    why:clean(raw.why), tip:clean(raw.tip), why_full:clean(raw.why_full), tip_full:clean(raw.tip_full), closed_full:clean(raw.closed_full), hours:clean(raw.hours), closed:clean(raw.closed),
+    visit:clean(raw.visit), why:clean(raw.why), tip:clean(raw.tip), why_full:clean(raw.why_full), tip_full:clean(raw.tip_full), closed_full:clean(raw.closed_full), hours:clean(raw.hours), closed:clean(raw.closed),
     price:status === 'ok' && officialSource && !osm ? clean(raw.price) : '',
     reserve_url:status === 'ok' && url && !osm ? webLink(raw.reserve_url) : null,
     // 歩いて行けない店と、だれでも入れるわけではない店。画面で分けて出す。

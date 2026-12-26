@@ -63,6 +63,12 @@ def apply(shops):
                 if n in {55, 66, 160, 169, 205} and code == 'en':
                     local['regularNote'] = local.pop('note')
         require(seen == keys.keys(), lang)
+    # 利用条件の時刻は通常営業時間とは別。年末年始にも表示する。
+    with (ROOT / 'visit.csv').open(encoding='utf-8') as f:
+        for num, name, notice in csv.reader(f):
+            shop = shops[keys[int(num)]]
+            require(shop['name'] == name and notice and 'visit' not in shop, num)
+            shop['visit'] = notice
     for n in HELD:
         del shops[keys[n]]
 
