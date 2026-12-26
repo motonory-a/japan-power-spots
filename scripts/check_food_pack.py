@@ -52,7 +52,9 @@ def catalog():
                 shops[n] = s
     require(len(numbers) == len(shops) == 422, '番号と店舗数')
     require(sum(n <= 300 for n in shops) == 290, '既存の店')
-    require(sum(n <= 300 and not s.get('hours') for n, s in shops.items()) == 91, '保留数')
+    pending = {65,120,126,127}
+    missing = {n for n,s in shops.items() if n <= 300 and not s.get('hours')}
+    require(pending <= missing and len(missing - pending) == 91, '旧保留と追加確認4店')
     shared = [sorted(v) for v in addresses.values() if len(v) > 1]
     print('店', len(shops), '聖地', len({s['spot_id'] for s in shops.values()}),
           '公式URL', len(addresses), '共有', len(shared), '組', sorted(shared))
@@ -103,3 +105,4 @@ if __name__ == '__main__':
     data = catalog()
     if args.folder:
         print('保留を除く候補', len(read_pack(args.folder, data)))
+

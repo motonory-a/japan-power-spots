@@ -486,6 +486,8 @@ export function mountScreen(root, {
       introduction(s),
       words(s,'tip') ? h('div',{class:'pf-tip'},h('b',{},t.tip),h('p',original,words(s,'tip'))) : '',
       newYear(s),
+      holdNotice(s,t.code),
+      visitReview(s,t.code,v.offline),
       h('dl',{},[...(off || inside ? [] : dated).map(p => [t.fill(p.on === 'weekday' ? 'weekdays' : 'everyday',{a:md(p.from),b:md(p.to)}),p.hours,1]),
         [dated.some(p => p.on === 'weekday' && p.from <= today) ? t.weekend : today <= holiday.until || dated.length ? t.usualHours : t.hours,off || inside ? '' : s.hours,1],[t.closed,words(s,'closed'),1],[t.price,s.price && s.price + '（' + date(s.checked) + '）',1],[t.since,s.since],
         ['',[...needs.filter(k => s[k])].map(k => t[k]).join(' · ')],[t.checked,date(s.checked) + (s.status === 'check' ? ' · ' + t.check : '')]]
@@ -631,4 +633,46 @@ export function mountScreen(root, {
       root.replaceChildren();
     }
   };
+}
+
+// Shared facts are the shop-specific Japanese notes. Keep times and days in one source.
+const reviewWords = {
+  ja: ['ご来店前に','材料・アレルギー','予約','お子さま','服装','営業・設備','年末年始','記載のない条件は店に確認','店に確認','水曜定休','日曜・祝日休み', '火曜定休', '水・木曜定休', '水・日曜定休'],
+  en: ['Before visiting · details in Japanese','Ingredients & allergies','Reservations','Children','Dress code','Hours & facilities','New Year','Ask the shop about unlisted conditions','Check with the shop','Closed Wednesdays','Closed Sundays and public holidays', 'Closed Tuesdays', 'Closed Wednesdays and Thursdays', 'Closed Wednesdays and Sundays'],
+  zh: ['到店前須知（日文）','食材與過敏原','預約','兒童','服裝','營業與設施','年末年初','未列事項請向店家確認','請向店家確認','週三公休','週日及國定假日公休', '週二公休', '週三、四公休', '週三、日公休'],
+  ko: ['방문 전 안내 (일본어)','재료 및 알레르기','예약','어린이','복장','영업 및 시설','연말연시','미기재 사항은 매장에 문의','매장에 문의','수요일 휴무','일요일·공휴일 휴무', '화요일 휴무', '수·목요일 휴무', '수·일요일 휴무'],
+  fr: ['Avant la visite · détails en japonais','Ingrédients et allergies','Réservation','Enfants','Tenue','Horaires et services','Nouvel An','Pour les conditions non précisées, contactez le commerce','À confirmer auprès du commerce','Fermé le mercredi','Fermé le dimanche et les jours fériés', 'Fermé le mardi', 'Fermé le mercredi et le jeudi', 'Fermé le mercredi et le dimanche'],
+  es: ['Antes de ir · detalles en japonés','Ingredientes y alergias','Reservas','Niños','Vestimenta','Horario y servicios','Año Nuevo','Consulta al local sobre las condiciones no indicadas','Consulta al local','Cierra los miércoles','Cierra domingos y festivos', 'Cierra los martes', 'Cierra miércoles y jueves', 'Cierra miércoles y domingos']
+};
+function visitReview(s, code, offline) {
+  if (!s.review) return '';
+  const words = reviewWords[code] || reviewWords.ja;
+  const {facts,refs} = s.review;
+  const keys = ['food','booking','kids','dress','visit','dates'];
+  const box = h('details',{class:'pf-tip','data-review':''});
+  const summary = h('summary', {style:'padding-block:12px;cursor:pointer'},words[0]);
+  box.append(summary);
+  const weekday = {'水曜':9,'日曜・祝日':10,'火曜':11,'水・木':12,'水・日':13}[s.closed];
+  if (weekday) box.append(h('p',{},words[weekday]));
+  box.append(h('p',{},words[Object.keys(facts).length && !s.review.ask ? 7 : 8]));
+  box.addEventListener('toggle', () => {
+    if (!box.open || box.querySelector('dl')) return;
+    box.append(h('dl',{},keys.filter(k => facts[k]).map(k => [
+      h('dt',{},words[keys.indexOf(k)+1]),h('dd',{lang:'ja'},facts[k])
+    ])));
+    if (!offline) box.append(h('p',{class:'pf-credit'}, refs.map((u,i) =>
+      [i ? ' · ' : '', h('a',{href:u,...outside,style:'overflow-wrap:anywhere'},new URL(u).hostname + ' ('+(i+1)+')')])));
+  });
+  return box;
+}
+function holdNotice(s,code) {
+  if (!s.review?.ask) return '';
+  return h('p',{class:'pf-notice'},({
+    ja:'営業時間・休業日・予約条件の未確定部分は店に確認',
+    en:'Confirm uncertain hours, closures and booking conditions with the shop.',
+    zh:'營業時間、公休日及預約條件如有疑問，請向店家確認。',
+    ko:'영업시간, 휴무일 및 예약 조건은 매장에 확인하세요.',
+    fr:'Confirmez les horaires, fermetures et réservations auprès du commerce.',
+    es:'Confirma horarios, cierres y condiciones de reserva con el local.'
+  })[code]);
 }

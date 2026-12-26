@@ -99,7 +99,17 @@ function readAll({spots,language,siteRoot}) {
         const detail = box.querySelector('.pf-detail'), copy = detail.cloneNode(true);
         const days = [...detail.querySelectorAll('.pf-newyear li')].map(li => [...li.children].map(x => x.textContent));
         copy.querySelector('.pf-newyear ul')?.remove();
-        out.push({key:key.slice(5),name:detail.querySelector('.pf-name').textContent,card:group,rest,days,ruled:!!detail.querySelector('.pf-newyear'),detail:copy.textContent});
+        const review = detail.querySelector('details[data-review]');
+        let proof = null;
+        if (review) {
+          review.open = true;
+          review.dispatchEvent(new Event('toggle'));
+          proof = {
+            notes:[...review.querySelectorAll('dd')].map(x => x.textContent),
+            links:[...review.querySelectorAll('a')].map(a => a.href)
+          };
+        }
+        out.push({proof,key:key.slice(5),name:detail.querySelector('.pf-name').textContent,card:group,rest,days,ruled:!!detail.querySelector('.pf-newyear'),detail:copy.textContent});
         box.querySelector('[data-key=back]').click();
         await until(() => box.querySelector('[data-key="' + CSS.escape(key) + '"]'));
       }
@@ -149,6 +159,12 @@ await check('A 期間中の全店×前後を含む12日×6言語:日別表に無
         const s = find(r), at = day + ' ' + language + ' ' + (s?.name || r.key), table = s?.days || {}, now = table[day];
         if (!s) { bad.push(at + ' 店が合わない'); continue; }
         checkReservation(s,r,language);
+        if (s.review) {
+          // 同じ番号の原稿と全文照合し、価格や締切だけの違いも検出。
+          const fields = ['food','booking','kids','dress','visit','dates'];
+          assert.deepEqual(r.proof?.notes, fields.map(k => s.review.facts[k]).filter(Boolean), at);
+          assert.deepEqual(r.proof.links, s.review.refs.map(u => new URL(u).href), at);
+        }
         if (language !== 'ja') {
           const local = s.world[language], special = holiday.includes(day);
           const intro = special && local.holidayIntro || local.intro;
@@ -170,6 +186,10 @@ await check('A 期間中の全店×前後を含む12日×6言語:日別表に無
         if (CLOCK.test(r.rest) && !([1,4].includes(now?.[0]) && plain(r.rest).endsWith(plain(localDay(now[1],language))))) bad.push(at + ' 札の時刻が今日の表と違う:' + r.rest);
         const allowed = new Set(Object.entries(table).filter(([d,v]) => d >= day && [1,4].includes(v[0])).map(([,v]) => localDay(v[1],language)));
         for (const [,text] of r.days) if (CLOCK.test(text) && !allowed.has(text)) bad.push(at + ' 欄の時刻が表に無い:' + text);
+        if (r.proof && s.name === 'あつた蓬莱軒 神宮店') {
+          const compact = (r.detail + r.proof.notes.join('')).replace(/[, .]/g,'');
+          assert(/16500/.test(compact) && /10[%％]/.test(compact) && !/2027|11:00|19:00/.test((s.world[language]?.description || '') + r.proof.notes.join('')), at);
+        }
         if (language !== 'ja') continue;
         if ((now?.[0] === 0) !== r.detail.includes('今日はお休み')) bad.push(at + ' 今日はお休み、が表と違う');
         if (now?.[0] === 2 && !/^館の予定/.test(r.rest)) bad.push(at + ' 館の予定');
@@ -332,3 +352,4 @@ await browser.close();
 server.close();
 console.log(runs + '件合格',failed.length + '件不合格',failed.join(' / '));
 process.exit(failed.length ? 1 : 0);
+

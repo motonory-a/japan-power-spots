@@ -86,7 +86,7 @@ export function normalize(raw, pref, today = jstDate()) {
     delete days['2026-12-30'];
   }
   const shop = {
-    world:raw.world, reading:clean(raw.reading),
+    review:raw.review, world:raw.world, reading:clean(raw.reading),
     key, id:clean(raw.id), pref, name, spot_id, spot, kind:raw.kind, checked, status, osm, source, url,
     name_kana:clean(raw.name_kana), name_romaji:clean(raw.name_romaji),
     spot_names:strings(raw.spot_names), dish:strings(raw.dish), time:strings(raw.time).filter(t => times.includes(t)),
@@ -169,3 +169,4 @@ export function search(shops, filters = {}) {
     return true;
   });
 }
+
