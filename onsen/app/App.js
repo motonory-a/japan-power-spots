@@ -18,7 +18,7 @@ import ALL_PLACES from "./src/data/facilities.json";
 import SPRINGS from "./src/data/springs.json";
 
 import { loadIds, storeIds } from "./src/favorites";
-import { matches, validIds } from "./src/placeFilter.js";
+import { matches, validIds, visitDates, mapPage } from "./src/placeFilter.js";
 
 const C = { teal: "#0F5E63", paper: "#F6F3EC", ink: "#1D2321", sub: "#5C6461", line: "#DCD6C8", white: "#FFFFFF" };
 const open = (url) => Linking.openURL(url).catch(() => {});
@@ -79,22 +79,34 @@ function Unlock({ lang, pur }) {
   );
 }
 
-function Places({ lang, pur, region, setRegion, setFacility, query, setQuery, saved, savedOnly, setSavedOnly }) {
+function Places({ lang, pur, page, setPage, region, setRegion, setFacility, query, setQuery, saved, savedOnly, setSavedOnly }) {
   const [onlyOk, setOnlyOk] = useState(false);
   const canSee = (r) => pur.own || FREE_REGIONS.includes(r);
-  if (!region && (query.trim() || savedOnly)) {
+  if (!region && (page !== null || query.trim() || savedOnly)) {
     const list = matches(DATA, query, savedOnly, saved, canSee);
+    const {items,current,pages}=mapPage(list,page ?? 0);
     return <View>
+      <Text style={s.h1}>{t(lang,"mapList")}</Text>
       {searchBar()}
-      <Btn kind="sub" label={t(lang,"back")} onPress={() => { setQuery(""); setSavedOnly(false); }} />
+      <Btn kind="sub" label={t(lang,"back")} onPress={() => { setQuery(""); setSavedOnly(false); setPage(null); }} />
       {!list.length && <Text style={s.body}>{t(lang,"noPlaces")}</Text>}
-      {list.map(f => <View style={s.card} key={f.id}>
+      <Text style={s.note}>{t(lang,"placesCount",{n:list.length})}</Text>
+      {items.map(f => <View style={s.card} key={f.id}>
         <Pressable accessibilityRole="button" style={[s.row, { flexDirection: "column", alignItems: "stretch" }]} onPress={() => setFacility(f.id)}>
-          <View><Text style={s.rowTitle}>{f.name_en}</Text><Text style={s.note}>{f.name_ja}</Text></View>
           <Badge lang={lang} f={f} />
+          <Text style={s.rowTitle}>{f.name_en} ›</Text>
+          <Text style={s.note}>{f.name_ja}</Text>
+          <Text style={s.note}>{f.address_ja}</Text>
+          {f.address_from === "municipality" && <Text style={s.note}>{t(lang,"cityOnly")}</Text>}
         </Pressable>
         <Btn kind="sub" label={t(lang,"openAppleMaps")} onPress={() => open(appleMaps(f))} />
+        <Btn kind="sub" label={t(lang,"openGoogleMaps")} onPress={() => open(googleMaps(f))} />
       </View>)}
+      {pages>1 && <View>
+        <Text style={s.label}>{current+1} / {pages}</Text>
+        <Btn kind="sub" label={t(lang,"prevPage")} onPress={()=>setPage(current-1)} disabled={!current} />
+        <Btn label={t(lang,"nextPage")} onPress={()=>setPage(current+1)} disabled={current+1>=pages} />
+      </View>}
     </View>;
   }
   function searchBar() {
@@ -109,6 +121,7 @@ function Places({ lang, pur, region, setRegion, setFacility, query, setQuery, sa
     return (
       <View>
         {searchBar()}
+        <Btn label={t(lang,"mapList")} onPress={()=>setPage(0)} />
         <Text style={s.lead}>{t(lang, "tagline")}</Text>
         <Text style={s.h2}>{t(lang, "regionsTitle")}</Text>
         {DATA.regions.map((r) => {
@@ -162,18 +175,23 @@ function Places({ lang, pur, region, setRegion, setFacility, query, setQuery, sa
 
 function Facility({ lang, f, onBack, selected, toggle }) {
   const st = statusOf(f);
+  const {hours,price}=visitDates(f.visit.asOf);
+  const dated = d => d.undated ? t(lang,"unknownCopy")+" · "+d.date :
+    d.copy ? t(lang,"copyLabel")+" · "+d.date : t(lang,"checkedLabel",{date:d.date});
   const src = DATA.sources[hostOf(f.source)] || {};
   return (
     <View>
       <Btn kind="sub" label={t(lang, "back")} onPress={onBack} />
+      <View style={s.notice}>
+        <Text style={s.label}>{t(lang, "policyTitle")}</Text>
+        <Badge lang={lang} f={f} />
+      </View>
       <Text style={s.h1}>{f.name_en}</Text>
       <Text style={s.jaName}>{f.name_ja}</Text>
-      <Btn kind="sub" label={t(lang,selected?"removeSaved":"saveHere")} onPress={toggle} />
-      <Text style={s.h2}>{t(lang, "policyTitle")}</Text>
-      <Badge lang={lang} f={f} />
       {st === STATUS.unverified && <Text style={s.body}>{t(lang, "statusUnverifiedHelp")}</Text>}
       <Text style={s.body}>{f.note_en}</Text>
       <Text style={s.note}>{t(lang, "notesInEnglish")}</Text>
+      <Btn kind="sub" label={t(lang,selected?"removeSaved":"saveHere")} onPress={toggle} />
       <View style={s.card}>
         <Text style={s.h3}>{t(lang, "sourceLabel")}</Text>
         <Text style={s.body}>{src.publisher}</Text>
@@ -182,10 +200,15 @@ function Facility({ lang, f, onBack, selected, toggle }) {
       </View>
       <View style={s.card}>
         <Text style={s.h3}>{t(lang, "visitInfo")}</Text>
+        <Text style={s.label}>{t(lang,"hoursLabel")}</Text>
+        <Text style={s.note}>{dated(hours)}</Text>
         <Text style={s.body}>{f.visit.hours}</Text>
+        <Text style={s.label}>{t(lang,"closedLabel")}</Text>
         <Text style={s.body}>{f.visit.closed}</Text>
+        <Text style={s.label}>{t(lang,"priceLabel")}</Text>
+        <Text style={s.note}>{dated(price)}</Text>
         <Text style={s.body}>{f.visit.adult}</Text>
-        <Text style={s.note}>{f.visit.asOf}</Text>
+        {lang === "ja" && <Text style={s.note}>{f.visit.asOf}</Text>}
         <Btn kind="sub" label={t(lang, "visitLink")} onPress={() => open(f.visit.source)} />
       </View>
       <Text style={s.warn}>{t(lang, "changeWarning")}</Text>
@@ -301,6 +324,7 @@ export default function App() {
   const [tab, setTab] = useState("places");
   const [region, setRegion] = useState(null);
   const [facilityId, setFacility] = useState(null);
+  const [page,setPage] = useState(null);
   const [query,setQuery] = useState("");
   const [savedOnly,setSavedOnly] = useState(false);
   const [saved,setSaved] = useState(() => {
@@ -319,11 +343,11 @@ export default function App() {
   return (
     <SafeAreaView style={s.safe}>
       <StatusBar style="dark" />
-      <ScrollView key={facilityId || region || tab} keyboardShouldPersistTaps="handled" contentContainerStyle={s.page}>
+      <ScrollView key={facilityId || region || (tab==="places" && page>0 ? "map"+page : tab)} keyboardShouldPersistTaps="handled" contentContainerStyle={s.page}>
         {(failed || !saved) && <Text accessibilityRole="alert" style={s.warn}>{t(lang,"saveError")}</Text>}
         {tab === "places" && (facility && (pur.own || FREE_REGIONS.includes(facility.region))
           ? <Facility lang={lang} f={facility} selected={saved?.includes(facility.id)} toggle={toggle} onBack={() => setFacility(null)} />
-          : <Places lang={lang} pur={pur} region={region} setRegion={setRegion} setFacility={setFacility} query={query} setQuery={setQuery} saved={saved || []} savedOnly={savedOnly} setSavedOnly={setSavedOnly} />)}
+          : <Places lang={lang} pur={pur} page={page} setPage={setPage} region={region} setRegion={setRegion} setFacility={setFacility} query={query} setQuery={q=>{setQuery(q); setPage(0);}} saved={saved || []} savedOnly={savedOnly} setSavedOnly={on=>{setSavedOnly(on); setPage(0);}} />)}
         {tab === "cards" && <Cards lang={lang} pur={pur} />}
         {tab === "manners" && <Manners lang={lang} />}
         {tab === "springs" && <Springs lang={lang} />}
