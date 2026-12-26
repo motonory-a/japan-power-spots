@@ -1,7 +1,7 @@
 {
  "about": "温泉えらびと入り方(英語名 Onsen Ready)の施設データ。タトゥーの扱いは公式の出典で確かめたものだけ。確かめられないものは unverified。口コミ・個人ブログは使わない。写真は使わない。点検: node scripts/check_data.mjs",
- "version": 1,
- "checked_by": "Claude (2026-12-20)",
+ "version": 2,
+ "checked_by": "DUET-126 (2026-12-27)",
  "statuses": [
   "ok",
   "conditional",
@@ -45,20 +45,12 @@
    "publisher": "Hakone Kowakien Yunessun (facility)",
    "kind": "facility"
   },
-  "www.princehotels.co.jp": {
-   "publisher": "Prince Hotels (operator)",
-   "kind": "operator"
-  },
   "www.hottarakashi-onsen.com": {
    "publisher": "Hottarakashi Onsen (facility)",
    "kind": "facility"
   },
   "www.fuji-yurari.jp": {
    "publisher": "Fuji Chobo no Yu Yurari (facility)",
-   "kind": "facility"
-  },
-  "www.benifuji.co.jp": {
-   "publisher": "Benifuji no Yu (facility)",
    "kind": "facility"
   },
   "onsen-kusatsu.com": {
@@ -81,10 +73,6 @@
    "publisher": "Beppu City",
    "kind": "municipal"
   },
-  "www.yamanashi-kankou.jp": {
-   "publisher": "Yamanashi Prefecture official tourism site",
-   "kind": "tourism_official"
-  },
   "www.hyotan-onsen.com": {
    "publisher": "Hyotan Onsen (facility)",
    "kind": "facility"
@@ -97,16 +85,8 @@
    "publisher": "Park Hyatt Niseko Hanazono (Hyatt, operator)",
    "kind": "operator"
   },
-  "kanronomori.com": {
-   "publisher": "Hotel Kanronomori (facility)",
-   "kind": "facility"
-  },
   "www.mokunosho.com": {
    "publisher": "Tsuruga Bessou Moku no Sho (facility)",
-   "kind": "facility"
-  },
-  "kurama-spa.com": {
-   "publisher": "Kurama Onsen (facility)",
    "kind": "facility"
   },
   "dormy-hotels.com": {
@@ -115,10 +95,6 @@
   },
   "hotelkuu.jp": {
    "publisher": "HOTEL KUU KYOTO (facility)",
-   "kind": "facility"
-  },
-  "www.yokotekan.com": {
-   "publisher": "Ikaho Onsen Yokotekan (facility)",
    "kind": "facility"
   },
   "www.tenbo.com": {
@@ -137,10 +113,6 @@
    "publisher": "Gero Onsen Ogawaya (facility)",
    "kind": "facility"
   },
-  "www.geroyamagataya.com": {
-   "publisher": "Gero Onsen Yamagataya (facility)",
-   "kind": "facility"
-  },
   "www.suimeikan.co.jp": {
    "publisher": "Gero Onsen Suimeikan (facility)",
    "kind": "facility"
@@ -149,24 +121,12 @@
    "publisher": "Gifu Prefectural Tourism Federation, official tourism site",
    "kind": "tourism_official"
   },
-  "relohotels.com": {
-   "publisher": "Relo Hotels & Resorts (operator of Atami Fuga)",
-   "kind": "operator"
-  },
-  "www.atami-fuga.com": {
-   "publisher": "Atami Fuga (facility)",
-   "kind": "facility"
-  },
   "www.spaworld.co.jp": {
    "publisher": "Spa World (facility)",
    "kind": "facility"
   },
   "solaniwa.com": {
    "publisher": "Solaniwa Onsen Osaka Bay Tower (facility)",
-   "kind": "facility"
-  },
-  "akebonoyu.jp": {
-   "publisher": "Akebonoyu (facility)",
    "kind": "facility"
   },
   "www.gotokyo.org": {
@@ -180,6 +140,14 @@
   "www.kinugawaonsenhotel.com": {
    "publisher": "Kinugawa Onsen Hotel (facility)",
    "kind": "facility"
+  },
+  "www.seibu-leisure.co.jp": {
+   "kind": "operator",
+   "publisher": "www.seibu-leisure.co.jp"
+  },
+  "beppu-tourism.com": {
+   "kind": "tourism_official",
+   "publisher": "beppu-tourism.com"
   }
  },
  "regions": [
@@ -215,8 +183,8 @@
   },
   {
    "id": "kyoto",
-   "name_en": "Kyoto (incl. Arashiyama, Kurama)",
-   "name_ja": "京都(嵐山・鞍馬など)"
+   "name_en": "Kyoto",
+   "name_ja": "京都"
   },
   {
    "id": "osaka",
@@ -244,11 +212,6 @@
    "name_ja": "伊香保"
   },
   {
-   "id": "atami",
-   "name_en": "Atami",
-   "name_ja": "熱海"
-  },
-  {
    "id": "gero",
    "name_en": "Gero",
    "name_ja": "下呂"
@@ -261,18 +224,211 @@
  ],
  "facilities": [
   {
+   "id": "niseko-mokunosho",
+   "region": "niseko",
+   "name_en": "Tsuruga Bessou Moku no Sho (Niseko Konbu Onsen)",
+   "name_ja": "ニセコ昆布温泉 鶴雅別荘 杢の抄",
+   "type": "resort_onsen",
+   "address_ja": "北海道虻田郡ニセコ町字ニセコ393",
+   "tattoo": "ng",
+   "note_en": "The official FAQ says guests with tattoos cannot use the shared hot springs or baths.",
+   "source": "https://www.mokunosho.com/en/faq/",
+   "checked": "2026-12-27",
+   "address_source": "https://www.mokunosho.com/en/faq/",
+   "address_from": "official",
+   "visit": {
+    "row": 1,
+    "access": "packageVisit",
+    "hours": "夕食付き日帰りプランの大浴場17:00～22:00",
+    "closed": "記載なし",
+    "adult": "夕食付きプラン15,400(4～11月)/18,700/24,200",
+    "source": "https://www.mokunosho.com/en/daytrip/",
+    "asOf": "2026-12-27(料金は2026-12-26の写し)"
+   }
+  },
+  {
+   "id": "niseko-parkhyatt",
+   "region": "niseko",
+   "name_en": "Park Hyatt Niseko Hanazono (onsen)",
+   "name_ja": "パーク ハイアット ニセコ HANAZONO",
+   "type": "resort_onsen",
+   "address_ja": "北海道虻田郡倶知安町字岩尾別328-47",
+   "tattoo": "ok",
+   "note_en": "The hotel's official spa page says it has no restrictions on tattoos in its onsen.",
+   "source": "https://www.hyatt.com/park-hyatt/en-US/ctsph-park-hyatt-niseko-hanazono/spa",
+   "checked": "2026-10-14",
+   "address_source": "https://www.hyatt.com/park-hyatt/en-US/ctsph-park-hyatt-niseko-hanazono/spa",
+   "address_from": "official",
+   "visit": {
+    "row": 2,
+    "access": "guestsOnly",
+    "hours": "6:00～22:00(宿泊者の入浴時間)",
+    "closed": "記載なし",
+    "adult": "記載なし",
+    "source": "https://www.hyatt.com/park-hyatt/en-US/ctsph-park-hyatt-niseko-hanazono/spa",
+    "asOf": "2026-10-14の写し"
+   }
+  },
+  {
+   "id": "nikko-asaya",
+   "region": "nikko",
+   "name_en": "Kinugawa Onsen Asaya Hotel",
+   "name_ja": "鬼怒川温泉 あさや",
+   "type": "resort_onsen",
+   "address_ja": "栃木県日光市鬼怒川温泉滝813",
+   "tattoo": "cover",
+   "note_en": "Small tattoos only, fully covered. No day bathing.",
+   "source": "https://www.asaya-hotel.co.jp/faq/",
+   "checked": "2026-12-27",
+   "address_source": "https://www.asaya-hotel.co.jp/faq/",
+   "address_from": "official",
+   "visit": {
+    "row": 3,
+    "access": "guestsOnly",
+    "hours": "空中庭園露天風呂14:00～24:00・翌5:00～10:00(月・火は15:00から。宿泊者)",
+    "closed": "記載なし",
+    "adult": "記載なし",
+    "source": "https://www.asaya-hotel.co.jp/spa/openair.php",
+    "asOf": "2026-12-27"
+   }
+  },
+  {
+   "id": "nikko-kinugawaonsenhotel",
+   "region": "nikko",
+   "name_en": "Kinugawa Onsen Hotel",
+   "name_ja": "鬼怒川温泉ホテル",
+   "type": "resort_onsen",
+   "address_ja": "栃木県日光市鬼怒川温泉滝545",
+   "tattoo": "cover",
+   "note_en": "Cover all tattoos, or use a room bath or private bath. No day visits through Jan 4, 2027.",
+   "source": "https://www.kinugawaonsenhotel.com/spa/yuri.php",
+   "checked": "2026-12-27",
+   "address_source": "https://www.kinugawaonsenhotel.com/spa/keikoku.php",
+   "address_from": "official",
+   "visit": {
+    "row": 4,
+    "access": "janPause",
+    "hours": "14:00～17:00(日帰り)",
+    "closed": "2026-12-24～2027-01-04は日帰り受付不可。ほかは記載なし",
+    "adult": "1,650",
+    "source": "https://www.kinugawaonsenhotel.com/spa/yuri.php",
+    "asOf": "2026-12-27"
+   }
+  },
+  {
+   "id": "ikaho-tenbo",
+   "region": "ikaho",
+   "name_en": "Ikaho Onsen Hotel Tenbo (Appare bath)",
+   "name_ja": "伊香保温泉 ホテル天坊",
+   "type": "resort_onsen",
+   "address_ja": "群馬県渋川市伊香保町伊香保396-20",
+   "tattoo": "ng",
+   "note_en": "The official bath page says guests with tattoos cannot bathe.",
+   "source": "https://www.tenbo.com/onsen/appare/",
+   "checked": "2026-12-27",
+   "address_source": "https://www.tenbo.com/onsen/appare/",
+   "address_from": "official",
+   "visit": {
+    "row": 5,
+    "access": "dayPaused",
+    "hours": "15:00～25:00/5:00～10:00(天晴大浴場)",
+    "closed": "記載なし",
+    "adult": "記載なし",
+    "source": "https://www.tenbo.com/faq/",
+    "asOf": "2026-12-27"
+   }
+  },
+  {
+   "id": "kusatsu-otakinoyu",
+   "region": "kusatsu",
+   "name_en": "Otakinoyu",
+   "name_ja": "大滝乃湯",
+   "type": "day_onsen",
+   "address_ja": "群馬県吾妻郡草津町大字草津596-13",
+   "tattoo": "ok",
+   "note_en": "The operator's official FAQ for its three public baths (Otakinoyu, Gozanoyu, Sainokawara) says guests with tattoos are not refused. Follow bath manners.",
+   "source": "https://onsen-kusatsu.com/ohtakinoyu/faq/",
+   "address_source": "https://onsen-kusatsu.com/ohtakinoyu/en/",
+   "checked": "2026-12-26",
+   "address_from": "official",
+   "visit": {
+    "row": 6,
+    "access": "dayVisit",
+    "hours": "9:00～21:00(最終入館20:00)",
+    "closed": "記載なし",
+    "adult": "1,200円",
+    "source": "https://onsen-kusatsu.com/ohtakinoyu/guide/",
+    "asOf": "2026-12-26の写し"
+   }
+  },
+  {
+   "id": "kusatsu-gozanoyu",
+   "region": "kusatsu",
+   "name_en": "Gozanoyu",
+   "name_ja": "御座之湯",
+   "type": "day_onsen",
+   "address_ja": "群馬県吾妻郡草津町大字草津421",
+   "tattoo": "ok",
+   "note_en": "The operator's official FAQ for its three public baths (Otakinoyu, Gozanoyu, Sainokawara) says guests with tattoos are not refused. Follow bath manners.",
+   "source": "https://onsen-kusatsu.com/gozanoyu/faq/",
+   "checked": "2026-12-26",
+   "address_source": "https://onsen-kusatsu.com/gozanoyu/faq/",
+   "address_from": "official",
+   "visit": {
+    "row": 7,
+    "access": "dayVisit",
+    "hours": "4/1～11/30 7:00～21:00/12/1～3/31 8:00～21:00(最終入館20:30)",
+    "closed": "記載なし",
+    "adult": "900円",
+    "source": "https://onsen-kusatsu.com/gozanoyu/guide/",
+    "asOf": "2026-12-26の写し"
+   }
+  },
+  {
+   "id": "kusatsu-sainokawara",
+   "region": "kusatsu",
+   "name_en": "Sainokawara Rotenburo (outdoor bath)",
+   "name_ja": "西の河原露天風呂",
+   "type": "outdoor",
+   "address_ja": "群馬県吾妻郡草津町大字草津521-3",
+   "tattoo": "ok",
+   "note_en": "The operator's official FAQ for its three public baths (Otakinoyu, Gozanoyu, Sainokawara) says guests with tattoos are not refused. Follow bath manners.",
+   "source": "https://onsen-kusatsu.com/sainokawara/faq/",
+   "checked": "2026-12-26",
+   "address_source": "https://onsen-kusatsu.com/sainokawara/faq/",
+   "address_from": "official",
+   "visit": {
+    "row": 8,
+    "access": "dayVisit",
+    "hours": "4/1～11/30 7:00～20:00/12/1～3/31 9:00～20:00(最終入館19:30)",
+    "closed": "記載なし",
+    "adult": "800円",
+    "source": "https://onsen-kusatsu.com/sainokawara/guide/",
+    "asOf": "2026-12-26の写し"
+   }
+  },
+  {
    "id": "tokyo-daikokuyu",
    "region": "tokyo",
    "name_en": "Daikokuyu (Oshiage Onsen)",
-   "name_ja": "大黒湯(押上温泉)",
+   "name_ja": "大黒湯",
    "type": "sento",
    "address_ja": "東京都墨田区横川3-12-14",
    "tattoo": "ok",
    "note_en": "The official FAQ says guests with tattoos can bathe.",
    "source": "https://www.daikokuyu.com/services.html",
-   "checked": "2026-12-20",
+   "checked": "2026-12-27",
    "address_source": "https://www.daikokuyu.com/services.html",
-   "address_from": "official"
+   "address_from": "official",
+   "visit": {
+    "row": 9,
+    "access": "dayVisit",
+    "hours": "平日15:00～翌10:00/土曜14:00～翌10:00/日祝13:00～翌10:00(最終受付は記載なし)",
+    "closed": "火曜(祝日の場合は営業し、翌水曜休み)",
+    "adult": "600円(1時間30分まで)",
+    "source": "https://www.daikokuyu.com/services.html",
+    "asOf": "2026-12-27"
+   }
   },
   {
    "id": "tokyo-koganeyu",
@@ -285,8 +441,39 @@
    "note_en": "The official Q&A says guests with tattoos can use the bath.",
    "source": "https://koganeyu.com/posts/QandA",
    "address_source": "https://koganeyu.com/",
-   "checked": "2026-12-20",
-   "address_from": "official"
+   "checked": "2026-12-26",
+   "address_from": "official",
+   "visit": {
+    "row": 10,
+    "access": "dayVisit",
+    "hours": "6:00～9:00、11:00～24:30(最終入場は設けていない。24:30までに退店)",
+    "closed": "第2・第4月曜",
+    "adult": "600円(90分)",
+    "source": "https://koganeyu.com/tokyo",
+    "asOf": "2026-12-26の写し"
+   }
+  },
+  {
+   "id": "tokyo-thermaeyu",
+   "region": "tokyo",
+   "name_en": "Thermae-yu Shinjuku",
+   "name_ja": "テルマー湯 新宿店",
+   "type": "day_onsen",
+   "address_ja": "東京都新宿区歌舞伎町1-1-2",
+   "tattoo": "conditional",
+   "note_en": "Japanese men and male residents of Japan cannot enter with tattoos. Male tourists from abroad need one designated patch and a passport or airline ticket. Fashion tattoos for women are accepted on a trial basis.",
+   "source": "https://thermae-yu.jp/user-guide/",
+   "checked": "2026-12-26",
+   "address_from": "public_listing",
+   "visit": {
+    "row": 11,
+    "access": "dayVisit",
+    "hours": "24時間営業(最終受付は記載なし)",
+    "closed": "記載なし(設備点検などで休館する場合あり)",
+    "adult": "月～木3,100円/金土日祝・特定日・休前日3,200円",
+    "source": "https://thermae-yu.jp/user-guide/",
+    "asOf": "2026-12-26の写し"
+   }
   },
   {
    "id": "tokyo-sayanoyudokoro",
@@ -296,24 +483,43 @@
    "type": "day_onsen",
    "address_ja": "東京都板橋区前野町3丁目41番1号",
    "tattoo": "cover",
-   "note_en": "Allowed only if the tattoo is fully covered with up to two of the facility's own cover seals (11 x 20 cm, sold there). Notice dated 25 Feb 2024.",
+   "note_en": "Cover fully with up to two designated 11 x 20 cm patches.",
    "source": "https://www.sayanoyudokoro.co.jp/information/%E3%82%BF%E3%83%88%E3%82%A5%E3%83%BC%E3%83%BB%E5%88%BA%E9%9D%92%E3%81%8C%E3%81%82%E3%82%8B%E6%96%B9%E3%81%AE%E3%81%94%E5%85%A5%E9%A4%A8%E3%81%AB%E9%96%A2%E3%81%97%E3%81%A6/",
-   "checked": "2026-12-20",
+   "checked": "2026-12-27",
    "address_source": "https://www.sayanoyudokoro.co.jp/information/%E3%82%BF%E3%83%88%E3%82%A5%E3%83%BC%E3%83%BB%E5%88%BA%E9%9D%92%E3%81%8C%E3%81%82%E3%82%8B%E6%96%B9%E3%81%AE%E3%81%94%E5%85%A5%E9%A4%A8%E3%81%AB%E9%96%A2%E3%81%97%E3%81%A6/",
-   "address_from": "official"
+   "address_from": "official",
+   "visit": {
+    "row": 12,
+    "access": "dayVisit",
+    "hours": "9:00～24:00(最終入館受付23:00)",
+    "closed": "年中無休(年1、2回メンテナンス休館)",
+    "adult": "平日 17:59まで970円、18:00以降1,000円/土日祝1,300円",
+    "source": "https://www.sayanoyudokoro.co.jp/guide",
+    "asOf": "2026-12-27"
+   }
   },
   {
-   "id": "tokyo-thermaeyu",
+   "id": "tokyo-niwanoyu",
    "region": "tokyo",
-   "name_en": "Thermae-yu Shinjuku",
-   "name_ja": "テルマー湯 新宿店",
+   "name_en": "Toshimaen Niwa no Yu",
+   "name_ja": "バーデと天然温泉 豊島園 庭の湯",
    "type": "day_onsen",
-   "address_ja": "東京都新宿区歌舞伎町1-1-2",
-   "tattoo": "cover",
-   "note_en": "For overseas tourists only: buy and wear one of the facility's tattoo stickers and show your passport or air ticket.",
-   "source": "https://thermae-yu.jp/user-guide/",
-   "checked": "2026-12-20",
-   "address_from": "public_listing"
+   "address_ja": "東京都練馬区向山3-25-1",
+   "tattoo": "ng",
+   "note_en": "Tokyo's official travel guide says people with tattoos, including tattoo stickers, cannot enter.",
+   "source": "https://www.seibu-leisure.co.jp/niwanoyu/faq/index.html",
+   "checked": "2026-12-26",
+   "address_source": "https://www.gotokyo.org/jp/spot/590/index.html",
+   "address_from": "official",
+   "visit": {
+    "row": 13,
+    "access": "dayVisit",
+    "hours": "10:00～23:00(最終受付22:00)",
+    "closed": "定休日なし(臨時休業・メンテナンス休業を除き毎日営業)",
+    "adult": "平日2,600/土日祝3,300/特定日3,400。18時以降は平日1,800/土日祝2,400/特定日2,500",
+    "source": "https://www.seibu-leisure.co.jp/niwanoyu/information/index.html",
+    "asOf": "2026-12-26の写し(よくある質問は注記なし)"
+   }
   },
   {
    "id": "hakone-tenzan",
@@ -325,9 +531,41 @@
    "tattoo": "conditional",
    "note_en": "The official Q&A says a guest with tattoos is not refused when visiting alone; groups of tattooed guests are refused. Oku-no-Yu in the private room area is excluded.",
    "source": "https://tenzan.jp/qa/",
-   "checked": "2026-12-20",
+   "checked": "2026-12-26",
    "address_source": "https://tenzan.jp/qa/",
-   "address_from": "official"
+   "address_from": "official",
+   "visit": {
+    "row": 14,
+    "access": "dayVisit",
+    "hours": "天山 9:00～23:00(最終受付22:00)",
+    "closed": "なし(12月中旬に5日ほど休館)",
+    "adult": "天山 1,450円",
+    "source": "https://tenzan.jp/tenzan/",
+    "asOf": "2026-12-26の写し"
+   }
+  },
+  {
+   "id": "hakone-yunessun",
+   "region": "hakone",
+   "name_en": "Hakone Kowakien Yunessun / Mori no Yu",
+   "name_ja": "箱根小涌園ユネッサン・森の湯",
+   "type": "resort_onsen",
+   "address_ja": "神奈川県足柄下郡箱根町二ノ平1297",
+   "tattoo": "cover",
+   "note_en": "Mori no Yu requires full coverage with up to two paid facility patches. Check separate swimwear area rules.",
+   "source": "https://www.yunessun.com/news/detail/?CN=413712",
+   "checked": "2026-12-25",
+   "address_source": "https://www.yunessun.com/news/detail/?CN=413712",
+   "address_from": "official",
+   "visit": {
+    "row": 15,
+    "access": "dayVisit",
+    "hours": "森の湯 11:00～20:00(最終入場19:30)/ユネッサン 平日10:00～18:00(最終入場17:00)、土日祝・12/28～1/3 9:00～19:00(最終入場18:00)",
+    "closed": "記載なし(メンテナンス休館を設ける場合あり)",
+    "adult": "森の湯 1,500～1,800円/ユネッサン 2,500～3,000円(日程A・B・Cで変わる)",
+    "source": "https://www.yunessun.com/service/price/",
+    "asOf": "2026-12-25の写し"
+   }
   },
   {
    "id": "hakone-yuryo",
@@ -339,51 +577,18 @@
    "tattoo": "ok",
    "note_en": "The official site says the tattoo restriction was lifted on 1 April 2025.",
    "source": "https://hakoneyuryo.jp/",
-   "checked": "2026-12-20",
+   "checked": "2026-12-27",
    "address_source": "https://hakoneyuryo.jp/",
-   "address_from": "official"
-  },
-  {
-   "id": "hakone-yunessun",
-   "region": "hakone",
-   "name_en": "Hakone Kowakien Yunessun / Mori no Yu",
-   "name_ja": "箱根小涌園ユネッサン・森の湯",
-   "type": "resort_onsen",
-   "address_ja": "神奈川県足柄下郡箱根町二ノ平1297",
-   "tattoo": "cover",
-   "note_en": "Mori no Yu (nude baths): only if fully covered with two of the facility's paid cover seals. Yunessun (swimsuit area): cover tattoos with a rash guard or similar.",
-   "source": "https://www.yunessun.com/news/detail/?CN=413712",
-   "checked": "2026-12-20",
-   "address_source": "https://www.yunessun.com/news/detail/?CN=413712",
-   "address_from": "official"
-  },
-  {
-   "id": "hakone-ryuguden",
-   "region": "hakone",
-   "name_en": "Day-Onsen Ryuguden Honkan",
-   "name_ja": "絶景日帰り温泉 龍宮殿本館",
-   "type": "day_onsen",
-   "address_ja": "神奈川県足柄下郡箱根町元箱根139",
-   "tattoo": "unverified",
-   "note_en": "The official page only says use by guests with tattoos may be partly restricted, without details.",
-   "source": "https://www.princehotels.co.jp/ryuguden/honkan/",
-   "checked": "2026-12-20",
-   "address_source": "https://www.princehotels.co.jp/ryuguden/honkan/",
-   "address_from": "official"
-  },
-  {
-   "id": "hakone-yunohanazawa",
-   "region": "hakone",
-   "name_en": "Yunohanazawa Onsen (Hakone Yunohana Prince Hotel)",
-   "name_ja": "湯ノ花沢温泉(箱根湯の花プリンスホテル)",
-   "type": "resort_onsen",
-   "address_ja": "神奈川県足柄下郡箱根町芦之湯93",
-   "tattoo": "unverified",
-   "note_en": "The official page only says use by guests with tattoos may be partly restricted, without details.",
-   "source": "https://www.princehotels.co.jp/yunohana/onsen/",
-   "checked": "2026-12-20",
-   "address_source": "https://www.princehotels.co.jp/yunohana/onsen/",
-   "address_from": "official"
+   "address_from": "official",
+   "visit": {
+    "row": 16,
+    "access": "dayVisit",
+    "hours": "大浴場 平日10:00～20:00(最終受付19:00)/土休日10:00～21:00(最終受付20:00)",
+    "closed": "年中無休(メンテナンスの不定期休館あり)",
+    "adult": "平日1,700～1,800円/土休日2,000～2,200円",
+    "source": "https://hakoneyuryo.jp/price/",
+    "asOf": "2026-12-27"
+   }
   },
   {
    "id": "fuji-hottarakashi",
@@ -394,10 +599,19 @@
    "address_ja": "山梨県山梨市矢坪1669-18",
    "tattoo": "ok",
    "note_en": "The official FAQ says tattooed guests are welcome.",
-   "source": "https://www.hottarakashi-onsen.com/en/",
+   "source": "https://www.hottarakashi-onsen.com/",
    "address_source": "https://www.hottarakashi-onsen.com/",
-   "checked": "2026-12-20",
-   "address_from": "official"
+   "checked": "2026-12-26",
+   "address_from": "official",
+   "visit": {
+    "row": 17,
+    "access": "dayVisit",
+    "hours": "日の出1時間前～22:00(最終受付21:30)",
+    "closed": "年中無休",
+    "adult": "900円(一風呂)",
+    "source": "https://www.hottarakashi-onsen.com/",
+    "asOf": "2026-12-26の写し"
+   }
   },
   {
    "id": "fuji-yurari",
@@ -409,121 +623,247 @@
    "tattoo": "ng",
    "note_en": "The official FAQ says guests with tattoos (including small ones) cannot bathe, even if covered with stickers. The restaurant and massage can still be used.",
    "source": "https://www.fuji-yurari.jp/qa.html",
-   "checked": "2026-12-20",
+   "checked": "2026-12-27",
    "address_source": "https://www.fuji-yurari.jp/qa.html",
-   "address_from": "official"
+   "address_from": "official",
+   "visit": {
+    "row": 18,
+    "access": "dayVisit",
+    "hours": "平日10:00～21:00(最終入館20:00)/土日祝10:00～22:00(最終入館21:00)",
+    "closed": "年中無休(6月上旬と12月にメンテナンス休業)",
+    "adult": "平日1,400円/土日祝1,700円(19:00以降は平日1,200円/土日祝1,500円)",
+    "source": "https://www.fuji-yurari.jp/qa.html",
+    "asOf": "2026-12-27"
+   }
   },
   {
-   "id": "fuji-benifuji",
-   "region": "fuji",
-   "name_en": "Yamanakako Onsen Benifuji no Yu",
-   "name_ja": "山中湖温泉 紅富士の湯",
+   "id": "hakuba-obinatanoyu",
+   "region": "hakuba",
+   "name_en": "Hakuba Happo Onsen Obinata no Yu",
+   "name_ja": "白馬八方温泉 おびなたの湯",
    "type": "day_onsen",
-   "address_ja": "山梨県南都留郡山中湖村山中865-776",
+   "address_ja": "長野県北安曇郡白馬村大字北城八方9346-1",
+   "tattoo": "ok",
+   "note_en": "Tattoos permitted. Winter 2026-27: private bookings only.",
+   "source": "https://hakuba-happo-onsen.jp/inquiry/",
+   "checked": "2026-12-27",
+   "address_source": "https://hakuba-happo-onsen.jp/dayuse/",
+   "address_from": "official",
+   "visit": {
+    "row": 19,
+    "access": "winterPrivate",
+    "hours": "通常営業(2026-04-25～10-31)12:00～18:00(受付終了17:30)。冬(12/18～3/31)は貸切だけで13:00～21:00の間に7枠",
+    "closed": "通常営業は記載なし。冬の貸切は毎週木曜",
+    "adult": "通常営業800(中学生以上)。冬の貸切は1時間5名まで30,000、6名目から1名6,000",
+    "source": "https://hakuba-happo-onsen.jp/dayuse/",
+    "asOf": "2026-12-27(料金は2026-12-25の写し)"
+   }
+  },
+  {
+   "id": "hakuba-mimizukunoyu",
+   "region": "hakuba",
+   "name_en": "Hakuba Happo Onsen Mimizuku no Yu",
+   "name_ja": "白馬八方温泉 みみずくの湯",
+   "type": "day_onsen",
+   "address_ja": "長野県北安曇郡白馬村大字北城八方口5480-1",
+   "tattoo": "ok",
+   "note_en": "The operator's official FAQ for the Hakuba Happo Onsen baths says guests with tattoos can use them.",
+   "source": "https://hakuba-happo-onsen.jp/inquiry/",
+   "checked": "2026-12-27",
+   "address_source": "https://hakuba-happo-onsen.jp/dayuse/",
+   "address_from": "official",
+   "visit": {
+    "row": 20,
+    "access": "dayVisit",
+    "hours": "10:00～21:00(受付終了20:30)",
+    "closed": "定休日なし(通年営業)",
+    "adult": "800(中学生以上)",
+    "source": "https://hakuba-happo-onsen.jp/dayuse/",
+    "asOf": "2026-12-27(料金は2026-12-25の写し)"
+   }
+  },
+  {
+   "id": "hakuba-happonoyu",
+   "region": "hakuba",
+   "name_en": "Hakuba Happo Onsen Happo no Yu",
+   "name_ja": "白馬八方温泉 八方の湯",
+   "type": "day_onsen",
+   "address_ja": "長野県北安曇郡白馬村北城5701-2",
+   "tattoo": "ok",
+   "note_en": "The operator's official FAQ for the Hakuba Happo Onsen baths says guests with tattoos can use them.",
+   "source": "https://hakuba-happo-onsen.jp/inquiry/",
+   "checked": "2026-12-27",
+   "address_source": "https://hakuba-happo-onsen.jp/dayuse/",
+   "address_from": "official",
+   "visit": {
+    "row": 21,
+    "access": "dayVisit",
+    "hours": "10:00～21:00(受付終了20:30)",
+    "closed": "定休日なし(通年営業)",
+    "adult": "1,000(中学生以上)",
+    "source": "https://hakuba-happo-onsen.jp/dayuse/",
+    "asOf": "2026-12-27(料金は2026-12-25の写し)"
+   }
+  },
+  {
+   "id": "hakuba-satonoyu",
+   "region": "hakuba",
+   "name_en": "Hakuba Happo Onsen Sato no Yu",
+   "name_ja": "白馬八方温泉 郷の湯",
+   "type": "day_onsen",
+   "address_ja": "長野県北安曇郡白馬村大字北城八方5170",
+   "tattoo": "private_only",
+   "note_en": "Winter 2026-27: private baths only. Tattoos permitted in private baths.",
+   "source": "https://hakuba-happo-onsen.jp/blog/info/1038/",
+   "checked": "2026-12-27",
+   "address_source": "https://hakuba-happo-onsen.jp/dayuse/",
+   "address_from": "official",
+   "visit": {
+    "row": 22,
+    "access": "winterPrivate",
+    "hours": "2026-12-18～2027-03-31だけ営業。13:00～20:30の間に8枠(要予約・貸切)",
+    "closed": "毎週水曜日(祝日・年末年始を問わず)",
+    "adult": "貸切1時間5名まで25,000、6名目から1名5,000",
+    "source": "https://hakuba-happo-onsen.jp/dayuse/",
+    "asOf": "2026-12-27(料金は2026-12-25の写し)"
+   }
+  },
+  {
+   "id": "gero-ogawaya",
+   "region": "gero",
+   "name_en": "Gero Onsen Ogawaya",
+   "name_ja": "下呂温泉 小川屋",
+   "type": "resort_onsen",
+   "address_ja": "岐阜県下呂市湯之島570",
    "tattoo": "ng",
-   "note_en": "An official notice (9 Oct 2023) refuses guests with tattoos of any size, including fake tattoos, stickers and body paint.",
-   "source": "https://www.benifuji.co.jp/news/info.php?new_id=584",
-   "address_source": "https://www.yamanashi-kankou.jp/kankou/stay/p5_5056.html",
-   "checked": "2026-12-20",
-   "address_from": "official"
+   "note_en": "The official bath page says guests with tattoos cannot bathe. Day-use bathing is offered.",
+   "source": "https://www.gero-ogawaya.net/hotspring/public_bath/",
+   "checked": "2026-12-26",
+   "address_source": "https://www.gero-ogawaya.net/hotspring/public_bath/",
+   "address_from": "official",
+   "visit": {
+    "row": 23,
+    "access": "dayVisit",
+    "hours": "月水金12:00～19:00(受付締切18:00)/火木13:00～19:00(同18:00)/土日祝12:00～15:00(同14:00)",
+    "closed": "記載なし",
+    "adult": "1,500",
+    "source": "https://www.gero-ogawaya.net/hotspring/public_bath/",
+    "asOf": "2026-12-26の写し"
+   }
   },
   {
-   "id": "kusatsu-otakinoyu",
-   "region": "kusatsu",
-   "name_en": "Otakinoyu",
-   "name_ja": "大滝乃湯",
+   "id": "gero-suimeikan",
+   "region": "gero",
+   "name_en": "Gero Onsen Suimeikan",
+   "name_ja": "下呂温泉 水明館",
+   "type": "resort_onsen",
+   "address_ja": "岐阜県下呂市幸田1268",
+   "tattoo": "ng",
+   "note_en": "The official bath page refuses tattoos of any style, and also stickers and body paint. Day-use bathing is offered at two baths.",
+   "source": "https://www.suimeikan.co.jp/hotspring/",
+   "checked": "2026-12-27",
+   "address_source": "https://www.kankou-gifu.jp/spot/detail_4856.html",
+   "address_from": "official",
+   "visit": {
+    "row": 24,
+    "access": "dayVisit",
+    "hours": "日帰り受付11:00～14:00",
+    "closed": "記載なし",
+    "adult": "1,500(1か所1回)",
+    "source": "https://www.suimeikan.co.jp/oneday/",
+    "asOf": "2026-12-27"
+   }
+  },
+  {
+   "id": "kyoto-hotelkuu",
+   "region": "kyoto",
+   "name_en": "HOTEL KUU KYOTO (day-use bath)",
+   "name_ja": "HOTEL KUU KYOTO",
    "type": "day_onsen",
-   "address_ja": "群馬県吾妻郡草津町大字草津596-13",
-   "tattoo": "ok",
-   "note_en": "The operator's official FAQ for its three public baths (Otakinoyu, Gozanoyu, Sainokawara) says guests with tattoos are not refused. Follow bath manners.",
-   "source": "https://onsen-kusatsu.com/sainokawara/faq/",
-   "address_source": "https://onsen-kusatsu.com/ohtakinoyu/en/",
-   "checked": "2026-12-20",
-   "address_from": "official"
+   "address_ja": "京都府京都市下京区不明門通正面下る卓屋町58番地",
+   "tattoo": "ng",
+   "note_en": "The day-use page says guests with tattoos, tattoo stickers or body paint cannot use the bath.",
+   "source": "https://hotelkuu.jp/daytrip.html",
+   "checked": "2026-12-27",
+   "address_source": "https://hotelkuu.jp/daytrip.html",
+   "address_from": "official",
+   "visit": {
+    "row": 25,
+    "access": "dayVisit",
+    "hours": "6:00～9:30(10:00退室)/15:00～21:30(22:00退室)",
+    "closed": "記載なし",
+    "adult": "大浴場1,200/小浴場1,000(2026-06-20から)",
+    "source": "https://hotelkuu.jp/daytrip.html",
+    "asOf": "2026-12-27"
+   }
   },
   {
-   "id": "kusatsu-sainokawara",
-   "region": "kusatsu",
-   "name_en": "Sainokawara Rotenburo (outdoor bath)",
-   "name_ja": "西の河原露天風呂",
-   "type": "outdoor",
-   "address_ja": "群馬県吾妻郡草津町大字草津521-3",
-   "tattoo": "ok",
-   "note_en": "The operator's official FAQ for its three public baths (Otakinoyu, Gozanoyu, Sainokawara) says guests with tattoos are not refused. Follow bath manners.",
-   "source": "https://onsen-kusatsu.com/sainokawara/faq/",
-   "checked": "2026-12-20",
-   "address_source": "https://onsen-kusatsu.com/sainokawara/faq/",
-   "address_from": "official"
-  },
-  {
-   "id": "kusatsu-gozanoyu",
-   "region": "kusatsu",
-   "name_en": "Gozanoyu",
-   "name_ja": "御座之湯",
+   "id": "kyoto-fufunoyu",
+   "region": "kyoto",
+   "name_en": "Arashiyama Onsen Fufu no Yu",
+   "name_ja": "京都 嵐山温泉 湯浴み処 風風の湯",
    "type": "day_onsen",
-   "address_ja": "群馬県吾妻郡草津町大字草津421",
-   "tattoo": "ok",
-   "note_en": "The operator's official FAQ for its three public baths (Otakinoyu, Gozanoyu, Sainokawara) says guests with tattoos are not refused. Follow bath manners.",
-   "source": "https://onsen-kusatsu.com/gozanoyu/faq/",
-   "checked": "2026-12-20",
-   "address_source": "https://onsen-kusatsu.com/gozanoyu/faq/",
-   "address_from": "official"
+   "address_ja": "京都府京都市西京区嵐山上河原町1",
+   "tattoo": "ng",
+   "note_en": "The official FAQ says guests with tattoos cannot bathe. Tattoo stickers are also refused.",
+   "source": "https://dormy-hotels.com/spa/fufu/faq.php",
+   "checked": "2026-12-27",
+   "address_source": "https://dormy-hotels.com/spa/fufu/faq.php",
+   "address_from": "official",
+   "visit": {
+    "row": 26,
+    "access": "dayVisit",
+    "hours": "12:00～22:00(最終受付21:30)",
+    "closed": "定休日無",
+    "adult": "平日1,200/土日祝1,400(中学生以上)",
+    "source": "https://dormy-hotels.com/spa/fufu/",
+    "asOf": "2026-12-27(時間・料金は2026-12-25の写し)"
+   }
   },
   {
-   "id": "kinosaki-ichinoyu",
-   "region": "kinosaki",
-   "name_en": "Ichi-no-yu",
-   "name_ja": "一の湯",
-   "type": "public_bath",
-   "address_ja": "兵庫県豊岡市城崎町湯島415番地の1",
-   "tattoo": "ok",
-   "note_en": "The official Kinosaki tourism site says all the town's public baths accept tattoos of any size, with no need to cover them. Baths inside hotels may have their own rules.",
-   "source": "https://visitkinosaki.com/?p=2666",
-   "address_source": "https://www3.city.toyooka.lg.jp/reiki/reiki_honbun/r269RG00000591.html",
-   "checked": "2026-12-20",
-   "address_from": "official"
+   "id": "osaka-spaworld",
+   "region": "osaka",
+   "name_en": "Spa World",
+   "name_ja": "スパワールド 世界の大温泉",
+   "type": "day_onsen",
+   "address_ja": "大阪府大阪市浪速区恵美須東3-4-24",
+   "tattoo": "ng",
+   "note_en": "The official English guide says tattoos are not allowed, including tattoo ink and stickers.",
+   "source": "https://www.spaworld.co.jp/info/ryokin/",
+   "checked": "2026-12-25",
+   "address_from": "public_listing",
+   "visit": {
+    "row": 27,
+    "access": "dayVisit",
+    "hours": "10:00～翌8:45(最終受付は記載なし。8:45～10:00は館内点検で入浴不可)",
+    "closed": "年中無休(場所により臨時休止あり)",
+    "adult": "平日2,000/土日祝2,700(中学生以上・プール込み)",
+    "source": "https://www.spaworld.co.jp/info/ryokin/",
+    "asOf": "2026-12-25の写し(料金)・2026-12-26の写し(時間・休み)"
+   }
   },
   {
-   "id": "kinosaki-jizoyu",
-   "region": "kinosaki",
-   "name_en": "Jizo-yu",
-   "name_ja": "地蔵湯",
-   "type": "public_bath",
-   "address_ja": "兵庫県豊岡市城崎町湯島796番地",
-   "tattoo": "ok",
-   "note_en": "The official Kinosaki tourism site says all the town's public baths accept tattoos of any size, with no need to cover them. Baths inside hotels may have their own rules.",
-   "source": "https://visitkinosaki.com/?p=2666",
-   "address_source": "https://www3.city.toyooka.lg.jp/reiki/reiki_honbun/r269RG00000591.html",
-   "checked": "2026-12-20",
-   "address_from": "official"
-  },
-  {
-   "id": "kinosaki-goshonoyu",
-   "region": "kinosaki",
-   "name_en": "Gosho-no-yu",
-   "name_ja": "御所の湯",
-   "type": "public_bath",
-   "address_ja": "兵庫県豊岡市城崎町湯島448番地の1",
-   "tattoo": "ok",
-   "note_en": "The official Kinosaki tourism site says all the town's public baths accept tattoos of any size, with no need to cover them. Baths inside hotels may have their own rules.",
-   "source": "https://visitkinosaki.com/?p=2666",
-   "address_source": "https://www3.city.toyooka.lg.jp/reiki/reiki_honbun/r269RG00000591.html",
-   "checked": "2026-12-20",
-   "address_from": "official"
-  },
-  {
-   "id": "kinosaki-konoyu",
-   "region": "kinosaki",
-   "name_en": "Kono-yu",
-   "name_ja": "鴻の湯",
-   "type": "public_bath",
-   "address_ja": "兵庫県豊岡市城崎町湯島610番地",
-   "tattoo": "ok",
-   "note_en": "The official Kinosaki tourism site says all the town's public baths accept tattoos of any size, with no need to cover them. Baths inside hotels may have their own rules.",
-   "source": "https://visitkinosaki.com/?p=2666",
-   "address_source": "https://www3.city.toyooka.lg.jp/reiki/reiki_honbun/r269RG00000591.html",
-   "checked": "2026-12-20",
-   "address_from": "official"
+   "id": "osaka-solaniwa",
+   "region": "osaka",
+   "name_en": "Solaniwa Onsen Osaka Bay Tower",
+   "name_ja": "空庭温泉 OSAKA BAY TOWER",
+   "type": "day_onsen",
+   "address_ja": "大阪府大阪市港区弁天1-2-3",
+   "tattoo": "cover",
+   "note_en": "Cover fully with patches sold here, including tattoos visible in a yukata.",
+   "source": "https://solaniwa.com/news/tattoos/",
+   "checked": "2026-12-27",
+   "address_source": "https://solaniwa.com/access/",
+   "address_from": "official",
+   "visit": {
+    "row": 28,
+    "access": "dayVisit",
+    "hours": "11:00～23:00(最終入館22:00、大浴場は22:30まで)",
+    "closed": "月1回ほど。2027年は1/13、2/3、3/10、4/14、5/12、6/9、7/14、8/18、9/8、10/13、11/10、12/8",
+    "adult": "日によりA2,310/B2,640/C3,080/D3,300/E3,630。17時以降はAB1,980/C2,420",
+    "source": "https://solaniwa.com/price/",
+    "asOf": "2026-12-27(料金は2026-12-25の写し)"
+   }
   },
   {
    "id": "kinosaki-mandarayu",
@@ -536,8 +876,86 @@
    "note_en": "The official Kinosaki tourism site says all the town's public baths accept tattoos of any size, with no need to cover them. Baths inside hotels may have their own rules.",
    "source": "https://visitkinosaki.com/?p=2666",
    "address_source": "https://www3.city.toyooka.lg.jp/reiki/reiki_honbun/r269RG00000591.html",
-   "checked": "2026-12-20",
-   "address_from": "official"
+   "checked": "2026-11-27",
+   "address_from": "official",
+   "visit": {
+    "row": 29,
+    "access": "dayVisit",
+    "hours": "15:00～23:00",
+    "closed": "水曜",
+    "adult": "800円",
+    "source": "https://visitkinosaki.com/things-to-do/mandara-yu/",
+    "asOf": "2026-11-27の写し"
+   }
+  },
+  {
+   "id": "kinosaki-ichinoyu",
+   "region": "kinosaki",
+   "name_en": "Ichi-no-yu",
+   "name_ja": "一の湯",
+   "type": "public_bath",
+   "address_ja": "兵庫県豊岡市城崎町湯島415番地の1",
+   "tattoo": "ok",
+   "note_en": "The official Kinosaki tourism site says all the town's public baths accept tattoos of any size, with no need to cover them. Baths inside hotels may have their own rules.",
+   "source": "https://visitkinosaki.com/?p=2666",
+   "address_source": "https://www3.city.toyooka.lg.jp/reiki/reiki_honbun/r269RG00000591.html",
+   "checked": "2026-12-10",
+   "address_from": "official",
+   "visit": {
+    "row": 30,
+    "access": "dayVisit",
+    "hours": "7:00～23:00",
+    "closed": "水曜",
+    "adult": "800円",
+    "source": "https://visitkinosaki.com/things-to-do/ichino-yu/",
+    "asOf": "2026-12-10の写し"
+   }
+  },
+  {
+   "id": "kinosaki-jizoyu",
+   "region": "kinosaki",
+   "name_en": "Jizo-yu",
+   "name_ja": "地蔵湯",
+   "type": "public_bath",
+   "address_ja": "兵庫県豊岡市城崎町湯島796番地",
+   "tattoo": "ok",
+   "note_en": "The official Kinosaki tourism site says all the town's public baths accept tattoos of any size, with no need to cover them. Baths inside hotels may have their own rules.",
+   "source": "https://visitkinosaki.com/?p=2666",
+   "address_source": "https://www3.city.toyooka.lg.jp/reiki/reiki_honbun/r269RG00000591.html",
+   "checked": "2026-12-27",
+   "address_from": "official",
+   "visit": {
+    "row": 31,
+    "access": "dayVisit",
+    "hours": "7:00～23:00",
+    "closed": "月曜",
+    "adult": "800円",
+    "source": "https://visitkinosaki.com/things-to-do/jizou-yu/",
+    "asOf": "2026-12-27"
+   }
+  },
+  {
+   "id": "kinosaki-goshonoyu",
+   "region": "kinosaki",
+   "name_en": "Gosho-no-yu",
+   "name_ja": "御所の湯",
+   "type": "public_bath",
+   "address_ja": "兵庫県豊岡市城崎町湯島448番地の1",
+   "tattoo": "ok",
+   "note_en": "The official Kinosaki tourism site says all the town's public baths accept tattoos of any size, with no need to cover them. Baths inside hotels may have their own rules.",
+   "source": "https://visitkinosaki.com/?p=2666",
+   "address_source": "https://www3.city.toyooka.lg.jp/reiki/reiki_honbun/r269RG00000591.html",
+   "checked": "2026-11-28",
+   "address_from": "official",
+   "visit": {
+    "row": 32,
+    "access": "dayVisit",
+    "hours": "7:00～23:00",
+    "closed": "木曜",
+    "adult": "800円",
+    "source": "https://visitkinosaki.com/things-to-do/goshono-yu/",
+    "asOf": "2026-11-28の写し"
+   }
   },
   {
    "id": "kinosaki-yanagiyu",
@@ -550,8 +968,86 @@
    "note_en": "The official Kinosaki tourism site says all the town's public baths accept tattoos of any size, with no need to cover them. Baths inside hotels may have their own rules.",
    "source": "https://visitkinosaki.com/?p=2666",
    "address_source": "https://www3.city.toyooka.lg.jp/reiki/reiki_honbun/r269RG00000591.html",
-   "checked": "2026-12-20",
-   "address_from": "official"
+   "checked": "2026-12-25",
+   "address_from": "official",
+   "visit": {
+    "row": 33,
+    "access": "dayVisit",
+    "hours": "15:00～23:00",
+    "closed": "木曜",
+    "adult": "800円",
+    "source": "https://visitkinosaki.com/things-to-do/yanagi-yu/",
+    "asOf": "2026-12-25の写し"
+   }
+  },
+  {
+   "id": "kinosaki-konoyu",
+   "region": "kinosaki",
+   "name_en": "Kono-yu",
+   "name_ja": "鴻の湯",
+   "type": "public_bath",
+   "address_ja": "兵庫県豊岡市城崎町湯島610番地",
+   "tattoo": "ok",
+   "note_en": "The official Kinosaki tourism site says all the town's public baths accept tattoos of any size, with no need to cover them. Baths inside hotels may have their own rules.",
+   "source": "https://visitkinosaki.com/?p=2666",
+   "address_source": "https://www3.city.toyooka.lg.jp/reiki/reiki_honbun/r269RG00000591.html",
+   "checked": "2026-12-22",
+   "address_from": "official",
+   "visit": {
+    "row": 34,
+    "access": "dayVisit",
+    "hours": "7:00～23:00",
+    "closed": "火曜",
+    "adult": "800円",
+    "source": "https://visitkinosaki.com/things-to-do/kono-yu/",
+    "asOf": "2026-12-22の写し"
+   }
+  },
+  {
+   "id": "dogo-hakuro",
+   "region": "dogo",
+   "name_en": "Dogo hakuro",
+   "name_ja": "道後温泉 道後hakuro",
+   "type": "resort_onsen",
+   "address_ja": "愛媛県松山市道後鷺谷町3-1",
+   "tattoo": "ng",
+   "note_en": "Hotel guests only (no day visitors). The official FAQ says guests with tattoos cannot use the large bath.",
+   "source": "https://www.dogohakuro.jp/faq/",
+   "checked": "2026-12-27",
+   "address_source": "https://www.dogohakuro.jp/faq/",
+   "address_from": "official",
+   "visit": {
+    "row": 35,
+    "access": "guestsOnly",
+    "hours": "6:00～9:30/15:00～25:00(宿泊者)",
+    "closed": "記載なし",
+    "adult": "記載なし",
+    "source": "https://www.dogohakuro.jp/faq/",
+    "asOf": "2026-12-27"
+   }
+  },
+  {
+   "id": "dogo-miyu",
+   "region": "dogo",
+   "name_en": "Dogo Miyu",
+   "name_ja": "道後温泉 道後御湯",
+   "type": "resort_onsen",
+   "address_ja": "愛媛県松山市道後鷺谷町2-20",
+   "tattoo": "conditional",
+   "note_en": "Tattoos are not permitted in the panoramic bath. Use the bath in your room.",
+   "source": "https://www.dogomiyu.jp/faq/",
+   "checked": "2026-12-27",
+   "address_source": "https://www.dogomiyu.jp/faq/",
+   "address_from": "official",
+   "visit": {
+    "row": 36,
+    "access": "guestsOnly",
+    "hours": "展望風呂15:00～24:00/6:00～10:00(宿泊者)",
+    "closed": "記載なし",
+    "adult": "記載なし",
+    "source": "https://www.dogomiyu.jp/faq/",
+    "asOf": "2026-12-27"
+   }
   },
   {
    "id": "beppu-hyotan",
@@ -564,36 +1060,17 @@
    "note_en": "Listed as a tattoo-allowed public onsen on Beppu City's official Enjoy Onsen site.",
    "source": "https://enjoyonsen.city.beppu.oita.jp/100tattoo-friendly_beppuonsen_japan/",
    "address_source": "https://www.hyotan-onsen.com/",
-   "checked": "2026-12-20",
-   "address_from": "official"
-  },
-  {
-   "id": "beppu-kannawamushiyu",
-   "region": "beppu",
-   "name_en": "Kannawa Mushiyu (steam bath)",
-   "name_ja": "鉄輪むし湯",
-   "type": "public_bath",
-   "address_ja": "大分県別府市鉄輪上1組",
-   "tattoo": "ok",
-   "note_en": "Listed as a tattoo-allowed public onsen on Beppu City's official Enjoy Onsen site.",
-   "source": "https://enjoyonsen.city.beppu.oita.jp/100tattoo-friendly_beppuonsen_japan/",
-   "address_source": "https://www.city.beppu.oita.jp/sisetu/shieionsen/detail11.html",
-   "checked": "2026-12-20",
-   "address_from": "official"
-  },
-  {
-   "id": "beppu-shibaseki",
-   "region": "beppu",
-   "name_en": "Shibaseki Onsen",
-   "name_ja": "柴石温泉",
-   "type": "public_bath",
-   "address_ja": "大分県別府市野田4組",
-   "tattoo": "ok",
-   "note_en": "Listed as a tattoo-allowed public onsen on Beppu City's official Enjoy Onsen site.",
-   "source": "https://enjoyonsen.city.beppu.oita.jp/100tattoo-friendly_beppuonsen_japan/",
-   "address_source": "https://www.city.beppu.oita.jp/sisetu/shieionsen/detail13.html",
-   "checked": "2026-12-20",
-   "address_from": "official"
+   "checked": "2026-12-26",
+   "address_from": "official",
+   "visit": {
+    "row": 37,
+    "access": "dayVisit",
+    "hours": "9:00～翌1:00(最終受付は記載なし)",
+    "closed": "年中無休(4・7・12月中旬に臨時休業あり)",
+    "adult": "1,220円(13歳以上、終日利用)",
+    "source": "https://www.hyotan-onsen.com/price/index.html",
+    "asOf": "2026-12-26の写し"
+   }
   },
   {
    "id": "beppu-horita",
@@ -606,8 +1083,40 @@
    "note_en": "Listed as a tattoo-allowed public onsen on Beppu City's official Enjoy Onsen site.",
    "source": "https://enjoyonsen.city.beppu.oita.jp/100tattoo-friendly_beppuonsen_japan/",
    "address_source": "https://www.city.beppu.oita.jp/seikatu/gaikokujinmuke/cyuu2/detail19.html",
-   "checked": "2026-12-20",
-   "address_from": "official"
+   "checked": "2026-12-26",
+   "address_from": "official",
+   "visit": {
+    "row": 38,
+    "access": "dayVisit",
+    "hours": "6:30～22:30(14:00～15:00は清掃で入れない)",
+    "closed": "第1水曜(祝日の場合は翌日)",
+    "adult": "300円(中学生以上)",
+    "source": "https://www.city.beppu.oita.jp/sisetu/shieionsen/detail16.html",
+    "asOf": "2026-12-26の写し"
+   }
+  },
+  {
+   "id": "beppu-shibaseki",
+   "region": "beppu",
+   "name_en": "Shibaseki Onsen",
+   "name_ja": "柴石温泉",
+   "type": "public_bath",
+   "address_ja": "大分県別府市野田4組",
+   "tattoo": "ok",
+   "note_en": "Listed as a tattoo-allowed public onsen on Beppu City's official Enjoy Onsen site.",
+   "source": "https://enjoyonsen.city.beppu.oita.jp/100tattoo-friendly_beppuonsen_japan/",
+   "address_source": "https://www.city.beppu.oita.jp/sisetu/shieionsen/detail13.html",
+   "checked": "2026-12-26",
+   "address_from": "official",
+   "visit": {
+    "row": 39,
+    "access": "dayVisit",
+    "hours": "7:00～20:00(13:00～14:00は清掃で入れない)",
+    "closed": "第2水曜(祝日の場合は翌日)",
+    "adult": "300円(中学生以上)",
+    "source": "https://www.city.beppu.oita.jp/sisetu/shieionsen/detail13.html",
+    "asOf": "2026-12-26の写し"
+   }
   },
   {
    "id": "beppu-takegawara",
@@ -616,347 +1125,44 @@
    "name_ja": "竹瓦温泉",
    "type": "public_bath",
    "address_ja": "大分県別府市元町16番23号",
-   "tattoo": "unverified",
-   "note_en": "The city's official page for this bath does not state a tattoo policy.",
-   "source": "https://www.city.beppu.oita.jp/seikatu/gaikokujinmuke/ei/detail7.html",
-   "checked": "2026-12-20",
+   "tattoo": "ok",
+   "note_en": "Tattoos permitted. Check access to individual baths before visiting.",
+   "source": "https://beppu-tourism.com/onsen/takegawara-onsen/",
+   "checked": "2026-12-27",
    "address_source": "https://www.city.beppu.oita.jp/seikatu/gaikokujinmuke/ei/detail7.html",
-   "address_from": "official"
+   "address_from": "official",
+   "visit": {
+    "row": 40,
+    "access": "dayVisit",
+    "hours": "普通浴6:30～22:30/砂湯8:00～22:30(最終受付21:30)",
+    "closed": "第3水曜日(祝日の場合は翌日)",
+    "adult": "普通浴300(中学生以上)/砂湯1,500",
+    "source": "https://www.city.beppu.oita.jp/sisetu/shieionsen/detail4.html",
+    "asOf": "2026-12-27(市のページは2026-12-26の写し)"
+   }
   },
   {
-   "id": "tokyo-akebonoyu",
-   "region": "tokyo",
-   "name_en": "Akebonoyu (sento, Adachi)",
-   "name_ja": "曙湯",
-   "type": "sento",
-   "address_ja": "東京都足立区足立4-22-3",
+   "id": "beppu-kannawamushiyu",
+   "region": "beppu",
+   "name_en": "Kannawa Mushiyu (steam bath)",
+   "name_ja": "鉄輪むし湯",
+   "type": "public_bath",
+   "address_ja": "大分県別府市鉄輪上1組",
    "tattoo": "ok",
-   "note_en": "The sento's official site says guests with tattoos can bathe.",
-   "source": "https://akebonoyu.jp/public_bath2/f7bc8b57-64d1-4469-8dbf-8b6179a894c6",
-   "checked": "2026-12-20",
-   "address_source": "https://akebonoyu.jp/public_bath2/f7bc8b57-64d1-4469-8dbf-8b6179a894c6",
-   "address_from": "official"
-  },
-  {
-   "id": "tokyo-niwanoyu",
-   "region": "tokyo",
-   "name_en": "Toshimaen Niwa no Yu",
-   "name_ja": "バーデと天然温泉 豊島園 庭の湯",
-   "type": "day_onsen",
-   "address_ja": "東京都練馬区向山3-25-1",
-   "tattoo": "ng",
-   "note_en": "Tokyo's official travel guide says people with tattoos, including tattoo stickers, cannot enter.",
-   "source": "https://www.gotokyo.org/jp/spot/590/index.html",
-   "checked": "2026-12-20",
-   "address_source": "https://www.gotokyo.org/jp/spot/590/index.html",
-   "address_from": "official"
-  },
-  {
-   "id": "kyoto-kurama",
-   "region": "kyoto",
-   "name_en": "Kurama Onsen (day spa)",
-   "name_ja": "くらま温泉",
-   "type": "day_onsen",
-   "address_ja": "京都府京都市左京区鞍馬本町520",
-   "tattoo": "ok",
-   "note_en": "The official FAQ says guests with tattoos can use the baths. Members of organized crime groups are refused.",
-   "source": "https://kurama-spa.com/",
-   "checked": "2026-12-20",
-   "address_source": "https://kurama-spa.com/",
-   "address_from": "official"
-  },
-  {
-   "id": "kyoto-fufunoyu",
-   "region": "kyoto",
-   "name_en": "Arashiyama Onsen Fufu no Yu",
-   "name_ja": "京都 嵐山温泉 湯浴み処 風風の湯",
-   "type": "day_onsen",
-   "address_ja": "京都府京都市西京区嵐山上河原町1",
-   "tattoo": "ng",
-   "note_en": "The official FAQ says guests with tattoos cannot bathe. Tattoo stickers are also refused.",
-   "source": "https://dormy-hotels.com/spa/fufu/faq.php",
-   "checked": "2026-12-20",
-   "address_source": "https://dormy-hotels.com/spa/fufu/faq.php",
-   "address_from": "official"
-  },
-  {
-   "id": "kyoto-hotelkuu",
-   "region": "kyoto",
-   "name_en": "HOTEL KUU KYOTO (day-use bath)",
-   "name_ja": "HOTEL KUU KYOTO(日帰り入浴)",
-   "type": "day_onsen",
-   "address_ja": "京都府京都市下京区不明門通正面下る卓屋町58番地",
-   "tattoo": "ng",
-   "note_en": "The day-use page says guests with tattoos, tattoo stickers or body paint cannot use the bath.",
-   "source": "https://hotelkuu.jp/daytrip.html",
-   "checked": "2026-12-20",
-   "address_source": "https://hotelkuu.jp/daytrip.html",
-   "address_from": "official"
-  },
-  {
-   "id": "osaka-spaworld",
-   "region": "osaka",
-   "name_en": "Spa World",
-   "name_ja": "スパワールド",
-   "type": "day_onsen",
-   "address_ja": "大阪府大阪市浪速区恵美須東3-4-24",
-   "tattoo": "ng",
-   "note_en": "The official English guide says tattoos are not allowed, including tattoo ink and stickers.",
-   "source": "https://www.spaworld.co.jp/english/info/tebiki.pdf",
-   "checked": "2026-12-20",
-   "address_from": "public_listing"
-  },
-  {
-   "id": "osaka-solaniwa",
-   "region": "osaka",
-   "name_en": "Solaniwa Onsen Osaka Bay Tower",
-   "name_ja": "空庭温泉 OSAKA BAY TOWER",
-   "type": "day_onsen",
-   "address_ja": "大阪府大阪市港区弁天1-2-3",
-   "tattoo": "cover",
-   "note_en": "As a trial, guests may enter only if the facility's own stickers (sold at the front) fully hide the tattoo. Otherwise entry is refused.",
-   "source": "https://solaniwa.com/news/tattoos/",
-   "checked": "2026-12-20",
-   "address_source": "https://solaniwa.com/access/",
-   "address_from": "official"
-  },
-  {
-   "id": "niseko-parkhyatt",
-   "region": "niseko",
-   "name_en": "Park Hyatt Niseko Hanazono (onsen)",
-   "name_ja": "パーク ハイアット ニセコ HANAZONO",
-   "type": "resort_onsen",
-   "address_ja": "北海道虻田郡倶知安町字岩尾別328-47",
-   "tattoo": "ok",
-   "note_en": "The hotel's official spa page says it has no restrictions on tattoos in its onsen.",
-   "source": "https://www.hyatt.com/park-hyatt/en-US/ctsph-park-hyatt-niseko-hanazono/spa",
-   "checked": "2026-12-20",
-   "address_source": "https://www.hyatt.com/park-hyatt/en-US/ctsph-park-hyatt-niseko-hanazono/spa",
-   "address_from": "official"
-  },
-  {
-   "id": "niseko-kanronomori",
-   "region": "niseko",
-   "name_en": "Hotel Kanronomori (Niseko Konbu Onsen)",
-   "name_ja": "ニセコ昆布温泉 ホテル甘露の森",
-   "type": "resort_onsen",
-   "address_ja": "北海道虻田郡ニセコ町ニセコ415",
-   "tattoo": "ok",
-   "note_en": "The official FAQ says guests with tattoos can bathe if they keep to bathing manners. Cover stickers are sold and private baths are available.",
-   "source": "https://kanronomori.com/faq.html",
-   "checked": "2026-12-20",
-   "address_source": "https://kanronomori.com/faq.html",
-   "address_from": "official"
-  },
-  {
-   "id": "niseko-mokunosho",
-   "region": "niseko",
-   "name_en": "Tsuruga Bessou Moku no Sho (Niseko Konbu Onsen)",
-   "name_ja": "ニセコ昆布温泉 鶴雅別荘 杢の抄",
-   "type": "resort_onsen",
-   "address_ja": "北海道虻田郡ニセコ町字ニセコ393",
-   "tattoo": "ng",
-   "note_en": "The official FAQ says guests with tattoos cannot use the shared hot springs or baths.",
-   "source": "https://www.mokunosho.com/en/faq/",
-   "checked": "2026-12-20",
-   "address_source": "https://www.mokunosho.com/en/faq/",
-   "address_from": "official"
-  },
-  {
-   "id": "hakuba-happonoyu",
-   "region": "hakuba",
-   "name_en": "Hakuba Happo Onsen Happo no Yu",
-   "name_ja": "白馬八方温泉 八方の湯",
-   "type": "day_onsen",
-   "address_ja": "長野県北安曇郡白馬村北城5701-2",
-   "tattoo": "ok",
-   "note_en": "The operator's official FAQ for the Hakuba Happo Onsen baths says guests with tattoos can use them.",
-   "source": "https://hakuba-happo-onsen.jp/inquiry/",
-   "checked": "2026-12-20",
-   "address_source": "https://hakuba-happo-onsen.jp/dayuse/",
-   "address_from": "official"
-  },
-  {
-   "id": "hakuba-mimizukunoyu",
-   "region": "hakuba",
-   "name_en": "Hakuba Happo Onsen Mimizuku no Yu",
-   "name_ja": "白馬八方温泉 みみずくの湯",
-   "type": "day_onsen",
-   "address_ja": "長野県北安曇郡白馬村大字北城八方口5480-1",
-   "tattoo": "ok",
-   "note_en": "The operator's official FAQ for the Hakuba Happo Onsen baths says guests with tattoos can use them.",
-   "source": "https://hakuba-happo-onsen.jp/inquiry/",
-   "checked": "2026-12-20",
-   "address_source": "https://hakuba-happo-onsen.jp/dayuse/",
-   "address_from": "official"
-  },
-  {
-   "id": "hakuba-obinatanoyu",
-   "region": "hakuba",
-   "name_en": "Hakuba Happo Onsen Obinata no Yu",
-   "name_ja": "白馬八方温泉 おびなたの湯",
-   "type": "day_onsen",
-   "address_ja": "長野県北安曇郡白馬村大字北城八方9346-1",
-   "tattoo": "ok",
-   "note_en": "The operator's official FAQ for the Hakuba Happo Onsen baths says guests with tattoos can use them.",
-   "source": "https://hakuba-happo-onsen.jp/inquiry/",
-   "checked": "2026-12-20",
-   "address_source": "https://hakuba-happo-onsen.jp/dayuse/",
-   "address_from": "official"
-  },
-  {
-   "id": "hakuba-satonoyu",
-   "region": "hakuba",
-   "name_en": "Hakuba Happo Onsen Sato no Yu",
-   "name_ja": "白馬八方温泉 郷の湯",
-   "type": "day_onsen",
-   "address_ja": "長野県北安曇郡白馬村大字北城八方5170",
-   "tattoo": "ok",
-   "note_en": "The operator's official FAQ for the Hakuba Happo Onsen baths says guests with tattoos can use them.",
-   "source": "https://hakuba-happo-onsen.jp/inquiry/",
-   "checked": "2026-12-20",
-   "address_source": "https://hakuba-happo-onsen.jp/dayuse/",
-   "address_from": "official"
-  },
-  {
-   "id": "nikko-asaya",
-   "region": "nikko",
-   "name_en": "Kinugawa Onsen Asaya Hotel",
-   "name_ja": "鬼怒川温泉あさやホテル",
-   "type": "resort_onsen",
-   "address_ja": "栃木県日光市鬼怒川温泉滝813",
-   "tattoo": "cover",
-   "note_en": "Hotel guests only (no day visitors). The official FAQ says the large baths are refused to tattooed guests unless a small tattoo can be covered with cover seals.",
-   "source": "https://www.asaya-hotel.co.jp/faq/",
-   "checked": "2026-12-20",
-   "address_source": "https://www.asaya-hotel.co.jp/faq/",
-   "address_from": "official"
-  },
-  {
-   "id": "nikko-kinugawaonsenhotel",
-   "region": "nikko",
-   "name_en": "Kinugawa Onsen Hotel",
-   "name_ja": "鬼怒川温泉ホテル",
-   "type": "resort_onsen",
-   "address_ja": "栃木県日光市鬼怒川温泉滝545",
-   "tattoo": "cover",
-   "note_en": "The official bath page says tattoos are refused, but guests can use the bath if the tattoo is hidden with a cover sticker. If not, use the in-room or private bath.",
-   "source": "https://www.kinugawaonsenhotel.com/spa/keikoku.php",
-   "checked": "2026-12-20",
-   "address_source": "https://www.kinugawaonsenhotel.com/spa/keikoku.php",
-   "address_from": "official"
-  },
-  {
-   "id": "ikaho-yokotekan",
-   "region": "ikaho",
-   "name_en": "Ikaho Onsen Yokotekan",
-   "name_ja": "伊香保温泉 横手館",
-   "type": "resort_onsen",
-   "address_ja": "群馬県渋川市伊香保町伊香保11",
-   "tattoo": "cover",
-   "note_en": "The official FAQ asks guests not to bathe with exposed tattoos and to use a tattoo cover.",
-   "source": "https://www.yokotekan.com/faq/",
-   "checked": "2026-12-20",
-   "address_source": "https://www.yokotekan.com/faq/",
-   "address_from": "official"
-  },
-  {
-   "id": "ikaho-tenbo",
-   "region": "ikaho",
-   "name_en": "Ikaho Onsen Hotel Tenbo (Appare bath)",
-   "name_ja": "伊香保温泉 ホテル天坊(天晴大浴場)",
-   "type": "resort_onsen",
-   "address_ja": "群馬県渋川市伊香保町伊香保396-20",
-   "tattoo": "ng",
-   "note_en": "The official bath page says guests with tattoos cannot bathe.",
-   "source": "https://www.tenbo.com/onsen/appare/",
-   "checked": "2026-12-20",
-   "address_source": "https://www.tenbo.com/onsen/appare/",
-   "address_from": "official"
-  },
-  {
-   "id": "atami-fuga",
-   "region": "atami",
-   "name_en": "Atami Fuga",
-   "name_ja": "熱海風雅",
-   "type": "resort_onsen",
-   "address_ja": "静岡県熱海市梅園町16-8",
-   "tattoo": "cover",
-   "note_en": "Hotel guests only (no day visitors). The hotel's bath page links to the group rule: tattoos small enough for two of the hotel's cover stickers (10 x 15 cm, sold at the front) are allowed.",
-   "source": "https://relohotels.com/faq/%E9%A4%A8%E5%86%85%E6%96%BD%E8%A8%AD%E5%88%A9%E7%94%A8%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6/7086/",
-   "checked": "2026-12-20",
-   "address_source": "https://www.atami-fuga.com/hotspring",
-   "address_from": "official"
-  },
-  {
-   "id": "gero-ogawaya",
-   "region": "gero",
-   "name_en": "Gero Onsen Ogawaya",
-   "name_ja": "下呂温泉 小川屋",
-   "type": "resort_onsen",
-   "address_ja": "岐阜県下呂市湯之島570",
-   "tattoo": "ng",
-   "note_en": "The official bath page says guests with tattoos cannot bathe. Day-use bathing is offered.",
-   "source": "https://www.gero-ogawaya.net/hotspring/public_bath/",
-   "checked": "2026-12-20",
-   "address_source": "https://www.gero-ogawaya.net/hotspring/public_bath/",
-   "address_from": "official"
-  },
-  {
-   "id": "gero-yamagataya",
-   "region": "gero",
-   "name_en": "Gero Onsen Yamagataya",
-   "name_ja": "下呂温泉 山形屋",
-   "type": "resort_onsen",
-   "address_ja": "岐阜県下呂市湯之島260-1",
-   "tattoo": "cover",
-   "note_en": "The official FAQ says tattooed guests cannot use the large or open-air baths, unless the tattoo can be fully hidden with a special sticker.",
-   "source": "https://www.geroyamagataya.com/faq/",
-   "checked": "2026-12-20",
-   "address_source": "https://www.geroyamagataya.com/faq/",
-   "address_from": "official"
-  },
-  {
-   "id": "gero-suimeikan",
-   "region": "gero",
-   "name_en": "Gero Onsen Suimeikan",
-   "name_ja": "下呂温泉 水明館",
-   "type": "resort_onsen",
-   "address_ja": "岐阜県下呂市幸田1268",
-   "tattoo": "ng",
-   "note_en": "The official bath page refuses tattoos of any style, and also stickers and body paint. Day-use bathing is offered at two baths.",
-   "source": "https://www.suimeikan.co.jp/hotspring/",
-   "checked": "2026-12-20",
-   "address_source": "https://www.kankou-gifu.jp/spot/detail_4856.html",
-   "address_from": "official"
-  },
-  {
-   "id": "dogo-miyu",
-   "region": "dogo",
-   "name_en": "Dogo Miyu",
-   "name_ja": "道後温泉 道後御湯",
-   "type": "resort_onsen",
-   "address_ja": "愛媛県松山市道後鷺谷町2-20",
-   "tattoo": "private_only",
-   "note_en": "Hotel guests only (no day visitors). The official FAQ says the shared view bath is refused to tattooed guests, but the open-air bath in your own room can be used.",
-   "source": "https://www.dogomiyu.jp/faq/",
-   "checked": "2026-12-20",
-   "address_source": "https://www.dogomiyu.jp/faq/",
-   "address_from": "official"
-  },
-  {
-   "id": "dogo-hakuro",
-   "region": "dogo",
-   "name_en": "Dogo hakuro",
-   "name_ja": "道後温泉 道後hakuro",
-   "type": "resort_onsen",
-   "address_ja": "愛媛県松山市道後鷺谷町3-1",
-   "tattoo": "ng",
-   "note_en": "Hotel guests only (no day visitors). The official FAQ says guests with tattoos cannot use the large bath.",
-   "source": "https://www.dogohakuro.jp/faq/",
-   "checked": "2026-12-20",
-   "address_source": "https://www.dogohakuro.jp/faq/",
-   "address_from": "official"
+   "note_en": "Listed as a tattoo-allowed public onsen on Beppu City's official Enjoy Onsen site.",
+   "source": "https://enjoyonsen.city.beppu.oita.jp/100tattoo-friendly_beppuonsen_japan/",
+   "address_source": "https://www.city.beppu.oita.jp/sisetu/shieionsen/detail11.html",
+   "checked": "2026-12-26",
+   "address_from": "official",
+   "visit": {
+    "row": 41,
+    "access": "dayVisit",
+    "hours": "6:30～20:00(最終受付19:30)。10～3月は7:30～19:30、年末年始は7:30～18:00",
+    "closed": "第4木曜(祝日の場合は翌日)",
+    "adult": "700円(中学生以上)",
+    "source": "https://www.city.beppu.oita.jp/sisetu/shieionsen/detail11.html",
+    "asOf": "2026-12-26の写し"
+   }
   }
  ]
 }
