@@ -71,6 +71,7 @@ def apply(shops):
             shop['visit'] = notice
     add_reviews(shops, keys)
     apply_visit_translations(shops, keys)
+    apply_clarifications(shops, keys)
     for line in (ROOT / 'regular89.psv').read_text(encoding='utf-8').splitlines():
         no, *labels = line.split('|')
         require(len(labels) == 5 and all(labels), no)
@@ -187,3 +188,23 @@ def apply_visit_translations(shops, keys):
             require(shop.get('review') and after.startswith(prefix) and prefix != after, label)
             local['holiday' + field.title()] = prefix
         local[field] = after
+
+
+def apply_clarifications(shops, keys):
+    """元の納品ファイルを保ち、照合済みの欄だけを最終案に替える。"""
+    seen = set()
+    for line in (ROOT / 'reviews' / 'clarify92.jsonl').read_text(encoding='utf-8').splitlines():
+        row = json.loads(line)
+        n, lang, field = row['no'], row['lang'], row['field']
+        label = (n, lang, field)
+        require(label not in seen and keys[n] == (row['spot_id'], row['name']), label)
+        seen.add(label)
+        shop = shops[keys[n]]
+        require(field == 'tip' if lang == 'ja' else field in ('note', 'description'), label)
+        dest = shop if lang == 'ja' else shop['world'][lang]
+        text = row['after']
+        require(text.strip() and '://' not in text and '<' not in text, label)
+        require(dest.get(field) in (row['before'], text), (label, 'before differs'))
+        prefix = dest.get('holiday' + field.title(), '')
+        require(text.startswith(prefix), (label, 'holiday prefix'))
+        dest[field] = text
