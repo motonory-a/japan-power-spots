@@ -205,7 +205,7 @@ async function routes(page,key,at) {
     await none(page,at + ' 直リンク');
     if (await key('t:lunch').count() && await key('t:lunch').getAttribute('aria-pressed') === 'true') await key('t:lunch').click();
     await none(page,at + ' 聖地の一覧');
-    if (await key('map').isEnabled().catch(() => false)) { await key('map').click(); await none(page,at + ' 地図の一覧'); }
+    if (await key('map').count() && await key('map').isEnabled().catch(() => false)) { await key('map').click(); await none(page,at + ' 地図の一覧'); }
   }
   await go(page,'food.html');
   if (!await key('query').count()) return; // 一覧ごと取得できない時は、店を1つも出さない
