@@ -64,7 +64,9 @@ def verify(rows):
         region,dates=CALENDAR[normal.hostname]
         require(normal.hostname==holiday.hostname and region==r['area'],n)
         require(all(urlsplit(url).scheme=='https' for url in r['sources']+r['extra_links']),n)
-        require([str(int(d[5:7]))+'/'+str(int(d[8:])) for d in r['special']]==dates.split(),n)
+        expected = [('2026-12-' if d.startswith('12/') else '2027-01-')
+                    + d.split('/')[1].zfill(2) for d in dates.split()]
+        require(list(r['special']) == expected, n)
         require(all(v.strip() for v in r['special'].values()),n)
         counts[region]+=1
     require(counts=={'虎ノ門':104,'麻布台':21,'近鉄':108},counts)
