@@ -241,11 +241,12 @@ export function mountScreen(root, {
       !ja && t.original ? h('p',{class:'pf-note'},t.original) : ''
     ];
     const intro = inHoliday() && local.holidayIntro || local.intro;
-    const note = local.note || (!inHoliday() && local.regularNote);
+    const note = inHoliday() ? local.holidayNote ?? local.note : local.note || local.regularNote;
+    const description = inHoliday() ? local.holidayDescription ?? local.description : local.description;
     return h('div',{class:'pf-world'},
       h('p',{class:'pf-shop',lang:'ja-Latn'},s.reading),
       h('p',{class:'pf-why'},intro),
-      local.description ? h('p',{class:'pf-food-info'},local.description) : '',
+      description ? h('p',{class:'pf-food-info'},description) : '',
       note ? h('p',{class:'pf-food-note'},note) : '');
   }
   function card(s,v,style) {
@@ -487,7 +488,7 @@ export function mountScreen(root, {
       words(s,'tip') ? h('div',{class:'pf-tip'},h('b',{},t.tip),h('p',original,words(s,'tip'))) : '',
       newYear(s),
       holdNotice(s,t.code),
-      visitReview(s,t.code,v.offline),
+      visitReview(s,t.code,v.offline,inside),
       h('dl',{},[...(off || inside ? [] : dated).map(p => [t.fill(p.on === 'weekday' ? 'weekdays' : 'everyday',{a:md(p.from),b:md(p.to)}),p.hours,1]),
         [dated.some(p => p.on === 'weekday' && p.from <= today) ? t.weekend : today <= holiday.until || dated.length ? t.usualHours : t.hours,off || inside ? '' : s.hours,1],[t.closed,words(s,'closed'),1],[t.price,s.price && s.price + '（' + date(s.checked) + '）',1],[t.since,s.since],
         ['',[...needs.filter(k => s[k])].map(k => t[k]).join(' · ')],[t.checked,date(s.checked) + (s.status === 'check' ? ' · ' + t.check : '')]]
@@ -644,7 +645,14 @@ const reviewWords = {
   fr: ['Avant la visite · détails en japonais','Ingrédients et allergies','Réservation','Enfants','Tenue','Horaires et services','Nouvel An','Pour les conditions non précisées, contactez le commerce','À confirmer auprès du commerce','Fermé le mercredi','Fermé le dimanche et les jours fériés', 'Fermé le mardi', 'Fermé le mercredi et le jeudi', 'Fermé le mercredi et le dimanche'],
   es: ['Antes de ir · detalles en japonés','Ingredientes y alergias','Reservas','Niños','Vestimenta','Horario y servicios','Año Nuevo','Consulta al local sobre las condiciones no indicadas','Consulta al local','Cierra los miércoles','Cierra domingos y festivos', 'Cierra los martes', 'Cierra miércoles y jueves', 'Cierra miércoles y domingos']
 };
-function visitReview(s, code, offline) {
+const visitCaution = {
+  en:'For holiday hours, use the daily schedule above. Other visit details',
+  zh:'年末年初營業時間請以上方每日公告為準。其他到店須知',
+  ko:'연말연시 영업시간은 위의 날짜별 안내를 확인하세요. 기타 방문 안내',
+  fr:'Pour les fêtes, consultez les horaires par jour ci-dessus. Autres informations',
+  es:'En estas fiestas, consulte los horarios por día de arriba. Otros detalles'
+};
+function visitReview(s, code, offline, inside) {
   if (!s.review) return '';
   const words = reviewWords[code] || reviewWords.ja;
   const {facts,refs} = s.review;
@@ -657,6 +665,15 @@ function visitReview(s, code, offline) {
   box.append(h('p',{},words[Object.keys(facts).length && !s.review.ask ? 7 : 8]));
   box.addEventListener('toggle', () => {
     if (!box.open || box.querySelector('dl')) return;
+    const local = inside && s.world?.[code];
+    if (local) {
+      for (const field of ['note','description']) {
+        const prefix = field === 'note' ? local.holidayNote : local.holidayDescription;
+        if (prefix == null) continue;
+        box.append(h('p',{},h('strong',{},visitCaution[code])),
+          h('p',{class:'pf-visit-extra'},local[field].slice(prefix.length).trim()));
+      }
+    }
     box.append(h('dl',{},keys.filter(k => facts[k]).map(k => [
       h('dt',{},words[keys.indexOf(k)+1]),h('dd',{lang:'ja'},facts[k])
     ])));
