@@ -489,7 +489,7 @@ export function mountScreen(root, {
       holdNotice(s,t.code),
       visitReview(s,t.code,v.offline),
       h('dl',{},[...(off || inside ? [] : dated).map(p => [t.fill(p.on === 'weekday' ? 'weekdays' : 'everyday',{a:md(p.from),b:md(p.to)}),p.hours,1]),
-        [dated.some(p => p.on === 'weekday' && p.from <= today) ? t.weekend : today <= holiday.until || dated.length ? t.usualHours : t.hours,off || inside ? '' : s.hours,1],[t.closed,words(s,'closed'),1],[t.price,s.price && s.price + '（' + date(s.checked) + '）',1],[t.since,s.since],
+        [dated.some(p => p.on === 'weekday' && p.from <= today) ? t.weekend : today <= holiday.until || dated.length ? t.usualHours : t.hours,off || inside || !s.hours ? '' : s.world?.[t.code]?.hours89 || s.hours,!s.world?.[t.code]?.hours89],[t.closed,words(s,'closed'),1],[t.price,s.price && s.price + '（' + date(s.checked) + '）',1],[t.since,s.since],
         ['',[...needs.filter(k => s[k])].map(k => t[k]).join(' · ')],[t.checked,date(s.checked) + (s.status === 'check' ? ' · ' + t.check : '')]]
         .filter(([,x]) => x).map(([k,x,jp]) => [h('dt',{},k || t.filter),h('dd',jp ? original : {},String(x))])),
       h('p',{class:'pf-notice'},t.change),
@@ -657,6 +657,10 @@ function visitReview(s, code, offline) {
   box.append(h('p',{},words[Object.keys(facts).length && !s.review.ask ? 7 : 8]));
   box.addEventListener('toggle', () => {
     if (!box.open || box.querySelector('dl')) return;
+    // Regular times are shown separately, never in the holiday schedule.
+    const hours = s.world?.[code]?.hours89;
+    if (hours && (!s.hours || (s.review.ask && !s.world[code].holidayNote)))
+      box.append(h('p',{}, s.hours ? screenWords(code).usualHours + ' ' : '', hours));
     box.append(h('dl',{},keys.filter(k => facts[k]).map(k => [
       h('dt',{},words[keys.indexOf(k)+1]),h('dd',{lang:'ja'},facts[k])
     ])));
