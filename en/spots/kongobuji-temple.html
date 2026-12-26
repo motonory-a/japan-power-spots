@@ -26,6 +26,21 @@
 <link rel="stylesheet" href="../en.css">
 <link rel="stylesheet" href="../../assets/css/edition.css">
 <link rel="manifest" href="../../manifest.webmanifest">
+<link rel="preload" as="fetch" crossorigin href="../../data/food-shops/index.json">
+<link rel="preload" as="fetch" crossorigin href="../../data/food-shops/30.json">
+<link rel="stylesheet" data-pf href="../../assets/css/psj-food.css">
+<link rel="modulepreload" href="../../assets/js/psj-food/spot-page.mjs">
+<link rel="modulepreload" href="../../assets/js/psj-food/near.mjs">
+<link rel="modulepreload" href="../../assets/js/psj-food/edition.mjs">
+<link rel="modulepreload" href="../../assets/js/psj-food/settings.mjs">
+<link rel="modulepreload" href="../../assets/js/psj-food/screen.mjs">
+<link rel="modulepreload" href="../../assets/js/psj-food/screen-labels.mjs">
+<link rel="modulepreload" href="../../assets/js/psj-food/labels.mjs">
+<link rel="modulepreload" href="../../assets/js/psj-food/catalog.mjs">
+<link rel="modulepreload" href="../../assets/js/psj-food/map.mjs">
+<link rel="modulepreload" href="../../assets/js/psj-food/session.mjs">
+<link rel="modulepreload" href="../../assets/js/psj-food/storage.mjs">
+<script type="module" async src="../../assets/js/psj-food/spot-page.mjs" data-food="osm-w1363855538" data-file="30.json"></script>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"TouristAttraction","name":"Kongobuji Temple","alternateName":"金剛峯寺","url":"https://motonory-a.github.io/japan-power-spots/en/spots/kongobuji-temple.html","description":"Kongōbu-ji (金剛峯寺) is the ecclesiastic head temple of Kōyasan Shingon Buddhism, located on Mount Kōya , Wakayama Prefecture, Japan. Its name means Vajra Peak Temple. It is part of the \"Sacred Sites and Pilgrimage Routes in the Kii Mountain Range\" UNESCO World Heritage Site.","geo":{"@type":"GeoCoordinates","latitude":34.21388,"longitude":135.58369},"address":{"@type":"PostalAddress","addressRegion":"Wakayama","addressCountry":"JP"},"sameAs":["https://www.wikidata.org/wiki/Q1203429","https://en.wikipedia.org/wiki/Kong%C5%8Dbu-ji","https://www.koyasan.or.jp/"]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Japan Power Spot Journey","item":"https://motonory-a.github.io/japan-power-spots/en/"},{"@type":"ListItem","position":2,"name":"All spots","item":"https://motonory-a.github.io/japan-power-spots/en/spots/"},{"@type":"ListItem","position":3,"name":"Kongobuji Temple","item":"https://motonory-a.github.io/japan-power-spots/en/spots/kongobuji-temple.html"}]}</script>
@@ -75,7 +90,7 @@
       <p><a class="btn-sub en-btn" href="https://www.google.com/maps/search/?api=1&query=34.21388,135.58369" target="_blank" rel="noopener">Open in Google Maps</a></p>
       <div id="spot-map" class="en-spot-map" aria-label="Map of Kongobuji Temple"></div>
     </section>
-    <section class="en-spot-sec en-lucky" id="lucky">
+    <div class="food-near pf pf-embedded pf-static" id="food-near"><section class="pf-main" aria-label="Eat nearby"><p class="pf-place">Kongobuji Temple</p><h3 class="pf-title"><span>Eat nearby</span></h3><p class="pf-sub">Places to stop before or after your visit</p><div class="pf-seg" aria-hidden="true"><button type="button" disabled aria-pressed="false">Morning</button><button type="button" disabled aria-pressed="true">Lunch</button><button type="button" disabled aria-pressed="false">Snack</button><button type="button" disabled aria-pressed="false">Dinner</button></div><div class="pf-bar"><h4>More places<span class="pf-n">2 places</span></h4><div class="pf-tools" style="min-height:44px"></div></div><article class="pf-card pf-card-near"><div class="pf-top"><div class="pf-text"><p class="pf-way pf-way-none"><span class="pf-i" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 21.5s-6.8-6.3-6.8-11.3a6.8 6.8 0 0113.6 0c0 5-6.8 11.3-6.8 11.3z"/><circle cx="12" cy="10" r="2.4"/></svg></span>See official site for location</p><h4 class="pf-name" lang="ja">花菱</h4><p class="pf-shop">Restaurant</p></div></div><p class="pf-why" lang="ja">明治から高野山で料理を手がけ、寺の行事とも縁のある店。千手院橋で食事の時間を長めに取れるなら、精進料理の楊柳膳を候補にしたい。</p><div class="pf-foot"><span class="pf-date">Checked 2026.12.26</span><a class="pf-more" data-track="none" href="https://www.hanabishi-web.jp/" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">Official website<span class="pf-i" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M9 5l7 7-7 7"/></svg></span></a></div></article><article class="pf-card pf-card-near"><div class="pf-top"><div class="pf-text"><p class="pf-way pf-way-none"><span class="pf-i" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 21.5s-6.8-6.3-6.8-11.3a6.8 6.8 0 0113.6 0c0 5-6.8 11.3-6.8 11.3z"/><circle cx="12" cy="10" r="2.4"/></svg></span>See official site for location</p><h4 class="pf-name" lang="ja">光海珈琲</h4><p class="pf-shop">Café</p></div></div><p class="pf-why" lang="ja">奥之院の一の橋近くで、高野山で焙煎した豆を山の湧き水で淹れる一杯を。コーヒーフロートには、豆と同じく山で焙煎したカカオものる。</p><div class="pf-foot"><span class="pf-date">Checked 2026.12.26</span><a class="pf-more" data-track="none" href="https://kohmi-kk.com/" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">Official website<span class="pf-i" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M9 5l7 7-7 7"/></svg></span></a></div></article><div class="pf-end"><p>Dish pictures are illustrations</p><p>Hours and closing days may change. Please check the official site before you go.</p></div></section></div><section class="en-spot-sec en-lucky" id="lucky">
       <h2>Your lucky days to visit</h2>
       <p>In Japanese Nine Star Ki, the direction you travel from where you stay matters. Enter your birthday and where you will stay to see good days in the next three months.</p>
       <div class="en-lucky-form">

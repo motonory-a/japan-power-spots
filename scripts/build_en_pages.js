@@ -201,6 +201,21 @@ const FOOT = `<footer class="en-foot">
 </footer>
 `;
 
+// 参拝グルメ(psj-food):店を確かめてある聖地のページだけに入口を入れる。ほかのページでは何も読まない。
+const FOOD = fs.existsSync(r('data/food-shops/index.json')) ? JSON.parse(fs.readFileSync(r('data/food-shops/index.json'), 'utf8')) : { spots: {}, prefs: {} };
+const FOOD_PARTS = ['spot-page', 'near', 'edition', 'settings', 'screen', 'screen-labels', 'labels', 'catalog', 'map', 'session', 'storage'];
+// 最初の店はHTMLに書いておく。部品が届く前・動かない時にも見える
+const FOOD_HTML = Object.keys(FOOD.spots).length ? JSON.parse(require('child_process').execFileSync(process.execPath, [r('scripts/food_static.mjs')], { encoding: 'utf8', maxBuffer: 1 << 26 })) : {};
+function foodHead(s) {
+  const spot = FOOD.spots[s.id];
+  if (!spot) return '';
+  // 一覧と県の店も head から取り始める(near.mjs の fetch と同じ条件にしておくと、二重に取らない)
+  return ['index.json', FOOD.prefs[spot.pref].file].map((f) => `<link rel="preload" as="fetch" crossorigin href="../../data/food-shops/${esc(f)}">\n`).join('') +
+    '<link rel="stylesheet" data-pf href="../../assets/css/psj-food.css">\n' +
+    FOOD_PARTS.map((m) => `<link rel="modulepreload" href="../../assets/js/psj-food/${m}.mjs">`).join('\n') +
+    `\n<script type="module" async src="../../assets/js/psj-food/spot-page.mjs" data-food="${esc(s.id)}" data-file="${esc(FOOD.prefs[spot.pref].file)}"></script>\n`;
+}
+
 // ---------- スポットのページ ----------
 function spotPage(p) {
   const { s, name, slug } = p;
@@ -233,7 +248,7 @@ function spotPage(p) {
   const data = { q: s.wikidata, n: name, j: s.name, lat: s.lat, lon: s.lon, s: slug, c: s.category, p: s.prefecture_code };
   const gmaps = 'https://www.google.com/maps/search/?api=1&query=' + s.lat + ',' + s.lon;
 
-  return head({ title, desc, url, extra: `<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+  return head({ title, desc, url, extra: foodHead(s) + `<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
 <script type="application/ld+json">${JSON.stringify(ld).replace(/</g, "\\u003c")}</script>
 <script type="application/ld+json">${JSON.stringify(crumbs).replace(/</g, "\\u003c")}</script>
 ` }) + `<main class="en-spot">
@@ -263,7 +278,7 @@ ${BITE_ON && BITE_OF[s.wikidata] ? '    ' + biteSection(BITE_OF[s.wikidata], '..
       <p><a class="btn-sub en-btn" href="${gmaps}" target="_blank" rel="noopener">Open in Google Maps</a></p>
       <div id="spot-map" class="en-spot-map" aria-label="Map of ${esc(name)}"></div>
     </section>
-    <section class="en-spot-sec en-lucky" id="lucky">
+    ${FOOD_HTML[s.id] || ''}<section class="en-spot-sec en-lucky" id="lucky">
       <h2>Your lucky days to visit</h2>
       <p>In Japanese Nine Star Ki, the direction you travel from where you stay matters. Enter your birthday and where you will stay to see good days in the next three months.</p>
       <div class="en-lucky-form">
@@ -372,8 +387,18 @@ const EDITION_URLS = fs.readdirSync(r('data/editions')).filter((f) => f.endsWith
   .filter((ed) => ed.live).flatMap((ed) => [ed.lang + '/cities/', ed.lang + '/guide/', ed.lang + '/finder/', ed.lang + '/plan/']
     .concat(ed.cities.filter((c) => ed.buildCities.indexOf(c.key) !== -1).map((c) => ed.lang + '/cities/' + c.slug + '/')))
   .map((u) => [SITE + u, 'weekly']);
-const urls = [[SITE, 'daily'], [SITE + 'onsen/', 'monthly'], [SITE + 'privacy/', 'monthly'], [SITE + 'en/', 'weekly']].concat(EDITION_URLS, [ [SITE + 'zh/', 'weekly'], [SITE + 'ko/', 'weekly'], [SITE + 'fr/', 'weekly'], [SITE + 'es/', 'weekly'], [SITE + 'en/spots/', 'weekly']]).concat(
-  ['', 'en/', 'zh/', 'ko/', 'fr/', 'es/'].flatMap((l) => ['gourmet', 'gourmet-guide', 'gourmet-shrine', 'ranking'].map((g) => [SITE + l + g + '.html', 'monthly'])),
+// 特集一覧に掲載した記事だけを登録。下書きのHTMLは列挙しない。
+// The en-pages job already uses Python 3. Parse attributes, never markup in comments.
+const articles = JSON.parse(require('child_process').execFileSync('python3',
+  [r('scripts/season_links.py'), r('season/index.html')], {encoding:'utf8'}));
+if (!articles.length) throw new Error('特集一覧のリンクを確認してください');
+const seasonUrls = [[SITE + 'season/', 'weekly']];
+for (const name of articles) {
+  const html = fs.readFileSync(r('season/' + name), 'utf8');
+  if (!/<meta\b[^>]*\bnoindex\b/i.test(html)) seasonUrls.push([SITE + 'season/' + name, 'monthly']);
+}
+const urls = [[SITE, 'daily'], [SITE + 'onsen/', 'monthly'], [SITE + 'privacy/', 'monthly'], [SITE + 'en/', 'weekly']].concat(seasonUrls, EDITION_URLS, [ [SITE + 'zh/', 'weekly'], [SITE + 'ko/', 'weekly'], [SITE + 'fr/', 'weekly'], [SITE + 'es/', 'weekly'], [SITE + 'en/spots/', 'weekly']]).concat(
+  ['', 'en/', 'zh/', 'ko/', 'fr/', 'es/'].flatMap((l) => ['food', 'gourmet', 'gourmet-guide', 'gourmet-shrine', 'ranking'].map((g) => [SITE + l + g + '.html', 'monthly'])),
   pages.map((p) => [SITE + 'en/spots/' + p.slug + '.html', 'monthly']));
 fs.writeFileSync(r('sitemap.xml'), '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
   urls.map(([u, f]) => `  <url>\n    <loc>${u}</loc>\n    <lastmod>${today}</lastmod>\n    <changefreq>${f}</changefreq>\n  </url>`).join('\n') + '\n</urlset>\n');
