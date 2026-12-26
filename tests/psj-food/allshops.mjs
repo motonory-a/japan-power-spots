@@ -105,6 +105,7 @@ function readAll({spots,language,siteRoot}) {
           review.open = true;
           review.dispatchEvent(new Event('toggle'));
           proof = {
+            extra:review.querySelector('.pf-visit-extra')?.textContent || '',
             notes:[...review.querySelectorAll('dd')].map(x => x.textContent),
             links:[...review.querySelectorAll('a')].map(a => a.href)
           };
@@ -168,8 +169,11 @@ await check('A 期間中の全店×前後を含む12日×6言語:日別表に無
         if (language !== 'ja') {
           const local = s.world[language], special = holiday.includes(day);
           const intro = special && local.holidayIntro || local.intro;
-          const note = local.note || (!special && local.regularNote);
-          const description = local.description;
+          const note = special ? local.holidayNote ?? local.note : local.note || local.regularNote;
+          const description = special ? local.holidayDescription ?? local.description : local.description;
+          const extra = special && (local.holidayNote != null ? local.note.slice(local.holidayNote.length)
+            : local.holidayDescription != null ? local.description.slice(local.holidayDescription.length) : '');
+          assert.equal(r.proof?.extra || '', extra ? extra.trim() : '', at + ' 来店補足');
           if (special && [local.regularNote, local.holidayIntro && local.intro].some(x => x && (r.card.includes(x) || r.detail.includes(x)))) bad.push(at + ' 通常時刻');
           for (const word of [intro, description, note, s.reading].filter(Boolean)) {
             if (!r.card.includes(word) || !r.detail.includes(word)) bad.push(at + ' 翻訳・読みの欠落 ' + word);
@@ -178,7 +182,7 @@ await check('A 期間中の全店×前後を含む12日×6言語:日別表に無
         if (!holiday.includes(day)) continue;
         if (!r.ruled) bad.push(at + ' 年末年始の欄が無い');
         // 予約締切などの個別条件だけを除き、通常営業時間の混入は引き続き検出する。
-        const visit = language === 'ja' ? s.visit : s.visit && (s.world[language].note || s.world[language].description);
+        const visit = language === 'ja' ? s.visit : s.visit && ((s.world[language].holidayNote ?? s.world[language].note) || (s.world[language].holidayDescription ?? s.world[language].description));
         if (visit) assert(r.detail.includes(visit) && r.card.includes(visit), at + ' 来店条件');
         const outside = [r.detail, r.card.replace(r.rest,'')].map(text =>
           text.replaceAll(s.name,'').replace(visit || '', '').match(CLOCK)).find(Boolean);

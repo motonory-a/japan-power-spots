@@ -70,6 +70,7 @@ def apply(shops):
             require(shop['name'] == name and notice and 'visit' not in shop, num)
             shop['visit'] = notice
     add_reviews(shops, keys)
+    apply_visit_translations(shops, keys)
     for n in HELD:
         del shops[keys[n]]
 
@@ -149,3 +150,35 @@ def add_reviews(shops, keys):
             }
             for code, local in shop['world'].items():
                 local['description'] = labels[code]
+
+
+def apply_visit_translations(shops, keys):
+    """FOOD-LANG-74 は日本語版の保留・訂正を適用した後で照合する。"""
+    import re
+    seen = set()
+    for line in (ROOT / 'reviews' / 'lang74.jsonl').read_text(encoding='utf-8').splitlines():
+        row = json.loads(line)
+        n = row['no']
+        root, lang, field = row['path'].split('.')
+        label = (n, row['path'])
+        require(label not in seen and root == 'world' and lang in ('en', 'zh', 'ko', 'fr', 'es')
+                and field in ('description', 'note'), label)
+        seen.add(label)
+        require(keys[n] == (row['spot_id'], row['name_ja']) and n not in HELD, label)
+        shop = shops[keys[n]]
+        local = shop['world'][lang]
+        before, after = row['before'], row['after']
+        require(isinstance(before, str) and isinstance(after, str) and after.strip()
+                and '://' not in after and not re.search(r'<[a-zA-Z/]', after), label)
+        current = local.get(field, '')
+        # 再実行は何もしない。新しい原稿との競合なら生成前に止める。
+        if current == after:
+            continue
+        require(current == before, (label, 'before differs'))
+        if re.search(r'\d:\d\d', after):
+            # 通常時刻のある補足だけ年末年始は詳細の折りたたみへ移す。
+            # 250、296の英語は旧案内を置換する差分なので旧文を戻さない。
+            prefix = before if after.startswith(before) else after.partition(' Regular hours')[0]
+            require(shop.get('review') and after.startswith(prefix) and prefix != after, label)
+            local['holiday' + field.title()] = prefix
+        local[field] = after
