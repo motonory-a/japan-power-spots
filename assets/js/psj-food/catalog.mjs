@@ -104,7 +104,7 @@ export function normalize(raw, pref, today = jstDate()) {
     use:['takeout','goods','bar'].includes(raw.use) ? raw.use : '',
     periods:(Array.isArray(raw.periods) ? raw.periods : []).filter(p => isDay(p?.from) && isDay(p?.to) && clean(p.hours))
       .map(p => ({from:p.from, to:p.to, on:p.on === 'weekday' ? 'weekday' : 'all', not:strings(p.not).filter(isDay), hours:clean(p.hours), source:webLink(p.source)})),
-    condition:['group','guest','reserve'].includes(raw.condition?.type) ? {type:raw.condition.type,
+    condition:['group','guest','reserve','reserveDinner'].includes(raw.condition?.type) ? {type:raw.condition.type,
       min:Number.isInteger(raw.condition.min) ? raw.condition.min : null} : null,
     since:Number.isInteger(raw.since) && raw.since > 0 ? raw.since : null
   };

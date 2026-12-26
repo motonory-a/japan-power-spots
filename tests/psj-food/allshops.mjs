@@ -109,6 +109,18 @@ function readAll({spots,language,siteRoot}) {
     return {out,lunch};
   })();
 }
+import {screenWords} from '../../assets/js/psj-food/screen-labels.mjs';
+function checkReservation(shop,row,lang) {
+  const expected = new Map([['地酒と和食 三十三間堂','reserveDinner'],['鉄板焼 石心亭','reserve'],['和田屋','reserve']]).get(shop.name);
+  if (expected) {
+    const label=screenWords(lang)[expected];
+    assert.equal(shop.condition?.type,expected,shop.name);
+    assert.ok(row.card.includes(label) && row.detail.includes(label),shop.name+' '+lang+' '+label);
+  }
+  if (['夢香台 駿河屋','ロビーラウンジ グランジュール'].includes(shop.name)) {
+    assert.ok(!shop.condition,shop.name);
+  }
+}
 const CLOCK = /(?:\d{1,2}|[一二三四五六七八九十]+)\s*(?:[:：]\s*\d{2}|時(?!間))/;
 const all = Object.keys(index.spots);
 const find = r => { const [pref,id] = JSON.parse(r.key); return shops.find(s => s.pref === pref && s.spot_id === id && s.name === r.name); };
@@ -135,6 +147,7 @@ await check('A 期間中の全店×前後を含む12日×6言語:日別表に無
       for (const r of rows) {
         const s = find(r), at = day + ' ' + language + ' ' + (s?.name || r.key), table = s?.days || {}, now = table[day];
         if (!s) { bad.push(at + ' 店が合わない'); continue; }
+        checkReservation(s,r,language);
         if (language !== 'ja') {
           const local = s.world[language], special = holiday.includes(day);
           const intro = special && local.holidayIntro || local.intro;

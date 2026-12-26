@@ -15,6 +15,7 @@ const words = {
   group: ['団体の予約だけ','Group bookings only','僅限團體預約','단체 예약만 가능','Groupes sur réservation uniquement','Solo grupos con reserva'],
   groupMin: ['{n}人以上・要予約','Groups of {n} or more, by reservation','{n}人以上・需預約','{n}명 이상·예약 필요','Groupes de {n} personnes ou plus, sur réservation','Grupos de {n} o más, con reserva'],
   guest: ['宿泊者だけ','Overnight guests only','僅限住宿客人','숙박객만 이용 가능','Clients de l’hôtel uniquement','Solo huéspedes'],
+  reserveDinner: ['夕食は完全予約制','Dinner by reservation only','晚餐須預約','저녁은 예약 필수','Dîner sur réservation uniquement','Cena solo con reserva'],
   reserve: ['予約が必要','Reservation needed','需預約','예약 필요','Réservation nécessaire','Reserva necesaria'],
   walkN: ['徒歩{n}分','{n} min walk','步行{n}分鐘','도보 {n}분','{n} min à pied','{n} min a pie'],
   place: ['場所は公式の案内で','See official site for location','位置請見官方資訊','위치는 공식 안내 참조','Lieu : voir le site officiel','Ubicación: ver web oficial'],
