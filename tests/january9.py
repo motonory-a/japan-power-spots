@@ -21,13 +21,16 @@ for name in names:
     desc = re.findall(r'<meta (?:name="description"|property="og:description") content="([^"]+)"', article)
     assert len(desc) == 2 and desc[0] == desc[1] and desc[0] not in descriptions, name
     descriptions.add(desc[0])
-    links = set(re.findall(r'href="(2027-\d+.html)"', article))
+    # The language switcher also contains a link to this page.
+    related = re.search(r'<ul class="related">(.*?)</ul>', article, re.S)
+    assert related, name
+    links = set(re.findall(r'href="(2027-\d+.html)"', related.group(1)))
     assert len(links) >= 2 and links <= names - {name}, name
 print('9 articles, 18 related links, 10 sitemap entries OK')
 seven = Path("season/2027-07.html").read_text()
 eight = Path("season/2027-08.html").read_text()
-assert all(t in seven for t in ["13時に練り行列", "14時から祈願", "15時から豆まき", "11時30分に練行列", "12時20分から、大殿前", "r9_mamemaki_form.pdf", "schedule/setsubun.pdf"])
+assert all(t in seven for t in ["練行列と祈願法要の後", "15:00", "50,000円", "大殿前の特設舞台で12:20", "r9_mamemaki_form.pdf", "schedule/setsubun.pdf"])
 assert "2026年は12時20分" not in seven
-assert eight.count("本殿内に入って参拝できません") >= 2
+assert "2月8日の初午祭は、本殿の中に入っての参拝はできません" in eight
 assert "東京別院の2027年の案内はまだ" not in eight
-assert "toyokawainari-tokyo.jp/wp/?p=1530" in eight and "王子稲荷神社の凧市は今年の発表" in eight
+assert "toyokawainari-tokyo.jp/wp/?p=1530" in eight and "豊川の案内から推測せず、北区の公式で確認" in eight
