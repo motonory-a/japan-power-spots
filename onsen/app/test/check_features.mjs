@@ -34,7 +34,7 @@ const src = Object.fromEntries(files.map((x) => [x, fs.readFileSync(p(x), "utf8"
 const find = (rx) => files.filter((x) => rx.test(src[x]));
 check("鍵らしき文字列(appl_…・sk-…・AIza…・秘密鍵)が無い", find(/appl_[A-Za-z0-9]{6,}|\bsk-[A-Za-z0-9]{8,}|AIza[0-9A-Za-z_-]{10,}|-----BEGIN/).length === 0);
 check("外へ送る処理(fetch・XMLHttpRequest・WebSocket・axios)が無い", find(/\bfetch\s*\(|XMLHttpRequest|WebSocket|axios/).length === 0, ` (${find(/\bfetch\s*\(|XMLHttpRequest|WebSocket|axios/).join(", ")})`);
-check("AI(Anthropic・OpenAI・Gemini など)を使っていない", find(/anthropic|openai|gemini|api\.claude/i).length === 0);
+check("AI(Anthropic・OpenAI・Gemini など)を使っていない", find(/anthropic|openai(?!r\.php)|gemini|api\.claude/i).length === 0);
 check("別の保存APIは追加しない", find(/AsyncStorage|SecureStore|writeAsStringAsync|FileSystem\./).length === 0);
 const code = files.filter((x) => x.endsWith(".js"));
 const urls = code.flatMap((x) => [...src[x].matchAll(/https?:\/\/[^\s"'`)$]+/g)].map((mm) => `${x}:${mm[0]}`));
