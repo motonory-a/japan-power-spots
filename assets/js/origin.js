@@ -189,7 +189,11 @@
     $('address-search').addEventListener('click', searchAddress);
     $('address').addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); searchAddress(); } });
     $('use-gps').addEventListener('click', useGps);
-    $('origin-map-box').addEventListener('toggle', function () { if ($('origin-map-box').open) openMiniMap(); });
+    $('origin-map-box').addEventListener('toggle', function () { if (!$('origin-map-box').open) return;
+      if (!window.loadHomeMap) return openMiniMap();
+      loadHomeMap().then(function () {
+        if ($('origin-map-box').open) openMiniMap();
+      }); });
     renderStatus();
   }
 

@@ -517,7 +517,7 @@ ${hero || `<header class="ed-hero">
     <p class="ed-more"><a href="cities/">${esc(fill(T.allCities, { n: cityCfg.length }))}</a></p>
   </section>
   ${miniCards(depth, '')}
-  <section class="ed-akki" aria-labelledby="h-guide">
+${LANG === 'en' ? fs.readFileSync(r('data/editions/official-guides-en.html'), 'utf8') : ''}  <section class="ed-akki" aria-labelledby="h-guide">
     <img src="../en/img/akki-240.jpg" srcset="../en/img/akki-240.jpg 1x, ../en/img/akki-480.jpg 2x" width="96" height="96" alt="${esc(T.akkiAlt)}" loading="lazy" decoding="async">
     <div>
       <h2 id="h-guide">${esc(T.akkiH)}</h2>
@@ -525,7 +525,7 @@ ${hero || `<header class="ed-hero">
       <p>${T.akkiLinks}</p>
     </div>
   </section>
-  ${heroCredits || cardCredits ? heroCredits + cardCredits + '\n  ' : ''}<p class="ed-credits" data-credits hidden></p>
+  ${LANG === 'en' ? '<link rel="stylesheet" href="../assets/css/store-tile.css">\n  <script src="../assets/js/store-tile.js" defer></script>\n  ' : ''}${heroCredits || cardCredits ? heroCredits + cardCredits + '\n  ' : ''}<p class="ed-credits" data-credits hidden></p>
 </main>
 ` + foot(depth);
 }
