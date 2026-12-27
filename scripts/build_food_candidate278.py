@@ -25,6 +25,20 @@ for row,p in zip(inputs,proof):
     names.add(norm(row['name']))
     assert len(p['translations'])==5 and p['reading'] and all(0<len(t)<=90 for t in p['translations'])
     translations[key(row)]=dict(reading=p['reading'], world={k:{'intro':v} for k,v in zip(['en','zh','ko','fr','es'],p['translations'])})
+    notes=p.get('visitNotes')
+    if notes:
+        assert len(notes)==6 and all(notes)
+        extra=translations[key(row)]
+        for loc,note in zip(extra['world'].values(),notes[1:]):
+            loc['note']=note
+        if p['no']==890:
+            extra['hours']=notes[0]
+        else:
+            extra['visit']=notes[0]
+            extra['days_source']=[p['url']]
+        if 'closedDates' in p:
+            assert p['no']==770
+            extra['days']={day:[0] for day in p['closedDates']}
 with tempfile.TemporaryDirectory() as tmp:
     work=Path(tmp)/'food_shops'
     shutil.copytree(src,work)
@@ -51,5 +65,16 @@ with ZipFile(bundle) as z:
     for k,v in translations.items():
         r=seen[k]
         assert r['world']==v['world'] and r['reading']==v['reading']
-        assert not {'hours','walk_min','days','price'}&r.keys()
+        assert not {'walk_min','price'}&r.keys()
+        for field in ['days','hours','visit','days_source']:
+            assert r.get(field)==v.get(field)
+    by_no={x['research_no']:seen[key(x)] for x in inputs}
+    assert '유자코쇼' in by_no[630]['world']['ko']['intro']
+    assert '加賀麩' in by_no[690]['world']['ko']['intro']
+    assert '肥後よかモン市場' in by_no[930]['world']['zh']['intro']
+    assert by_no[664]['why'].startswith('宮城の野菜')
+    assert '土日祝10:30' in by_no[890]['hours']
+    assert by_no[770]['days']=={d:[0] for d in ('2026-12-31','2027-01-01','2027-01-02','2027-01-03')}
+    assert '要確認' in by_no[786]['visit'] and 'days' not in by_no[786]
+    assert all(loc.get('note') for i in [770,786,890] for loc in by_no[i]['world'].values())
 print('420 unchanged + 55 verified, 5 translations each, edition',idx['edition'])
