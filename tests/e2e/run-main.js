@@ -61,10 +61,13 @@ async function route(page, { blockCdn = false } = {}) {
     check('検索の件数も5万件に', Number((await page.textContent('#count')).replace(/[^0-9]/g, '')) >= 49500);
     check('地図は知名度の高い分だけ表示の案内', (await page.textContent('#map-note')).includes('知名度の高い'));
     check('初期表示：検索結果9,900件以上', Number((await page.textContent('#count')).replace(/[^0-9]/g, '')) >= 9900, await page.textContent('#count'));
-    check('初期表示：地図はCanvasで描画', (await page.$$('#map canvas')).length >= 1);
+    // #85 から、地図は「スポットマップ」を押すまで読み込まない(初回の読み込みを軽くするため)。押してから確かめる
+    check('初期表示：地図はまだ読み込まない(ボタンだけ)', (await page.$$('#map canvas')).length === 0 && !!(await page.$('#show-map')));
+    if (await page.$('#show-map')) { await page.click('#show-map'); await page.waitForSelector('#map canvas', { timeout: 15000 }).catch(() => {}); }
+    check('「スポットマップ」を押すと地図はCanvasで描画', (await page.$$('#map canvas')).length >= 1);
     check('検索結果は20件ずつ表示', (await page.$$('#results .card')).length === 20);
     check('さらに表示ボタン', !!(await page.$('#more-results')));
-    await page.click('#more-results'); await page.waitForTimeout(200);
+    await page.click('#more-results'); await page.waitForFunction(() => document.querySelectorAll('#results .card').length >= 40, null, { timeout: 10000 }).catch(() => {});
     check('さらに表示で40件', (await page.$$('#results .card')).length === 40);
     check('OSM出典表示あり', (await page.textContent('.leaflet-control-attribution')).includes('OpenStreetMap'));
     check('バナーに件数、フッターに出典', /全国[0-9,]+件/.test(await page.textContent('.trial-banner')) && (await page.textContent('footer')).includes('OpenStreetMap'));
@@ -298,6 +301,9 @@ async function route(page, { blockCdn = false } = {}) {
   await page.goto('file://' + target);
   await page.evaluate(() => { const d = document.getElementById('wish-more'); if (d) d.open = true; });
   await page.waitForTimeout(400);
+  // #85 から、地図は「スポットマップ」を押した時に読み込む。押してから、読めない旨が出るかを見る
+  if (await page.$('#show-map')) await page.click('#show-map');
+  await page.waitForFunction(() => document.querySelector('#map').textContent.includes('読み込めません'), null, { timeout: 15000 }).catch(() => {});
   check('地図が読めない旨を表示', (await page.textContent('#map')).includes('読み込めません'));
   await setBD(page, '1974-04-15'); await page.selectOption('#home', '東京都');
   await page.click('#diagnose'); await page.waitForSelector('#recommended .card', { timeout: 20000 }).catch(() => {});
