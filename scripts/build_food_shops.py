@@ -274,7 +274,7 @@ def is_far(r, listed):
     return r['spot_id'] + '|' + r['name'] in listed or r['name'] in RULES['far'] or '徒歩圏外' in text or str(r.get('tip') or '').startswith('足をのばして')
 
 
-def build():
+def build(extra_locales=None):
     today = (datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=9)).date().isoformat()
     errors, shops = [], {}
     listed, walk, gone, use = set(kept('far.json', [])), kept('walk.json', {}), kept('gone.json', {}), kept('use.json', {})
@@ -349,6 +349,8 @@ def build():
         shops[key]['days_source'] = list(dict.fromkeys(re.sub(r'\?doing_wp_cron=[\d.]+$', '', v['source']) for v in table.values()))
     from food_shops.world_pack import apply
     apply(shops)
+    for ident, translation in (extra_locales or {}).items():
+        shops[ident].update(translation)
     rows = sorted(shops.values(), key=lambda r: (PREFS.index(r['pref']), r['spot_id'], r['name']))
     asked = sorted({r['spot_id'] for r in rows})
     spots = json.loads(subprocess.run(['node', os.path.join(ROOT, 'scripts/food_shop_spots.cjs')], input=json.dumps(asked), capture_output=True, text=True, check=True).stdout)
