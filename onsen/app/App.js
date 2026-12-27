@@ -14,6 +14,7 @@ import { PRIVACY_URL, TERMS_URL, CONTACT_EMAIL, SHOW_TATTOO_NG, FREE_REGIONS } f
 import { usePurchases } from "./src/purchases.js";
 import { CARDS, SPEECH_LANG } from "./src/data/cards.js";
 import { STEPS } from "./src/data/etiquette.js";
+import visitEnglish from "./src/data/visitEnglish.json";
 import ALL_PLACES from "./src/data/facilities.json";
 import SPRINGS from "./src/data/springs.json";
 
@@ -175,6 +176,12 @@ function Places({ lang, pur, page, setPage, region, setRegion, setFacility, quer
 
 function Facility({ lang, f, onBack, selected, toggle }) {
   const st = statusOf(f);
+  // Use the exact source text as a key so edits never inherit an old price.
+  const detail = key => {
+    const raw = f.visit[key];
+    if (lang !== "en") return raw;
+    return visitEnglish[key][raw] ?? "Translation pending. Check the official site. " + raw;
+  };
   const {hours,price}=visitDates(f.visit.asOf);
   const dated = d => d.undated ? t(lang,"unknownCopy")+" · "+d.date :
     d.copy ? t(lang,"copyLabel")+" · "+d.date : t(lang,"checkedLabel",{date:d.date});
@@ -202,12 +209,12 @@ function Facility({ lang, f, onBack, selected, toggle }) {
         <Text style={s.h3}>{t(lang, "visitInfo")}</Text>
         <Text style={s.label}>{t(lang,"hoursLabel")}</Text>
         <Text style={s.note}>{dated(hours)}</Text>
-        <Text style={s.body}>{f.visit.hours}</Text>
+        <Text style={s.body}>{detail("hours")}</Text>
         <Text style={s.label}>{t(lang,"closedLabel")}</Text>
-        <Text style={s.body}>{f.visit.closed}</Text>
+        <Text style={s.body}>{detail("closed")}</Text>
         <Text style={s.label}>{t(lang,"priceLabel")}</Text>
         <Text style={s.note}>{dated(price)}</Text>
-        <Text style={s.body}>{f.visit.adult}</Text>
+        <Text style={s.body}>{detail("adult")}</Text>
         {lang === "ja" && <Text style={s.note}>{f.visit.asOf}</Text>}
         <Btn kind="sub" label={t(lang, "visitLink")} onPress={() => open(f.visit.source)} />
       </View>
