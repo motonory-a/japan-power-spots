@@ -165,6 +165,12 @@
   }
 
   function open(s) {
+    if (root.HOME_PREVIEW && !root.HOME_PREVIEW.expanded) {
+      root.HOME_PREVIEW.expand().then(function () {
+        if (root.HOME_PREVIEW.expanded) open(s);
+      });
+      return;
+    }
     if (!dlg || !s) return;
     if (!dlg.open) lastFocus = document.activeElement;
     dlg.replaceChildren(build(s));
