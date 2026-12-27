@@ -10,6 +10,12 @@ root = Path(__file__).resolve().parents[1]
 base = 'https://motonory-a.github.io/japan-power-spots/season/'
 expected = Counter([base] + [base + f'2027-{n:02}.html' for n in (*range(1, 9), 16)])
 
+for locale in ('en', 'zh', 'ko', 'fr', 'es'):
+    prefix = base + locale + '/'
+    expected.update([prefix + 'index.html'] + [
+        prefix + f'2027-{n:02}.html' for n in (*range(1, 9), 16)])
+
+
 def urls(path):
     return Counter(x.text for x in ET.parse(path).findall('.//{*}loc'))
 
