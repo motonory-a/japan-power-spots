@@ -102,7 +102,11 @@ try {
     for (const part of [t.checked,'2026.12.26',t.change,t.officialGo]) assert(text.includes(part),part);
     assert.equal(await key('official').getAttribute('href'),'https://okageyokocho.com/tenpo/fukusuke/');
     await fits(page,lang + width + 'detail');
-    if (lang !== 'ja') assert.equal(await page.locator('.pf-detail .pf-why').getAttribute('lang'),'ja');
+    if (lang !== 'ja') {
+      assert(!text.includes(t.original));
+      assert.equal(await page.locator('.pf-detail .pf-world').count(),1);
+      assert.equal(await page.locator('.pf-detail .pf-name').getAttribute('lang'),'ja');
+    }
     await ctx.close();
     done([lang,width,'文字x' + zoom].join(' '));
   }
@@ -225,7 +229,8 @@ try {
     assert.equal(await page.locator('.pf-card',{hasText:'中神茶屋'}).locator('.pf-way').textContent(),'徒歩1分御本殿裏から');
     await page.goto('about:blank');
     await page.goto(base + 'food.html#spot=osm-w755073695');
-    assert.equal(await page.locator('.pf-card',{hasText:'興雲閣'}).locator('.pf-cond').textContent(),'10人以上・要予約');
+    await page.locator('.pf-card').first().waitFor();
+    assert.equal(await page.locator('.pf-card',{hasText:'興雲閣'}).count(),0,'保留の79番は出さない');
     await ctx.close(); done('キーボード・読み上げの名前・見出しの順');
   }
   // 圏外。一度開いた県と保存した店は使え、読んでいない県は「読み込めない」と分かる。
