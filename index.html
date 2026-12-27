@@ -169,6 +169,14 @@
 #faq .faq-links{display:flex;flex-wrap:wrap;gap:.3rem 1.1rem;margin-top:1rem}
 #faq a{color:inherit;text-decoration:underline;text-underline-offset:.2em;padding:.35em 0}
 </style>
+<style>
+#spring-2027[hidden]{display:none}
+#spring-2027 summary{padding:14px 2px;font-weight:bold;cursor:pointer}
+#spring-2027 details{border-top:1px solid #88729755}
+#spring-2027 article{margin:0;padding:8px 0;overflow-wrap:anywhere}
+#spring-2027 article a{display:flex;align-items:center;min-height:44px;text-decoration:underline}
+#spring-2027 strong{font-size:.9em}
+</style>
 </head>
 <body>
 <header class="hero">
@@ -355,6 +363,13 @@
   </section>
 
   <section class="panel"><h2><a href="season/">季節の神社とお寺を歩く 2027年</a></h2><p>初詣や花の見ごろ、祭りの行き方と混み合う時間を紹介します。</p></section>
+
+  <section class="panel" id="spring-2027" aria-labelledby="spring-title" hidden>
+    <h2 id="spring-title">この春の行事</h2>
+    <p class="note">2027年の行事を最終日まで掲載します。会場名を押すと公式案内が開きます。開催時刻や予約の要否、当日の変更はお出かけ前にご確認ください。花の見頃は天候で変わります。</p>
+    <div class="spring-events"></div>
+  </section>
+  <script defer src="assets/js/spring-2027.js"></script>
 
   <!-- 03-5b ご当地グルメ図鑑への入口 -->
   <section class="panel panel-gourmet" aria-label="ご当地グルメ図鑑">
