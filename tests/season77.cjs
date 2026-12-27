@@ -8,7 +8,7 @@ process.chdir(path.join(__dirname, '..'));
 const base = 'https://motonory-a.github.io/japan-power-spots/';
 const root = base + 'season/';
 const langs = {ja:'', en:'en/', 'zh-Hant':'zh/', ko:'ko/', fr:'fr/', es:'es/'};
-const files = ['', ...['01','02','03','04','05','06','16','07','08'].map(n => '2027-'+n+'.html')];
+const files = ['', ...['01','02','03','04','05','06','16','07','08','09','10','11','12','13','14','15','17','18','19','20'].map(n => '2027-'+n+'.html')];
 const href = (dir, file) => root + dir + (file || (dir ? 'index.html' : ''));
 const expected = Object.values(langs).flatMap(dir => files.map(file => href(dir,file)));
 const listed = JSON.parse(execFileSync('python3', ['scripts/season_links.py','season/index.html']));
@@ -21,7 +21,7 @@ assert.deepEqual([...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1])
 function numbers(s) {
   const t = s.normalize('NFKC').replace(/(\d),(?=\d{3})/g,'$1')
     .replace(/(?<!\d)1[월月]|January|janvier|enero/g,'JAN')
-    .replace(/(?<!\d)2[월月]|February|février|febrero|二月|이월/g,'FEB');
+    .replace(/(?<!\d)2[월月]|February|février|febrero|二月(?!堂)|이월(?!당)/g,'FEB');
   return [(t.match(/JAN|FEB/g)||[]), (t.match(/\d+:\d+|\d+/g)||[])];
 }
 
