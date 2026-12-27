@@ -1,0 +1,47 @@
+# サイト本体(日本語・6言語のページ)のテストを、PRの時点で自動で動かす。品質テスト係 2026-12-27 追加。
+# ねらい:ページの作りを変えたPRで、古いテストが落ちるのを「取り込む前」に見つける(12/24・12/27 に同じ種類の失敗が続いたため)。
+# テストを走らせるだけで、何も書き込まない・公開しない。AIは使わない。公開リポジトリなので Actions は無料。
+name: サイトのテスト(本体・ブラウザ)
+on:
+  pull_request:
+    paths-ignore: ['ai-reports/**', 'ai-requests/**', 'ig/**', 'ios-app/**', 'kanji-name/**', 'onsen/**', 'omikuji-lens/**', '**/*.md']
+  push:
+    branches: [main]
+    paths-ignore: ['ai-reports/**', 'ai-requests/**', 'ig/**', 'ios-app/**', 'kanji-name/**', 'onsen/**', 'omikuji-lens/**', '**/*.md']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: site-tests-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: tests/e2e/package-lock.json
+      - name: ブラウザのテストの部品
+        working-directory: tests/e2e
+        run: |
+          npm ci --no-audit --no-fund
+          npx playwright install --with-deps chromium
+      - name: データ・日付・九星・リンクなど(1本ずつ。速さの検査があるので並べない)
+        run: for f in tests/run-*.js; do echo "== $f"; node "$f"; done
+      - name: 季節の特集(1月)
+        run: python3 tests/january9.py
+      - name: 参拝グルメ
+        run: for f in tests/psj-food/*.test.mjs; do node --test "$f"; done
+      - name: ストアの絵・事実の直し
+        run: |
+          node tests/store-tile.test.cjs
+          node tests/site-fact-432.cjs
+          NODE_PATH=tests/e2e/node_modules node tests/season77.cjs
+          NODE_PATH=tests/e2e/node_modules node tests/fact-pages432.cjs
+      - name: ブラウザで動かす(PC・スマホ)
+        working-directory: tests/e2e
+        run: npm test
