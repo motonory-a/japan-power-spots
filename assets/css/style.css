@@ -405,7 +405,7 @@ h2::before{width:20px;height:20px;background:url(../img/flower-of-life-icon.svg)
 .stamp-head h3{margin:0 0 10px;font-size:18px}
 .stamp-count{margin:0;font-family:var(--serif);font-weight:700;color:var(--gold-text);font-size:18px}
 .stamp-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:6px}
-.stamp{position:relative;display:flex;align-items:center;justify-content:center;aspect-ratio:1;border:1px dashed #E2D6EA;border-radius:50%;font-size:12px;color:#8E85A0;background:#fff}
+.stamp{position:relative;display:flex;align-items:center;justify-content:center;aspect-ratio:1;border:1px dashed #E2D6EA;border-radius:50%;font-size:12px;color:#655473;background:#fff}
 .stamp.on{border:1.5px solid var(--gold);color:var(--ink);font-weight:bold;background:#fff url(../img/flower-of-life-soft.svg) center/88% no-repeat;box-shadow:0 2px 8px rgba(210,174,104,.35)}
 .stamp-name{position:relative;z-index:1}
 .stamp-cats{margin:12px 0 0;font-size:13px;color:var(--muted)}
@@ -625,8 +625,8 @@ footer .copyurl.done{background:rgba(255,255,255,.22);color:#fff}
 .detail-courses .btn-sub{margin:6px 8px 0 0}
 
 /* LINEで教える（v3.12） */
-.btn-line-report{background:#06C755;border-color:#06C755;color:#fff}
-.btn-line-report:hover{background:#05B34C;color:#fff}
+.btn-line-report{background:#06C755;border-color:#06C755;color:#053618}
+.btn-line-report:hover{background:#05B34C;color:#053618}
 
 /* 運営者情報（v3.12.2） */
 .operator{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:0 0 14px;font-size:15px}
@@ -701,7 +701,7 @@ footer .copyurl.done{background:rgba(255,255,255,.22);color:#fff}
 .gp-photos{display:grid;grid-template-columns:repeat(4,1fr)}
 .gp-photos img{width:100%;aspect-ratio:1/1;object-fit:cover;display:block;filter:brightness(1.05) saturate(1.08)}
 .gp-text{display:block;padding:14px 16px 16px;text-align:center}
-.gp-kicker{display:block;font-size:12.5px;color:#a0784a;font-weight:600}
+.gp-kicker{display:block;font-size:12.5px;color:#655473;font-weight:600}
 .gp-title{display:block;font-family:"Shippori Mincho",serif;font-size:24px;color:#3F2A5E;margin:2px 0}
 .gp-sub{display:block;font-size:14px;color:#5a4636}
 .gp-cta{display:inline-block;margin-top:10px;background:#C0392B;color:#fff;border-radius:999px;padding:8px 20px;font-weight:700;font-size:14.5px}
@@ -723,3 +723,8 @@ footer .copyurl.done{background:rgba(255,255,255,.22);color:#fff}
 @media (max-width: 375px) {
   #toplink .lang-links { flex-wrap: wrap; max-width: 100%; justify-content: flex-end; }
 }
+
+/* 保存・コース選択。チェック欄は文字も含めて操作する */
+.keep-btn,.course-chip,.course-stop-name,.col-tab,.copyurl,label.check,#collection-clear{min-height:44px}
+.keep-btn,.stamp-name,.course-leg,.report-link,.lang-link,.small.src{font-size:14px}
+label.check,.onsen-guide{display:inline-flex;align-items:center;min-height:44px}
