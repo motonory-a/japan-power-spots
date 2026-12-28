@@ -1,6 +1,8 @@
 {
- "checked": "2026-12-21",
- "bad": [],
+ "checked": "2026-12-28",
+ "bad": [
+  "かさの家"
+ ],
  "links": {
   "Vermillion - espresso bar & info.": {
    "url": "https://www.vermillioncafe.com/",
@@ -56,7 +58,7 @@
   },
   "かさの家": {
    "url": "http://www.kasanoya.com/",
-   "status": 200
+   "status": "<urlopen error timed out>"
   },
   "スターバックス コーヒー 太宰府天満宮表参道店": {
    "url": "https://www.starbucks.co.jp/store/concept/dazaifu/",
