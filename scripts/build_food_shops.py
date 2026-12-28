@@ -356,6 +356,11 @@ def build(*, include_selected=True):
     from food_shops.world_pack import apply
     apply(shops)
     for ident, translation in (extra_locales or {}).items():
+        if 'days' in translation:
+            # Retain other verified dates and their sources alongside the four closures.
+            base = shops[ident]
+            translation = {**translation, 'days': {**base.get('days', {}), **translation['days']},
+                           'days_source': list(dict.fromkeys(base.get('days_source', []) + translation['days_source']))}
         shops[ident].update(translation)
     rows = sorted(shops.values(), key=lambda r: (PREFS.index(r['pref']), r['spot_id'], r['name']))
     asked = sorted({r['spot_id'] for r in rows})

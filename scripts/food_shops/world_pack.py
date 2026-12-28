@@ -112,6 +112,9 @@ def add_reviews(shops, keys):
             else:
                 for day in (['2027-01-01'] if n == 203 else ['2027-01-02','2027-01-03']):
                     shop.get('days', {}).pop(day, None)
+        if n == 279:
+            # The shop says 20:00, the seasonal table says 20:30. Keep only shared hours.
+            shop['hours'] = '11:00～21:00'
         if n in (65,120,126,127,412):
             shop.pop('hours', None)
             shop.pop('reserve_url', None)

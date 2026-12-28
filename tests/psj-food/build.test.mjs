@@ -70,14 +70,16 @@ test('点検05:前の号の「営業」257行は、05を取り込むと1行も�
     cpSync(join(root,'scripts/food_shops'),join(box,'scripts/food_shops'),{recursive:true});
     cpSync(join(root,'scripts/build_food_shops.py'),join(box,'scripts/build_food_shops.py'));
     mkdirSync(join(box,'inbox'));
-    const now = readdirSync(join(box,'scripts/food_shops/days')).filter(f => !f.startsWith('99_'));
+    const before = readdirSync(join(box,'scripts/food_shops/days')).sort();
+    assert(before.includes('99_補い.csv'));
+    const now = before.filter(f => !f.startsWith('99_'));
     assert.deepEqual(now,['PSJ-FOOD-NEWYEAR-05_日別.csv']);
     cpSync(join(box,'scripts/food_shops/days',now[0]),join(box,'inbox',now[0]));
     rmSync(join(box,'scripts/food_shops/days',now[0]));
     writeFileSync(join(box,'scripts/food_shops/days/PSJ-FOOD-NEWYEAR-04_日別.csv'),lines.map(l => l.slice(0,l.lastIndexOf(','))).join('\n') + '\n');
     const r = spawnSync('python3',['-B','-c','import sys;sys.path.insert(0,"scripts");import build_food_shops as b;b.take_in("inbox")'],{cwd:box,encoding:'utf8'});
     assert.equal(r.status,0,r.stderr);
-    assert.deepEqual(readdirSync(join(box,'scripts/food_shops/days')).sort(),['99_補い.csv',now[0]].sort());
+    assert.deepEqual(readdirSync(join(box,'scripts/food_shops/days')).sort(),before);
   } finally { rmSync(box,{recursive:true,force:true}); }
   let seen = 0;
   for (const line of lines.slice(1)) {

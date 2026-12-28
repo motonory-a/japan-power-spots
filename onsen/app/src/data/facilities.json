@@ -2880,11 +2880,11 @@
    "visit": {
     "row": 99,
     "access": "dayPaused",
-    "hours": "休館中(ふだんは朝風呂6:30～9:00、通常10:00～)",
-    "closed": "施設点検で年に数日",
+    "hours": "当面休館中。再開日未定",
+    "closed": "営業再開は公式サイトで確認",
     "adult": "休館中のため記載なし",
     "source": "https://www.fujiyamaonsen.jp/price.html",
-    "asOf": "2026-12-26の写し"
+    "asOf": "2026-12-29の写し"
    }
   },
   {
