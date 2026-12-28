@@ -23,8 +23,22 @@ for row,p in zip(inputs,proof):
     assert re.search(r'\d{1,2}(:\d\d|時)',p['evidence']) and row['status']=='candidate'
     assert norm(row['name']) not in names and '岡田珈琲' not in row['name']
     names.add(norm(row['name']))
-    assert len(p['translations'])==5 and p['reading'] and all(0<len(t)<=90 for t in p['translations'])
+    assert len(p['translations'])==5 and (p['reading'] or p['no'] in {949,975}) and all(0<len(t)<=90 for t in p['translations'])
     translations[key(row)]=dict(reading=p['reading'], world={k:{'intro':v} for k,v in zip(['en','zh','ko','fr','es'],p['translations'])})
+    extra=translations[key(row)]
+    notes=p.get('notes651')
+    if notes:
+        assert len(notes)==6 and all(notes)
+        extra['visit']=notes[0]
+        for locale, note in zip(extra['world'].values(), notes[1:]):
+            locale['note']=note
+    if p['no'] in (949,975):
+        assert not p['reading'] and notes and '読みは未確認' in notes[0]
+    if p.get('calendar651'):
+        extra['days']=p['calendar651']
+        extra['days_source']=list(dict.fromkeys([p['url'],p.get('calendarSource',p['url'])]))
+    if p['no'] in (766,780,782,783,786,789,794,797,801,802,804,807,810,811,798):
+        extra['closed']=notes[0]
 with tempfile.TemporaryDirectory() as tmp:
     work=Path(tmp)/'food_shops'
     shutil.copytree(src,work)
@@ -51,5 +65,17 @@ with ZipFile(bundle) as z:
     for k,v in translations.items():
         r=seen[k]
         assert r['world']==v['world'] and r['reading']==v['reading']
-        assert not {'hours','walk_min','days','price'}&r.keys()
+        assert not {'hours','walk_min','price'}&r.keys()
+        assert all(r.get(field)==value for field,value in v.items())
+    # Regression checks for FOOD-CHECK-628. The holiday table takes precedence over normal closures.
+    by_no={p['no']:seen[key(row)] for row,p in zip(inputs,proof)}
+    market=[s for s in by_no.values() if 'hirome.co.jp' in s['url']]
+    assert len(market)==11 and all(s['days']['2027-01-01']==[0] for s in market)
+    assert all(by_no[770]['days'][d]==[0] for d in ['2026-12-31','2027-01-02','2027-01-03'])
+    assert by_no[780]['days']['2026-12-29'][0]==1
+    assert by_no[804]['days']['2027-01-10']==[0] and '2027-01-11' not in by_no[804]['days']
+    assert '2027-01-11' not in by_no[786]['days'] and by_no[786]['days']['2027-01-12']==[0]
+    assert '12〜15' in by_no[798]['visit'] and '肥後よかモン市場1F' in by_no[938]['tip']
+    assert '밀기울' not in by_no[690]['world']['ko']['intro']
+    assert sum(s.get('checked')=='2026-12-29' for s in by_no.values())==26
 print('420 unchanged + 55 verified, 5 translations each, edition',idx['edition'])
