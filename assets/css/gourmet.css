@@ -19,7 +19,7 @@
 .g-status{margin:4px 2px;font-size:13px;color:#7a6250;min-height:1em}
 .g-pref{scroll-margin-top:120px;margin:22px 0 8px}
 .g-pref-name{display:flex;align-items:baseline;gap:10px;margin:0 2px 10px;font-family:"Shippori Mincho",serif;font-size:22px;color:#3F2A5E;border-bottom:2px solid #F0D9B0;padding-bottom:4px}
-.g-pref-count{font-family:system-ui,sans-serif;font-size:13px;color:#a0784a;font-weight:600}
+.g-pref-count{font-family:system-ui,sans-serif;font-size:13px;color:#765b42;font-weight:600}
 .g-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
 @media (max-width:560px){.g-grid{grid-template-columns:repeat(2,1fr);gap:9px}}
 .g-card{background:#fff;border-radius:14px;overflow:hidden;border:1px solid #F0E2C8;display:flex;flex-direction:column;box-shadow:0 1px 3px rgba(120,80,30,.06)}
@@ -29,7 +29,7 @@
 .g-card:hover .g-photo img{transform:scale(1.03)}
 .g-body{padding:9px 11px 10px;display:flex;flex-direction:column;flex:1}
 .g-name{margin:0;font-size:15.5px;line-height:1.35;color:#3a2a1e}
-.g-sub{margin:1px 0 0;font-size:12px;color:#8a7260}
+.g-sub{margin:1px 0 0;font-size:12px;color:#765b42}
 .g-desc{margin:4px 0 8px;font-size:13px;color:#5a4636;line-height:1.55;flex:1}
 .g-maps{align-self:flex-start;font-size:12.5px;color:#C0392B;text-decoration:none;font-weight:700;border:1px solid #F2C9C2;border-radius:999px;padding:3px 10px}
 .g-maps::before{content:"📍 "}
@@ -39,7 +39,7 @@
 .g-go::after{content:" →"}
 .g-none{text-align:center;color:#7a6250;margin:30px 0}
 .g-top{position:fixed;right:14px;bottom:16px;background:#3F2A5E;color:#fff;text-decoration:none;font-size:13px;padding:8px 12px;border-radius:999px;opacity:.85}
-.g-foot{max-width:1100px;margin:0 auto;padding:16px;font-size:12px;color:#8a7260;border-top:1px solid #F0E2C8}
+.g-foot{max-width:1100px;margin:0 auto;padding:16px;font-size:12px;color:#765b42;border-top:1px solid #F0E2C8}
 .g-foot a{color:#62409C}
 .g-name a{color:inherit;text-decoration:none}
 .g-name a:hover{text-decoration:underline}
@@ -55,14 +55,14 @@
 .gv-next{right:0;border-radius:10px 0 0 10px}
 .gv-nav[hidden]{display:none}
 .gv-body{padding:14px 18px 18px}
-.gv-pref{margin:0;font-size:13px;color:#a0784a;font-weight:700}
+.gv-pref{margin:0;font-size:13px;color:#765b42;font-weight:700}
 .gv-name{margin:2px 0 0;font-family:"Shippori Mincho",serif;font-size:24px;color:#3F2A5E;line-height:1.3}
-.gv-sub{margin:2px 0 0;font-size:13px;color:#8a7260}
+.gv-sub{margin:2px 0 0;font-size:13px;color:#765b42}
 .gv-desc{margin:8px 0 12px;font-size:15px;line-height:1.7}
 .gv-links{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
 .gv-links .g-go{margin:0}
 .gv-credit{margin:14px 0 0;font-size:11px;color:#a8988a;word-break:break-word}
-.gv-credit a{color:#8a7260}
+.gv-credit a{color:#765b42}
 /* 写真が主役のカード（2026-11-15） */
 .g-grid{grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}
 @media (max-width:560px){.g-grid{grid-template-columns:repeat(2,1fr);gap:6px}}
@@ -79,7 +79,7 @@
 .g-card.no-photo .g-photo{aspect-ratio:1/1;background:linear-gradient(135deg,#FFF1DC,#F7DDB8)}
 .g-card.no-photo .g-cap{top:0;display:flex;flex-direction:column;justify-content:center;background:none;text-shadow:none;padding:14px}
 .g-card.no-photo .g-cap .g-name{color:#3F2A5E}
-.g-card.no-photo .g-cap .g-sub{color:#8a7260}
+.g-card.no-photo .g-cap .g-sub{color:#765b42}
 .g-card.no-photo .g-cap .g-desc{display:block;margin-top:6px;font-size:12.5px;line-height:1.5;color:#5a4636}
 /* ===== 2026-11-15 種類・材料・旬・食べ方 ===== */
 .g-kinds{padding-top:4px}
@@ -91,19 +91,19 @@
 .gv-kind{background:#2F5D50;color:#fff}
 .gv-season{background:#FFF1D6;color:#8a5a00;border:1px solid #F0D08A}
 .gv-ing{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin-bottom:10px}
-.gv-ing-t{font-size:12px;color:#8a7360;margin-right:4px}
+.gv-ing-t{font-size:12px;color:#765b42;margin-right:4px}
 .gv-chip{font-size:12.5px;background:#F6EFE4;border:1px solid #E5D6BE;color:#5a4330;border-radius:6px;padding:2px 8px}
 .gv-chip.veg{background:#EEF6EC;border-color:#BFD8B8;color:#2F5D2A}
 .gv-tip{background:#FFF8E8;border-left:4px solid #E0A526;border-radius:8px;padding:10px 12px;margin:0 0 10px}
 .gv-tip strong{display:block;font-size:13px;color:#9a6b00;margin-bottom:3px}
 .gv-tip p{margin:0;font-size:14.5px;line-height:1.7}
-.gv-note{font-size:12px;color:#8a7360;line-height:1.6;margin:0}
+.gv-note{font-size:12px;color:#765b42;line-height:1.6;margin:0}
 .g-read{max-width:1100px;margin:14px auto 4px;padding:0 14px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .g-read-t{grid-column:1/-1;margin:0;font-size:13px;font-weight:700;color:#C0392B;letter-spacing:.05em}
 .g-read-card{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid #EAD9BC;border-radius:14px;padding:8px;text-decoration:none;color:#3a2a1e;box-shadow:0 2px 8px rgba(120,80,30,.08)}
 .g-read-card img{width:64px;height:64px;object-fit:cover;border-radius:10px;flex:0 0 auto}
 .g-read-card b{display:block;font-size:14.5px;line-height:1.35}
-.g-read-card small{display:block;font-size:12px;color:#8a7360;line-height:1.4;margin-top:2px}
+.g-read-card small{display:block;font-size:12px;color:#765b42;line-height:1.4;margin-top:2px}
 @media (max-width:560px){.g-read{gap:8px}.g-read-card{flex-direction:column;align-items:stretch;padding:0;overflow:hidden;gap:0}.g-read-card img{width:100%;height:74px;border-radius:0}.g-read-card span{padding:7px 9px 9px}.g-read-card b{font-size:13.5px}.g-read-card small{font-size:11px}}
 /* 読みものページ */
 .fg-hero{min-height:52vh;display:flex;flex-direction:column;justify-content:flex-end;padding:28px 18px 26px;background-size:cover;background-position:center;color:#fff;text-align:center}
@@ -124,7 +124,7 @@
 .fg-text p{font-size:15.5px;line-height:1.9;margin:0 0 10px;color:#3a2a1e}
 .fg-links{display:flex;flex-wrap:wrap;gap:8px}
 .fg-links a{font-size:13.5px;background:#C0392B;color:#fff;text-decoration:none;border-radius:999px;padding:5px 12px}
-.fg-text p.fg-credit{font-size:11px;color:#9a8670;line-height:1.5}
+.fg-text p.fg-credit{font-size:11px;color:#765b42;line-height:1.5}
 .fg-credit a{color:inherit}
 .fg-next{max-width:1000px;margin:20px auto;padding:0 14px;display:grid;gap:10px}
 .fg-next p{margin:0;font-weight:700;color:#C0392B;font-size:13px}
