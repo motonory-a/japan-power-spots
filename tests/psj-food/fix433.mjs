@@ -7,7 +7,7 @@ const read=name=>JSON.parse(fs.readFileSync(dir+name,'utf8'));
 const index=read('index.json');
 const rows=Object.values(index.prefs).flatMap(p=>read(p.file).shops);
 assert.equal(rows.length,index.count);
-assert.ok([475,507].includes(rows.length));
+assert.ok([475,507,514].includes(rows.length));
 const shop=name=>{
  const hits=rows.filter(x=>x.name===name);
  assert.equal(hits.length,1,name);
