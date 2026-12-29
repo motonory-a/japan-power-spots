@@ -197,3 +197,17 @@ test('6言語のページにアナリティクスのタグ・PWA があり、地
   }
   assert.match(read('assets/js/psj-food/settings.mjs'),/mapCandidates: false/);
 });
+
+test('733: 比叡茶寮2店に親施設の年末年始の時刻・終日休業を転記しない', () => {
+  // https://www.hieizan.co.jp/topics/2184/ は茶寮を大晦日の夜間特別営業から除外。
+  // 昼間を含む個店の日別発表が出た場合だけ、その出典に基づき判定を更新する。
+  for (const [name, dates] of [
+    ['比叡茶寮 叡山亭', ['2026-12-29','2026-12-30','2026-12-31','2027-01-01','2027-01-02','2027-01-03']],
+    ['比叡茶寮 根本中堂前店', ['2026-12-29']]
+  ]) {
+    const found = shops.filter(s => s.spot_id === 'wd-Q917195' && s.name === name);
+    assert.equal(found.length, 1, name);
+    assert.match(found[0].hours, /16:30/);
+    for (const date of dates) assert.equal(found[0].days?.[date], undefined, name + ' ' + date);
+  }
+});
