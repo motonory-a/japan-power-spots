@@ -1,0 +1,223 @@
+PR,原稿,行,聖地ID,店名,通常休,対象日,公式
+109,gurume652.jsonl,1,osm-n11840625325,東北DRIPPERS COFFEE STAND,未確認,,https://www.fesan-jp.com/shop/shop297.html
+109,gurume652.jsonl,2,osm-n11840625325,鮨 かぐら,未確認,,https://www.fesan-jp.com/shop/shop265.html
+109,gurume652.jsonl,3,osm-n6598402893,うどん酒場 七右衛門,未確認,,https://www.s-pal.jp/sendai/floormap/%e3%81%86%e3%81%a9%e3%82%93%e9%85%92%e5%a0%b4-%e4%b8%83%e5%8f%b3%e8%a1%9b%e9%96%80/
+109,gurume652.jsonl,4,osm-n6598402893,マザーポートコーヒー,未確認,,https://www.s-pal.jp/sendai/floormap/%e3%83%9e%e3%82%b6%e3%83%bc%e3%83%9d%e3%83%bc%e3%83%88%e3%82%b3%e3%83%bc%e3%83%92%e3%83%bc/
+109,gurume652.jsonl,5,osm-n6598402893,東北カフェ&バル トレジオン,未確認,,https://www.s-pal.jp/sendai/floormap/%e6%9d%b1%e5%8c%97%e3%82%ab%e3%83%95%e3%82%a7%e3%83%90%e3%83%ab-%e3%83%88%e3%83%ac%e3%82%b8%e3%82%aa%e3%83%b3/
+109,gurume652.jsonl,6,osm-n5001262461,酒蔵 澤正宗,未確認,,https://www.s-pal.jp/yamagata/floormap/%e9%85%92%e8%94%b5-%e6%be%a4%e6%ad%a3%e5%ae%97/
+109,gurume652.jsonl,7,osm-w203755455,八百屋のパーラーホリタ205,未確認,,https://www.100bangai.co.jp/shop/detail.php?id=245
+109,gurume652.jsonl,8,osm-w203755455,かなえきのちくわ,未確認,,https://www.100bangai.co.jp/shop/detail.php?id=392
+109,gurume652.jsonl,9,osm-w203755455,廻る富山湾 すし玉,未確認,,https://www.100bangai.co.jp/shop/detail.php?id=394
+109,gurume652.jsonl,17,wd-Q30932529,博多ワイン醸造所 竹乃屋,未確認,,https://www.jrhakatacity.com/floor/detail/?cd=000241
+109,gurume652.jsonl,18,wd-Q30932529,ラーメン海鳴,未確認,,https://www.jrhakatacity.com/floor/detail/?cd=000364
+109,gurume652.jsonl,19,wd-Q22119498,庭の食卓・四季,未確認,,https://www.jroitacity.jp/floor/detail/?cd=000217
+109,gurume652.jsonl,20,osm-n2753126214,炉端焼き 酒湊,未確認,,https://www.jrkumamotocity.com/floor/detail/?cd=000232
+109,gurume652.jsonl,21,osm-n2753126214,阿部牧場プラス,未確認,,https://www.jrkumamotocity.com/floor/detail/?cd=000211
+109,gurume652.jsonl,22,wd-Q135432987,満正苑,未確認,,https://www.jrkagoshimacity.com/floor/detail/?cd=000071
+109,gurume652.jsonl,23,wd-Q11520788,BABAKE,未確認,,https://www.amu-n.co.jp/floor/detail/?cd=000240
+109,gurume652.jsonl,24,osm-w694616303,駅酒場 神乃蔵,未確認,2026-12-29 2026-12-30 2026-12-31 2027-01-01 2027-01-02 2027-01-03,https://www.amu-miyazaki.com/floor/detail/?cd=000079
+109,gurume652.jsonl,25,osm-w694616303,ステーキ&焼肉 齋藤牧場,未確認,2026-12-29 2026-12-30 2026-12-31 2027-01-01 2027-01-02 2027-01-03,https://www.amu-miyazaki.com/floor/detail/?cd=000041
+110,GURUME-637-653.jsonl,1,osm-n5044927685,魚河岸処 仙,1/1休み（2026年末〜2027年始。通常の定休日は未確認）,2027-01-01,https://www.s-pal.jp/fukushima/floormap/%E9%AD%9A%E6%B2%B3%E5%B2%B8%E5%87%A6-%E4%BB%99/
+110,GURUME-637-653.jsonl,2,osm-n5044927685,そば処　丸松,1/1休み（2026年末〜2027年始。通常の定休日は未確認）,2027-01-01,https://www.s-pal.jp/fukushima/floormap/%E3%81%9D%E3%81%B0%E5%87%A6%E3%80%80%E4%B8%B8%E6%9D%BE/?doing_wp_cron=1798465497.6407229900360107421875
+110,GURUME-637-653.jsonl,3,osm-n5044927685,麻婆豆腐・担担麺専門店 石林,1/1休み（2026年末〜2027年始。通常の定休日は未確認）,2027-01-01,https://www.s-pal.jp/fukushima/floormap/%E9%BA%BB%E5%A9%86%E8%B1%86%E8%85%90%E3%83%BB%E6%8B%85%E6%8B%85%E9%BA%BA%E5%B0%82%E9%96%80%E5%BA%97-%E7%9F%B3%E6%9E%97/
+110,GURUME-637-653.jsonl,4,osm-n2753126214,とんかつ 勝烈亭,1/1休み（2026年末〜2027年始。通常の定休日は未確認）,2027-01-01,https://www.jrkumamotocity.com/floor/detail/?cd=000195
+110,GURUME-637-653.jsonl,5,osm-n2753126214,パン・オ・ルヴァン,1/1休み（2026年末〜2027年始。通常の定休日は未確認）,2027-01-01,https://www.jrkumamotocity.com/floor/detail/?cd=000028
+110,GURUME-637-653.jsonl,6,osm-n2753126214,スイス,1/1休み（2026年末〜2027年始。通常の定休日は未確認）,2027-01-01,https://www.jrkumamotocity.com/floor/detail/?cd=000310
+110,GURUME-637-653.jsonl,15,osm-n1540355426,日本茶きみくら 茶寮,1/1休み（2026年末〜2027年始。通常の定休日は未確認）,2027-01-01,https://www.asty-shizuoka.co.jp/asty/shopdata/37933
+110,GURUME-637-653.jsonl,16,osm-n1540355426,駿府 八丁蔵,12/31・1/1休み（2026年末〜2027年始。通常の定休日は未確認）,2026-12-31 2027-01-01,https://www.asty-shizuoka.co.jp/asty/shopdata/29782
+110,GURUME-637-653.jsonl,17,osm-n1540355426,南鮪と自然薯 炉囲土,12/31・1/1休み（2026年末〜2027年始。通常の定休日は未確認）,2026-12-31 2027-01-01,https://www.asty-shizuoka.co.jp/asty/shopdata/29783
+110,GURUME-637-653.jsonl,18,osm-n1540355426,石松餃子,12/31・1/1休み（2026年末〜2027年始。通常の定休日は未確認）,2026-12-31 2027-01-01,https://www.asty-shizuoka.co.jp/asty/shopdata/29780
+110,GURUME-637-653.jsonl,19,osm-n1540355426,しずおか魚市場直営店,12/31・1/1休み（2026年末〜2027年始。通常の定休日は未確認）,2026-12-31 2027-01-01,https://www.asty-shizuoka.co.jp/asty/shopdata/25722
+110,GURUME-637-653.jsonl,20,osm-n1540355426,中華そば ０(ゼロ) / 駅下のみぜん,12/31・1/1休み（2026年末〜2027年始。通常の定休日は未確認）,2026-12-31 2027-01-01,https://www.asty-shizuoka.co.jp/asty/shopdata/25741
+110,GURUME-637-653.jsonl,21,osm-n1540355426,まぐろ一筋 みやもと,12/31・1/1休み（2026年末〜2027年始。通常の定休日は未確認）,2026-12-31 2027-01-01,https://www.asty-shizuoka.co.jp/asty/shopdata/25713
+110,GURUME-637-653.jsonl,22,osm-n1540355426,磯おろし 戸隠そば,1/1・1/2休み（2026年末〜2027年始。通常の定休日は未確認）,2027-01-01 2027-01-02,https://www.asty-shizuoka.co.jp/asty/shopdata/25745
+110,GURUME-637-653.jsonl,23,osm-n1540355426,海ぼうず,12/31・1/1休み（2026年末〜2027年始。通常の定休日は未確認）,2026-12-31 2027-01-01,https://www.asty-shizuoka.co.jp/asty/shopdata/166
+110,GURUME-637-653.jsonl,24,osm-n6598402893,味の牛たん喜助,1/1休み（2026年末〜2027年始。通常の定休日は未確認）,2027-01-01,https://www.s-pal.jp/sendai/floormap/%E5%91%B3%E3%81%AE%E7%89%9B%E3%81%9F%E3%82%93-%E5%96%9C%E5%8A%A9/
+110,GURUME-637-653.jsonl,25,osm-n6598402893,お出汁と牡蠣とアテ ちよ,1/1休み（2026年末〜2027年始。通常の定休日は未確認）,2027-01-01,https://www.s-pal.jp/sendai/floormap/%E3%81%8A%E5%87%BA%E6%B1%81%E3%81%A8%E7%89%A1%E8%A0%A3%E3%81%A8%E3%82%A2%E3%83%86-%E3%81%A1%E3%82%88/
+110,GURUME-637-653.jsonl,26,osm-n6598402893,希望の丘醸造所 HOP&SPICE,1/1休み（2026年末〜2027年始。通常の定休日は未確認）,2027-01-01,https://www.s-pal.jp/sendai/floormap/%E5%B8%8C%E6%9C%9B%E3%81%AE%E4%B8%98%E9%86%B8%E9%80%A0%E6%89%80-hopspice/
+110,GURUME-637-653.jsonl,27,osm-n6598402893,牛たん炭焼 利久,1/1休み（2026年末〜2027年始。通常の定休日は未確認）,2027-01-01,https://www.s-pal.jp/sendai/floormap/%E7%89%9B%E3%81%9F%E3%82%93%E7%82%AD%E7%84%BC-%E5%88%A9%E4%B9%85/
+110,GURUME-637-653.jsonl,28,osm-n6598402893,六代,1/1休み（2026年末〜2027年始。通常の定休日は未確認）,2027-01-01,https://www.s-pal.jp/sendai/floormap/%E5%85%AD%E4%BB%A3/
+110,GURUME-637-653.jsonl,29,osm-n6598402893,塩竃 しらはた,1/1休み（2026年末〜2027年始。通常の定休日は未確認）,2027-01-01,https://www.s-pal.jp/sendai/floormap/%E5%A1%A9%E7%AB%83-%E3%81%97%E3%82%89%E3%81%AF%E3%81%9F/
+110,GURUME-637-653.jsonl,30,osm-n6598402893,ハミングミールマーケット コーヒー&バー,1/1休み（2026年末〜2027年始。通常の定休日は未確認）,2027-01-01,https://www.s-pal.jp/sendai/floormap/%E3%83%8F%E3%83%9F%E3%83%B3%E3%82%B0%E3%83%9F%E3%83%BC%E3%83%AB%E3%83%9E%E3%83%BC%E3%82%B1%E3%83%83%E3%83%88-%E3%82%B3%E3%83%BC%E3%83%92%E3%83%BC%E3%83%90%E3%83%BC/
+110,GURUME-637-653.jsonl,31,osm-n6598402893,イルチェントロ,1/1休み（2026年末〜2027年始。通常の定休日は未確認）,2027-01-01,https://www.s-pal.jp/sendai/floormap/%E3%82%A4%E3%83%AB%E3%83%81%E3%82%A7%E3%83%B3%E3%83%88%E3%83%AD-%E3%83%8F%E3%83%9F%E3%83%B3%E3%82%B0%E3%83%90%E3%83%BC%E3%83%89/
+110,GURUME-637-653.jsonl,32,osm-n6598402893,グリルみのる,1/1休み（2026年末〜2027年始。通常の定休日は未確認）,2027-01-01,https://www.s-pal.jp/sendai/floormap/%E3%82%B0%E3%83%AA%E3%83%AB%E3%81%BF%E3%81%AE%E3%82%8B/
+110,GURUME-637-653.jsonl,39,wd-Q22119498,カフェ＆ダイニング みのりみのる,1/1休み（2026年末〜2027年始。通常の定休日は未確認）,2027-01-01,https://www.jroitacity.jp/floor/detail/?cd=000024
+110,GURUME-637-653.jsonl,40,wd-Q22119498,ふくやラーメン工房,1/1休み（2026年末〜2027年始。通常の定休日は未確認）,2027-01-01,https://www.jroitacity.jp/floor/detail/?cd=000237
+110,GURUME-637-653.jsonl,41,wd-Q135432987,かつ寿,1/1休み（2026年末〜2027年始。通常の定休日は未確認）,2027-01-01,https://www.jrkagoshimacity.com/floor/detail/?cd=000073
+110,GURUME-637-653.jsonl,42,wd-Q135432987,SUMOMO BAKERY Soph,1/1休み（2026年末〜2027年始。通常の定休日は未確認）,2027-01-01,https://www.jrkagoshimacity.com/floor/detail/?cd=000398
+110,GURUME-637-653.jsonl,43,wd-Q135432987,クワトロナポリ,1/1休み（2026年末〜2027年始。通常の定休日は未確認）,2027-01-01,https://www.jrkagoshimacity.com/floor/detail/?cd=000409
+110,GURUME-637-653.jsonl,44,wd-Q135432987,瀬戸口精肉店 grill44.5,1/1休み（2026年末〜2027年始。通常の定休日は未確認）,2027-01-01,https://www.jrkagoshimacity.com/floor/detail/?cd=000492
+110,GURUME-637-653.jsonl,45,wd-Q11520788,火の茶房,1/1休み（2026年末〜2027年始。通常の定休日は未確認）,2027-01-01,https://www.amu-n.co.jp/floor/detail/?cd=000391
+110,GURUME-637-653.jsonl,46,wd-Q11520788,ボンソアール洋菓子店,1/1休み（2026年末〜2027年始。通常の定休日は未確認）,2027-01-01,https://www.amu-n.co.jp/floor/detail/?cd=000067
+110,GURUME-637-653.jsonl,47,wd-Q11520788,ブルズキッチン,1/1休み（2026年末〜2027年始。通常の定休日は未確認）,2027-01-01,https://www.amu-n.co.jp/floor/detail/?cd=000164
+110,GURUME-637-653.jsonl,48,osm-w694616303,TAKE restaurant & cafe,1/1休み（2026年末〜2027年始。通常の定休日は未確認）,2027-01-01,https://www.amu-miyazaki.com/floor/detail/?cd=000053
+110,GURUME-637-653.jsonl,49,osm-w694616303,ANZU CAFE plus CAKE shop,1/1休み（2026年末〜2027年始。通常の定休日は未確認）,2027-01-01,https://www.amu-miyazaki.com/floor/detail/?cd=000045
+110,GURUME-637-653.jsonl,50,osm-w694616303,Kyushu Craft STAND-Miyazaki-by宮崎ひでじビール,1/1休み（2026年末〜2027年始。通常の定休日は未確認）,2027-01-01,https://www.amu-miyazaki.com/floor/detail/?cd=000075
+112,GURUME-ADD-665_組1.jsonl,12,osm-n2753126214,廻る寿司 めっけもん,通常の定休日は未確認。2027-01-01 休み,2027-01-01,https://www.jrkumamotocity.com/floor/detail/?cd=000164
+112,GURUME-ADD-665_組1.jsonl,13,osm-n2753126214,Once upon an egg 喫茶室,通常の定休日は未確認。2027-01-01 休み,2027-01-01,https://www.jrkumamotocity.com/floor/detail/?cd=000318
+112,GURUME-ADD-665_組1.jsonl,14,osm-n2753126214,すし天串酒場ぜんや,通常の定休日は未確認。2026-12-31、2027-01-01 休み,2026-12-31 2027-01-01,https://www.jrkumamotocity.com/floor/detail/?cd=000320
+112,GURUME-ADD-665_組1.jsonl,15,osm-n2753126214,バードマン,通常の定休日は未確認。2026-12-31、2027-01-01 休み,2026-12-31 2027-01-01,https://www.jrkumamotocity.com/floor/detail/?cd=000262
+112,GURUME-ADD-665_組1.jsonl,16,osm-n2753126214,ヒーロー海 はなれ,通常の定休日は未確認。2026-12-31、2027-01-01 休み,2026-12-31 2027-01-01,https://www.jrkumamotocity.com/floor/detail/?cd=000264
+112,GURUME-ADD-665_組1.jsonl,17,osm-n2753126214,焼肉 ブギウギ ホルモン,通常の定休日は未確認。2026-12-31、2027-01-01 休み,2026-12-31 2027-01-01,https://www.jrkumamotocity.com/floor/detail/?cd=000265
+112,GURUME-ADD-665_組1.jsonl,18,osm-n2753126214,黒のハンバーグ PRODUCED by 和牛焼肉リーベ,通常の定休日は未確認。2027-01-01 休み,2027-01-01,https://www.jrkumamotocity.com/floor/detail/?cd=000300
+112,GURUME-ADD-665_組1.jsonl,19,osm-n11840625325,ラーメン☆ビリー 盛岡フェザン店,通常の定休日は未確認。2027-01-01 休み,2027-01-01,https://www.fesan-jp.com/shop/shop298.html
+112,GURUME-ADD-665_組1.jsonl,20,osm-n11840625325,仙臺たんや利久,通常の定休日は未確認。2027-01-01 休み,2027-01-01,https://www.fesan-jp.com/shop/shop282.html
+112,GURUME-ADD-665_組1.jsonl,21,osm-n6598402893,Umi & Yama Kitchen,通常の定休日は未確認。2027-01-01 休み,2027-01-01,https://www.s-pal.jp/sendai/floormap/umi_and_yama_kitchen/
+112,GURUME-ADD-665_組1.jsonl,22,osm-n6598402893,エビアン,通常の定休日は未確認。2027-01-01 休み,2027-01-01,https://www.s-pal.jp/sendai/floormap/%E3%82%A8%E3%83%93%E3%82%A2%E3%83%B3/
+112,GURUME-ADD-665_組1.jsonl,23,osm-n6598402893,キッチンモリ ニユー・トーキヨー,通常の定休日は未確認。2027-01-01 休み,2027-01-01,https://www.s-pal.jp/sendai/floormap/%E3%82%AD%E3%83%83%E3%83%81%E3%83%B3%E3%83%A2%E3%83%AA-%E3%83%8B%E3%83%A6%E3%83%BC%E3%83%BB%E3%83%88%E3%83%BC%E3%82%AD%E3%83%A8%E3%83%BC/
+112,GURUME-ADD-665_組1.jsonl,24,osm-n6598402893,酒と韓国のおかず 呑んで韓,通常の定休日は未確認。2027-01-01 休み,2027-01-01,https://www.s-pal.jp/sendai/floormap/%E9%85%92%E3%81%A8%E9%9F%93%E5%9B%BD%E3%81%AE%E3%81%8A%E3%81%8B%E3%81%9A-%E5%91%91%E3%82%93%E3%81%A7%E9%9F%93/
+112,GURUME-ADD-665_組1.jsonl,25,osm-n6598402893,となりのてつ,通常の定休日は未確認。2026-12-31、2027-01-01 休み,2026-12-31 2027-01-01,https://www.s-pal.jp/sendai/floormap/%E3%81%A8%E3%81%AA%E3%82%8A%E3%81%AE%E3%81%A6%E3%81%A4/
+112,GURUME-ADD-665_組2.jsonl,1,osm-n6598402893,ハチドリ洋麺店,通常の定休日は未確認。2027-01-01 休み,2027-01-01,https://www.s-pal.jp/sendai/floormap/%E3%83%8F%E3%83%81%E3%83%89%E3%83%AA%E6%B4%8B%E9%BA%BA%E5%BA%97/
+112,GURUME-ADD-665_組2.jsonl,2,osm-n6598402893,焼鳥と親子丼 とり乃,通常の定休日は未確認。2027-01-01 休み,2027-01-01,https://www.s-pal.jp/sendai/floormap/%E7%84%BC%E9%B3%A5%E3%81%A8%E8%A6%AA%E5%AD%90%E4%B8%BC-%E3%81%A8%E3%82%8A%E4%B9%83/
+112,GURUME-ADD-665_組2.jsonl,3,osm-n6598402893,酒場 ソーダ,通常の定休日は未確認。2027-01-01 休み,2027-01-01,https://www.s-pal.jp/sendai/floormap/%E9%85%92%E5%A0%B4-%E3%82%BD%E3%83%BC%E3%83%80/
+112,GURUME-ADD-665_組2.jsonl,4,osm-n6598402893,仙台キッチン,通常の定休日は未確認。2027-01-01 休み,2027-01-01,https://www.s-pal.jp/sendai/floormap/%E4%BB%99%E5%8F%B0%E3%82%AD%E3%83%83%E3%83%81%E3%83%B3/
+112,GURUME-ADD-665_組2.jsonl,5,osm-n6598402893,マーレ＆オイスター,通常の定休日は未確認。2027-01-01 休み,2027-01-01,https://www.s-pal.jp/sendai/floormap/%E3%83%9E%E3%83%BC%E3%83%AC%E3%82%A2%E3%83%B3%E3%83%89%E3%82%AA%E3%82%A4%E3%82%B9%E3%82%BF%E3%83%BC/
+112,GURUME-ADD-665_組2.jsonl,6,osm-n6598402893,利久のイタリアン　クッチーナ,通常の定休日は未確認。2027-01-01 休み,2027-01-01,https://www.s-pal.jp/sendai/floormap/%E5%88%A9%E4%B9%85%E3%81%AE%E3%82%A4%E3%82%BF%E3%83%AA%E3%82%A2%E3%83%B3%E3%80%80%E3%82%AF%E3%83%83%E3%83%81%E3%83%BC%E3%83%8A/
+112,GURUME-ADD-665_組2.jsonl,7,wd-Q22119498,酒房鶏処 萬吉,通常の定休日は未確認。2027-01-01 休み,2027-01-01,https://www.jroitacity.jp/floor/detail/?cd=000081
+112,GURUME-ADD-665_組2.jsonl,8,wd-Q22119498,タイ屋台酒場　ガムランディー,通常の定休日は未確認。2027-01-01 休み,2027-01-01,https://www.jroitacity.jp/floor/detail/?cd=000305
+112,GURUME-ADD-665_組2.jsonl,9,wd-Q22119498,博多ぐるぐるとりかわ 焼鳥 竹乃屋,通常の定休日は未確認。2027-01-01 休み,2027-01-01,https://www.jroitacity.jp/floor/detail/?cd=000062
+112,GURUME-ADD-665_組2.jsonl,10,wd-Q135432987,天神ホルモン,通常の定休日は未確認。2027-01-01 休み,2027-01-01,https://www.jrkagoshimacity.com/floor/detail/?cd=000233
+112,GURUME-ADD-665_組2.jsonl,11,wd-Q135432987,天ぷら 那かむら,通常の定休日は未確認。2027-01-01 休み,2027-01-01,https://www.jrkagoshimacity.com/floor/detail/?cd=000232
+112,GURUME-ADD-665_組2.jsonl,12,wd-Q11520788,うまいもん家,通常の定休日は未確認。2027-01-01 休み,2027-01-01,https://www.amu-n.co.jp/floor/detail/?cd=000046
+112,GURUME-ADD-665_組2.jsonl,13,wd-Q11520788,立ち呑み　たたんばぁ,通常の定休日は未確認。2027-01-01 休み,2027-01-01,https://www.amu-n.co.jp/floor/detail/?cd=000238
+112,GURUME-ADD-665_組2.jsonl,14,osm-w694616303,博多 たんや,通常の定休日は未確認。2027-01-01 休み,2027-01-01,https://www.amu-miyazaki.com/floor/detail/?cd=000072
+112,GURUME-ADD-665_組2.jsonl,15,osm-w694616303,博多もつ鍋おおやま,通常の定休日は未確認。2027-01-01 休み,2027-01-01,https://www.amu-miyazaki.com/floor/detail/?cd=000134
+112,GURUME-ADD-665_組2.jsonl,16,wd-Q11520788,もつ鍋　おおやま,通常の定休日は未確認。2027-01-01 休み,2027-01-01,https://www.amu-n.co.jp/floor/detail/?cd=000168
+112,GURUME-ADD-665_組2.jsonl,17,osm-n1540355426,CHERRY BEANS POTATO,通常の定休日は未確認。2027-01-01 休み,2027-01-01,https://www.asty-shizuoka.co.jp/asty/shopdata/42955
+112,GURUME-ADD-665_組2.jsonl,18,osm-n1540355426,治一郎,通常の定休日は未確認。2027-01-01 休み,2027-01-01,https://www.asty-shizuoka.co.jp/asty/shopdata/43614
+112,GURUME-ADD-665_組2.jsonl,19,osm-n1540355426,餃子研究所,通常の定休日は未確認。2026-12-31、2027-01-01 休み,2026-12-31 2027-01-01,https://www.asty-shizuoka.co.jp/asty/shopdata/32308
+112,GURUME-ADD-665_組2.jsonl,20,osm-n1540355426,すし処のへそ しず前と江戸前ずし,通常の定休日は未確認。2026-12-31、2027-01-01 休み,2026-12-31 2027-01-01,https://www.asty-shizuoka.co.jp/asty/shopdata/25736
+112,GURUME-ADD-665_組2.jsonl,21,osm-n1540355426,魚河岸 大作,通常の定休日は未確認。2026-12-31、2027-01-01 休み,2026-12-31 2027-01-01,https://www.asty-shizuoka.co.jp/asty/shopdata/167
+112,GURUME-ADD-665_組2.jsonl,22,osm-n1540355426,あまのや繁田商店,通常の定休日は未確認。2027-01-01 休み,2027-01-01,https://www.asty-shizuoka.co.jp/asty/shopdata/37062
+112,GURUME-ADD-665_組2.jsonl,23,osm-n1540355426,NIKUスタンド10/10,通常の定休日は未確認。2026-12-31、2027-01-01、2027-01-02、2027-01-03 休み,2026-12-31 2027-01-01 2027-01-02 2027-01-03,https://www.asty-shizuoka.co.jp/asty/shopdata/39388
+112,GURUME-ADD-665_組2.jsonl,24,osm-n1540355426,花より、ハンバーグ。,通常の定休日は未確認。2026-12-31、2027-01-01、2027-01-02、2027-01-03 休み,2026-12-31 2027-01-01 2027-01-02 2027-01-03,https://www.asty-shizuoka.co.jp/asty/shopdata/41386
+112,GURUME-ADD-665_組2.jsonl,25,osm-n1540355426,大衆酒場 お志づ,通常の定休日は未確認。2026-12-31、2027-01-01 休み,2026-12-31 2027-01-01,https://www.asty-shizuoka.co.jp/asty/shopdata/39382
+112,GURUME-ADD-665_組3.jsonl,1,osm-n4031385018,吉岡温泉あづまやさんのプリン,通常の定休日は未確認。2027-01-01 休み,2027-01-01,https://www.shamine.jp/tottori/shop/detail.php?id=660
+112,GURUME-ADD-665_組3.jsonl,2,osm-n11840625325,三陸和酒 磯乃,通常の定休日は未確認。2027-01-01 休み,2027-01-01,https://www.fesan-jp.com/shop/shop243.html
+112,GURUME-ADD-665_組3.jsonl,3,osm-n11840625325,明明家,通常の定休日は未確認。2027-01-01 休み,2027-01-01,https://www.fesan-jp.com/shop/shop92.html
+112,GURUME-ADD-665_組3.jsonl,4,osm-n11840625325,そばの花,通常の定休日は未確認。2027-01-01 休み,2027-01-01,https://www.fesan-jp.com/shop/shop249.html
+112,GURUME-ADD-665_組3.jsonl,5,osm-n11840625325,銀河堂1890 Sweets＆Bakery,通常の定休日は未確認。2027-01-01 休み,2027-01-01,https://www.fesan-jp.com/shop/shop191.html
+112,GURUME-ADD-665_組3.jsonl,6,osm-n11840625325,純情産地いわての店「みのるダイニング」,通常の定休日は未確認。2027-01-01 休み,2027-01-01,https://www.fesan-jp.com/shop/shop201.html
+112,GURUME-ADD-665_組3.jsonl,7,osm-n11840625325,十割蕎麦　丸松,通常の定休日は未確認。2027-01-01 休み,2027-01-01,https://www.fesan-jp.com/shop/shop202.html
+112,GURUME-ADD-665_組3.jsonl,8,osm-n11840625325,南部ビストロうんめのす,通常の定休日は未確認。2027-01-01 休み,2027-01-01,https://www.fesan-jp.com/shop/shop200.html
+112,GURUME-ADD-665_組3.jsonl,9,osm-n11840625325,すし 清次郎,通常の定休日は未確認。2027-01-01 休み,2027-01-01,https://www.fesan-jp.com/shop/shop85.html
+112,GURUME-ADD-665_組3.jsonl,10,osm-n11840625325,立呑　えびすけ,通常の定休日は未確認。2027-01-01 休み,2027-01-01,https://www.fesan-jp.com/shop/shop156.html
+112,GURUME-ADD-665_組3.jsonl,11,wd-Q11520788,海鮮炙り屋　いぶき地,通常の定休日は未確認。2027-01-01 休み,2027-01-01,https://www.amu-n.co.jp/floor/detail/?cd=000235
+112,GURUME-ADD-665_組3.jsonl,12,wd-Q11520788,台湾水餃　LAO LEE,通常の定休日は未確認。2027-01-01 休み,2027-01-01,https://www.amu-n.co.jp/floor/detail/?cd=000237
+112,GURUME-ADD-665_組3.jsonl,13,wd-Q11520788,フクブクロ,通常の定休日は未確認。2027-01-01 休み,2027-01-01,https://www.amu-n.co.jp/floor/detail/?cd=000241
+115,GURUME-1000-695_組1.jsonl,1,osm-n5044927685,御菓子処 日夏,2027/1/1休業。通常の定休日は未確認,2027-01-01,https://www.s-pal.jp/fukushima/floormap/%E5%BE%A1%E8%8F%93%E5%AD%90%E5%87%A6%E3%80%80%E6%97%A5%E5%A4%8F/
+115,GURUME-1000-695_組1.jsonl,2,osm-n5044927685,菓匠三全・ずんだシェイクエクスプレス,2027/1/1休業。通常の定休日は未確認,2027-01-01,https://www.s-pal.jp/fukushima/floormap/%E8%8F%93%E5%8C%A0%E4%B8%89%E5%85%A8%E3%83%BB%E3%81%9A%E3%82%93%E3%81%A0%E3%82%B7%E3%82%A7%E3%82%A4%E3%82%AF%E3%82%A8%E3%82%AF%E3%82%B9%E3%83%97%E3%83%AC%E3%82%B9/
+115,GURUME-1000-695_組1.jsonl,3,osm-n5044927685,柏屋,2027/1/1休業。通常の定休日は未確認,2027-01-01,https://www.s-pal.jp/fukushima/floormap/%E6%9F%8F%E5%B1%8B/
+115,GURUME-1000-695_組1.jsonl,4,osm-n5044927685,角屋そうすけ,2027/1/1休業。通常の定休日は未確認,2027-01-01,https://www.s-pal.jp/fukushima/floormap/%E8%A7%92%E5%B1%8B%E3%81%9D%E3%81%86%E3%81%99%E3%81%91/
+115,GURUME-1000-695_組1.jsonl,5,osm-n5044927685,かまぼこの鐘崎,2027/1/1休業。通常の定休日は未確認,2027-01-01,https://www.s-pal.jp/fukushima/floormap/%E3%81%8B%E3%81%BE%E3%81%BC%E3%81%93%E3%81%AE%E9%90%98%E5%B4%8E/
+115,GURUME-1000-695_組1.jsonl,6,osm-n5044927685,かんのや,2027/1/1休業。通常の定休日は未確認,2027-01-01,https://www.s-pal.jp/fukushima/floormap/%E3%81%8B%E3%82%93%E3%81%AE%E3%82%84/
+115,GURUME-1000-695_組1.jsonl,7,osm-n5044927685,菊屋の羊羹本舗,2027/1/1休業。通常の定休日は未確認,2027-01-01,https://www.s-pal.jp/fukushima/floormap/%E8%8F%8A%E5%B1%8B%E3%81%AE%E7%BE%8A%E7%BE%B9%E6%9C%AC%E8%88%97/
+115,GURUME-1000-695_組1.jsonl,8,osm-n5044927685,駒田屋本舗,2027/1/1休業。通常の定休日は未確認,2027-01-01,https://www.s-pal.jp/fukushima/floormap/%E9%A7%92%E7%94%B0%E5%B1%8B%E6%9C%AC%E8%88%97/
+115,GURUME-1000-695_組1.jsonl,9,osm-n5044927685,三万石,2027/1/1休業。通常の定休日は未確認,2027-01-01,https://www.s-pal.jp/fukushima/floormap/%E4%B8%89%E4%B8%87%E7%9F%B3/
+115,GURUME-1000-695_組1.jsonl,10,osm-n5044927685,地酒の森,2027/1/1休業。通常の定休日は未確認,2027-01-01,https://www.s-pal.jp/fukushima/floormap/%E5%9C%B0%E9%85%92%E3%81%AE%E6%A3%AE/
+115,GURUME-1000-695_組1.jsonl,11,osm-n5044927685,みそ漬処 香の蔵,2027/1/1休業。通常の定休日は未確認,2027-01-01,https://www.s-pal.jp/fukushima/floormap/%E3%81%BF%E3%81%9D%E6%BC%AC%E5%87%A6%E3%80%80%E9%A6%99%E3%81%AE%E8%94%B5/
+115,GURUME-1000-695_組1.jsonl,12,osm-n5044927685,レパコ,2027/1/1休業。通常の定休日は未確認,2027-01-01,https://www.s-pal.jp/fukushima/floormap/%E3%83%AC%E3%83%91%E3%82%B3/
+115,GURUME-1000-695_組1.jsonl,13,osm-n5044927685,ロワイヤルテラッセ,2027/1/1休業。通常の定休日は未確認,2027-01-01,https://www.s-pal.jp/fukushima/floormap/%E3%83%AD%E3%83%AF%E3%82%A4%E3%83%A4%E3%83%AB%E3%83%86%E3%83%A9%E3%83%83%E3%82%BB/
+115,GURUME-1000-695_組1.jsonl,14,osm-n3530966841,富久栄珈琲,2027/1/1休業。通常の定休日は未確認,2027-01-01,https://www.s-pal.jp/koriyama/floormap/%E5%AF%8C%E4%B9%85%E6%A0%84%E7%8F%88%E7%90%B2/
+115,GURUME-1000-695_組1.jsonl,15,osm-n3530966841,フルーツピークス,2027/1/1休業。通常の定休日は未確認,2027-01-01,https://www.s-pal.jp/koriyama/floormap/%E3%83%95%E3%83%AB%E3%83%BC%E3%83%84%E3%83%94%E3%83%BC%E3%82%AF%E3%82%B9/
+115,GURUME-1000-695_組1.jsonl,16,osm-n3530966841,向山製作所カフェ,2027/1/1休業。通常の定休日は未確認,2027-01-01,https://www.s-pal.jp/koriyama/floormap/%E5%90%91%E5%B1%B1%E8%A3%BD%E4%BD%9C%E6%89%80cafe/
+115,GURUME-1000-695_組1.jsonl,17,osm-n3530966841,ルレーヴ,2027/1/1休業。通常の定休日は未確認,2027-01-01,https://www.s-pal.jp/koriyama/floormap/%E3%83%AB%E3%83%AC%E3%83%BC%E3%83%B4/
+115,GURUME-1000-695_組1.jsonl,18,osm-n5001262461,郷土銘産品 山形銘店,2027/1/1休業。通常の定休日は未確認,2027-01-01,https://www.s-pal.jp/yamagata/floormap/%E9%83%B7%E5%9C%9F%E9%8A%98%E7%94%A3%E5%93%81-%E5%B1%B1%E5%BD%A2%E9%8A%98%E5%BA%97/
+115,GURUME-1000-695_組1.jsonl,19,osm-n5001262461,清川屋,2027/1/1休業。通常の定休日は未確認,2027-01-01,https://www.s-pal.jp/yamagata/floormap/%E6%B8%85%E5%B7%9D%E5%B1%8B/
+115,GURUME-1000-695_組1.jsonl,20,osm-n5001262461,老舗 長榮堂,2027/1/1休業。通常の定休日は未確認,2027-01-01,https://www.s-pal.jp/yamagata/floormap/%E8%80%81%E8%88%97-%E9%95%B7%E6%A6%AE%E5%A0%82/
+115,GURUME-1000-695_組1.jsonl,21,osm-n5001262461,シベール,2027/1/1休業。通常の定休日は未確認,2027-01-01,https://www.s-pal.jp/yamagata/floormap/%E3%82%B7%E3%83%99%E3%83%BC%E3%83%AB/
+115,GURUME-1000-695_組1.jsonl,22,osm-n5001262461,十一屋,2027/1/1休業。通常の定休日は未確認,2027-01-01,https://www.s-pal.jp/yamagata/floormap/%E5%8D%81%E4%B8%80%E5%B1%8B/
+115,GURUME-1000-695_組1.jsonl,23,osm-n5001262461,じんだん本舗 大江 豆太郎,2027/1/1休業。通常の定休日は未確認,2027-01-01,https://www.s-pal.jp/yamagata/floormap/%E3%81%98%E3%82%93%E3%81%A0%E3%82%93%E6%9C%AC%E8%88%97-%E8%B1%86%E5%A4%AA%E9%83%8E/
+115,GURUME-1000-695_組1.jsonl,24,osm-n5001262461,煎餅工房 さがえ屋,2027/1/1休業。通常の定休日は未確認,2027-01-01,https://www.s-pal.jp/yamagata/floormap/%E7%85%8E%E9%A4%85%E5%B7%A5%E6%88%BF%E3%80%80%E3%81%95%E3%81%8C%E3%81%88%E5%B1%8B/
+115,GURUME-1000-695_組1.jsonl,25,osm-n5001262461,出羽路菓子処 杵屋本店,2027/1/1休業。通常の定休日は未確認,2027-01-01,https://www.s-pal.jp/yamagata/floormap/%E5%87%BA%E7%BE%BD%E8%B7%AF%E8%8F%93%E5%AD%90%E5%87%A6-%E6%9D%B5%E5%B1%8B%E6%9C%AC%E5%BA%97/
+115,GURUME-1000-695_組2.jsonl,1,osm-n5001262461,楢下宿 丹野こんにゃく,2027/1/1休業。通常の定休日は未確認,2027-01-01,https://www.s-pal.jp/yamagata/floormap/%E6%A5%A2%E4%B8%8B%E5%AE%BF-%E4%B8%B9%E9%87%8E%E3%81%93%E3%82%93%E3%81%AB%E3%82%83%E3%81%8F/
+115,GURUME-1000-695_組2.jsonl,2,osm-n5001262461,乃し梅本舗 佐藤屋,2027/1/1休業。通常の定休日は未確認,2027-01-01,https://www.s-pal.jp/yamagata/floormap/%E4%B9%83%E3%81%97%E6%A2%85%E6%9C%AC%E8%88%97-%E4%BD%90%E8%97%A4%E5%B1%8B/
+115,GURUME-1000-695_組2.jsonl,3,osm-n5001262461,晩菊本舗 三奥屋,2027/1/1休業。通常の定休日は未確認,2027-01-01,https://www.s-pal.jp/yamagata/floormap/%E6%99%A9%E8%8F%8A%E6%9C%AC%E8%88%97-%E4%B8%89%E5%A5%A5%E5%B1%8B/
+115,GURUME-1000-695_組2.jsonl,4,osm-n5001262461,平田牧場 ホテルメトロポリタン山形店,2027/1/1休業。通常の定休日は未確認,2027-01-01,https://www.s-pal.jp/yamagata/floormap/%E5%B9%B3%E7%94%B0%E7%89%A7%E5%A0%B4-%E3%83%9B%E3%83%86%E3%83%AB%E3%83%A1%E3%83%88%E3%83%AD%E3%83%9D%E3%83%AA%E3%82%BF%E3%83%B3%E5%B1%B1%E5%BD%A2%E5%BA%97/
+115,GURUME-1000-695_組2.jsonl,5,osm-n5001262461,やまがた麸処 鈴木製麸所,2027/1/1休業。通常の定休日は未確認,2027-01-01,https://www.s-pal.jp/yamagata/floormap/%E3%82%84%E3%81%BE%E3%81%8C%E3%81%9F%E9%BA%B8%E5%87%A6-%E9%88%B4%E6%9C%A8%E8%A3%BD%E9%BA%B8%E6%89%80/
+115,GURUME-1000-695_組2.jsonl,6,osm-n5001262461,遊友結の酒田米菓,2027/1/1休業。通常の定休日は未確認,2027-01-01,https://www.s-pal.jp/yamagata/floormap/%E9%81%8A%E5%8F%8B%E7%B5%90%E3%81%AE%E9%85%92%E7%94%B0%E7%B1%B3%E8%8F%93/
+115,GURUME-1000-695_組2.jsonl,7,osm-n2753126214,加茂川,2027/1/1休業。通常の定休日は未確認,2027-01-01,https://www.jrkumamotocity.com/floor/detail/?cd=000034
+115,GURUME-1000-695_組2.jsonl,8,osm-n2753126214,泰豊閣,2027/1/1休業。通常の定休日は未確認,2027-01-01,https://www.jrkumamotocity.com/floor/detail/?cd=000036
+115,GURUME-1000-695_組2.jsonl,9,osm-n2753126214,やきとり鶏むら,2027/1/1休業。通常の定休日は未確認,2027-01-01,https://www.jrkumamotocity.com/floor/detail/?cd=000042
+115,GURUME-1000-695_組2.jsonl,10,osm-n2753126214,アソミルク阿部牧場,2027/1/1休業。通常の定休日は未確認,2027-01-01,https://www.jrkumamotocity.com/floor/detail/?cd=000033
+115,GURUME-1000-695_組2.jsonl,11,osm-n2753126214,御菓子司 きくもとや,2027/1/1休業。通常の定休日は未確認,2027-01-01,https://www.jrkumamotocity.com/floor/detail/?cd=000039
+115,GURUME-1000-695_組2.jsonl,12,osm-n2753126214,ちーずとけーき。,2027/1/1休業。通常の定休日は未確認,2027-01-01,https://www.jrkumamotocity.com/floor/detail/?cd=000032
+115,GURUME-1000-695_組2.jsonl,13,osm-n2753126214,フタバフルーツパーラー,2027/1/1休業。通常の定休日は未確認,2027-01-01,https://www.jrkumamotocity.com/floor/detail/?cd=000168
+115,GURUME-1000-695_組2.jsonl,14,osm-n11840625325,岩手の酒屋 KiKiZAKEYA,2027/1/1休業。通常の定休日は未確認,2027-01-01,https://fesan-jp.com/shop/shop209.html
+115,GURUME-1000-695_組2.jsonl,15,osm-n11840625325,松栄堂,2027/1/1休業。通常の定休日は未確認,2027-01-01,https://fesan-jp.com/shop/shop106.html
+115,GURUME-1000-695_組2.jsonl,16,osm-n11840625325,南部せんべい乃 巖手屋,2027/1/1休業。通常の定休日は未確認,2027-01-01,https://fesan-jp.com/shop/shop112.html
+115,GURUME-1000-695_組2.jsonl,17,osm-n11840625325,フルールきくや,2027/1/1休業。通常の定休日は未確認,2027-01-01,https://fesan-jp.com/shop/shop213.html
+115,GURUME-1000-695_組2.jsonl,18,osm-n11840625325,新杵屋商店,2027/1/1休業。通常の定休日は未確認,2027-01-01,https://fesan-jp.com/shop/shop284.html
+115,GURUME-1000-695_組2.jsonl,19,osm-n11840625325,タルトタタン,2027/1/1休業。通常の定休日は未確認,2027-01-01,https://fesan-jp.com/shop/shop117.html
+115,GURUME-1000-695_組2.jsonl,20,osm-n11840625325,盛岡せんべい店,2027/1/1休業。通常の定休日は未確認,2027-01-01,https://fesan-jp.com/shop/shop101.html
+115,GURUME-1000-695_組2.jsonl,21,osm-n11840625325,岩手菓子俱楽部 中松屋・馬ッコ本舗みやざわ・丸基屋,2027/1/1休業。通常の定休日は未確認,2027-01-01,https://fesan-jp.com/shop/shop115.html
+115,GURUME-1000-695_組2.jsonl,22,osm-n11840625325,御菓子司 山善,2027/1/1休業。通常の定休日は未確認,2027-01-01,https://fesan-jp.com/shop/shop109.html
+115,GURUME-1000-695_組2.jsonl,23,osm-n11840625325,瓶ドン屋 みやこ,2027/1/1休業。通常の定休日は未確認,2027-01-01,https://fesan-jp.com/shop/shop267.html
+115,GURUME-1000-695_組2.jsonl,24,osm-n11840625325,ラグノオ,2027/1/1休業。通常の定休日は未確認,2027-01-01,https://fesan-jp.com/shop/shop211.html
+115,GURUME-1000-695_組2.jsonl,25,osm-n11840625325,造り菓子竹芳,2027/1/1休業。通常の定休日は未確認,2027-01-01,https://fesan-jp.com/shop/shop105.html
+115,GURUME-1000-695_組3.jsonl,1,osm-n11840625325,芽吹き屋STAND,2027/1/1休業。通常の定休日は未確認,2027-01-01,https://fesan-jp.com/shop/shop294.html
+115,GURUME-1000-695_組3.jsonl,2,osm-n11840625325,レ・ド・シェーブル,2027/1/1休業。通常の定休日は未確認,2027-01-01,https://fesan-jp.com/shop/shop313.html
+115,GURUME-1000-695_組3.jsonl,3,osm-n11840625325,東北めぐり いろといろ,2027/1/1休業。通常の定休日は未確認,2027-01-01,https://fesan-jp.com/shop/shop210.html
+115,GURUME-1000-695_組3.jsonl,4,osm-n11840625325,三陸海産暖簾 山口屋,2027/1/1休業。通常の定休日は未確認,2027-01-01,https://fesan-jp.com/shop/shop96.html
+115,GURUME-1000-695_組3.jsonl,5,osm-n11840625325,三陸菓匠さいとう,2027/1/1休業。通常の定休日は未確認,2027-01-01,https://fesan-jp.com/shop/shop99.html
+115,GURUME-1000-695_組3.jsonl,6,osm-n11840625325,回進堂,2027/1/1休業。通常の定休日は未確認,2027-01-01,https://fesan-jp.com/shop/shop212.html
+115,GURUME-1000-695_組3.jsonl,7,osm-n11840625325,サロンドロワイヤル タカタ,2027/1/1休業。通常の定休日は未確認,2027-01-01,https://fesan-jp.com/shop/shop270.html
+115,GURUME-1000-695_組3.jsonl,8,osm-n6598402893,阿部の笹かまぼこ,2027/1/1休業。通常の定休日は未確認,2027-01-01,https://www.s-pal.jp/sendai/floormap/%E9%98%BF%E9%83%A8%E3%81%AE%E7%AC%B9%E3%81%8B%E3%81%BE%E3%81%BC%E3%81%93/
+115,GURUME-1000-695_組3.jsonl,9,osm-n6598402893,岡田の仙台長なす漬本舗,2027/1/1休業。通常の定休日は未確認,2027-01-01,https://www.s-pal.jp/sendai/floormap/%E5%B2%A1%E7%94%B0%E3%81%AE%E4%BB%99%E5%8F%B0%E9%95%B7%E3%81%AA%E3%81%99%E6%BC%AC%E6%9C%AC%E8%88%97/
+115,GURUME-1000-695_組3.jsonl,10,osm-n6598402893,お茶の井ヶ田喜久水庵,2027/1/1休業。通常の定休日は未確認,2027-01-01,https://www.s-pal.jp/sendai/floormap/%E3%81%8A%E8%8C%B6%E3%81%AE%E4%BA%95%E3%83%B6%E7%94%B0%E5%96%9C%E4%B9%85%E6%B0%B4%E5%BA%B5/
+115,GURUME-1000-695_組3.jsonl,11,osm-n6598402893,おとうふかまぼこの直江,2027/1/1休業。通常の定休日は未確認,2027-01-01,https://www.s-pal.jp/sendai/floormap/%E3%81%8A%E3%81%A8%E3%81%86%E3%81%B5%E3%81%8B%E3%81%BE%E3%81%BC%E3%81%93%E3%81%AE%E7%9B%B4%E6%B1%9F/
+115,GURUME-1000-695_組3.jsonl,12,osm-n6598402893,かまぼこの佐々直,2027/1/1休業。通常の定休日は未確認,2027-01-01,https://www.s-pal.jp/sendai/floormap/%E3%81%8B%E3%81%BE%E3%81%BC%E3%81%93%E3%81%AE%E4%BD%90%E3%80%85%E7%9B%B4/
+115,GURUME-1000-695_組3.jsonl,13,osm-n6598402893,蒲鉾本舗髙政,2027/1/1休業。通常の定休日は未確認,2027-01-01,https://www.s-pal.jp/sendai/floormap/%E8%92%B2%E9%89%BE%E6%9C%AC%E8%88%97%E9%AB%99%E6%94%BF/
+115,GURUME-1000-695_組3.jsonl,14,osm-n6598402893,甘仙堂,2027/1/1休業。通常の定休日は未確認,2027-01-01,https://www.s-pal.jp/sendai/floormap/%E7%94%98%E4%BB%99%E5%A0%82/
+115,GURUME-1000-695_組3.jsonl,15,osm-n6598402893,元祖仙臺駄菓子本舗 熊谷屋,2027/1/1休業。通常の定休日は未確認,2027-01-01,https://www.s-pal.jp/sendai/floormap/%E5%85%83%E7%A5%96%E4%BB%99%E8%87%BA%E9%A7%84%E8%8F%93%E5%AD%90%E6%9C%AC%E8%88%97-%E7%86%8A%E8%B0%B7%E5%B1%8B/
+115,GURUME-1000-695_組3.jsonl,16,osm-n6598402893,こだま,2027/1/1休業。通常の定休日は未確認,2027-01-01,https://www.s-pal.jp/sendai/floormap/%E3%81%93%E3%81%A0%E3%81%BE/
+115,GURUME-1000-695_組3.jsonl,17,osm-n6598402893,珈琲工房いしかわ,2027/1/1休業。通常の定休日は未確認,2027-01-01,https://www.s-pal.jp/sendai/floormap/ko-hi-koubouishikawa/
+115,GURUME-1000-695_組3.jsonl,18,osm-n6598402893,ささきのせんべい名代厚焼,2027/1/1休業。通常の定休日は未確認,2027-01-01,https://www.s-pal.jp/sendai/floormap/%E3%81%95%E3%81%95%E3%81%8D%E3%81%AE%E3%81%9B%E3%82%93%E3%81%B9%E3%81%84%E5%90%8D%E4%BB%A3%E5%8E%9A%E7%84%BC/
+115,GURUME-1000-695_組3.jsonl,19,osm-n6598402893,松華堂菓子店,2027/1/1休業。通常の定休日は未確認,2027-01-01,https://www.s-pal.jp/sendai/floormap/%E6%9D%BE%E8%8F%AF%E5%A0%82%E8%8F%93%E5%AD%90%E5%BA%97/
+115,GURUME-1000-695_組3.jsonl,20,osm-n6598402893,白謙かまぼこ店,2027/1/1休業。通常の定休日は未確認,2027-01-01,https://www.s-pal.jp/sendai/floormap/%E7%99%BD%E8%AC%99%E3%81%8B%E3%81%BE%E3%81%BC%E3%81%93%E5%BA%97-2/
+115,GURUME-1000-695_組3.jsonl,21,osm-n6598402893,白松がモナカ本舗,2027/1/1休業。通常の定休日は未確認,2027-01-01,https://www.s-pal.jp/sendai/floormap/%E7%99%BD%E6%9D%BE%E3%81%8C%E3%83%A2%E3%83%8A%E3%82%AB%E6%9C%AC%E8%88%97/
+115,GURUME-1000-695_組3.jsonl,22,osm-n6598402893,仙台ひとくちずんだ餅本舗,2027/1/1休業。通常の定休日は未確認,2027-01-01,https://www.s-pal.jp/sendai/floormap/%E4%BB%99%E5%8F%B0%E3%81%B2%E3%81%A8%E3%81%8F%E3%81%A1%E3%81%9A%E3%82%93%E3%81%A0%E9%A4%85%E6%9C%AC%E8%88%97/
+115,GURUME-1000-695_組3.jsonl,23,osm-n6598402893,支倉焼本舗 ふじや千舟,2027/1/1休業。通常の定休日は未確認,2027-01-01,https://www.s-pal.jp/sendai/floormap/%E6%94%AF%E5%80%89%E7%84%BC%E6%9C%AC%E8%88%97-%E3%81%B5%E3%81%98%E3%82%84%E5%8D%83%E8%88%9F/
+115,GURUME-1000-695_組3.jsonl,24,osm-n6598402893,松澤蒲鉾店,2027/1/1休業。通常の定休日は未確認,2027-01-01,https://www.s-pal.jp/sendai/floormap/%E6%9D%BE%E6%BE%A4%E8%92%B2%E9%89%BE%E5%BA%97/
+115,GURUME-1000-695_組3.jsonl,25,osm-n6598402893,森の芽ぶきたまご舎,2027/1/1休業。通常の定休日は未確認,2027-01-01,https://www.s-pal.jp/sendai/floormap/%E6%A3%AE%E3%81%AE%E8%8A%BD%E3%81%B6%E3%81%8D%E3%81%9F%E3%81%BE%E3%81%94%E8%88%8E/
+115,GURUME-1000-695_組4.jsonl,1,osm-n6598402893,杜の館,2027/1/1休業。通常の定休日は未確認,2027-01-01,https://www.s-pal.jp/sendai/floormap/%E6%9D%9C%E3%81%AE%E9%A4%A8/
+115,GURUME-1000-695_組4.jsonl,2,osm-n6598402893,綾ファーム,2027/1/1休業。通常の定休日は未確認,2027-01-01,https://www.s-pal.jp/sendai/floormap/%E7%B6%BE%E3%83%95%E3%82%A1%E3%83%BC%E3%83%A0/
+115,GURUME-1000-695_組4.jsonl,3,osm-n6598402893,お弁当のこばやし,2027/1/1休業。通常の定休日は未確認,2027-01-01,https://www.s-pal.jp/sendai/floormap/%E3%81%8A%E5%BC%81%E5%BD%93%E3%81%AE%E3%81%93%E3%81%B0%E3%82%84%E3%81%97/
+115,GURUME-1000-695_組4.jsonl,4,osm-n6598402893,黒砂糖工房,2027/1/1休業。通常の定休日は未確認,2027-01-01,https://www.s-pal.jp/sendai/floormap/%E9%BB%92%E7%A0%82%E7%B3%96%E5%B7%A5%E6%88%BF/
+115,GURUME-1000-695_組4.jsonl,5,wd-Q135432987,はとやのぱん,2027/1/1休業。通常の定休日は未確認,2027-01-01,https://www.jrkagoshimacity.com/floor/detail/?cd=000447
+115,GURUME-1000-695_組4.jsonl,6,wd-Q11520788,グレンドール,2027/1/1休業。通常の定休日は未確認,2027-01-01,https://www.amu-n.co.jp/floor/detail/?cd=000415
+115,GURUME-1000-695_組4.jsonl,7,osm-w694616303,宮崎屋の手作りおにぎり,2027/1/1休業。通常の定休日は未確認,2027-01-01,https://www.amu-miyazaki.com/floor/detail/?cd=000096
+115,GURUME-1000-695_組4.jsonl,8,osm-w694616303,味のくらや,2027/1/1休業。通常の定休日は未確認,2027-01-01,https://www.amu-miyazaki.com/floor/detail/?cd=000076
+115,GURUME-1000-695_組4.jsonl,9,osm-w694616303,お菓子の日高,2027/1/1休業。通常の定休日は未確認,2027-01-01,https://www.amu-miyazaki.com/floor/detail/?cd=000077
+115,GURUME-1000-695_組4.jsonl,10,osm-n6598402893,うみねっこー屋,2027/1/1休業。通常の定休日は未確認,2027-01-01,https://www.s-pal.jp/sendai/floormap/%E3%81%86%E3%81%BF%E3%81%AD%E3%81%A3%E3%81%93%E3%83%BC%E5%B1%8B/
+115,GURUME-1000-695_組4.jsonl,11,osm-n6598402893,お菓子処つぼや,2027/1/1休業。通常の定休日は未確認,2027-01-01,https://www.s-pal.jp/sendai/floormap/%E3%81%8A%E8%8F%93%E5%AD%90%E5%87%A6%E3%81%A4%E3%81%BC%E3%82%84/
+115,GURUME-1000-695_組4.jsonl,12,osm-n6598402893,菓匠三全,2027/1/1休業。通常の定休日は未確認,2027-01-01,https://www.s-pal.jp/sendai/floormap/%E8%8F%93%E5%8C%A0%E4%B8%89%E5%85%A8/
+115,GURUME-1000-695_組4.jsonl,13,osm-n6598402893,ゴット,2027/1/1休業。通常の定休日は未確認,2027-01-01,https://www.s-pal.jp/sendai/floormap/%E3%82%B4%E3%83%83%E3%83%88/
+115,GURUME-1000-695_組4.jsonl,14,osm-n6598402893,四季彩菓房,2027/1/1休業。通常の定休日は未確認,2027-01-01,https://www.s-pal.jp/sendai/floormap/%E5%9B%9B%E5%AD%A3%E5%BD%A9%E8%8F%93%E6%88%BF/
+115,GURUME-1000-695_組4.jsonl,15,osm-n6598402893,仙台菓子処 味佳嵯,2027/1/1休業。通常の定休日は未確認,2027-01-01,https://www.s-pal.jp/sendai/floormap/%E4%BB%99%E5%8F%B0%E8%8F%93%E5%AD%90%E5%87%A6-%E5%91%B3%E4%BD%B3%E5%B5%AF/
+115,GURUME-1000-695_組4.jsonl,16,osm-n6598402893,玉澤総本店,2027/1/1休業。通常の定休日は未確認,2027-01-01,https://www.s-pal.jp/sendai/floormap/%E7%8E%89%E6%BE%A4%E7%B7%8F%E6%9C%AC%E5%BA%97/
+115,GURUME-1000-695_組4.jsonl,17,osm-n6598402893,ちゅんちゅん堂,2027/1/1休業。通常の定休日は未確認,2027-01-01,https://www.s-pal.jp/sendai/floormap/%E3%81%A1%E3%82%85%E3%82%93%E3%81%A1%E3%82%85%E3%82%93%E5%A0%82/
+115,GURUME-1000-695_組4.jsonl,18,osm-n6598402893,チーズガーデン,2027/1/1休業。通常の定休日は未確認,2027-01-01,https://www.s-pal.jp/sendai/floormap/%E3%83%81%E3%83%BC%E3%82%BA%E3%82%AC%E3%83%BC%E3%83%87%E3%83%B3/
+115,GURUME-1000-695_組4.jsonl,19,osm-n6598402893,アグリエの森 ミッテ,2027/1/1休業。通常の定休日は未確認,2027-01-01,https://www.s-pal.jp/sendai/floormap/%E3%82%A2%E3%82%B0%E3%83%AA%E3%82%A8%E3%81%AE%E6%A3%AE-%E3%83%9F%E3%83%83%E3%83%86/
+115,GURUME-1000-695_組4.jsonl,20,osm-n6598402893,イタガキ デザートキッチン,2027/1/1休業。通常の定休日は未確認,2027-01-01,https://www.s-pal.jp/sendai/floormap/%E3%82%A4%E3%82%BF%E3%82%AC%E3%82%AD-%E3%83%87%E3%82%B6%E3%83%BC%E3%83%88%E3%82%AD%E3%83%83%E3%83%81%E3%83%B3/
+115,GURUME-1000-695_組4.jsonl,21,osm-n6598402893,カズノリ イケダ アンディヴィデュエル,2027/1/1休業。通常の定休日は未確認,2027-01-01,https://www.s-pal.jp/sendai/floormap/%E3%82%AB%E3%82%BA%E3%83%8E%E3%83%AA-%E3%82%A4%E3%82%B1%E3%83%80-%E3%82%A2%E3%83%B3%E3%83%87%E3%82%A3%E3%83%B4%E3%82%A3%E3%83%87%E3%83%A5%E3%82%A8%E3%83%AB/
+115,GURUME-1000-695_組4.jsonl,22,osm-n6598402893,鐘崎屋東館,2027/1/1休業。通常の定休日は未確認,2027-01-01,https://www.s-pal.jp/sendai/floormap/%E9%90%98%E5%B4%8E%E5%B1%8B/
+115,GURUME-1000-695_組4.jsonl,23,osm-n6598402893,ずんだ茶寮,2027/1/1休業。通常の定休日は未確認,2027-01-01,https://www.s-pal.jp/sendai/floormap/%E3%81%9A%E3%82%93%E3%81%A0%E8%8C%B6%E5%AF%AE-2/
+115,GURUME-1000-695_組4.jsonl,24,osm-n6598402893,バターズ,2027/1/1休業。通常の定休日は未確認,2027-01-01,https://www.s-pal.jp/sendai/floormap/%E3%83%90%E3%82%BF%E3%83%BC%E3%82%BA/
+115,GURUME-1000-695_組4.jsonl,25,osm-n6598402893,藤原屋 みちのく酒紀行,2027/1/1休業。通常の定休日は未確認,2027-01-01,https://www.s-pal.jp/sendai/floormap/%E8%97%A4%E5%8E%9F%E5%B1%8B-%E3%81%BF%E3%81%A1%E3%81%AE%E3%81%8F%E9%85%92%E7%B4%80%E8%A1%8C/
+115,GURUME-1000-695_組5.jsonl,1,osm-n6598402893,おかゆと麺 粥餐庁,2027/1/1休業。通常の定休日は未確認,2027-01-01,https://www.s-pal.jp/sendai/floormap/%E3%81%8A%E3%81%8B%E3%82%86%E3%81%A8%E9%BA%BA-%E7%B2%A5%E9%A4%90%E5%BA%81/
+115,GURUME-1000-695_組5.jsonl,2,osm-n6598402893,TANTOTANTO,2027/1/1休業。通常の定休日は未確認,2027-01-01,https://www.s-pal.jp/sendai/floormap/tantotanto/
+115,GURUME-1000-695_組5.jsonl,3,osm-n6598402893,はしや,2027/1/1休業。通常の定休日は未確認,2027-01-01,https://www.s-pal.jp/sendai/floormap/%E3%81%AF%E3%81%97%E3%82%84/
+115,GURUME-1000-695_組5.jsonl,4,osm-n6598402893,焼鳥 蕎麦 二尺五寸,2027/1/1休業。通常の定休日は未確認,2027-01-01,https://www.s-pal.jp/sendai/floormap/%E7%84%BC%E9%B3%A5-%E8%95%8E%E9%BA%A6-%E4%BA%8C%E5%B0%BA%E4%BA%94%E5%AF%B8/
+115,GURUME-1000-695_組5.jsonl,5,osm-n6598402893,洋食 浅草軒,2027/1/1休業。通常の定休日は未確認,2027-01-01,https://www.s-pal.jp/sendai/floormap/%E6%B4%8B%E9%A3%9F%E3%80%80%E6%B5%85%E8%8D%89%E8%BB%92/
+115,GURUME-1000-695_組5.jsonl,6,osm-n6598402893,ダンボ ピザ ファクトリー,2027/1/1休業。通常の定休日は未確認,2027-01-01,https://www.s-pal.jp/sendai/floormap/%E3%83%80%E3%83%B3%E3%83%9C-%E3%83%94%E3%82%B6-%E3%83%95%E3%82%A1%E3%82%AF%E3%83%88%E3%83%AA%E3%83%BC/
+115,GURUME-1000-695_組5.jsonl,7,osm-n6598402893,ビキニ タパ プラス,2027/1/1休業。通常の定休日は未確認,2027-01-01,https://www.s-pal.jp/sendai/floormap/%E3%83%93%E3%82%AD%E3%83%8B-%E3%82%BF%E3%83%91-%E3%83%97%E3%83%A9%E3%82%B9/
+115,GURUME-1000-695_組5.jsonl,8,osm-n6598402893,大かまど飯 寅福,2027/1/1休業。通常の定休日は未確認,2027-01-01,https://www.s-pal.jp/sendai/floormap/%E5%A4%A7%E3%81%8B%E3%81%BE%E3%81%A9%E9%A3%AF-%E5%AF%85%EF%A8%9B/
+115,GURUME-1000-695_組5.jsonl,9,osm-n6598402893,ブール アンジュ,2027/1/1休業。通常の定休日は未確認,2027-01-01,https://www.s-pal.jp/sendai/floormap/%E3%83%96%E3%83%BC%E3%83%AB-%E3%82%A2%E3%83%B3%E3%82%B8%E3%83%A5/
+115,GURUME-1000-695_組5.jsonl,10,osm-n11840625325,ブレッズコート,2027/1/1休業。通常の定休日は未確認,2027-01-01,https://www.fesan-jp.com/shop/shop75.html
+115,GURUME-1000-695_組5.jsonl,11,osm-n11840625325,水原製麺2,2027/1/1休業。通常の定休日は未確認,2027-01-01,https://www.fesan-jp.com/shop/shop310.html
+115,GURUME-1000-695_組5.jsonl,12,wd-Q30932529,辛子めんたい 福さ屋,2027-01-13休業。通常の定休日は未確認,2027-01-13,https://www.jrhakatacity.com/floor/detail/?cd=000478
+115,GURUME-1000-695_組5.jsonl,13,wd-Q30932529,久原本家 茅乃舎・椒房庵,2027-02-17休業。通常の定休日は未確認,2027-02-17,https://www.jrhakatacity.com/floor/detail/?cd=000326
+115,GURUME-1000-695_組5.jsonl,14,wd-Q30932529,餃子食堂 宝雲亭,2027-01-13休業。通常の定休日は未確認,2027-01-13,https://www.jrhakatacity.com/floor/detail/?cd=000307
+115,GURUME-1000-695_組5.jsonl,15,wd-Q30932529,長浜ナンバーワン,2027-01-13、2027-01-14休業。通常の定休日は未確認,2027-01-13 2027-01-14,https://www.jrhakatacity.com/floor/detail/?cd=000359
+115,GURUME-1000-695_組5.jsonl,16,wd-Q30932529,立ち呑み酒場 よかたい,2027-01-19休業。通常の定休日は未確認,2027-01-19,https://www.jrhakatacity.com/floor/detail/?cd=000349
