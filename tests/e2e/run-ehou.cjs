@@ -48,7 +48,7 @@ const root=path.resolve(__dirname,'../..');
       }
     };
   },mode);
-  await page.goto('https://test.invalid/ehou/index.html');
+  await page.goto('https://test.invalid/ehou/index.html?lang=ja');
   const label=()=>page.locator('#turn').textContent(), hidden=()=>page.locator('#find').isDisabled();
   const fire=a=>page.evaluate(a=>fire(a),a);
   assert.match(await page.locator('#year').textContent(),/来年/);
@@ -64,41 +64,49 @@ const root=path.resolve(__dirname,'../..');
     }
     assert(await page.locator('#start').isHidden());assert.match(await page.locator('#year').textContent(),/過去/);
   }else{
-    await page.click('#start');
+    if(mode!=='pc')await page.click('#start');
     if(mode==='pc'||mode==='timeout'){
       if(mode==='timeout'){await page.waitForFunction(()=>document.getElementById('start').hidden);await page.clock.fastForward(5200)}
-      assert.match(await label(),/測れません/);
+      assert.match(await page.innerText('#help'),/測れません/);
     }else if(mode==='no'||mode==='blocked'){
-      assert.match(await label(),/許可がありません/);await fire(345);assert(await hidden());
+      assert.match(await page.innerText('#help'),/許可がない/);await fire(345);assert(await hidden());
     }else{
       await page.waitForFunction(()=>document.getElementById('start').hidden);
       assert.equal(await page.evaluate(()=>asks),mode==='ios'?1:0);
+      await fire(345);assert(await hidden());
+      await page.selectOption('#base','mag');await fire(345);assert(await hidden());
+      await page.selectOption('#base','true');
       await fire(315);assert(await hidden());assert.match(await label(),/右/);
       await fire(0);assert.match(await label(),/左/);
       if(mode==='ios'){
         await page.evaluate(()=>fire(345,45));assert(await hidden());assert.match(await label(),/不安定/);
       }
       await page.evaluate(()=>[320,324,328,332,336].forEach(v=>fire(v,5,1)));
-      assert(await hidden());await fire(345);assert.match(await label(),/恵方の目安/);
+      assert(await hidden());await fire(345);assert.match(await label(),/恵方と一致/);
       assert.equal(await page.evaluate(()=>calls),0);
       assert(!requests.some(s=>s.includes('spots-osm')));
       const btn=await page.locator('#find').boundingBox();
-      assert.equal(btn.height,64);assert.equal(btn.width,mode==='ios'?354:284);
+      assert.equal(btn.height,54);assert.equal(btn.width,mode==='ios'?354:284);
       console.log(mode,'search button',btn);
       if(process.env.SHOTS)await page.screenshot({path:process.env.SHOTS+'/'+mode+'.png',fullPage:true});
       for(const w of [320,360,390]){
         await page.setViewportSize({width:w,height:568});
         assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
       }
+      await page.selectOption('#base','mag');
       await page.evaluate(()=>{const i=document.getElementById('west');i.value='8';i.dispatchEvent(new Event('input'));fire(353)});
       assert.match(await page.locator('#north').innerText(),/西偏/);
-      assert.match(await label(),/恵方の目安/);
-      for(const [choice,re] of [['no',/許可/],['bad',/精度/],['ok',/現在地から|収録範囲/]]){
+      assert.match(await label(),/恵方と一致/);
+      for(const [choice,re] of [['no',/許可/],['bad',/精度/],['ok',/真北基準|収録範囲/]]){
+        const old=await page.evaluate(()=>calls);
         await page.evaluate(c=>window.sim=c,choice);await page.click('#find');
+        assert.match(await page.innerText('#use'),/ときだけ/);
+        assert.equal(await page.evaluate(()=>calls),old);
+        await page.click('#confirm');
         await page.waitForFunction(()=>!document.querySelector('#find').disabled);
         assert.match(await page.locator('#results').innerText(),re);
       }
-      await page.evaluate(()=>window.sim='wait');await page.click('#find');await page.click('#stop');
+      await page.evaluate(()=>window.sim='wait');await page.click('#find');await page.click('#confirm');await page.click('#stop');
       await page.evaluate(()=>done());
       assert.equal(await page.locator('#results').textContent(),'');
       assert.equal(await page.evaluate(()=>calls),4);

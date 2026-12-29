@@ -31,17 +31,27 @@
  <h3 id="turn">方位盤の準備</h3>
  <p id="help">安全な場所で立ち止まり、スマホを水平に。</p>
 </div>
+<div class="actions">
 <button id="start" type="button">方位盤を使う</button>
 <button id="find" type="button" disabled>この向きにある神社を探す</button>
-<p id="north">歩きながら使わないでください。位置情報は神社を探すときだけ使います。</p>
-<p id="note" hidden>現在地から恵方にある神社を端末内で探します。歩きながら使わないでください。</p>
+</div>
+<section hidden id="note">
+ <p id="use" role="status"></p>
+ <button type="button" id="confirm" aria-describedby="use"></button>
+</section>
 <div id="results" role="status"></div>
-<button id="stop" type="button" hidden>測定を止める</button>
+<p id="north"></p>
+<div class="settings">
+ <label><span id="refLabel"></span> <select id="base"><option value="">未確認</option><option value="true">真北</option><option value="mag">磁北</option></select></label>
+ <label hidden id="correction"><span id="westLabel"></span> <input id="west" type="number" min="0" max="15" step="any" inputmode="decimal" autocomplete="off"></label>
+ <button id="stop" type="button" hidden>測定を止める</button>
+ <label>Language <select id="lang"><option value="ja">日本語</option><option value="en">English</option><option value="zh-Hant">繁體中文</option><option value="fr">Français</option><option value="ko">한국어</option><option value="es">Español</option></select></label>
+</div>
+<div lang="ja">
 <details>
  <summary>真北と磁北の違い</summary>
  <p>地図の北が真北です。コンパスの北は磁北で、場所や時期によりずれます。端末だけでは北の基準や精度を確かめられないため、矢印は目安です。端末の向きにかかわらず、神社は地図の真北から測った恵方で探します。</p>
  <p>日本で磁北の値を使っていると分かる場合だけ、<a href="https://www.gsi.go.jp/buturisokuchi/menu03_magnetic_chart.html" rel="noreferrer">国土地理院の磁気図</a>で調べた西偏を指定できます。補正済みの端末では空欄にしてください。</p>
- <label>西偏（度） <input id="west" type="number" min="0" max="15" step="any" placeholder="未補正" inputmode="decimal" autocomplete="off"></label>
 </details>
 <details>
  <summary>恵方参りと暦について</summary>
@@ -51,6 +61,7 @@
  <p><a href="https://www.ndl.go.jp/koyomi/chapter3/s2.html" rel="noreferrer">国立国会図書館</a> ・ <a href="https://koyomi8.com/reki_doc/doc_0430.html" rel="noreferrer">恵方の表</a> ・ <a href="https://kotobank.jp/word/恵方参り" rel="noreferrer">恵方参りの意味</a> ・ <a href="https://eco.mtk.nao.ac.jp/koyomi/yoko/2027/rekiyou272.html" rel="noreferrer">国立天文台の暦要項</a></p>
 </details>
 <footer>神社データ © <a href="https://www.openstreetmap.org/copyright" rel="noreferrer">OpenStreetMap contributors</a>（ODbL）。収録した一部の神社が対象です。</footer>
+</div>
 </main>
 </body>
 </html>

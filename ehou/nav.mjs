@@ -2,13 +2,24 @@ import {reading,yearJST,target,turn,wrap,shrines} from './bearing.mjs';
 const $=id=>document.getElementById(id);
 const start=$('start'),find=$('find'),stop=$('stop'),out=$('results');
 let active=false,ready=false,token=0,timer,prev=null,recent=[],busy=false,absolute=false;
+import {labels,languages} from './labels.mjs';
+const selected=new URLSearchParams(location.search).get('lang')||navigator.language;
+const lang=languages.includes(selected)?selected:languages.find(x=>selected.split('-')[0]===x.split('-')[0])||'ja';
+const t=k=>labels[k][languages.indexOf(lang)];
+document.documentElement.lang=$('lang').value=lang;
+$('lang').onchange=()=>location.replace('?lang='+encodeURIComponent($('lang').value));
+for(const [el,k] of Object.entries({find:'find',use:'loc',confirm:'confirm',stop:'stop',westLabel:'west',refLabel:'base'}))$(el).textContent=t(k);
+document.querySelectorAll('#base option').forEach((el,i)=>el.textContent=t(['unknown','tn','mn'][i]));
+document.querySelectorAll('#ring b').forEach((el,i)=>el.textContent=t('dirs')[i]);
+document.title=document.querySelector('h1').textContent=t('title');
+document.querySelector('h2').textContent=t('heading');
 function updateYear(){
   const y=yearJST(Date.now());
-  const yearLabel=(y===2026?'来年・':y===2027?'今年・':'')+'2027年の恵方'+(y>2027?'（過去の記録）':'');
+  const yearLabel=(y===2026?t('before'):y===2027?t('current'):y>2027?t('after'):'')+t('year');
   if($('year').textContent!==yearLabel)$('year').textContent=yearLabel;
   if(y>2027){
-    if(active)reset('2027年の記録です','現在の年の測定には使えません。');
-    start.hidden=true;
+    if(active)reset('goal','static');
+    start.hidden=true; find.disabled=true;
   }
 }
 function draw(degrees){
@@ -18,65 +29,75 @@ function draw(degrees){
 }
 function live(ok){
   document.querySelector('main').classList.toggle('live',ok);
-  const state=ok?'測定中・方角は目安です':'目標方角のみ・未測定';
+  const state=t(ok?'measuring':'idle');
   if($('state').textContent!==state)$('state').textContent=state;
   find.disabled=!ready||busy;
-  $('note').hidden=!ready;
+  if(!ready)$('note').hidden=true;
 }
 function message(label,help){
-  if($('turn').textContent!==label)$('turn').textContent=label;
-  if($('help').textContent!==help)$('help').textContent=help;
+  if($('turn').textContent!==t(label))$('turn').textContent=t(label);
+  if($('help').textContent!==t(help))$('help').textContent=t(help);
+  document.querySelector('main').dataset.phase=help;
 }
 function reset(label,help){
   clearTimeout(timer);token++;
   for(const type of ['deviceorientation','deviceorientationabsolute'])removeEventListener(type,sample);
   active=ready=busy=absolute=false;recent=[];prev=null;
-  draw(0); message(label,help);
-  start.hidden=start.disabled=false;
+  draw(0);message(label,help);
+  start.hidden=help==='static';
+  start.disabled=false;
+  start.textContent=t(help==='deny'?'retry':'start');
   stop.hidden=true;live(false);
   out.replaceChildren();
-  $('north').textContent='上が真北の見本です。位置情報は神社検索時だけ使います。';
+  $('north').textContent=t('ref');
 }
-function denied(){reset('センサーの許可がありません','許可がないため、方角の目安だけを表示します。')}
-function missing(){reset('向きを測れません','この端末では向きを測れません。方角の目安を表示します。')}
-function low(){
+function denied(){reset('goal','deny')}
+function missing(){reset('goal','static')}
+function low(help='low'){
   ready=false;recent=[];prev=null;live(false);
-  message('方角が不安定です','方角が不安定です。磁石や金属から離れてください。');
-  $('north').textContent='測定を中断しています。上が真北の見本です。';
+  message(help==='low'?'unstable':'goal',help);
+  $('north').textContent=help==='mag'?t('west'):t('ref');
   draw(0);
 }
 function sample(e){
   updateYear();
   if(!active || (absolute && e.type!=='deviceorientationabsolute'))return;
   const v=reading(e,window.screen.orientation?.angle??window.orientation??0);
-  if(v===null){if(recent.length && e.absolute)low();return}
+  if(v===null){if(recent.length&&(e.absolute||e.type==="deviceorientationabsolute"))low();return}
   if(e.type==='deviceorientationabsolute')absolute=true;
   clearTimeout(timer);timer=setTimeout(missing,5000);
   const west=$('west');
-  if(!Number.isFinite(v)||!west.validity.valid){low();return}
-  const heading=wrap(v-(west.valueAsNumber||0));
+  // OrientationEvent.absolute does not guarantee the reference is geographical north.
+  const base=$('base').value;
+  if(!Number.isFinite(v)){low();return}
+  if(!base){low('ref');return}
+  if(base==='mag' && (!west.validity.valid || !Number.isFinite(west.valueAsNumber))){low('mag');return}
+  const heading=wrap(v-(base==='mag'?west.valueAsNumber:0));
   if(prev!==null && Math.abs(turn(heading,prev))>25){low();return}
   recent=[...recent.slice(-3),heading];
   prev=heading;
+  const steady=recent.length===4 && recent.every(h=>Math.abs(turn(h,heading))<=4);
+  if(!steady){
+    ready=false;live(false);draw(0);message('wait','open');return;
+  }
   draw(heading);
-  ready=recent.length===4&&recent.every(h=>Math.abs(turn(h,heading))<=4);
-  const north=west.value?'西偏を引いた真北の目安です。':'磁北基準の目安です。真北とはずれがあります。';
+  const north=t(base==='mag'?'corrected':'true');
   if($('north').textContent!==north)$('north').textContent=north;
   const delta=turn(target,heading);
-  const steady=ready;ready=steady && Math.abs(delta)<=5;live(true);
-  const label=!steady?'ゆっくり回してください':Math.abs(delta)<=5?'恵方の目安です':delta>0?'もう少し右へ':'もう少し左へ';
-  message(label,'スマホを水平に持って、ゆっくり回す。歩きながらの操作は危険です。');
+  ready=Math.abs(delta)<=5;live(true);
+  message(ready?'matched':delta>0?'right':'left',ready?'match':'open');
 }
 start.onclick=async()=>{
   updateYear();
   if(active||start.hidden)return;
   const id=++token;
   active=true;start.disabled=true;stop.hidden=false;
-  message('方位センサーの確認','向きを調べるため、センサーの使用を許可してください。');
+  start.textContent=t('ask');
   const Sensor=window.DeviceOrientationEvent;
   if(!window.isSecureContext||!Sensor){missing();return}
   try{
     if(typeof Sensor.requestPermission==='function'){
+      message('permission','allow');
       const ok=await Sensor.requestPermission(true);
       if(id!==token)return;
       if(ok!=='granted'){denied();return}
@@ -91,7 +112,7 @@ start.onclick=async()=>{
     }
   }catch{if(id===token)denied();return}
   start.hidden=true;
-  message('測定中です','安全な場所で立ち止まり、スマホを水平に。');
+  message('wait','open');
   timer=setTimeout(missing,5000);
   for(const type of ['deviceorientationabsolute','deviceorientation'])addEventListener(type,sample);
 };
@@ -106,24 +127,32 @@ function loadData(){
   });
   return loaded;
 }
-find.onclick=async()=>{
+find.onclick=()=>{
+  updateYear();
+  if(!ready||busy)return;
+  $('note').hidden=false;
+  $('confirm').focus();
+};
+$('confirm').onclick=async()=>{
+  if($('note').hidden)return;
+  $('note').hidden=true;
   updateYear();
   if(!ready||busy)return;
   const id=token;
   busy=find.disabled=true;
-  out.textContent='現在地を確認しています…';
+  out.textContent=t('getting');
   try{
     const {coords}=await new Promise((resolve,reject)=>navigator.geolocation.getCurrentPosition(resolve,reject,
       {maximumAge:0,timeout:12000,enableHighAccuracy:false}));
     if(id!==token)return;
     const {latitude,longitude,accuracy}=coords;
     if(![latitude,longitude,accuracy].every(Number.isFinite)||accuracy<0||accuracy>500){
-      out.textContent='位置の精度が足りません。安全な場所でお試しください。';return;
+      out.textContent=t('failed');return;
     }
     const rows=await loadData();
     if(id!==token)return;
     const places=shrines(rows,latitude,longitude,accuracy);
-    out.textContent=places.length?'現在地から真北基準で恵方の範囲（左右7.5度・直線50km以内）':'収録範囲の50km以内で、方角を確認できる神社はありません。';
+    out.textContent=t(places.length?'near':'empty');
     const list=document.createElement('ol');
     for(const place of places){
       const item=document.createElement('li');
@@ -132,13 +161,18 @@ find.onclick=async()=>{
     }
     if(places.length)out.append(list);
   }catch(err){
-    if(id===token)out.textContent=err?.code===1?'位置情報の許可がないため検索しません。':'検索できませんでした。通信と位置情報の設定を確認してください。';
+    if(id===token)out.textContent=t('failed');
   }finally{if(id===token){busy=false;find.disabled=!ready}}
 };
-stop.onclick=()=>reset('測定を止めました','安全な場所で立ち止まり、スマホを水平に。');
+stop.onclick=()=>reset('ready','open');
+$('base').onchange=()=>{
+  $('correction').hidden=$('base').value!=='mag';
+  $('west').value='';
+  if(active)low('ref');
+};
 $('west').oninput=()=>{if(active)low()};
 window.addEventListener('pagehide',()=>stop.onclick());
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&active)stop.onclick();updateYear()});
 $('angle').textContent=target+'°';
-draw(0);updateYear();setInterval(updateYear,1000);
+reset('ready','open');updateYear();setInterval(updateYear,1000);
 if(!window.DeviceOrientationEvent||!window.isSecureContext){missing();updateYear()}

@@ -38,6 +38,23 @@ li{margin-bottom:8px}
 #state,.message{color:#725333}
 main:not(.live) #hand path{fill:#987952}
 main:not(.live) h3{color:#543012}
-main:not(.live) #start,main:not(.live) #find{min-height:54px;font-size:1rem;border-radius:13px}
-#start:not([hidden])+#find{margin-top:8px}
+/* EHOU-LOOK-854 C. Use minimum heights so larger text can push the controls down. */
+body{font-family:"Yu Mincho","Hiragino Mincho ProN",serif}
+main{padding-top:24px}
+h1{font-size:1.75rem;line-height:40px;min-height:50px}
+#year{font-size:.9375rem;line-height:24px;margin:20px 0 4px}
+h2{font-size:2.375rem;line-height:1.25}
+#angle{font-size:1rem;line-height:24px;margin-top:9px}
+.dial{width:min(100%,clamp(250px,calc(54.286vw + 76.29px),288px));margin:calc(169px - clamp(125px,calc(27.143vw + 38.145px),144px)) auto 14px}
+#ring b{font-size:1rem}
+#state{font-size:.8125rem;line-height:20px;margin-bottom:calc(40px - (min(100vw,390px) - 320px)*.27143)}
+.message{padding:1px 0 35px}
+h3{line-height:36px}
+#help{font:1rem/1.5 system-ui,sans-serif;margin:3px 0 0;text-wrap:balance;min-height:3em}
+.actions{display:flex;flex-direction:column;gap:8px}
+button:not(#stop){font-size:1rem;min-height:54px;line-height:1.4;border-radius:13px;padding:5px 8px}
+main[data-phase=deny] #start{order:2}
+.settings{display:grid;gap:8px;margin-bottom:1rem}
+select{font:inherit;min-height:44px;max-width:100%;color:inherit}
+#use{font-size:1rem}
 #find:disabled{background:#e8d9c4;color:#74533a;opacity:1}
