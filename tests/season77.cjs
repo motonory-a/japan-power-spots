@@ -20,6 +20,8 @@ assert.deepEqual([...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1])
 // Month names move before or after the day. Preserve order of days, times and amounts.
 function numbers(s) {
   const t = s.normalize('NFKC').replace(/(\d),(?=\d{3})/g,'$1')
+    .replace(/3月21日|3월 21일|March 21|21 mars|21 de marzo/g,'03-21 ')
+    .replace(/(\d{1,2})時(\d{2})分/g,'$1:$2')
     .replace(/(?<!\d)1[월月]|January|janvier|enero/g,'JAN')
     .replace(/(?<!\d)2[월月]|February|février|febrero|二月(?!堂)|이월(?!당)/g,'FEB');
   return [(t.match(/JAN|FEB/g)||[]), (t.match(/\d+:\d+|\d+/g)||[])];
@@ -65,6 +67,20 @@ function numbers(s) {
         });
         assert.equal(data.lang,lang);
         // 文京区の2026年12月23日更新分。全言語が同じ誤りでも検出する。
+        // 掲載順12・16・17の原稿番号は11・15・17。推定の確定表示を防ぐ。
+        const copy = data.text.join(' ');
+        if (!file) {
+          assert.match(copy,/僧侶のみ|Only monks|僅限僧侶|승려만|seuls les moines|solo los monjes/);
+          assert.match(copy,/護摩は中止|ritual is cancelled|護摩已取消|의식은 취소|plein air est annulé|cancela el ritual/);
+        } else if (file === '2027-11.html') {
+          assert.match(copy,/詳しい日程は公式案内|official notice for exact dates|詳細日期請查閱|자세한 일정은 공식|site officiel pour les dates|fechas exactas en el aviso/);
+        } else if (file === '2027-15.html') {
+          assert.match(copy,/17:20|17時20分/);
+          assert.match(copy,/対象年の記載がない|gives no year|未註明年份|연도는 없습니다|sans préciser l’année|sin indicar el año/);
+        } else if (file === '2027-17.html') {
+          assert.match(copy,/受付予定|due to open|停車預約預計|10:00부터 예정|stationnement prévues|aparcamiento se prevén/);
+          assert.ok(copy.includes('2027-02-01') && copy.includes('10:00'));
+        }
         if (file === '2027-10.html') {
           for (const faq of [data.visible, data.schema]) {
             const tour = faq.filter(([,answer]) => answer.includes('2027-02-13'));

@@ -842,28 +842,36 @@
 
   /* ---------- 検索 ---------- */
   var searchResult = [], shownCount = 0, nearOrigin = null;
+  // getCurrentPosition は途中で取り消せない。停止前の通知は画面に反映しない。
+  var nearRequest = 0;
 
   // 現在地の周辺（ボタンを押したときだけ位置情報を使う。外部へは送らない）
   function startNear() {
     var msg = $('near-msg');
     if (!navigator.geolocation) { msg.textContent = 'この端末やブラウザでは位置情報を使えません。都道府県やキーワードで探してください。'; return; }
+    var request = ++nearRequest;
     msg.textContent = '現在地を確認しています…';
+    $('near-stop').hidden = false;
     $('near-start').disabled = true;
     navigator.geolocation.getCurrentPosition(function (pos) {
+      if (request !== nearRequest) return;
       $('near-start').disabled = false;
       nearOrigin = { lat: pos.coords.latitude, lon: pos.coords.longitude, r: Number($('near-radius').value) };
-      $('near-stop').hidden = false;
       search();
       msg.textContent = '現在地から' + nearOrigin.r + 'km以内のスポット：' + visibleCount().toLocaleString() + '件';
       $('h-results').scrollIntoView({ behavior: 'smooth', block: 'start' });
     }, function (err) {
+      if (request !== nearRequest) return;
       $('near-start').disabled = false;
+      $('near-stop').hidden = !nearOrigin;
       msg.textContent = err && err.code === 1 ? '位置情報の利用が許可されませんでした。都道府県やキーワードで探せます（設定で許可すると、周辺検索が使えます）。'
         : '現在地を取得できませんでした。電波の良い場所でもう一度お試しいただくか、都道府県やキーワードで探してください。';
     }, { enableHighAccuracy: false, timeout: 10000, maximumAge: 300000 });
   }
   function stopNear() {
+    nearRequest++;
     nearOrigin = null;
+    $('near-start').disabled = false;
     $('near-stop').hidden = true;
     $('near-msg').textContent = '';
     search();
@@ -969,7 +977,8 @@
     $('near-stop').addEventListener('click', stopNear);
     $('near-radius').addEventListener('change', function () { if (nearOrigin) { nearOrigin.r = Number($('near-radius').value); search(); } });
     $('reset-search').addEventListener('click', function () {
-      $('keyword').value = ''; $('pref').value = ''; $('category').value = ''; $('search-wish').value = ''; $('only-verified').checked = false; nearOrigin = null; $('near-stop').hidden = true; $('near-msg').textContent = ''; search();
+      $('keyword').value = ''; $('pref').value = ''; $('category').value = ''; $('search-wish').value = ''; $('only-verified').checked = false;
+      stopNear();
     });
     search();
     if (mapOk) window.addEventListener('resize', SpotMap.invalidate);

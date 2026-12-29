@@ -424,7 +424,7 @@ h2::before{width:20px;height:20px;background:url(../img/flower-of-life-icon.svg)
 
 @media (max-width:640px){
   .door-items{grid-template-columns:1fr;gap:18px}
-  .stamp-grid{grid-template-columns:repeat(6,1fr);gap:4px}
+  .stamp-grid{gap:4px}
   .stamp{font-size:10.5px}
   .col-item{flex-direction:column;align-items:flex-start}
 }
@@ -673,7 +673,7 @@ footer .copyurl.done{background:rgba(255,255,255,.22);color:#fff}
   .toplink{padding:8px 8px;gap:6px;align-items:center}
   .toplink .copyurl{font-size:11.5px;padding:6px 9px;letter-spacing:0;white-space:nowrap;min-height:32px}
   .lang-links{flex-wrap:nowrap;gap:4px}
-  .lang-link{font-size:12px;padding:3px 7px;white-space:nowrap}
+  .lang-link{font-size:12px;padding:3px 5px;white-space:nowrap}
 }
 @media (max-width:480px){.toplink .cu-pre{display:none}}
 
@@ -720,7 +720,7 @@ footer .copyurl.done{background:rgba(255,255,255,.22);color:#fff}
 
 .gourmet-rank-link{display:block;margin:10px 2px 0;padding:10px 14px;border:1px solid #E8C77E;border-radius:12px;background:#FFFDF8;color:#7a4d00;font-weight:700;text-decoration:none;font-size:14.5px}
 
-@media (max-width: 375px) {
+@media (max-width: 640px) {
   #toplink .lang-links { flex-wrap: wrap; max-width: 100%; justify-content: flex-end; }
 }
 

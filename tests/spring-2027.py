@@ -17,9 +17,11 @@ with sync_playwright() as pw:
   p.clock.pause_at('2027-02-03T14:59:59Z')
   p.goto('https://local.test/')
   events=p.locator('#spring-2027 article')
-  assert events.count()==40
+  assert events.count()==39
+  assert not p.locator('#spring-2027 a[href*="obitokedera"]').count()
+  assert '堂内での法要。屋外の節分護摩は中止' in p.locator('[data-event="34"]').text_content()
   p.locator('#spring-2027 details').evaluate_all('ds=>ds.forEach(d=>d.open=true)')
-  assert sorted(map(int,events.evaluate_all('ls=>ls.map(e=>e.dataset.event)')))==list(range(1,41))
+  assert sorted(map(int,events.evaluate_all('ls=>ls.map(e=>e.dataset.event)')))==[n for n in range(1,41) if n!=33]
   assert events.evaluate_all("""ls=>ls.every(e=>{
     let a=e.querySelector('a'),r=a.getBoundingClientRect();
     return a.protocol==='https:' && r.width>0 && r.left>=0 && r.right<=innerWidth && r.height>=44
@@ -32,5 +34,5 @@ with sync_playwright() as pw:
    assert events.count()==n,(when,events.count())
    if when=='02-22': assert '天神市' not in p.inner_text('#spring-2027')
   assert p.locator('#spring-2027').is_hidden()
-  print(width,'all 40, 10 changes OK')
+  print(width,'all 39, 10 changes OK')
   p.close()
