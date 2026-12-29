@@ -34,10 +34,12 @@ async function checkStampWidth(browser) {
             const box = link.getBoundingClientRect();
             return box.width > 0 && box.left >= 0 && box.right <= root.clientWidth;
           });
-          return { client: root.clientWidth, scroll: root.scrollWidth, outside, font, linksFit };
+          const heroTop = document.querySelector('.hero-img').getBoundingClientRect().top;
+          return { client: root.clientWidth, scroll: root.scrollWidth, outside, font, linksFit, heroTop };
         });
         console.log(mobile ? 'mobile' : 'desktop', width, result);
-        if (result.client !== width || result.scroll > result.client || result.outside || result.font < 14 || !result.linksFit)
+        if (result.client !== width || result.scroll > result.client || result.outside || result.font < 14 ||
+            !result.linksFit || (width === 390 && result.heroTop >= 60))
           failures.push({ mobile, width, ...result });
       } finally {
         await ctx.close();

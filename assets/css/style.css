@@ -673,7 +673,7 @@ footer .copyurl.done{background:rgba(255,255,255,.22);color:#fff}
   .toplink{padding:8px 8px;gap:6px;align-items:center}
   .toplink .copyurl{font-size:11.5px;padding:6px 9px;letter-spacing:0;white-space:nowrap;min-height:32px}
   .lang-links{flex-wrap:nowrap;gap:4px}
-  .lang-link{font-size:12px;padding:3px 7px;white-space:nowrap}
+  .lang-link{font-size:12px;padding:3px 5px;white-space:nowrap}
 }
 @media (max-width:480px){.toplink .cu-pre{display:none}}
 
