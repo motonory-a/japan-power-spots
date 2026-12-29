@@ -452,7 +452,7 @@ h2::before{width:20px;height:20px;background:url(../img/flower-of-life-icon.svg)
 }
 
 /* ---------- このサイトのリンクをコピー（ページの上と下） ---------- */
-.toplink{max-width:min(1240px,max(600px,calc((100vh - 390px) * 1.777)));margin:0 auto;padding:8px 12px;display:flex;justify-content:flex-start}
+.toplink{max-width:min(1240px,max(600px,calc((100vh - 390px) * 1.777)));margin:0 auto;padding:6px 12px;display:flex;justify-content:flex-start}
 .copyurl{appearance:none;border:1px solid var(--line);background:rgba(255,255,255,.85);color:var(--indigo);font:700 12.5px/1.2 var(--sans);padding:7px 12px;border-radius:999px;cursor:pointer;letter-spacing:.04em;min-height:34px}
 .copyurl:hover{border-color:var(--indigo)}
 .copyurl.done{background:var(--sakura);border-color:#C987A8}
