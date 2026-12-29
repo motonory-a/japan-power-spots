@@ -1,0 +1,43 @@
+*{box-sizing:border-box}
+body{margin:0;color:#543012;background:#fff9ef;font-family:system-ui,sans-serif;text-align:center;line-height:1.5;--red:#b73f29;--gold:#c9964b}
+main{margin:auto;max-width:426px;padding:24px 18px;overflow-wrap:anywhere}
+main:before,main:after{content:"";position:absolute;top:18px;width:13vw;height:70px;background:repeating-linear-gradient(12deg,transparent 0 11px,#c9964b70 12px,transparent 13px);left:0;clip-path:polygon(0 0,100% 100%,0 78%)}
+main:after{left:auto;right:0;transform:scaleX(-1)}
+h1,h2,h3{font-family:"Yu Mincho","Hiragino Mincho ProN",serif;margin:0}
+h1{font-size:1.8rem;margin:auto;max-width:250px;border-bottom:1px solid var(--gold);padding-bottom:9px}
+p{margin:0}
+#year{font-weight:600;margin:17px 0 2px}
+h2{font-size:clamp(1.95rem,9.8vw,2.55rem)}
+#angle{display:block;font-size:1.85rem;color:var(--red)}
+.dial{border-radius:50%;width:clamp(230px,78vw,288px);aspect-ratio:1;position:relative;border:1px solid var(--gold);box-shadow:0 0 0 4px #ede0cb;margin:20px auto 15px;background:#fffcf6}
+.dial:before{content:"";position:absolute;border:8px solid transparent;border-top:15px solid var(--red);left:calc(50% - 8px);top:-17px}
+#ring,#hand{position:absolute;inset:0;border-radius:50%;width:100%;height:100%}
+#ring{background:repeating-conic-gradient(from -0.2deg,#c9964b 0 0.4deg,transparent .4deg 6deg);border:4px solid #fffcf6}
+#ring:before{content:"";position:absolute;inset:11px;border:1px solid #dbb478;border-radius:50%;background:#fffcf6}
+#ring b{position:absolute;font:700 1.1rem serif;transform:translate(-50%,-50%) rotate(var(--inverse,0deg))}
+#ring b:nth-child(1){top:13%;left:50%}
+#ring b:nth-child(2){top:50%;left:87%}
+#ring b:nth-child(3){top:87%;left:50%}
+#ring b:nth-child(4){top:50%;left:13%}
+.message{padding:14px 0 15px;border-top:1px solid #dfbc8c}
+h3{font-size:1.5rem;color:var(--red)}
+#help{font-size:1rem;margin:6px auto;min-height:3em}
+button{width:100%;min-height:64px;border-radius:19px;background:var(--red);color:white;border:none;font:700 clamp(1rem,4.8vw,1.2rem) system-ui;cursor:pointer;padding:10px 12px}
+button:disabled{opacity:.65;cursor:default}
+#north,#note,footer{font-size:.86rem;line-height:1.6;color:#725333;margin:12px 0}
+#stop{color:#843721;background:transparent;min-height:44px;font-size:1rem;text-decoration:underline}
+details{border-top:1px solid #dfbc8c;text-align:left}
+summary{padding:13px 0;cursor:pointer}
+details p,#results{margin-bottom:12px}
+a{color:#843721}
+input{font:inherit;width:8em;padding:8px;margin-bottom:16px}
+ol{text-align:left}
+li{margin-bottom:8px}
+
+#state{font-size:.82rem;margin:0 0 5px}
+#state,.message{color:#725333}
+main:not(.live) #hand path{fill:#987952}
+main:not(.live) h3{color:#543012}
+main:not(.live) #start,main:not(.live) #find{min-height:54px;font-size:1rem;border-radius:13px}
+#start:not([hidden])+#find{margin-top:8px}
+#find:disabled{background:#e8d9c4;color:#74533a;opacity:1}
