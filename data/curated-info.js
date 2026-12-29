@@ -698,6 +698,12 @@ var CURATED_INFO = {
     night: ['夜間も参拝可','Open overnight','通宵開放','밤샘 참배 가능','Ouvert toute la nuit','Abierto toda la noche','通宵开放'],
     bronze: ['銅鳥居','Bronze torii','銅鳥居','청동 도리이','Torii de bronze','Torii de bronce','铜鸟居'],
     inner: ['八足門内','Inside Yatsuashimon','八足門內','야쓰아시몬 안쪽','Accès par Yatsuashimon','Acceso por Yatsuashimon','八足门内'],
+    torii2: ['二ノ鳥居','Second torii','第二鳥居','두 번째 도리이','Deuxième torii','Segundo torii','第二鸟居'],
+    middle: ['中門','Middle gate','中門','중문','Porte centrale','Puerta central','中门'],
+    jan6on: ['1月6日以降','From Jan 6','1月6日起','1월 6일부터','À partir du 6 janv.','Desde el 6 ene.','1月6日起'],
+    buddhaHall: ['大仏殿（中門から入堂）','Great Buddha Hall (enter through the Middle Gate)','大佛殿（由中門進入）','대불전(중문으로 입장)','Pavillon du Grand Bouddha (entrée par la porte centrale)','Salón del Gran Buda (entrada por la puerta central)','大佛殿（从中门进入）'],
+    freeVisit: ['無料','Free admission','免費參拜','무료 입장','Entrée libre','Entrada gratuita','免费参拜'],
+    paidVisit: ['通常拝観（有料）','Regular admission fees apply','恢復一般收費','일반 관람(유료)','Visite au tarif habituel','Entrada de pago a la tarifa habitual','恢复正常收费'],
     tower: ['楼門','Romon gate','樓門','누문','Porte Romon','Puerta Romon','楼门'],
     all: ['終日','24 hours','全天','24시간','24 h/24','24 horas','全天'],
     open: ['再開','Reopens','重開','다시 개방','Réouverture','Reapertura','重开']
@@ -708,7 +714,13 @@ var CURATED_INFO = {
     Q696362: ['https://izumooyashiro.or.jp/r9_sinnen_old', '{bronze} {D31} ({night}), {J2} 06:00 / {inner} {D31} 23:00, {J2} 06:40 / {tower} {J1} 00:00, {J2} 06:40'],
     Q687168: ['https://www.isejingu.or.jp/topics/wvljw9wc.html', '{visit} {D31} 05:00 → {J4} 20:00 ({night}) / {J5}–{J6} 05:00–20:00'],
     Q710786: ['https://www.dazaifutenmangu.or.jp/archives/2005', '{gate} {D31} 06:30 → {J4} 21:00 ({night})'],
-    Q703633: ['https://www.musashiichinomiya-hikawa.or.jp/news/115/', '{desk} {J1} 00:00–21:30 / {J2} 07:30–20:30 / {J3} 07:30–20:00 / {J4} 07:30–18:30 / {J5}–{J6} 08:00–18:30 / {J7} 08:00–17:30'],
+    Q703633: ['https://www.musashiichinomiya-hikawa.or.jp/news/115/', '{desk} {J1} 00:00–21:30 / {J2} 07:30–20:30 / {J3} 07:30–20:00 / {J4} 07:30–18:30 / {J5} 08:00–18:30 / {J6} 08:00–18:00 / {J7} 08:00–17:30'],
+    Q712824: ['https://kibitujinja.com/news/920.html', '{gate} {D31} 05:00–18:00, 23:00 → {J1} 20:00 / {J2}–{J5} 06:00–20:00 / {jan6on} 06:00–18:00'],
+    Q700448: ['https://www.kamigamojinja.jp/2026121213058/',
+      '{torii2} {D31} 05:30 → {J1} 18:00 / {J2}–{J5} 05:30–17:00' +
+      ' · {tower} {D31} 08:00–17:00 / {J1} 00:00–17:30 / {J2}–{J5} 07:00–16:30' +
+      ' · {middle} {J1} 00:00–17:00 / {J2}–{J5} 08:00–16:00'],
+    Q460367: ['https://www.todaiji.or.jp/ritual-261204/', '{buddhaHall} {J1} 00:00–08:00 {freeVisit} / 08:00– {paidVisit}'],
     Q11633343: ['https://www.isejingu.or.jp/topics/wvljw9wc.html', '{visit} {D31} 05:00 → {J4} 20:00 ({night}) / {J5}–{J6} 05:00–20:00'],
     Q705949: ['https://sumiyoshitaisha.net/newyear/', '{gate} {D31} 22:00 → {J1} 20:00 ({night}) / {J2}–{J3} 06:00–19:00 / {J4}–{J5} 06:00–18:00'],
     Q714742: ['https://hakozakigu.or.jp/2026/11/24/1126/', '{visit} {J1} 00:00 → {J2} 21:00 ({night}) / {J3} 06:00–21:00'],
