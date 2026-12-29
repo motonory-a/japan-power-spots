@@ -64,6 +64,14 @@ function numbers(s) {
           };
         });
         assert.equal(data.lang,lang);
+        // 文京区の2026年12月23日更新分。全言語が同じ誤りでも検出する。
+        if (file === '2027-10.html') {
+          for (const faq of [data.visible, data.schema]) {
+            const tour = faq.filter(([,answer]) => answer.includes('2027-02-13'));
+            assert.equal(tour.length, 1, url);
+            assert.deepEqual(tour[0][1].match(/\b\d{2}:\d{2}\b/g), ['11:00','13:30'], url);
+          }
+        }
         assert.equal(data.selected,lang);
         assert.equal(data.canonical,url);
         assert.deepEqual(data.alt,Object.entries(langs).map(([code,d])=>[code,href(d,file)]));
