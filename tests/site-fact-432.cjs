@@ -37,6 +37,6 @@ for(const [file,n] of [['en/index.html',193],['onsen/index.html',62]]){
  a.equal(block.match(/<li>.*href="https?:\/\//g).length,n);
 }
 console.log('PASS 12 JST boundaries, 15 other corrections and two directories');
-a.equal(spots.Q704686.hours,'通年 神門 5:30〜17:30、幣殿 6:00〜17:30');
+a.equal(spots.Q704686.hours,'通常 神門 5:30〜17:30、幣殿 6:00〜17:30');
 a.match(read('onsen/index.html'),/金沢ゆめのゆ.*5cm以内.*kanazawa\/information\/.*例外の記載はありません/);
 a(read('en/index.html').includes(read('data/editions/official-guides-en.html')));
