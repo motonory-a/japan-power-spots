@@ -136,6 +136,17 @@ POOL.slice().sort((a, b) => (b.fame - a.fame) || (a.wikidata < b.wikidata ? -1 :
   used[slug] = true;
   pages.push({ s, name, slug });
 });
+// 同じ英語の題名になる同名の寺社は、市の名前を足して区別する(PSJ-LINK-866。品質テスト係 2026-12-30:
+// 手で直した題名が毎週の作り直しで消えて、同じ題名に戻っていたため、作る側で足す)。英語の市名が無い市は日本語のまま。
+const CITY_EN = { '大阪市': 'Osaka City', '茨木市': 'Ibaraki City', '綾部市': 'Ayabe', '長岡京市': 'Nagaokakyo', '大仙市': 'Daisen', '秋田市': 'Akita City' };
+const baseTitle = (p) => `${p.name} (${p.s.name}) – ${pref(p.s)}`;
+const titleCount = {};
+pages.forEach((p) => { titleCount[baseTitle(p)] = (titleCount[baseTitle(p)] || 0) + 1; });
+pages.forEach((p) => {
+  const muni = String(p.s.municipality || '').trim();
+  const place = titleCount[baseTitle(p)] > 1 && muni ? (CITY_EN[muni] || muni) + ', ' : '';
+  p.title = `${p.name} (${p.s.name}) – ${place}${pref(p.s)} | Japan Power Spot Journey`;
+});
 const bySlugQ = {};
 pages.forEach((p) => { bySlugQ[p.s.wikidata] = p; });
 
@@ -231,7 +242,7 @@ function spotPage(p) {
   let intro = `${name} is ${article(cl)} ${cl} in ${where}, Japan.`;
   if (bless.length) intro += ` It is traditionally visited for ${bless.slice(0, 3).join(', ').toLowerCase()}.`;
   const desc = (w.x ? w.x.split(/(?<=\.)\s/)[0] + ' ' : intro + ' ') + `Find your lucky days to visit with Nine Star Ki.`;
-  const title = `${name} (${s.name}) – ${pref(s)} | Japan Power Spot Journey`;
+  const title = p.title;
   const ld = {
     '@context': 'https://schema.org', '@type': 'TouristAttraction', name, alternateName: s.name, url,
     description: (w.x || intro).slice(0, 300),

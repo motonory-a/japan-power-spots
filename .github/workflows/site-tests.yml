@@ -45,3 +45,9 @@ jobs:
       - name: ブラウザで動かす(PC・スマホ)
         working-directory: tests/e2e
         run: npm test
+      - name: 英語ページを作り直しても、同じ題名・リンク切れが出ない(PSJ-LINK-866)
+        # 毎週の自動作り直し(en-pages.yml)は、手で直した題名を元に戻してしまう。作り直した結果で確かめる。
+        run: |
+          python3 -m pip install --quiet lxml
+          node scripts/build_en_pages.js
+          python3 tests/entry866.py
