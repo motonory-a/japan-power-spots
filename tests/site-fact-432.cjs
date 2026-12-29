@@ -22,8 +22,14 @@ for(const [id,field,value] of [
  ['Q3012126','address','居内28'],['Q63208','hours','8:30'],['Q704686','hours','5:30'],
  ['Q3109955','address','若狭（'],['Q11442589','hours','一般公開を休止']
 ])a(spots[id][field].includes(value),id);
-for(const path of ['data/spots-osm.js','assets/js/home-preview.js','en/finder/visitor-rows.js'])
- a(read(path).includes('"丹生官省符神社","神社","30","九度山町"'));
+// Check the actual decoded row, even when the preview uses column dictionaries.
+for(const path of ['data/spots-osm.js','assets/js/home-preview.js','en/finder/visitor-rows.js']){
+ const source={};
+ vm.runInNewContext(read(path),source,{filename:path});
+ const matches=source.SPOTS_OSM.filter(row=>row[0]==='n2279235857');
+ a.equal(matches.length,1,path);
+ a.deepEqual(Array.from(matches[0].slice(1,5)),['丹生官省符神社','神社','30','九度山町'],path);
+}
 for(const [file,n] of [['en/index.html',193],['onsen/index.html',62]]){
  const page=read(file),block=page.split('<!-- guides432 -->')[1].split('<!-- end432 -->')[0];
  a(!/nonomiya\.com/i.test(page));
