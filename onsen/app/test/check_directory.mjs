@@ -33,6 +33,9 @@ for(const f of all.facilities){
 }
 console.log("OK  料金と時間の出典日442件");
 const at=n=>visitDates(all.facilities.find(f=>f.visit.row===n).visit.asOf);
+assert.deepEqual(at(99).hours, {date:'2026-12-29', copy:false});
+assert.deepEqual(at(99).price, {date:'2026-12-26', copy:true});
+assert.equal(all.facilities.find(f=>f.visit.row===99).visit.access,'dayPaused');
 assert.equal(at(27).price.date,"2026-12-25");
 assert.equal(at(27).hours.date,"2026-12-26");
 assert.equal(at(1).hours.copy,false);

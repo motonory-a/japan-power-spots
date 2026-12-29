@@ -283,6 +283,8 @@ def build(*, include_selected=True):
     if include_selected:
         from food_shops.approved450 import selected
         accepted, extra_locales = selected(SRC)
+        from food_shops.selected727 import append_727
+        append_727(SRC, accepted, extra_locales)
         sources.append(('approved450', enumerate((dict(r,status='ok') for r in accepted), 1)))
     for path, records in sources:
         for n, r in records:
@@ -356,6 +358,11 @@ def build(*, include_selected=True):
     from food_shops.world_pack import apply
     apply(shops)
     for ident, translation in (extra_locales or {}).items():
+        if 'days' in translation:
+            # Retain other verified dates and their sources alongside the four closures.
+            base = shops[ident]
+            translation = {**translation, 'days': {**base.get('days', {}), **translation['days']},
+                           'days_source': list(dict.fromkeys(base.get('days_source', []) + translation['days_source']))}
         shops[ident].update(translation)
     rows = sorted(shops.values(), key=lambda r: (PREFS.index(r['pref']), r['spot_id'], r['name']))
     asked = sorted({r['spot_id'] for r in rows})
