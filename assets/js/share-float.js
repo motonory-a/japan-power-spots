@@ -69,7 +69,20 @@
     });
   };
   // 最初の画面(大きな画像と入口のボタン)にかぶらないよう、少し下に進んでから出す
-  function vis() { bar.classList.toggle('off', (window.scrollY || 0) < 320); }
-  function mount() { document.body.appendChild(bar); vis(); addEventListener('scroll', vis, { passive: true }); }
+  var hero;
+  function vis() {
+    var small = hero && matchMedia('(max-width:700px)').matches;
+    // A tall heading can push the last entry below the old 320px scroll threshold.
+    bar.classList.toggle('off', (window.scrollY || 0) < 320 ||
+      (small && hero.getBoundingClientRect().bottom > bar.getBoundingClientRect().top));
+  }
+  function mount() {
+    hero = document.querySelector('[data-home-flow] .ed-hero');
+    document.body.appendChild(bar); vis(); addEventListener('scroll', vis, { passive: true });
+    if (hero) {
+      addEventListener('resize', vis);
+      if (window.ResizeObserver) new ResizeObserver(vis).observe(hero);
+    }
+  }
   if (document.body) mount(); else document.addEventListener('DOMContentLoaded', mount);
 })();
