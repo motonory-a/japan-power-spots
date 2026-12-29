@@ -424,7 +424,7 @@ h2::before{width:20px;height:20px;background:url(../img/flower-of-life-icon.svg)
 
 @media (max-width:640px){
   .door-items{grid-template-columns:1fr;gap:18px}
-  .stamp-grid{grid-template-columns:repeat(6,1fr);gap:4px}
+  .stamp-grid{gap:4px}
   .stamp{font-size:10.5px}
   .col-item{flex-direction:column;align-items:flex-start}
 }

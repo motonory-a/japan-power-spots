@@ -308,6 +308,7 @@ async function route(page, { blockCdn = false } = {}) {
   await setBD(page, '1974-04-15'); await page.selectOption('#home', '東京都');
   await page.click('#diagnose'); await page.waitForSelector('#recommended .card', { timeout: 20000 }).catch(() => {});
   check('地図なしでも診断は動く', (await page.$$('#recommended .card')).length === 5, errs.join('|'));
+  await require('./run-stamp-width')(browser);
   await browser.close();
   const ng = results.filter((r) => !r.ok).length;
   console.log(`\n結果：${results.length - ng}件成功 / ${ng}件失敗`);
