@@ -86,7 +86,13 @@ test('点検05:前の号の「営業」257行は、05を取り込むと1行も�
     const [,id,name,day] = line.split(','), s = shops.find(x => x.spot_id === id.replace(/^osm-wd:/,'wd-') && x.name === name);
     if (!s) continue;
     seen++;
-    assert(![1,4].includes(s.days?.[day]?.[0]),name + day + ' に前の営業が残っている');
+    if (id === 'osm-w303929291' && name === 'カフェ 高崎じまん' && ['2026-12-31','2027-01-01'].includes(day)) {
+      // 12/25の個店告知は閉店のみ。以前の館の開店時刻が戻っていないこと。
+      assert.deepEqual(s.days[day],[1,'21:00閉店（開店時刻未確認）']);
+      assert(s.days_source.includes('https://www.opa-club.com/takasaki/shop/2203/news/245028'));
+    } else {
+      assert(![1,4].includes(s.days?.[day]?.[0]),name + day + ' に前の営業が残っている');
+    }
   }
   assert(seen > 150,'店名の照合 ' + seen);
 });
