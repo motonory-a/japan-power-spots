@@ -114,6 +114,9 @@ def add_reviews(shops, keys):
             else:
                 for day in ('2027-01-02','2027-01-03'):
                     shop.get('days', {}).pop(day, None)
+        if n == 279:
+            # 注文締切は店と館で異なるので共通する営業時間に限る。
+            shop['hours'] = '11:00～21:00'
         if n in (65,120,126,127,412):
             shop.pop('hours', None)
             shop.pop('reserve_url', None)
