@@ -28,3 +28,16 @@ ol a{display:flex;gap:1.2rem;text-decoration:none;padding:1rem 0;font-size:1.08r
 ol span{flex:none;white-space:nowrap;letter-spacing:.04em}
 ol a:hover{text-decoration:underline}
 @media print{nav,footer{display:none}main{padding:0}h2{break-after:avoid}}
+.languages{display:grid;grid-template-columns:repeat(6,1fr);gap:.15rem;padding:.5rem 1rem;max-width:47rem;border-bottom:1px solid #ded5e6}
+.languages a{font-size:.94rem;color:#512c7e;display:grid;place-items:center;text-align:center;min-height:44px;border-radius:.4rem;text-decoration:none}
+.languages a:is(:hover,[aria-current]){background:#eee7f3;font-weight:700}
+nav:not(.languages) a{display:flex;align-items:center;min-height:44px}
+h1{text-wrap:balance;margin-bottom:.7em}
+.label{margin-top:0;letter-spacing:.06em}
+.refs a,.spots a,.related a{display:inline-block;padding:.4em 0;min-height:44px}
+@media(max-width:44rem){
+  .languages{grid-template-columns:repeat(3,1fr)}
+  nav{padding-block:.5rem}
+  main{padding-top:1.4rem}
+  ol a{gap:.8rem}
+}

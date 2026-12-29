@@ -169,4 +169,3 @@ export function search(shops, filters = {}) {
     return true;
   });
 }
-

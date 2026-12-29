@@ -23,6 +23,7 @@ assert.match(y.visit,/年末年始/);
 assert.match(o.hours,/平日11:00.*土日祝10:30.*21:00/);
 for(const lang of ['en','zh','ko','fr','es']){
  assert(k.world[lang].note&&y.world[lang].note);
- for(const t of ['11:00','10:30','22:00','21:00'])assert(o.world[lang].note.includes(t));
+ assert(!o.world[lang].note);
+ for(const t of ['11:00','10:30','22:00','21:00'])assert(o.world[lang].regularNote.includes(t));
 }
 console.log('PASS 475 shops, holiday status and hours in six languages');

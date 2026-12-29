@@ -1,80 +1,86 @@
-"""Build one isolated distribution bundle against #77. Never write the public tree."""
+"""Build one isolated distribution bundle from the integrated sources. Never write the public tree."""
 from pathlib import Path
 from zipfile import ZipInfo, ZipFile, ZIP_DEFLATED
-import json, re, tempfile, shutil
+import argparse, datetime, io, json, re
 import build_food_shops as build
 from check_food_draft186 import key,norm
 
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument('--check', action='store_true', help='test the bundle without writing a ZIP')
+args = parser.parse_args()
+if not __debug__:
+    parser.error("Run without -O so all verification checks are enabled")
 root=Path(build.ROOT)
 src=Path(build.SRC)
-folder=src/'drafts'
-rows=lambda p:[json.loads(l) for l in p.read_text().splitlines()]
-proof=rows(folder/'proof278-1.jsonl')+rows(folder/'proof278-2.jsonl')
-inputs=[r for p in sorted(folder.glob('a186/*.jsonl')) for r in rows(p)]
-inputs+=rows(folder/'b231/selected.jsonl')
-assert len(proof)==len(inputs)==len({s['research_no'] for s in inputs})==55
-assert not {932,942,963}&{s['research_no'] for s in inputs}
-prior={key(r):r for f in Path(build.OUT).glob('??.json') for r in json.loads(f.read_text())['shops']}
+from food_shops.approved450 import selected
+inputs,translations=selected(src)
+assert len(inputs) == len(translations) == 55
+original = set(translations)
+# With the 727 integration the same tool checks the 32 further approved rows too.
+if (src / 'selected727.py').is_file():
+    from food_shops.selected727 import append_727
+    append_727(src, inputs, translations)
+    assert len(inputs) == len(translations) == 87
+prior={key(r):r for r in build.build(include_selected=False)[1]}
 assert len(prior)==420
-names={norm(s['name']) for s in prior.values()}
-translations={}
-for row,p in zip(inputs,proof):
-    assert (row['research_no'],row['name'],row['url'],row['checked'])==(p['no'],p['name'],p['url'],p['checked'])
-    assert re.search(r'\d{1,2}(:\d\d|時)',p['evidence']) and row['status']=='candidate'
-    assert norm(row['name']) not in names and '岡田珈琲' not in row['name']
-    names.add(norm(row['name']))
-    assert len(p['translations'])==5 and p['reading'] and all(0<len(t)<=90 for t in p['translations'])
-    translations[key(row)]=dict(reading=p['reading'], world={k:{'intro':v} for k,v in zip(['en','zh','ko','fr','es'],p['translations'])})
-    notes=p.get('visitNotes')
-    if notes:
-        assert len(notes)==6 and all(notes)
-        extra=translations[key(row)]
-        for loc,note in zip(extra['world'].values(),notes[1:]):
-            loc['note']=note
-        if p['no']==890:
-            extra['hours']=notes[0]
-        else:
-            extra['visit']=notes[0]
-            extra['days_source']=[p['url']]
-        if 'closedDates' in p:
-            assert p['no']==770
-            extra['days']={day:[0] for day in p['closedDates']}
-with tempfile.TemporaryDirectory() as tmp:
-    work=Path(tmp)/'food_shops'
-    shutil.copytree(src,work)
-    build.SRC=str(work)
-    (work/'candidate.jsonl').write_text(''.join(json.dumps(dict(r,status='ok'))+'\n' for r in inputs))
-    out,shops,edition=build.build(translations)
-assert len(shops)==475
+assert not {norm(r['name']) for r in inputs} & {norm(r['name']) for r in prior.values()}
+out,shops,edition=build.build()
+expected = set(prior) | set(translations)
+source_rows = {key(r): r for r in inputs}
+assert len(shops) == len(expected) == 420 + len(inputs)
+today = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).date().isoformat()
+calendar, errors = build.read_days({key(r): r for r in shops}, today)
+assert not errors, errors
+
+def check_calendar(k, row, extra):
+    # Read the holiday table independently of the ZIP. Overrides only affect their own dates.
+    table = calendar.get(k, {})
+    states = {d: [build.DAY_CODE[v['state']]] + ([v['hours']] if v['hours'] else [])
+              for d, v in table.items()}
+    sources = [re.sub(r'\?doing_wp_cron=[\d.]+$', '', v['source']) for v in table.values()]
+    states.update(extra.get('days', {}))
+    sources.extend(extra.get('days_source', []))
+    assert row.get('days') == (states or None), (k, 'days')
+    assert row.get('days_source') == (list(dict.fromkeys(sources)) or None), (k, 'days_source')
+
 bundle=root/'ai-reports/codex/FOOD-932-278.zip'
-bundle.parent.mkdir(exist_ok=True,parents=True)
-with ZipFile(bundle,'w') as z:
+buffer = io.BytesIO()
+with ZipFile(buffer,'w') as z:
     for name,data in sorted(out.items()):
         z.writestr(ZipInfo('data/food-shops/'+name),data,compress_type=ZIP_DEFLATED)
     z.writestr(ZipInfo('assets/js/psj-food/edition.mjs'),edition)
-with ZipFile(bundle) as z:
+with ZipFile(buffer) as z:
     assert not z.testzip()
     idx=json.loads(z.read('data/food-shops/index.json'))
-    assert idx['count']==475
+    assert idx['count']==len(expected)
     seen={}
     for f in idx['prefs'].values():
         part=json.loads(z.read('data/food-shops/'+f['file']))
         assert part['edition']==idx['edition']
-        for shop in part['shops']: seen[key(shop)]=shop
-    assert len(seen)==475 and all(seen[k]==v for k,v in prior.items())
+        for shop in part['shops']:
+            assert key(shop) not in seen
+            seen[key(shop)]=shop
+    assert set(seen)==expected and all(seen[k]==v for k,v in prior.items())
     for k,v in translations.items():
         r=seen[k]
-        assert r['world']==v['world'] and r['reading']==v['reading']
-        assert not {'walk_min','price'}&r.keys()
-        for field in ['days','hours','visit','days_source']:
-            assert r.get(field)==v.get(field)
-    by_no={x['research_no']:seen[key(x)] for x in inputs}
+        assert r['world'] == v['world'] and r.get('reading') == v.get('reading')
+        assert r.get('visit') == v.get('visit')
+        if k in original:
+            assert not {'walk_min','price'} & r.keys()
+            assert r.get('hours') == v.get('hours')
+        else:
+            assert r.get('hours') == source_rows[k]['hours']
+        check_calendar(k, r, v)
+    by_no={x['research_no']:seen[key(x)] for x in inputs[:55]}
     assert '유자코쇼' in by_no[630]['world']['ko']['intro']
     assert '加賀麩' in by_no[690]['world']['ko']['intro']
     assert '肥後よかモン市場' in by_no[930]['world']['zh']['intro']
     assert by_no[664]['why'].startswith('宮城の野菜')
     assert '土日祝10:30' in by_no[890]['hours']
-    assert by_no[770]['days']=={d:[0] for d in ('2026-12-31','2027-01-01','2027-01-02','2027-01-03')}
+    assert all(by_no[770]['days'][d] == [0] for d in ('2026-12-31','2027-01-01','2027-01-02','2027-01-03'))
     assert '要確認' in by_no[786]['visit'] and 'days' not in by_no[786]
-    assert all(loc.get('note') for i in [770,786,890] for loc in by_no[i]['world'].values())
-print('420 unchanged + 55 verified, 5 translations each, edition',idx['edition'])
+    assert all(loc.get('regularNote' if i==890 else 'note') for i in [770,786,890] for loc in by_no[i]['world'].values())
+if not args.check:
+    bundle.parent.mkdir(exist_ok=True,parents=True)
+    bundle.write_bytes(buffer.getvalue())
+print(f'420 unchanged + {len(inputs)} verified, 5 translations each, edition',idx['edition'])

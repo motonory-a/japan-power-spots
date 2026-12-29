@@ -119,10 +119,10 @@
  ]
 }
 </script>
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+<link id="leaflet-link" rel="stylesheet" data-href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@700&display=swap">
 <link rel="preload" as="image" media="(max-width:400px)" type="image/webp" href="assets/img/hero-800.webp">
 <link rel="preload" as="image" media="(min-width:401px)" type="image/webp" href="assets/img/hero-800.webp" imagesrcset="assets/img/hero-800.webp 800w, assets/img/hero-1200.webp 1200w, assets/img/hero-1672.webp 1672w" imagesizes="(max-width: 1240px) 100vw, 1240px">
 <link rel="stylesheet" href="assets/css/style.css?v=3.23.0">
@@ -168,6 +168,14 @@
 #faq p{font-size:1em;margin:.2em 0 1em;line-height:1.8}
 #faq .faq-links{display:flex;flex-wrap:wrap;gap:.3rem 1.1rem;margin-top:1rem}
 #faq a{color:inherit;text-decoration:underline;text-underline-offset:.2em;padding:.35em 0}
+</style>
+<style>
+#spring-2027[hidden]{display:none}
+#spring-2027 summary{padding:14px 2px;font-weight:bold;cursor:pointer}
+#spring-2027 details{border-top:1px solid #88729755}
+#spring-2027 article{margin:0;padding:8px 0;overflow-wrap:anywhere}
+#spring-2027 article a{display:flex;align-items:center;min-height:44px;text-decoration:underline}
+#spring-2027 strong{font-size:.9em}
 </style>
 </head>
 <body>
@@ -356,6 +364,13 @@
 
   <section class="panel"><h2><a href="season/">季節の神社とお寺を歩く 2027年</a></h2><p>初詣や花の見ごろ、祭りの行き方と混み合う時間を紹介します。</p></section>
 
+  <section class="panel" id="spring-2027" aria-labelledby="spring-title" hidden>
+    <h2 id="spring-title">この春の行事</h2>
+    <p class="note">2027年の行事を最終日まで掲載します。会場名を押すと公式案内が開きます。開催時刻や予約の要否、当日の変更はお出かけ前にご確認ください。花の見頃は天候で変わります。</p>
+    <div class="spring-events"></div>
+  </section>
+  <script defer src="assets/js/spring-2027.js"></script>
+
   <!-- 03-5b ご当地グルメ図鑑への入口 -->
   <section class="panel panel-gourmet" aria-label="ご当地グルメ図鑑">
     <a class="gourmet-promo" href="gourmet.html" data-track="gourmet_open"><span class="gp-photos"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/0b/Kaisendon.jpg/250px-Kaisendon.jpg" alt="" loading="lazy" decoding="async"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/cd/Hitsumabushi1.jpg/250px-Hitsumabushi1.jpg" alt="" loading="lazy" decoding="async"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d3/Okonomiyaki_of_Hiroshima_02.jpg/250px-Okonomiyaki_of_Hiroshima_02.jpg" alt="" loading="lazy" decoding="async"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/0f/Taco_rice_-_Tokyo_area_-_November_9_2016_-_002.jpg/250px-Taco_rice_-_Tokyo_area_-_November_9_2016_-_002.jpg" alt="" loading="lazy" decoding="async"></span><span class="gp-text"><span class="gp-kicker">お参りのあとの、もうひとつの楽しみ</span><span class="gp-title">ご当地グルメ図鑑</span><span class="gp-sub">47都道府県・300品以上を写真で</span><span class="gp-cta">写真で見てみる</span></span></a>
@@ -407,7 +422,7 @@
   <section id="map-panel" class="panel" aria-labelledby="h-map">
     <h2 id="h-map">スポットマップ</h2>
     <div id="legend" class="legend"><span class="legend-item"><span class="legend-dot legend-home"></span>出発地</span></div>
-    <div id="map" role="region" aria-label="スポットの地図"></div>
+    <div id="map" role="region" aria-label="スポットの地図"><button type="button" class="btn-sub" id="show-map" style="width:100%;height:100%">スポットマップ</button></div>
     <p id="map-note" class="note"></p>
     <p class="note">番号つきの印は診断結果の順位です。地図をスクロールで拡大縮小するには、地図を一度クリックするか「＋」「－」ボタンを使ってください。</p>
   </section>
@@ -519,7 +534,8 @@
 
 <footer><p class="foot-copy" id="foot-copy"></p><p class="foot-line"><a href="https://lin.ee/wHX3skr3" target="_blank" rel="noopener noreferrer">公式LINE：アッキーの『ニギハヤヒと俺日記』公式</a></p><p class="foot-title">開運パワースポット巡り　運営：アッキー　<span id="version"></span></p><p>スポットデータ：© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a> contributors（ODbL）・<a href="https://www.wikidata.org/" target="_blank" rel="noopener noreferrer">Wikidata</a>（CC0）<br>巨樹：環境省生物多様性センター「自然環境保全基礎調査 巨樹・巨木林調査」（<a href="https://www.biodic.go.jp/" target="_blank" rel="noopener noreferrer">生物多様性センター</a>）を加工して作成<br>駅：<a href="https://github.com/Seo-4d696b75/station_database" target="_blank" rel="noopener noreferrer">station_database</a>（CC BY 4.0）・食べ物の写真：Wikimedia Commons（各写真の撮影者とライセンスは写真の下に記載）・<a href="gourmet.html">ご当地グルメ図鑑</a></p></footer>
 
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script id="leaflet-script" data-src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script src="assets/js/home-map.js?v=185"></script>
 <script src="assets/js/config.js?v=3.23.0"></script>
 <script defer src="site-click.js"></script>
 <script src="assets/js/analytics.js?v=3.23.0"></script>
@@ -528,18 +544,18 @@
 <script src="assets/js/kyusei.js?v=3.23.0"></script>
 <script src="assets/js/kigaku-board.js?v=3.23.0"></script>
 <script src="data/spots-demo.js?v=3.23.0"></script>
-<script src="data/spots-osm.js?v=3.23.0"></script>
-<script src="data/curated-info.js?v=3.23.3"></script>
+<script src="assets/js/home-preview.js?v=432"></script>
+<script src="data/curated-info.js?v=432"></script>
 <script src="data/known-benefits.js?v=3.23.0"></script>
 <script src="data/exclude.js?v=3.23.0"></script>
 <script src="data/food.js?v=3.23.0"></script>
 <script src="data/food-photos.js?v=3.23.0"></script>
 <script src="data/gourmet.js?v=3.23.0"></script>
 <script src="assets/js/nearby.js?v=3.23.0"></script>
-<script src="assets/js/data.js?v=3.23.0"></script>
+<script src="assets/js/data.js?v=185"></script>
 <script src="assets/js/diagnosis.js?v=3.23.0"></script>
 <script src="assets/js/map.js?v=3.23.0"></script>
-<script src="assets/js/origin.js?v=3.23.0"></script>
+<script src="assets/js/origin.js?v=185"></script>
 <script src="assets/js/companions.js?v=3.23.0"></script>
 <script src="assets/js/profiles.js?v=3.23.0"></script>
 <script src="assets/js/photos.js?v=3.23.0"></script>
@@ -548,9 +564,9 @@
 <script src="assets/js/share.js?v=3.23.0"></script>
 <script src="data/model-courses.js?v=3.23.0"></script>
 <script src="assets/js/courses.js?v=3.23.0"></script>
-<script src="assets/js/detail.js?v=3.23.0"></script>
-<script src="assets/js/daily.js?v=3.23.0"></script>
-<script src="assets/js/app.js?v=3.23.0"></script>
+<script src="assets/js/detail.js?v=508"></script>
+<script src="assets/js/daily.js?v=185"></script>
+<script src="assets/js/app.js?v=185"></script>
 <script src="assets/js/pwa.js" defer></script>
 </body>
 </html>

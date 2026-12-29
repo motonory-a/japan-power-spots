@@ -21,13 +21,17 @@ for name in names:
     desc = re.findall(r'<meta (?:name="description"|property="og:description") content="([^"]+)"', article)
     assert len(desc) == 2 and desc[0] == desc[1] and desc[0] not in descriptions, name
     descriptions.add(desc[0])
-    links = set(re.findall(r'href="(2027-\d+.html)"', article))
+    # 6言語の切り替え(nav.languages)は自分のページを指す(aria-current)。関連記事のリンクだけを数える(#78 で言語の切り替えが付いた)
+    body = re.sub(r'<nav class="languages".*?</nav>', '', article, flags=re.S)
+    links = set(re.findall(r'href="(2027-\d+.html)"', body))
     assert len(links) >= 2 and links <= names - {name}, name
 print('9 articles, 18 related links, 10 sitemap entries OK')
 seven = Path("season/2027-07.html").read_text()
 eight = Path("season/2027-08.html").read_text()
-assert all(t in seven for t in ["13時に練り行列", "14時から祈願", "15時から豆まき", "11時30分に練行列", "12時20分から、大殿前", "r9_mamemaki_form.pdf", "schedule/setsubun.pdf"])
+# #78 で、公式で当年の確認が取れない練行列の時刻は「公式で確認」に変えた。豆まきの時刻(増上寺12:20・池上本門寺15:00)と出典は残っていることを見る
+assert all(t in seven for t in ["大殿前の特設舞台で12:20", "豆まきは15:00", "r9_mamemaki_form.pdf", "schedule/setsubun.pdf"])
 assert "2026年は12時20分" not in seven
-assert eight.count("本殿内に入って参拝できません") >= 2
+# #78 の書き直し後の言い方:豊川稲荷東京別院の初午祭は本殿の中に入れない(要点と本文の2か所)
+assert "本殿に入れない日" in eight and "本殿の中に入っての参拝はできません" in eight
 assert "東京別院の2027年の案内はまだ" not in eight
-assert "toyokawainari-tokyo.jp/wp/?p=1530" in eight and "王子稲荷神社の凧市は今年の発表" in eight
+assert "toyokawainari-tokyo.jp/wp/?p=1530" in eight and "北区の公式で確認" in eight

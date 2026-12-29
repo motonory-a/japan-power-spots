@@ -274,12 +274,18 @@ def is_far(r, listed):
     return r['spot_id'] + '|' + r['name'] in listed or r['name'] in RULES['far'] or '徒歩圏外' in text or str(r.get('tip') or '').startswith('足をのばして')
 
 
-def build(extra_locales=None):
+def build(*, include_selected=True):
+    extra_locales = {}
     today = (datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=9)).date().isoformat()
     errors, shops = [], {}
     listed, walk, gone, use = set(kept('far.json', [])), kept('walk.json', {}), kept('gone.json', {}), kept('use.json', {})
-    for path in sorted(glob.glob(os.path.join(SRC, '*.jsonl'))):
-        for n, r in lines(path):
+    sources = [(path, lines(path)) for path in sorted(glob.glob(os.path.join(SRC, '*.jsonl')))]
+    if include_selected:
+        from food_shops.approved450 import selected
+        accepted, extra_locales = selected(SRC)
+        sources.append(('approved450', enumerate((dict(r,status='ok') for r in accepted), 1)))
+    for path, records in sources:
+        for n, r in records:
             at = f'{os.path.basename(path)}:{n} {r.get("name")}'
             if r.get('status') != 'ok':
                 continue

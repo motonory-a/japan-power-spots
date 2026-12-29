@@ -1,9 +1,10 @@
 {
  "about": "温泉えらびと入り方(英語名 Onsen Ready)の施設データ。タトゥーの扱いは公式の出典で確かめたものだけ。確かめられないものは unverified。口コミ・個人ブログは使わない。写真は使わない。点検: node scripts/check_data.mjs",
- "version": 1,
- "checked_by": "Claude (2026-12-20)",
+ "version": 2,
+ "checked_by": "DUET-126 (2026-12-27)",
  "statuses": [
   "ok",
+  "conditional",
   "cover",
   "private_only",
   "ng",
@@ -44,20 +45,12 @@
    "publisher": "Hakone Kowakien Yunessun (facility)",
    "kind": "facility"
   },
-  "www.princehotels.co.jp": {
-   "publisher": "Prince Hotels (operator)",
-   "kind": "operator"
-  },
   "www.hottarakashi-onsen.com": {
    "publisher": "Hottarakashi Onsen (facility)",
    "kind": "facility"
   },
   "www.fuji-yurari.jp": {
    "publisher": "Fuji Chobo no Yu Yurari (facility)",
-   "kind": "facility"
-  },
-  "www.benifuji.co.jp": {
-   "publisher": "Benifuji no Yu (facility)",
    "kind": "facility"
   },
   "onsen-kusatsu.com": {
@@ -80,10 +73,6 @@
    "publisher": "Beppu City",
    "kind": "municipal"
   },
-  "www.yamanashi-kankou.jp": {
-   "publisher": "Yamanashi Prefecture official tourism site",
-   "kind": "tourism_official"
-  },
   "www.hyotan-onsen.com": {
    "publisher": "Hyotan Onsen (facility)",
    "kind": "facility"
@@ -96,16 +85,8 @@
    "publisher": "Park Hyatt Niseko Hanazono (Hyatt, operator)",
    "kind": "operator"
   },
-  "kanronomori.com": {
-   "publisher": "Hotel Kanronomori (facility)",
-   "kind": "facility"
-  },
   "www.mokunosho.com": {
    "publisher": "Tsuruga Bessou Moku no Sho (facility)",
-   "kind": "facility"
-  },
-  "kurama-spa.com": {
-   "publisher": "Kurama Onsen (facility)",
    "kind": "facility"
   },
   "dormy-hotels.com": {
@@ -114,10 +95,6 @@
   },
   "hotelkuu.jp": {
    "publisher": "HOTEL KUU KYOTO (facility)",
-   "kind": "facility"
-  },
-  "www.yokotekan.com": {
-   "publisher": "Ikaho Onsen Yokotekan (facility)",
    "kind": "facility"
   },
   "www.tenbo.com": {
@@ -136,10 +113,6 @@
    "publisher": "Gero Onsen Ogawaya (facility)",
    "kind": "facility"
   },
-  "www.geroyamagataya.com": {
-   "publisher": "Gero Onsen Yamagataya (facility)",
-   "kind": "facility"
-  },
   "www.suimeikan.co.jp": {
    "publisher": "Gero Onsen Suimeikan (facility)",
    "kind": "facility"
@@ -148,24 +121,12 @@
    "publisher": "Gifu Prefectural Tourism Federation, official tourism site",
    "kind": "tourism_official"
   },
-  "relohotels.com": {
-   "publisher": "Relo Hotels & Resorts (operator of Atami Fuga)",
-   "kind": "operator"
-  },
-  "www.atami-fuga.com": {
-   "publisher": "Atami Fuga (facility)",
-   "kind": "facility"
-  },
   "www.spaworld.co.jp": {
    "publisher": "Spa World (facility)",
    "kind": "facility"
   },
   "solaniwa.com": {
    "publisher": "Solaniwa Onsen Osaka Bay Tower (facility)",
-   "kind": "facility"
-  },
-  "akebonoyu.jp": {
-   "publisher": "Akebonoyu (facility)",
    "kind": "facility"
   },
   "www.gotokyo.org": {
@@ -179,6 +140,286 @@
   "www.kinugawaonsenhotel.com": {
    "publisher": "Kinugawa Onsen Hotel (facility)",
    "kind": "facility"
+  },
+  "www.seibu-leisure.co.jp": {
+   "kind": "operator",
+   "publisher": "www.seibu-leisure.co.jp"
+  },
+  "beppu-tourism.com": {
+   "kind": "tourism_official",
+   "publisher": "beppu-tourism.com"
+  },
+  "hoshinoresorts.com": {
+   "kind": "facility",
+   "publisher": "hoshinoresorts.com"
+  },
+  "chikuba-s.co.jp": {
+   "kind": "facility",
+   "publisher": "chikuba-s.co.jp"
+  },
+  "www.snowtomamu.jp": {
+   "kind": "operator",
+   "publisher": "www.snowtomamu.jp"
+  },
+  "cabin.kenhotels.com": {
+   "kind": "facility",
+   "publisher": "cabin.kenhotels.com"
+  },
+  "www.takasagoonsen.com": {
+   "kind": "facility",
+   "publisher": "www.takasagoonsen.com"
+  },
+  "shikanoyu.co.jp": {
+   "kind": "facility",
+   "publisher": "shikanoyu.co.jp"
+  },
+  "jozankeiview.com": {
+   "kind": "facility",
+   "publisher": "jozankeiview.com"
+  },
+  "www.morino-uta.com": {
+   "kind": "facility",
+   "publisher": "www.morino-uta.com"
+  },
+  "www.noboribetsu-manseikaku.jp": {
+   "kind": "facility",
+   "publisher": "www.noboribetsu-manseikaku.jp"
+  },
+  "nanporo-onsen.ambix.biz": {
+   "kind": "facility",
+   "publisher": "nanporo-onsen.ambix.biz"
+  },
+  "niseko-grand.com": {
+   "kind": "facility",
+   "publisher": "niseko-grand.com"
+  },
+  "www.niseko-northern.com": {
+   "kind": "facility",
+   "publisher": "www.niseko-northern.com"
+  },
+  "chaletivy.com": {
+   "kind": "facility",
+   "publisher": "chaletivy.com"
+  },
+  "hachinohe.gokurakuyu.jp": {
+   "kind": "facility",
+   "publisher": "hachinohe.gokurakuyu.jp"
+  },
+  "yu-dokoro-uminoshizuku.jimdofree.com": {
+   "kind": "facility",
+   "publisher": "yu-dokoro-uminoshizuku.jimdofree.com"
+  },
+  "www.ooedoonsen.jp": {
+   "kind": "operator",
+   "publisher": "www.ooedoonsen.jp"
+  },
+  "www.mitoya-group.co.jp": {
+   "kind": "facility",
+   "publisher": "www.mitoya-group.co.jp"
+  },
+  "www.zuiho.jp": {
+   "kind": "facility",
+   "publisher": "www.zuiho.jp"
+  },
+  "www.shintoro1126.com": {
+   "kind": "facility",
+   "publisher": "www.shintoro1126.com"
+  },
+  "www.city.osaki.miyagi.jp": {
+   "kind": "municipal",
+   "publisher": "www.city.osaki.miyagi.jp"
+  },
+  "kogenyu.com": {
+   "kind": "facility",
+   "publisher": "kogenyu.com"
+  },
+  "yumori-hostel.jp": {
+   "kind": "facility",
+   "publisher": "yumori-hostel.jp"
+  },
+  "www.heiwajima-onsen.jp": {
+   "kind": "facility",
+   "publisher": "www.heiwajima-onsen.jp"
+  },
+  "manyo.co.jp": {
+   "kind": "facility",
+   "publisher": "manyo.co.jp"
+  },
+  "www.manyo.co.jp": {
+   "kind": "facility",
+   "publisher": "www.manyo.co.jp"
+  },
+  "www.laforet.co.jp": {
+   "kind": "operator",
+   "publisher": "www.laforet.co.jp"
+  },
+  "www.yunosato-y.jp": {
+   "kind": "facility",
+   "publisher": "www.yunosato-y.jp"
+  },
+  "www.yoshiike.org": {
+   "kind": "facility",
+   "publisher": "www.yoshiike.org"
+  },
+  "www.fujiyamaonsen.jp": {
+   "kind": "facility",
+   "publisher": "www.fujiyamaonsen.jp"
+  },
+  "www.gotemba-konohananoyu.jp": {
+   "kind": "facility",
+   "publisher": "www.gotemba-konohananoyu.jp"
+  },
+  "h-atami.com": {
+   "kind": "facility",
+   "publisher": "h-atami.com"
+  },
+  "hiraturu.com": {
+   "kind": "facility",
+   "publisher": "hiraturu.com"
+  },
+  "yutonamisha.com": {
+   "kind": "operator",
+   "publisher": "yutonamisha.com"
+  },
+  "global.kyoto.travel": {
+   "kind": "tourism_official",
+   "publisher": "global.kyoto.travel"
+  },
+  "chikara-u.com": {
+   "kind": "facility",
+   "publisher": "chikara-u.com"
+  },
+  "www.feel-kobe.jp": {
+   "kind": "tourism_official",
+   "publisher": "www.feel-kobe.jp"
+  },
+  "arimaspa-kingin.jp": {
+   "kind": "facility",
+   "publisher": "arimaspa-kingin.jp"
+  },
+  "oomorinoyu.com": {
+   "kind": "facility",
+   "publisher": "oomorinoyu.com"
+  },
+  "okutsuso.com": {
+   "kind": "facility",
+   "publisher": "okutsuso.com"
+  },
+  "www.houzanen.com": {
+   "kind": "facility",
+   "publisher": "www.houzanen.com"
+  },
+  "mannaka.co.jp": {
+   "kind": "facility",
+   "publisher": "mannaka.co.jp"
+  },
+  "kamiyama-spa.com": {
+   "kind": "facility",
+   "publisher": "kamiyama-spa.com"
+  },
+  "www.kiraraonsen.com": {
+   "kind": "facility",
+   "publisher": "www.kiraraonsen.com"
+  },
+  "pokaon-tosa.com": {
+   "kind": "facility",
+   "publisher": "pokaon-tosa.com"
+  },
+  "kurume-onsen.com": {
+   "kind": "facility",
+   "publisher": "kurume-onsen.com"
+  },
+  "otogi-mori.com": {
+   "kind": "facility",
+   "publisher": "otogi-mori.com"
+  },
+  "www.fukunoyu.com": {
+   "kind": "facility",
+   "publisher": "www.fukunoyu.com"
+  },
+  "namiha.jp": {
+   "kind": "facility",
+   "publisher": "namiha.jp"
+  },
+  "www.nakagawaseiryu.jp": {
+   "kind": "facility",
+   "publisher": "www.nakagawaseiryu.jp"
+  },
+  "www.komorebi.spa": {
+   "kind": "facility",
+   "publisher": "www.komorebi.spa"
+  },
+  "miyazaki-ryokan.co.jp": {
+   "kind": "facility",
+   "publisher": "miyazaki-ryokan.co.jp"
+  },
+  "www.yumerindo.com": {
+   "kind": "facility",
+   "publisher": "www.yumerindo.com"
+  },
+  "www.ichinoi.jp": {
+   "kind": "facility",
+   "publisher": "www.ichinoi.jp"
+  },
+  "www.hatagoinn.com": {
+   "kind": "facility",
+   "publisher": "www.hatagoinn.com"
+  },
+  "www.jrk-hotels.co.jp": {
+   "kind": "operator",
+   "publisher": "www.jrk-hotels.co.jp"
+  },
+  "www.sakurayu.net": {
+   "kind": "facility",
+   "publisher": "www.sakurayu.net"
+  },
+  "www.shuhokan.jp": {
+   "kind": "facility",
+   "publisher": "www.shuhokan.jp"
+  },
+  "aoshima-hostel.com": {
+   "kind": "facility",
+   "publisher": "aoshima-hostel.com"
+  },
+  "www.ibusuki-saraku.jp": {
+   "kind": "facility",
+   "publisher": "www.ibusuki-saraku.jp"
+  },
+  "www.kirishima-hotel.jp": {
+   "kind": "facility",
+   "publisher": "www.kirishima-hotel.jp"
+  },
+  "www.shiroyama-g.co.jp": {
+   "kind": "facility",
+   "publisher": "www.shiroyama-g.co.jp"
+  },
+  "www.junglia.jp": {
+   "kind": "facility",
+   "publisher": "www.junglia.jp"
+  },
+  "support.junglia.jp": {
+   "kind": "facility",
+   "publisher": "support.junglia.jp"
+  },
+  "vessel-hotel.jp": {
+   "kind": "facility",
+   "publisher": "vessel-hotel.jp"
+  },
+  "www.yuinchi.jp": {
+   "kind": "facility",
+   "publisher": "www.yuinchi.jp"
+  },
+  "www.okinawa.halekulani.com": {
+   "kind": "facility",
+   "publisher": "www.okinawa.halekulani.com"
+  },
+  "www.okinawaresort-orion.com": {
+   "kind": "facility",
+   "publisher": "www.okinawaresort-orion.com"
+  },
+  "www.resorts.co.jp": {
+   "kind": "facility",
+   "publisher": "www.resorts.co.jp"
   }
  },
  "regions": [
@@ -214,8 +455,8 @@
   },
   {
    "id": "kyoto",
-   "name_en": "Kyoto (incl. Arashiyama, Kurama)",
-   "name_ja": "京都(嵐山・鞍馬など)"
+   "name_en": "Kyoto",
+   "name_ja": "京都"
   },
   {
    "id": "osaka",
@@ -256,22 +497,385 @@
    "id": "dogo",
    "name_en": "Dogo (Matsuyama)",
    "name_ja": "道後(松山)"
+  },
+  {
+   "id": "hokkaido",
+   "name_en": "Hokkaido",
+   "name_ja": "北海道"
+  },
+  {
+   "id": "aomori",
+   "name_en": "Aomori",
+   "name_ja": "青森県"
+  },
+  {
+   "id": "iwate",
+   "name_en": "Iwate",
+   "name_ja": "岩手県"
+  },
+  {
+   "id": "miyagi",
+   "name_en": "Miyagi",
+   "name_ja": "宮城県"
+  },
+  {
+   "id": "yamagata",
+   "name_en": "Yamagata",
+   "name_ja": "山形県"
+  },
+  {
+   "id": "fukushima",
+   "name_en": "Fukushima",
+   "name_ja": "福島県"
+  },
+  {
+   "id": "tochigi",
+   "name_en": "Tochigi",
+   "name_ja": "栃木県"
+  },
+  {
+   "id": "gunma",
+   "name_en": "Gunma",
+   "name_ja": "群馬県"
+  },
+  {
+   "id": "chiba",
+   "name_en": "Chiba",
+   "name_ja": "千葉県"
+  },
+  {
+   "id": "kanagawa",
+   "name_en": "Kanagawa",
+   "name_ja": "神奈川県"
+  },
+  {
+   "id": "toyama",
+   "name_en": "Toyama",
+   "name_ja": "富山県"
+  },
+  {
+   "id": "ishikawa",
+   "name_en": "Ishikawa",
+   "name_ja": "石川県"
+  },
+  {
+   "id": "gifu",
+   "name_en": "Gifu",
+   "name_ja": "岐阜県"
+  },
+  {
+   "id": "shizuoka",
+   "name_en": "Shizuoka",
+   "name_ja": "静岡県"
+  },
+  {
+   "id": "aichi",
+   "name_en": "Aichi",
+   "name_ja": "愛知県"
+  },
+  {
+   "id": "mie",
+   "name_en": "Mie",
+   "name_ja": "三重県"
+  },
+  {
+   "id": "shiga",
+   "name_en": "Shiga",
+   "name_ja": "滋賀県"
+  },
+  {
+   "id": "hyogo",
+   "name_en": "Hyogo",
+   "name_ja": "兵庫県"
+  },
+  {
+   "id": "wakayama",
+   "name_en": "Wakayama",
+   "name_ja": "和歌山県"
+  },
+  {
+   "id": "tottori",
+   "name_en": "Tottori",
+   "name_ja": "鳥取県"
+  },
+  {
+   "id": "shimane",
+   "name_en": "Shimane",
+   "name_ja": "島根県"
+  },
+  {
+   "id": "okayama",
+   "name_en": "Okayama",
+   "name_ja": "岡山県"
+  },
+  {
+   "id": "yamaguchi",
+   "name_en": "Yamaguchi",
+   "name_ja": "山口県"
+  },
+  {
+   "id": "tokushima",
+   "name_en": "Tokushima",
+   "name_ja": "徳島県"
+  },
+  {
+   "id": "kagawa",
+   "name_en": "Kagawa",
+   "name_ja": "香川県"
+  },
+  {
+   "id": "kochi",
+   "name_en": "Kochi",
+   "name_ja": "高知県"
+  },
+  {
+   "id": "fukuoka",
+   "name_en": "Fukuoka",
+   "name_ja": "福岡県"
+  },
+  {
+   "id": "saga",
+   "name_en": "Saga",
+   "name_ja": "佐賀県"
+  },
+  {
+   "id": "nagasaki",
+   "name_en": "Nagasaki",
+   "name_ja": "長崎県"
+  },
+  {
+   "id": "kumamoto",
+   "name_en": "Kumamoto",
+   "name_ja": "熊本県"
+  },
+  {
+   "id": "oita",
+   "name_en": "Oita",
+   "name_ja": "大分県"
+  },
+  {
+   "id": "miyazaki",
+   "name_en": "Miyazaki",
+   "name_ja": "宮崎県"
+  },
+  {
+   "id": "kagoshima",
+   "name_en": "Kagoshima",
+   "name_ja": "鹿児島県"
+  },
+  {
+   "id": "okinawa",
+   "name_en": "Okinawa",
+   "name_ja": "沖縄県"
   }
  ],
  "facilities": [
   {
+   "id": "niseko-mokunosho",
+   "region": "niseko",
+   "name_en": "Tsuruga Bessou Moku no Sho (Niseko Konbu Onsen)",
+   "name_ja": "ニセコ昆布温泉 鶴雅別荘 杢の抄",
+   "type": "resort_onsen",
+   "address_ja": "北海道虻田郡ニセコ町字ニセコ393",
+   "tattoo": "ng",
+   "note_en": "The official FAQ says guests with tattoos cannot use the shared hot springs or baths.",
+   "source": "https://www.mokunosho.com/en/faq/",
+   "checked": "2026-12-27",
+   "address_source": "https://www.mokunosho.com/en/faq/",
+   "address_from": "official",
+   "visit": {
+    "row": 1,
+    "access": "packageVisit",
+    "hours": "夕食付き日帰りプランの大浴場17:00～22:00",
+    "closed": "記載なし",
+    "adult": "夕食付きプラン15,400(4～11月)/18,700/24,200",
+    "source": "https://www.mokunosho.com/en/daytrip/",
+    "asOf": "2026-12-27(料金は2026-12-26の写し)"
+   }
+  },
+  {
+   "id": "niseko-parkhyatt",
+   "region": "niseko",
+   "name_en": "Park Hyatt Niseko Hanazono (onsen)",
+   "name_ja": "パーク ハイアット ニセコ HANAZONO",
+   "type": "resort_onsen",
+   "address_ja": "北海道虻田郡倶知安町字岩尾別328-47",
+   "tattoo": "ok",
+   "note_en": "The hotel's official spa page says it has no restrictions on tattoos in its onsen.",
+   "source": "https://www.hyatt.com/park-hyatt/en-US/ctsph-park-hyatt-niseko-hanazono/spa",
+   "checked": "2026-10-14",
+   "address_source": "https://www.hyatt.com/park-hyatt/en-US/ctsph-park-hyatt-niseko-hanazono/spa",
+   "address_from": "official",
+   "visit": {
+    "row": 2,
+    "access": "guestsOnly",
+    "hours": "6:00～22:00(宿泊者の入浴時間)",
+    "closed": "記載なし",
+    "adult": "記載なし",
+    "source": "https://www.hyatt.com/park-hyatt/en-US/ctsph-park-hyatt-niseko-hanazono/spa",
+    "asOf": "2026-10-14の写し"
+   }
+  },
+  {
+   "id": "nikko-asaya",
+   "region": "nikko",
+   "name_en": "Kinugawa Onsen Asaya Hotel",
+   "name_ja": "鬼怒川温泉 あさや",
+   "type": "resort_onsen",
+   "address_ja": "栃木県日光市鬼怒川温泉滝813",
+   "tattoo": "cover",
+   "note_en": "Small tattoos only, fully covered. No day bathing.",
+   "source": "https://www.asaya-hotel.co.jp/faq/",
+   "checked": "2026-12-27",
+   "address_source": "https://www.asaya-hotel.co.jp/faq/",
+   "address_from": "official",
+   "visit": {
+    "row": 3,
+    "access": "guestsOnly",
+    "hours": "空中庭園露天風呂14:00～24:00・翌5:00～10:00(月・火は15:00から。宿泊者)",
+    "closed": "記載なし",
+    "adult": "記載なし",
+    "source": "https://www.asaya-hotel.co.jp/spa/openair.php",
+    "asOf": "2026-12-27"
+   }
+  },
+  {
+   "id": "nikko-kinugawaonsenhotel",
+   "region": "nikko",
+   "name_en": "Kinugawa Onsen Hotel",
+   "name_ja": "鬼怒川温泉ホテル",
+   "type": "resort_onsen",
+   "address_ja": "栃木県日光市鬼怒川温泉滝545",
+   "tattoo": "cover",
+   "note_en": "Cover all tattoos, or use a room bath or private bath. No day visits through Jan 4, 2027.",
+   "source": "https://www.kinugawaonsenhotel.com/spa/yuri.php",
+   "checked": "2026-12-27",
+   "address_source": "https://www.kinugawaonsenhotel.com/spa/keikoku.php",
+   "address_from": "official",
+   "visit": {
+    "row": 4,
+    "access": "janPause",
+    "hours": "14:00～17:00(日帰り)",
+    "closed": "2026-12-24～2027-01-04は日帰り受付不可。ほかは記載なし",
+    "adult": "1,650",
+    "source": "https://www.kinugawaonsenhotel.com/spa/yuri.php",
+    "asOf": "2026-12-27"
+   }
+  },
+  {
+   "id": "ikaho-tenbo",
+   "region": "ikaho",
+   "name_en": "Ikaho Onsen Hotel Tenbo (Appare bath)",
+   "name_ja": "伊香保温泉 ホテル天坊",
+   "type": "resort_onsen",
+   "address_ja": "群馬県渋川市伊香保町伊香保396-20",
+   "tattoo": "ng",
+   "note_en": "The official bath page says guests with tattoos cannot bathe.",
+   "source": "https://www.tenbo.com/onsen/appare/",
+   "checked": "2026-12-27",
+   "address_source": "https://www.tenbo.com/onsen/appare/",
+   "address_from": "official",
+   "visit": {
+    "row": 5,
+    "access": "dayPaused",
+    "hours": "15:00～25:00/5:00～10:00(天晴大浴場)",
+    "closed": "記載なし",
+    "adult": "記載なし",
+    "source": "https://www.tenbo.com/faq/",
+    "asOf": "2026-12-27"
+   }
+  },
+  {
+   "id": "kusatsu-otakinoyu",
+   "region": "kusatsu",
+   "name_en": "Otakinoyu",
+   "name_ja": "大滝乃湯",
+   "type": "day_onsen",
+   "address_ja": "群馬県吾妻郡草津町大字草津596-13",
+   "tattoo": "ok",
+   "note_en": "The operator's official FAQ for its three public baths (Otakinoyu, Gozanoyu, Sainokawara) says guests with tattoos are not refused. Follow bath manners.",
+   "source": "https://onsen-kusatsu.com/ohtakinoyu/faq/",
+   "address_source": "https://onsen-kusatsu.com/ohtakinoyu/en/",
+   "checked": "2026-12-26",
+   "address_from": "official",
+   "visit": {
+    "row": 6,
+    "access": "dayVisit",
+    "hours": "9:00～21:00(最終入館20:00)",
+    "closed": "記載なし",
+    "adult": "1,200円",
+    "source": "https://onsen-kusatsu.com/ohtakinoyu/guide/",
+    "asOf": "2026-12-26の写し"
+   }
+  },
+  {
+   "id": "kusatsu-gozanoyu",
+   "region": "kusatsu",
+   "name_en": "Gozanoyu",
+   "name_ja": "御座之湯",
+   "type": "day_onsen",
+   "address_ja": "群馬県吾妻郡草津町大字草津421",
+   "tattoo": "ok",
+   "note_en": "The operator's official FAQ for its three public baths (Otakinoyu, Gozanoyu, Sainokawara) says guests with tattoos are not refused. Follow bath manners.",
+   "source": "https://onsen-kusatsu.com/gozanoyu/faq/",
+   "checked": "2026-12-26",
+   "address_source": "https://onsen-kusatsu.com/gozanoyu/faq/",
+   "address_from": "official",
+   "visit": {
+    "row": 7,
+    "access": "dayVisit",
+    "hours": "4/1～11/30 7:00～21:00/12/1～3/31 8:00～21:00(最終入館20:30)",
+    "closed": "記載なし",
+    "adult": "900円",
+    "source": "https://onsen-kusatsu.com/gozanoyu/guide/",
+    "asOf": "2026-12-26の写し"
+   }
+  },
+  {
+   "id": "kusatsu-sainokawara",
+   "region": "kusatsu",
+   "name_en": "Sainokawara Rotenburo (outdoor bath)",
+   "name_ja": "西の河原露天風呂",
+   "type": "outdoor",
+   "address_ja": "群馬県吾妻郡草津町大字草津521-3",
+   "tattoo": "ok",
+   "note_en": "The operator's official FAQ for its three public baths (Otakinoyu, Gozanoyu, Sainokawara) says guests with tattoos are not refused. Follow bath manners.",
+   "source": "https://onsen-kusatsu.com/sainokawara/faq/",
+   "checked": "2026-12-26",
+   "address_source": "https://onsen-kusatsu.com/sainokawara/faq/",
+   "address_from": "official",
+   "visit": {
+    "row": 8,
+    "access": "dayVisit",
+    "hours": "4/1～11/30 7:00～20:00/12/1～3/31 9:00～20:00(最終入館19:30)",
+    "closed": "記載なし",
+    "adult": "800円",
+    "source": "https://onsen-kusatsu.com/sainokawara/guide/",
+    "asOf": "2026-12-26の写し"
+   }
+  },
+  {
    "id": "tokyo-daikokuyu",
    "region": "tokyo",
    "name_en": "Daikokuyu (Oshiage Onsen)",
-   "name_ja": "大黒湯(押上温泉)",
+   "name_ja": "大黒湯",
    "type": "sento",
    "address_ja": "東京都墨田区横川3-12-14",
    "tattoo": "ok",
    "note_en": "The official FAQ says guests with tattoos can bathe.",
    "source": "https://www.daikokuyu.com/services.html",
-   "checked": "2026-12-20",
+   "checked": "2026-12-27",
    "address_source": "https://www.daikokuyu.com/services.html",
-   "address_from": "official"
+   "address_from": "official",
+   "visit": {
+    "row": 9,
+    "access": "dayVisit",
+    "hours": "平日15:00～翌10:00/土曜14:00～翌10:00/日祝13:00～翌10:00(最終受付は記載なし)",
+    "closed": "火曜(祝日の場合は営業し、翌水曜休み)",
+    "adult": "600円(1時間30分まで)",
+    "source": "https://www.daikokuyu.com/services.html",
+    "asOf": "2026-12-27"
+   }
   },
   {
    "id": "tokyo-koganeyu",
@@ -284,8 +888,39 @@
    "note_en": "The official Q&A says guests with tattoos can use the bath.",
    "source": "https://koganeyu.com/posts/QandA",
    "address_source": "https://koganeyu.com/",
-   "checked": "2026-12-20",
-   "address_from": "official"
+   "checked": "2026-12-26",
+   "address_from": "official",
+   "visit": {
+    "row": 10,
+    "access": "dayVisit",
+    "hours": "6:00～9:00、11:00～24:30(最終入場は設けていない。24:30までに退店)",
+    "closed": "第2・第4月曜",
+    "adult": "600円(90分)",
+    "source": "https://koganeyu.com/tokyo",
+    "asOf": "2026-12-26の写し"
+   }
+  },
+  {
+   "id": "tokyo-thermaeyu",
+   "region": "tokyo",
+   "name_en": "Thermae-yu Shinjuku",
+   "name_ja": "テルマー湯 新宿店",
+   "type": "day_onsen",
+   "address_ja": "東京都新宿区歌舞伎町1-1-2",
+   "tattoo": "conditional",
+   "note_en": "Japanese men and male residents of Japan cannot enter with tattoos. Male tourists from abroad need one designated patch and a passport or airline ticket. Fashion tattoos for women are accepted on a trial basis.",
+   "source": "https://thermae-yu.jp/user-guide/",
+   "checked": "2026-12-26",
+   "address_from": "public_listing",
+   "visit": {
+    "row": 11,
+    "access": "dayVisit",
+    "hours": "24時間営業(最終受付は記載なし)",
+    "closed": "記載なし(設備点検などで休館する場合あり)",
+    "adult": "月～木3,100円/金土日祝・特定日・休前日3,200円",
+    "source": "https://thermae-yu.jp/user-guide/",
+    "asOf": "2026-12-26の写し"
+   }
   },
   {
    "id": "tokyo-sayanoyudokoro",
@@ -295,24 +930,43 @@
    "type": "day_onsen",
    "address_ja": "東京都板橋区前野町3丁目41番1号",
    "tattoo": "cover",
-   "note_en": "Allowed only if the tattoo is fully covered with up to two of the facility's own cover seals (11 x 20 cm, sold there). Notice dated 25 Feb 2024.",
+   "note_en": "Cover fully with up to two designated 11 x 20 cm patches.",
    "source": "https://www.sayanoyudokoro.co.jp/information/%E3%82%BF%E3%83%88%E3%82%A5%E3%83%BC%E3%83%BB%E5%88%BA%E9%9D%92%E3%81%8C%E3%81%82%E3%82%8B%E6%96%B9%E3%81%AE%E3%81%94%E5%85%A5%E9%A4%A8%E3%81%AB%E9%96%A2%E3%81%97%E3%81%A6/",
-   "checked": "2026-12-20",
+   "checked": "2026-12-27",
    "address_source": "https://www.sayanoyudokoro.co.jp/information/%E3%82%BF%E3%83%88%E3%82%A5%E3%83%BC%E3%83%BB%E5%88%BA%E9%9D%92%E3%81%8C%E3%81%82%E3%82%8B%E6%96%B9%E3%81%AE%E3%81%94%E5%85%A5%E9%A4%A8%E3%81%AB%E9%96%A2%E3%81%97%E3%81%A6/",
-   "address_from": "official"
+   "address_from": "official",
+   "visit": {
+    "row": 12,
+    "access": "dayVisit",
+    "hours": "9:00～24:00(最終入館受付23:00)",
+    "closed": "年中無休(年1、2回メンテナンス休館)",
+    "adult": "平日 17:59まで970円、18:00以降1,000円/土日祝1,300円",
+    "source": "https://www.sayanoyudokoro.co.jp/guide",
+    "asOf": "2026-12-27"
+   }
   },
   {
-   "id": "tokyo-thermaeyu",
+   "id": "tokyo-niwanoyu",
    "region": "tokyo",
-   "name_en": "Thermae-yu Shinjuku",
-   "name_ja": "テルマー湯 新宿店",
+   "name_en": "Toshimaen Niwa no Yu",
+   "name_ja": "バーデと天然温泉 豊島園 庭の湯",
    "type": "day_onsen",
-   "address_ja": "東京都新宿区歌舞伎町1-1-2",
-   "tattoo": "cover",
-   "note_en": "For overseas tourists only: buy and wear one of the facility's tattoo stickers and show your passport or air ticket.",
-   "source": "https://thermae-yu.jp/user-guide/",
-   "checked": "2026-12-20",
-   "address_from": "public_listing"
+   "address_ja": "東京都練馬区向山3-25-1",
+   "tattoo": "ng",
+   "note_en": "Tokyo's official travel guide says people with tattoos, including tattoo stickers, cannot enter.",
+   "source": "https://www.seibu-leisure.co.jp/niwanoyu/faq/index.html",
+   "checked": "2026-12-26",
+   "address_source": "https://www.gotokyo.org/jp/spot/590/index.html",
+   "address_from": "official",
+   "visit": {
+    "row": 13,
+    "access": "dayVisit",
+    "hours": "10:00～23:00(最終受付22:00)",
+    "closed": "定休日なし(臨時休業・メンテナンス休業を除き毎日営業)",
+    "adult": "平日2,600/土日祝3,300/特定日3,400。18時以降は平日1,800/土日祝2,400/特定日2,500",
+    "source": "https://www.seibu-leisure.co.jp/niwanoyu/information/index.html",
+    "asOf": "2026-12-26の写し(よくある質問は注記なし)"
+   }
   },
   {
    "id": "hakone-tenzan",
@@ -321,12 +975,44 @@
    "name_ja": "天山湯治郷",
    "type": "day_onsen",
    "address_ja": "神奈川県足柄下郡箱根町湯本茶屋208",
-   "tattoo": "ok",
-   "note_en": "The official Q&A says a guest with tattoos is not refused when visiting alone; groups of tattooed guests are refused. One small private bath in a suite is excluded.",
+   "tattoo": "conditional",
+   "note_en": "The official Q&A says a guest with tattoos is not refused when visiting alone; groups of tattooed guests are refused. Oku-no-Yu in the private room area is excluded.",
    "source": "https://tenzan.jp/qa/",
-   "checked": "2026-12-20",
+   "checked": "2026-12-26",
    "address_source": "https://tenzan.jp/qa/",
-   "address_from": "official"
+   "address_from": "official",
+   "visit": {
+    "row": 14,
+    "access": "dayVisit",
+    "hours": "天山 9:00～23:00(最終受付22:00)",
+    "closed": "なし(12月中旬に5日ほど休館)",
+    "adult": "天山 1,450円",
+    "source": "https://tenzan.jp/tenzan/",
+    "asOf": "2026-12-26の写し"
+   }
+  },
+  {
+   "id": "hakone-yunessun",
+   "region": "hakone",
+   "name_en": "Hakone Kowakien Yunessun / Mori no Yu",
+   "name_ja": "箱根小涌園ユネッサン・森の湯",
+   "type": "resort_onsen",
+   "address_ja": "神奈川県足柄下郡箱根町二ノ平1297",
+   "tattoo": "cover",
+   "note_en": "Mori no Yu requires full coverage with up to two paid facility patches. Check separate swimwear area rules.",
+   "source": "https://www.yunessun.com/news/detail/?CN=413712",
+   "checked": "2026-12-25",
+   "address_source": "https://www.yunessun.com/news/detail/?CN=413712",
+   "address_from": "official",
+   "visit": {
+    "row": 15,
+    "access": "dayVisit",
+    "hours": "森の湯 11:00～20:00(最終入場19:30)/ユネッサン 平日10:00～18:00(最終入場17:00)、土日祝・12/28～1/3 9:00～19:00(最終入場18:00)",
+    "closed": "記載なし(メンテナンス休館を設ける場合あり)",
+    "adult": "森の湯 1,500～1,800円/ユネッサン 2,500～3,000円(日程A・B・Cで変わる)",
+    "source": "https://www.yunessun.com/service/price/",
+    "asOf": "2026-12-25の写し"
+   }
   },
   {
    "id": "hakone-yuryo",
@@ -338,51 +1024,18 @@
    "tattoo": "ok",
    "note_en": "The official site says the tattoo restriction was lifted on 1 April 2025.",
    "source": "https://hakoneyuryo.jp/",
-   "checked": "2026-12-20",
+   "checked": "2026-12-27",
    "address_source": "https://hakoneyuryo.jp/",
-   "address_from": "official"
-  },
-  {
-   "id": "hakone-yunessun",
-   "region": "hakone",
-   "name_en": "Hakone Kowakien Yunessun / Mori no Yu",
-   "name_ja": "箱根小涌園ユネッサン・森の湯",
-   "type": "resort_onsen",
-   "address_ja": "神奈川県足柄下郡箱根町二ノ平1297",
-   "tattoo": "cover",
-   "note_en": "Mori no Yu (nude baths): only if fully covered with two of the facility's paid cover seals. Yunessun (swimsuit area): cover tattoos with a rash guard or similar.",
-   "source": "https://www.yunessun.com/news/detail/?CN=413712",
-   "checked": "2026-12-20",
-   "address_source": "https://www.yunessun.com/news/detail/?CN=413712",
-   "address_from": "official"
-  },
-  {
-   "id": "hakone-ryuguden",
-   "region": "hakone",
-   "name_en": "Day-Onsen Ryuguden Honkan",
-   "name_ja": "絶景日帰り温泉 龍宮殿本館",
-   "type": "day_onsen",
-   "address_ja": "神奈川県足柄下郡箱根町元箱根139",
-   "tattoo": "unverified",
-   "note_en": "The official page only says use by guests with tattoos may be partly restricted, without details.",
-   "source": "https://www.princehotels.co.jp/ryuguden/honkan/",
-   "checked": "2026-12-20",
-   "address_source": "https://www.princehotels.co.jp/ryuguden/honkan/",
-   "address_from": "official"
-  },
-  {
-   "id": "hakone-yunohanazawa",
-   "region": "hakone",
-   "name_en": "Yunohanazawa Onsen (Hakone Yunohana Prince Hotel)",
-   "name_ja": "湯ノ花沢温泉(箱根湯の花プリンスホテル)",
-   "type": "resort_onsen",
-   "address_ja": "神奈川県足柄下郡箱根町芦之湯93",
-   "tattoo": "unverified",
-   "note_en": "The official page only says use by guests with tattoos may be partly restricted, without details.",
-   "source": "https://www.princehotels.co.jp/yunohana/onsen/",
-   "checked": "2026-12-20",
-   "address_source": "https://www.princehotels.co.jp/yunohana/onsen/",
-   "address_from": "official"
+   "address_from": "official",
+   "visit": {
+    "row": 16,
+    "access": "dayVisit",
+    "hours": "大浴場 平日10:00～20:00(最終受付19:00)/土休日10:00～21:00(最終受付20:00)",
+    "closed": "年中無休(メンテナンスの不定期休館あり)",
+    "adult": "平日1,700～1,800円/土休日2,000～2,200円",
+    "source": "https://hakoneyuryo.jp/price/",
+    "asOf": "2026-12-27"
+   }
   },
   {
    "id": "fuji-hottarakashi",
@@ -393,10 +1046,19 @@
    "address_ja": "山梨県山梨市矢坪1669-18",
    "tattoo": "ok",
    "note_en": "The official FAQ says tattooed guests are welcome.",
-   "source": "https://www.hottarakashi-onsen.com/en/",
+   "source": "https://www.hottarakashi-onsen.com/",
    "address_source": "https://www.hottarakashi-onsen.com/",
-   "checked": "2026-12-20",
-   "address_from": "official"
+   "checked": "2026-12-26",
+   "address_from": "official",
+   "visit": {
+    "row": 17,
+    "access": "dayVisit",
+    "hours": "日の出1時間前～22:00(最終受付21:30)",
+    "closed": "年中無休",
+    "adult": "900円(一風呂)",
+    "source": "https://www.hottarakashi-onsen.com/",
+    "asOf": "2026-12-26の写し"
+   }
   },
   {
    "id": "fuji-yurari",
@@ -408,121 +1070,247 @@
    "tattoo": "ng",
    "note_en": "The official FAQ says guests with tattoos (including small ones) cannot bathe, even if covered with stickers. The restaurant and massage can still be used.",
    "source": "https://www.fuji-yurari.jp/qa.html",
-   "checked": "2026-12-20",
+   "checked": "2026-12-27",
    "address_source": "https://www.fuji-yurari.jp/qa.html",
-   "address_from": "official"
+   "address_from": "official",
+   "visit": {
+    "row": 18,
+    "access": "dayVisit",
+    "hours": "平日10:00～21:00(最終入館20:00)/土日祝10:00～22:00(最終入館21:00)",
+    "closed": "年中無休(6月上旬と12月にメンテナンス休業)",
+    "adult": "平日1,400円/土日祝1,700円(19:00以降は平日1,200円/土日祝1,500円)",
+    "source": "https://www.fuji-yurari.jp/qa.html",
+    "asOf": "2026-12-27"
+   }
   },
   {
-   "id": "fuji-benifuji",
-   "region": "fuji",
-   "name_en": "Yamanakako Onsen Benifuji no Yu",
-   "name_ja": "山中湖温泉 紅富士の湯",
+   "id": "hakuba-obinatanoyu",
+   "region": "hakuba",
+   "name_en": "Hakuba Happo Onsen Obinata no Yu",
+   "name_ja": "白馬八方温泉 おびなたの湯",
    "type": "day_onsen",
-   "address_ja": "山梨県南都留郡山中湖村山中865-776",
+   "address_ja": "長野県北安曇郡白馬村大字北城八方9346-1",
+   "tattoo": "ok",
+   "note_en": "Tattoos permitted. Winter 2026-27: private bookings only.",
+   "source": "https://hakuba-happo-onsen.jp/inquiry/",
+   "checked": "2026-12-27",
+   "address_source": "https://hakuba-happo-onsen.jp/dayuse/",
+   "address_from": "official",
+   "visit": {
+    "row": 19,
+    "access": "winterPrivate",
+    "hours": "通常営業(2026-04-25～10-31)12:00～18:00(受付終了17:30)。冬(12/18～3/31)は貸切だけで13:00～21:00の間に7枠",
+    "closed": "通常営業は記載なし。冬の貸切は毎週木曜",
+    "adult": "通常営業800(中学生以上)。冬の貸切は1時間5名まで30,000、6名目から1名6,000",
+    "source": "https://hakuba-happo-onsen.jp/dayuse/",
+    "asOf": "2026-12-27(料金は2026-12-25の写し)"
+   }
+  },
+  {
+   "id": "hakuba-mimizukunoyu",
+   "region": "hakuba",
+   "name_en": "Hakuba Happo Onsen Mimizuku no Yu",
+   "name_ja": "白馬八方温泉 みみずくの湯",
+   "type": "day_onsen",
+   "address_ja": "長野県北安曇郡白馬村大字北城八方口5480-1",
+   "tattoo": "ok",
+   "note_en": "The operator's official FAQ for the Hakuba Happo Onsen baths says guests with tattoos can use them.",
+   "source": "https://hakuba-happo-onsen.jp/inquiry/",
+   "checked": "2026-12-27",
+   "address_source": "https://hakuba-happo-onsen.jp/dayuse/",
+   "address_from": "official",
+   "visit": {
+    "row": 20,
+    "access": "dayVisit",
+    "hours": "10:00～21:00(受付終了20:30)",
+    "closed": "定休日なし(通年営業)",
+    "adult": "800(中学生以上)",
+    "source": "https://hakuba-happo-onsen.jp/dayuse/",
+    "asOf": "2026-12-27(料金は2026-12-25の写し)"
+   }
+  },
+  {
+   "id": "hakuba-happonoyu",
+   "region": "hakuba",
+   "name_en": "Hakuba Happo Onsen Happo no Yu",
+   "name_ja": "白馬八方温泉 八方の湯",
+   "type": "day_onsen",
+   "address_ja": "長野県北安曇郡白馬村北城5701-2",
+   "tattoo": "ok",
+   "note_en": "The operator's official FAQ for the Hakuba Happo Onsen baths says guests with tattoos can use them.",
+   "source": "https://hakuba-happo-onsen.jp/inquiry/",
+   "checked": "2026-12-27",
+   "address_source": "https://hakuba-happo-onsen.jp/dayuse/",
+   "address_from": "official",
+   "visit": {
+    "row": 21,
+    "access": "dayVisit",
+    "hours": "10:00～21:00(受付終了20:30)",
+    "closed": "定休日なし(通年営業)",
+    "adult": "1,000(中学生以上)",
+    "source": "https://hakuba-happo-onsen.jp/dayuse/",
+    "asOf": "2026-12-27(料金は2026-12-25の写し)"
+   }
+  },
+  {
+   "id": "hakuba-satonoyu",
+   "region": "hakuba",
+   "name_en": "Hakuba Happo Onsen Sato no Yu",
+   "name_ja": "白馬八方温泉 郷の湯",
+   "type": "day_onsen",
+   "address_ja": "長野県北安曇郡白馬村大字北城八方5170",
+   "tattoo": "private_only",
+   "note_en": "Winter 2026-27: private baths only. Tattoos permitted in private baths.",
+   "source": "https://hakuba-happo-onsen.jp/blog/info/1038/",
+   "checked": "2026-12-27",
+   "address_source": "https://hakuba-happo-onsen.jp/dayuse/",
+   "address_from": "official",
+   "visit": {
+    "row": 22,
+    "access": "winterPrivate",
+    "hours": "2026-12-18～2027-03-31だけ営業。13:00～20:30の間に8枠(要予約・貸切)",
+    "closed": "毎週水曜日(祝日・年末年始を問わず)",
+    "adult": "貸切1時間5名まで25,000、6名目から1名5,000",
+    "source": "https://hakuba-happo-onsen.jp/dayuse/",
+    "asOf": "2026-12-27(料金は2026-12-25の写し)"
+   }
+  },
+  {
+   "id": "gero-ogawaya",
+   "region": "gero",
+   "name_en": "Gero Onsen Ogawaya",
+   "name_ja": "下呂温泉 小川屋",
+   "type": "resort_onsen",
+   "address_ja": "岐阜県下呂市湯之島570",
    "tattoo": "ng",
-   "note_en": "An official notice (9 Oct 2023) refuses guests with tattoos of any size, including fake tattoos, stickers and body paint.",
-   "source": "https://www.benifuji.co.jp/news/info.php?new_id=584",
-   "address_source": "https://www.yamanashi-kankou.jp/kankou/stay/p5_5056.html",
-   "checked": "2026-12-20",
-   "address_from": "official"
+   "note_en": "The official bath page says guests with tattoos cannot bathe. Day-use bathing is offered.",
+   "source": "https://www.gero-ogawaya.net/hotspring/public_bath/",
+   "checked": "2026-12-26",
+   "address_source": "https://www.gero-ogawaya.net/hotspring/public_bath/",
+   "address_from": "official",
+   "visit": {
+    "row": 23,
+    "access": "dayVisit",
+    "hours": "月水金12:00～19:00(受付締切18:00)/火木13:00～19:00(同18:00)/土日祝12:00～15:00(同14:00)",
+    "closed": "記載なし",
+    "adult": "1,500",
+    "source": "https://www.gero-ogawaya.net/hotspring/public_bath/",
+    "asOf": "2026-12-26の写し"
+   }
   },
   {
-   "id": "kusatsu-otakinoyu",
-   "region": "kusatsu",
-   "name_en": "Otakinoyu",
-   "name_ja": "大滝乃湯",
+   "id": "gero-suimeikan",
+   "region": "gero",
+   "name_en": "Gero Onsen Suimeikan",
+   "name_ja": "下呂温泉 水明館",
+   "type": "resort_onsen",
+   "address_ja": "岐阜県下呂市幸田1268",
+   "tattoo": "ng",
+   "note_en": "The official bath page refuses tattoos of any style, and also stickers and body paint. Day-use bathing is offered at two baths.",
+   "source": "https://www.suimeikan.co.jp/hotspring/",
+   "checked": "2026-12-27",
+   "address_source": "https://www.kankou-gifu.jp/spot/detail_4856.html",
+   "address_from": "official",
+   "visit": {
+    "row": 24,
+    "access": "dayVisit",
+    "hours": "日帰り受付11:00～14:00",
+    "closed": "記載なし",
+    "adult": "1,500(1か所1回)",
+    "source": "https://www.suimeikan.co.jp/oneday/",
+    "asOf": "2026-12-27"
+   }
+  },
+  {
+   "id": "kyoto-hotelkuu",
+   "region": "kyoto",
+   "name_en": "HOTEL KUU KYOTO (day-use bath)",
+   "name_ja": "HOTEL KUU KYOTO",
    "type": "day_onsen",
-   "address_ja": "群馬県吾妻郡草津町大字草津596-13",
-   "tattoo": "ok",
-   "note_en": "The operator's official FAQ for its three public baths (Otakinoyu, Gozanoyu, Sainokawara) says guests with tattoos are not refused. Follow bath manners.",
-   "source": "https://onsen-kusatsu.com/sainokawara/faq/",
-   "address_source": "https://onsen-kusatsu.com/ohtakinoyu/en/",
-   "checked": "2026-12-20",
-   "address_from": "official"
+   "address_ja": "京都府京都市下京区不明門通正面下る卓屋町58番地",
+   "tattoo": "ng",
+   "note_en": "The day-use page says guests with tattoos, tattoo stickers or body paint cannot use the bath.",
+   "source": "https://hotelkuu.jp/daytrip.html",
+   "checked": "2026-12-27",
+   "address_source": "https://hotelkuu.jp/daytrip.html",
+   "address_from": "official",
+   "visit": {
+    "row": 25,
+    "access": "dayVisit",
+    "hours": "6:00～9:30(10:00退室)/15:00～21:30(22:00退室)",
+    "closed": "記載なし",
+    "adult": "大浴場1,200/小浴場1,000(2026-06-20から)",
+    "source": "https://hotelkuu.jp/daytrip.html",
+    "asOf": "2026-12-27"
+   }
   },
   {
-   "id": "kusatsu-sainokawara",
-   "region": "kusatsu",
-   "name_en": "Sainokawara Rotenburo (outdoor bath)",
-   "name_ja": "西の河原露天風呂",
-   "type": "outdoor",
-   "address_ja": "群馬県吾妻郡草津町大字草津521-3",
-   "tattoo": "ok",
-   "note_en": "The operator's official FAQ for its three public baths (Otakinoyu, Gozanoyu, Sainokawara) says guests with tattoos are not refused. Follow bath manners.",
-   "source": "https://onsen-kusatsu.com/sainokawara/faq/",
-   "checked": "2026-12-20",
-   "address_source": "https://onsen-kusatsu.com/sainokawara/faq/",
-   "address_from": "official"
-  },
-  {
-   "id": "kusatsu-gozanoyu",
-   "region": "kusatsu",
-   "name_en": "Gozanoyu",
-   "name_ja": "御座之湯",
+   "id": "kyoto-fufunoyu",
+   "region": "kyoto",
+   "name_en": "Arashiyama Onsen Fufu no Yu",
+   "name_ja": "京都 嵐山温泉 湯浴み処 風風の湯",
    "type": "day_onsen",
-   "address_ja": "群馬県吾妻郡草津町大字草津421",
-   "tattoo": "ok",
-   "note_en": "The operator's official FAQ for its three public baths (Otakinoyu, Gozanoyu, Sainokawara) says guests with tattoos are not refused. Follow bath manners.",
-   "source": "https://onsen-kusatsu.com/gozanoyu/faq/",
-   "checked": "2026-12-20",
-   "address_source": "https://onsen-kusatsu.com/gozanoyu/faq/",
-   "address_from": "official"
+   "address_ja": "京都府京都市西京区嵐山上河原町1",
+   "tattoo": "ng",
+   "note_en": "The official FAQ says guests with tattoos cannot bathe. Tattoo stickers are also refused.",
+   "source": "https://dormy-hotels.com/spa/fufu/faq.php",
+   "checked": "2026-12-27",
+   "address_source": "https://dormy-hotels.com/spa/fufu/faq.php",
+   "address_from": "official",
+   "visit": {
+    "row": 26,
+    "access": "dayVisit",
+    "hours": "12:00～22:00(最終受付21:30)",
+    "closed": "定休日無",
+    "adult": "平日1,200/土日祝1,400(中学生以上)",
+    "source": "https://dormy-hotels.com/spa/fufu/",
+    "asOf": "2026-12-27(時間・料金は2026-12-25の写し)"
+   }
   },
   {
-   "id": "kinosaki-ichinoyu",
-   "region": "kinosaki",
-   "name_en": "Ichi-no-yu",
-   "name_ja": "一の湯",
-   "type": "public_bath",
-   "address_ja": "兵庫県豊岡市城崎町湯島415番地の1",
-   "tattoo": "ok",
-   "note_en": "The official Kinosaki tourism site says all the town's public baths accept tattoos of any size, with no need to cover them. Baths inside hotels may have their own rules.",
-   "source": "https://visitkinosaki.com/?p=2666",
-   "address_source": "https://www3.city.toyooka.lg.jp/reiki/reiki_honbun/r269RG00000591.html",
-   "checked": "2026-12-20",
-   "address_from": "official"
+   "id": "osaka-spaworld",
+   "region": "osaka",
+   "name_en": "Spa World",
+   "name_ja": "スパワールド 世界の大温泉",
+   "type": "day_onsen",
+   "address_ja": "大阪府大阪市浪速区恵美須東3-4-24",
+   "tattoo": "ng",
+   "note_en": "The official English guide says tattoos are not allowed, including tattoo ink and stickers.",
+   "source": "https://www.spaworld.co.jp/info/ryokin/",
+   "checked": "2026-12-25",
+   "address_from": "public_listing",
+   "visit": {
+    "row": 27,
+    "access": "dayVisit",
+    "hours": "10:00～翌8:45(最終受付は記載なし。8:45～10:00は館内点検で入浴不可)",
+    "closed": "年中無休(場所により臨時休止あり)",
+    "adult": "平日2,000/土日祝2,700(中学生以上・プール込み)",
+    "source": "https://www.spaworld.co.jp/info/ryokin/",
+    "asOf": "2026-12-25の写し(料金)・2026-12-26の写し(時間・休み)"
+   }
   },
   {
-   "id": "kinosaki-jizoyu",
-   "region": "kinosaki",
-   "name_en": "Jizo-yu",
-   "name_ja": "地蔵湯",
-   "type": "public_bath",
-   "address_ja": "兵庫県豊岡市城崎町湯島796番地",
-   "tattoo": "ok",
-   "note_en": "The official Kinosaki tourism site says all the town's public baths accept tattoos of any size, with no need to cover them. Baths inside hotels may have their own rules.",
-   "source": "https://visitkinosaki.com/?p=2666",
-   "address_source": "https://www3.city.toyooka.lg.jp/reiki/reiki_honbun/r269RG00000591.html",
-   "checked": "2026-12-20",
-   "address_from": "official"
-  },
-  {
-   "id": "kinosaki-goshonoyu",
-   "region": "kinosaki",
-   "name_en": "Gosho-no-yu",
-   "name_ja": "御所の湯",
-   "type": "public_bath",
-   "address_ja": "兵庫県豊岡市城崎町湯島448番地の1",
-   "tattoo": "ok",
-   "note_en": "The official Kinosaki tourism site says all the town's public baths accept tattoos of any size, with no need to cover them. Baths inside hotels may have their own rules.",
-   "source": "https://visitkinosaki.com/?p=2666",
-   "address_source": "https://www3.city.toyooka.lg.jp/reiki/reiki_honbun/r269RG00000591.html",
-   "checked": "2026-12-20",
-   "address_from": "official"
-  },
-  {
-   "id": "kinosaki-konoyu",
-   "region": "kinosaki",
-   "name_en": "Kono-yu",
-   "name_ja": "鴻の湯",
-   "type": "public_bath",
-   "address_ja": "兵庫県豊岡市城崎町湯島610番地",
-   "tattoo": "ok",
-   "note_en": "The official Kinosaki tourism site says all the town's public baths accept tattoos of any size, with no need to cover them. Baths inside hotels may have their own rules.",
-   "source": "https://visitkinosaki.com/?p=2666",
-   "address_source": "https://www3.city.toyooka.lg.jp/reiki/reiki_honbun/r269RG00000591.html",
-   "checked": "2026-12-20",
-   "address_from": "official"
+   "id": "osaka-solaniwa",
+   "region": "osaka",
+   "name_en": "Solaniwa Onsen Osaka Bay Tower",
+   "name_ja": "空庭温泉 OSAKA BAY TOWER",
+   "type": "day_onsen",
+   "address_ja": "大阪府大阪市港区弁天1-2-3",
+   "tattoo": "cover",
+   "note_en": "Cover fully with patches sold here, including tattoos visible in a yukata.",
+   "source": "https://solaniwa.com/news/tattoos/",
+   "checked": "2026-12-27",
+   "address_source": "https://solaniwa.com/access/",
+   "address_from": "official",
+   "visit": {
+    "row": 28,
+    "access": "dayVisit",
+    "hours": "11:00～23:00(最終入館22:00、大浴場は22:30まで)",
+    "closed": "月1回ほど。2027年は1/13、2/3、3/10、4/14、5/12、6/9、7/14、8/18、9/8、10/13、11/10、12/8",
+    "adult": "日によりA2,310/B2,640/C3,080/D3,300/E3,630。17時以降はAB1,980/C2,420",
+    "source": "https://solaniwa.com/price/",
+    "asOf": "2026-12-27(料金は2026-12-25の写し)"
+   }
   },
   {
    "id": "kinosaki-mandarayu",
@@ -535,8 +1323,86 @@
    "note_en": "The official Kinosaki tourism site says all the town's public baths accept tattoos of any size, with no need to cover them. Baths inside hotels may have their own rules.",
    "source": "https://visitkinosaki.com/?p=2666",
    "address_source": "https://www3.city.toyooka.lg.jp/reiki/reiki_honbun/r269RG00000591.html",
-   "checked": "2026-12-20",
-   "address_from": "official"
+   "checked": "2026-11-27",
+   "address_from": "official",
+   "visit": {
+    "row": 29,
+    "access": "dayVisit",
+    "hours": "15:00～23:00",
+    "closed": "水曜",
+    "adult": "800円",
+    "source": "https://visitkinosaki.com/things-to-do/mandara-yu/",
+    "asOf": "2026-11-27の写し"
+   }
+  },
+  {
+   "id": "kinosaki-ichinoyu",
+   "region": "kinosaki",
+   "name_en": "Ichi-no-yu",
+   "name_ja": "一の湯",
+   "type": "public_bath",
+   "address_ja": "兵庫県豊岡市城崎町湯島415番地の1",
+   "tattoo": "ok",
+   "note_en": "The official Kinosaki tourism site says all the town's public baths accept tattoos of any size, with no need to cover them. Baths inside hotels may have their own rules.",
+   "source": "https://visitkinosaki.com/?p=2666",
+   "address_source": "https://www3.city.toyooka.lg.jp/reiki/reiki_honbun/r269RG00000591.html",
+   "checked": "2026-12-10",
+   "address_from": "official",
+   "visit": {
+    "row": 30,
+    "access": "dayVisit",
+    "hours": "7:00～23:00",
+    "closed": "水曜",
+    "adult": "800円",
+    "source": "https://visitkinosaki.com/things-to-do/ichino-yu/",
+    "asOf": "2026-12-10の写し"
+   }
+  },
+  {
+   "id": "kinosaki-jizoyu",
+   "region": "kinosaki",
+   "name_en": "Jizo-yu",
+   "name_ja": "地蔵湯",
+   "type": "public_bath",
+   "address_ja": "兵庫県豊岡市城崎町湯島796番地",
+   "tattoo": "ok",
+   "note_en": "The official Kinosaki tourism site says all the town's public baths accept tattoos of any size, with no need to cover them. Baths inside hotels may have their own rules.",
+   "source": "https://visitkinosaki.com/?p=2666",
+   "address_source": "https://www3.city.toyooka.lg.jp/reiki/reiki_honbun/r269RG00000591.html",
+   "checked": "2026-12-27",
+   "address_from": "official",
+   "visit": {
+    "row": 31,
+    "access": "dayVisit",
+    "hours": "7:00～23:00",
+    "closed": "月曜",
+    "adult": "800円",
+    "source": "https://visitkinosaki.com/things-to-do/jizou-yu/",
+    "asOf": "2026-12-27"
+   }
+  },
+  {
+   "id": "kinosaki-goshonoyu",
+   "region": "kinosaki",
+   "name_en": "Gosho-no-yu",
+   "name_ja": "御所の湯",
+   "type": "public_bath",
+   "address_ja": "兵庫県豊岡市城崎町湯島448番地の1",
+   "tattoo": "ok",
+   "note_en": "The official Kinosaki tourism site says all the town's public baths accept tattoos of any size, with no need to cover them. Baths inside hotels may have their own rules.",
+   "source": "https://visitkinosaki.com/?p=2666",
+   "address_source": "https://www3.city.toyooka.lg.jp/reiki/reiki_honbun/r269RG00000591.html",
+   "checked": "2026-11-28",
+   "address_from": "official",
+   "visit": {
+    "row": 32,
+    "access": "dayVisit",
+    "hours": "7:00～23:00",
+    "closed": "木曜",
+    "adult": "800円",
+    "source": "https://visitkinosaki.com/things-to-do/goshono-yu/",
+    "asOf": "2026-11-28の写し"
+   }
   },
   {
    "id": "kinosaki-yanagiyu",
@@ -549,8 +1415,86 @@
    "note_en": "The official Kinosaki tourism site says all the town's public baths accept tattoos of any size, with no need to cover them. Baths inside hotels may have their own rules.",
    "source": "https://visitkinosaki.com/?p=2666",
    "address_source": "https://www3.city.toyooka.lg.jp/reiki/reiki_honbun/r269RG00000591.html",
-   "checked": "2026-12-20",
-   "address_from": "official"
+   "checked": "2026-12-25",
+   "address_from": "official",
+   "visit": {
+    "row": 33,
+    "access": "dayVisit",
+    "hours": "15:00～23:00",
+    "closed": "木曜",
+    "adult": "800円",
+    "source": "https://visitkinosaki.com/things-to-do/yanagi-yu/",
+    "asOf": "2026-12-25の写し"
+   }
+  },
+  {
+   "id": "kinosaki-konoyu",
+   "region": "kinosaki",
+   "name_en": "Kono-yu",
+   "name_ja": "鴻の湯",
+   "type": "public_bath",
+   "address_ja": "兵庫県豊岡市城崎町湯島610番地",
+   "tattoo": "ok",
+   "note_en": "The official Kinosaki tourism site says all the town's public baths accept tattoos of any size, with no need to cover them. Baths inside hotels may have their own rules.",
+   "source": "https://visitkinosaki.com/?p=2666",
+   "address_source": "https://www3.city.toyooka.lg.jp/reiki/reiki_honbun/r269RG00000591.html",
+   "checked": "2026-12-22",
+   "address_from": "official",
+   "visit": {
+    "row": 34,
+    "access": "dayVisit",
+    "hours": "7:00～23:00",
+    "closed": "火曜",
+    "adult": "800円",
+    "source": "https://visitkinosaki.com/things-to-do/kono-yu/",
+    "asOf": "2026-12-22の写し"
+   }
+  },
+  {
+   "id": "dogo-hakuro",
+   "region": "dogo",
+   "name_en": "Dogo hakuro",
+   "name_ja": "道後温泉 道後hakuro",
+   "type": "resort_onsen",
+   "address_ja": "愛媛県松山市道後鷺谷町3-1",
+   "tattoo": "ng",
+   "note_en": "Hotel guests only (no day visitors). The official FAQ says guests with tattoos cannot use the large bath.",
+   "source": "https://www.dogohakuro.jp/faq/",
+   "checked": "2026-12-27",
+   "address_source": "https://www.dogohakuro.jp/faq/",
+   "address_from": "official",
+   "visit": {
+    "row": 35,
+    "access": "guestsOnly",
+    "hours": "6:00～9:30/15:00～25:00(宿泊者)",
+    "closed": "記載なし",
+    "adult": "記載なし",
+    "source": "https://www.dogohakuro.jp/faq/",
+    "asOf": "2026-12-27"
+   }
+  },
+  {
+   "id": "dogo-miyu",
+   "region": "dogo",
+   "name_en": "Dogo Miyu",
+   "name_ja": "道後温泉 道後御湯",
+   "type": "resort_onsen",
+   "address_ja": "愛媛県松山市道後鷺谷町2-20",
+   "tattoo": "conditional",
+   "note_en": "Tattoos are not permitted in the panoramic bath. Use the bath in your room.",
+   "source": "https://www.dogomiyu.jp/faq/",
+   "checked": "2026-12-27",
+   "address_source": "https://www.dogomiyu.jp/faq/",
+   "address_from": "official",
+   "visit": {
+    "row": 36,
+    "access": "guestsOnly",
+    "hours": "展望風呂15:00～24:00/6:00～10:00(宿泊者)",
+    "closed": "記載なし",
+    "adult": "記載なし",
+    "source": "https://www.dogomiyu.jp/faq/",
+    "asOf": "2026-12-27"
+   }
   },
   {
    "id": "beppu-hyotan",
@@ -563,36 +1507,17 @@
    "note_en": "Listed as a tattoo-allowed public onsen on Beppu City's official Enjoy Onsen site.",
    "source": "https://enjoyonsen.city.beppu.oita.jp/100tattoo-friendly_beppuonsen_japan/",
    "address_source": "https://www.hyotan-onsen.com/",
-   "checked": "2026-12-20",
-   "address_from": "official"
-  },
-  {
-   "id": "beppu-kannawamushiyu",
-   "region": "beppu",
-   "name_en": "Kannawa Mushiyu (steam bath)",
-   "name_ja": "鉄輪むし湯",
-   "type": "public_bath",
-   "address_ja": "大分県別府市鉄輪上1組",
-   "tattoo": "ok",
-   "note_en": "Listed as a tattoo-allowed public onsen on Beppu City's official Enjoy Onsen site.",
-   "source": "https://enjoyonsen.city.beppu.oita.jp/100tattoo-friendly_beppuonsen_japan/",
-   "address_source": "https://www.city.beppu.oita.jp/sisetu/shieionsen/detail11.html",
-   "checked": "2026-12-20",
-   "address_from": "official"
-  },
-  {
-   "id": "beppu-shibaseki",
-   "region": "beppu",
-   "name_en": "Shibaseki Onsen",
-   "name_ja": "柴石温泉",
-   "type": "public_bath",
-   "address_ja": "大分県別府市野田4組",
-   "tattoo": "ok",
-   "note_en": "Listed as a tattoo-allowed public onsen on Beppu City's official Enjoy Onsen site.",
-   "source": "https://enjoyonsen.city.beppu.oita.jp/100tattoo-friendly_beppuonsen_japan/",
-   "address_source": "https://www.city.beppu.oita.jp/sisetu/shieionsen/detail13.html",
-   "checked": "2026-12-20",
-   "address_from": "official"
+   "checked": "2026-12-26",
+   "address_from": "official",
+   "visit": {
+    "row": 37,
+    "access": "dayVisit",
+    "hours": "9:00～翌1:00(最終受付は記載なし)",
+    "closed": "年中無休(4・7・12月中旬に臨時休業あり)",
+    "adult": "1,220円(13歳以上、終日利用)",
+    "source": "https://www.hyotan-onsen.com/price/index.html",
+    "asOf": "2026-12-26の写し"
+   }
   },
   {
    "id": "beppu-horita",
@@ -605,8 +1530,40 @@
    "note_en": "Listed as a tattoo-allowed public onsen on Beppu City's official Enjoy Onsen site.",
    "source": "https://enjoyonsen.city.beppu.oita.jp/100tattoo-friendly_beppuonsen_japan/",
    "address_source": "https://www.city.beppu.oita.jp/seikatu/gaikokujinmuke/cyuu2/detail19.html",
-   "checked": "2026-12-20",
-   "address_from": "official"
+   "checked": "2026-12-26",
+   "address_from": "official",
+   "visit": {
+    "row": 38,
+    "access": "dayVisit",
+    "hours": "6:30～22:30(14:00～15:00は清掃で入れない)",
+    "closed": "第1水曜(祝日の場合は翌日)",
+    "adult": "300円(中学生以上)",
+    "source": "https://www.city.beppu.oita.jp/sisetu/shieionsen/detail16.html",
+    "asOf": "2026-12-26の写し"
+   }
+  },
+  {
+   "id": "beppu-shibaseki",
+   "region": "beppu",
+   "name_en": "Shibaseki Onsen",
+   "name_ja": "柴石温泉",
+   "type": "public_bath",
+   "address_ja": "大分県別府市野田4組",
+   "tattoo": "ok",
+   "note_en": "Listed as a tattoo-allowed public onsen on Beppu City's official Enjoy Onsen site.",
+   "source": "https://enjoyonsen.city.beppu.oita.jp/100tattoo-friendly_beppuonsen_japan/",
+   "address_source": "https://www.city.beppu.oita.jp/sisetu/shieionsen/detail13.html",
+   "checked": "2026-12-26",
+   "address_from": "official",
+   "visit": {
+    "row": 39,
+    "access": "dayVisit",
+    "hours": "7:00～20:00(13:00～14:00は清掃で入れない)",
+    "closed": "第2水曜(祝日の場合は翌日)",
+    "adult": "300円(中学生以上)",
+    "source": "https://www.city.beppu.oita.jp/sisetu/shieionsen/detail13.html",
+    "asOf": "2026-12-26の写し"
+   }
   },
   {
    "id": "beppu-takegawara",
@@ -615,347 +1572,4004 @@
    "name_ja": "竹瓦温泉",
    "type": "public_bath",
    "address_ja": "大分県別府市元町16番23号",
-   "tattoo": "unverified",
-   "note_en": "The city's official page for this bath does not state a tattoo policy.",
-   "source": "https://www.city.beppu.oita.jp/seikatu/gaikokujinmuke/ei/detail7.html",
-   "checked": "2026-12-20",
+   "tattoo": "ok",
+   "note_en": "Tattoos permitted. Check access to individual baths before visiting.",
+   "source": "https://beppu-tourism.com/onsen/takegawara-onsen/",
+   "checked": "2026-12-27",
    "address_source": "https://www.city.beppu.oita.jp/seikatu/gaikokujinmuke/ei/detail7.html",
-   "address_from": "official"
+   "address_from": "official",
+   "visit": {
+    "row": 40,
+    "access": "dayVisit",
+    "hours": "普通浴6:30～22:30/砂湯8:00～22:30(最終受付21:30)",
+    "closed": "第3水曜日(祝日の場合は翌日)",
+    "adult": "普通浴300(中学生以上)/砂湯1,500",
+    "source": "https://www.city.beppu.oita.jp/sisetu/shieionsen/detail4.html",
+    "asOf": "2026-12-27(市のページは2026-12-26の写し)"
+   }
   },
   {
-   "id": "tokyo-akebonoyu",
-   "region": "tokyo",
-   "name_en": "Akebonoyu (sento, Adachi)",
-   "name_ja": "曙湯",
-   "type": "sento",
-   "address_ja": "東京都足立区足立4-22-3",
+   "id": "beppu-kannawamushiyu",
+   "region": "beppu",
+   "name_en": "Kannawa Mushiyu (steam bath)",
+   "name_ja": "鉄輪むし湯",
+   "type": "public_bath",
+   "address_ja": "大分県別府市鉄輪上1組",
    "tattoo": "ok",
-   "note_en": "The sento's official site says guests with tattoos can bathe.",
-   "source": "https://akebonoyu.jp/public_bath2/f7bc8b57-64d1-4469-8dbf-8b6179a894c6",
-   "checked": "2026-12-20",
-   "address_source": "https://akebonoyu.jp/public_bath2/f7bc8b57-64d1-4469-8dbf-8b6179a894c6",
-   "address_from": "official"
+   "note_en": "Listed as a tattoo-allowed public onsen on Beppu City's official Enjoy Onsen site.",
+   "source": "https://enjoyonsen.city.beppu.oita.jp/100tattoo-friendly_beppuonsen_japan/",
+   "address_source": "https://www.city.beppu.oita.jp/sisetu/shieionsen/detail11.html",
+   "checked": "2026-12-26",
+   "address_from": "official",
+   "visit": {
+    "row": 41,
+    "access": "dayVisit",
+    "hours": "6:30～20:00(最終受付19:30)。10～3月は7:30～19:30、年末年始は7:30～18:00",
+    "closed": "第4木曜(祝日の場合は翌日)",
+    "adult": "700円(中学生以上)",
+    "source": "https://www.city.beppu.oita.jp/sisetu/shieionsen/detail11.html",
+    "asOf": "2026-12-26の写し"
+   }
   },
   {
-   "id": "tokyo-niwanoyu",
-   "region": "tokyo",
-   "name_en": "Toshimaen Niwa no Yu",
-   "name_ja": "バーデと天然温泉 豊島園 庭の湯",
-   "type": "day_onsen",
-   "address_ja": "東京都練馬区向山3-25-1",
-   "tattoo": "ng",
-   "note_en": "Tokyo's official travel guide says people with tattoos, including tattoo stickers, cannot enter.",
-   "source": "https://www.gotokyo.org/jp/spot/590/index.html",
-   "checked": "2026-12-20",
-   "address_source": "https://www.gotokyo.org/jp/spot/590/index.html",
-   "address_from": "official"
+   "id": "hokkaido-omo5-hakodate",
+   "region": "hokkaido",
+   "name_en": "OMO5 Hakodate",
+   "type": "resort_onsen",
+   "address_ja": "北海道函館市",
+   "address_from": "municipality",
+   "name_ja": "OMO5函館",
+   "tattoo": "conditional",
+   "note_en": "Access may be refused for designs that could alarm other guests. Check first.",
+   "source": "https://hoshinoresorts.com/ja/hotels/omo5hakodate/sp/onsen/",
+   "checked": "2026-12-27",
+   "visit": {
+    "row": 42,
+    "access": "guestsOnly",
+    "hours": "15:00〜翌1:00、5:00〜10:00",
+    "closed": "記載なし",
+    "adult": "-",
+    "source": "https://hoshinoresorts.com/ja/hotels/omo5hakodate/sp/onsen/",
+    "asOf": "2026-12-27"
+   }
   },
   {
-   "id": "kyoto-kurama",
-   "region": "kyoto",
-   "name_en": "Kurama Onsen (day spa)",
-   "name_ja": "くらま温泉",
+   "id": "hokkaido-tabist-chikuba-shinyotei",
+   "region": "hokkaido",
+   "name_en": "Tabist Chikuba Shinyotei",
    "type": "day_onsen",
-   "address_ja": "京都府京都市左京区鞍馬本町520",
-   "tattoo": "ok",
-   "note_en": "The official FAQ says guests with tattoos can use the baths. Members of organized crime groups are refused.",
-   "source": "https://kurama-spa.com/",
-   "checked": "2026-12-20",
-   "address_source": "https://kurama-spa.com/",
-   "address_from": "official"
-  },
-  {
-   "id": "kyoto-fufunoyu",
-   "region": "kyoto",
-   "name_en": "Arashiyama Onsen Fufu no Yu",
-   "name_ja": "京都 嵐山温泉 湯浴み処 風風の湯",
-   "type": "day_onsen",
-   "address_ja": "京都府京都市西京区嵐山上河原町1",
-   "tattoo": "ng",
-   "note_en": "The official FAQ says guests with tattoos cannot bathe. Tattoo stickers are also refused.",
-   "source": "https://dormy-hotels.com/spa/fufu/faq.php",
-   "checked": "2026-12-20",
-   "address_source": "https://dormy-hotels.com/spa/fufu/faq.php",
-   "address_from": "official"
-  },
-  {
-   "id": "kyoto-hotelkuu",
-   "region": "kyoto",
-   "name_en": "HOTEL KUU KYOTO (day-use bath)",
-   "name_ja": "HOTEL KUU KYOTO(日帰り入浴)",
-   "type": "day_onsen",
-   "address_ja": "京都府京都市下京区不明門通正面下る卓屋町58番地",
-   "tattoo": "ng",
-   "note_en": "The day-use page says guests with tattoos, tattoo stickers or body paint cannot use the bath.",
-   "source": "https://hotelkuu.jp/daytrip.html",
-   "checked": "2026-12-20",
-   "address_source": "https://hotelkuu.jp/daytrip.html",
-   "address_from": "official"
-  },
-  {
-   "id": "osaka-spaworld",
-   "region": "osaka",
-   "name_en": "Spa World",
-   "name_ja": "スパワールド",
-   "type": "day_onsen",
-   "address_ja": "大阪府大阪市浪速区恵美須東3-4-24",
-   "tattoo": "ng",
-   "note_en": "The official English guide says tattoos are not allowed, including tattoo ink and stickers.",
-   "source": "https://www.spaworld.co.jp/english/info/tebiki.pdf",
-   "checked": "2026-12-20",
-   "address_from": "public_listing"
-  },
-  {
-   "id": "osaka-solaniwa",
-   "region": "osaka",
-   "name_en": "Solaniwa Onsen Osaka Bay Tower",
-   "name_ja": "空庭温泉 OSAKA BAY TOWER",
-   "type": "day_onsen",
-   "address_ja": "大阪府大阪市港区弁天1-2-3",
+   "address_ja": "北海道函館市",
+   "address_from": "municipality",
+   "name_ja": "Tabist竹葉新葉亭 函館 湯の川温泉",
    "tattoo": "cover",
-   "note_en": "As a trial, guests may enter only if the facility's own stickers (sold at the front) fully hide the tattoo. Otherwise entry is refused.",
-   "source": "https://solaniwa.com/news/tattoos/",
-   "checked": "2026-12-20",
-   "address_source": "https://solaniwa.com/access/",
-   "address_from": "official"
+   "note_en": "Bring your own covers. Keep tattoos hidden even in changing rooms.",
+   "source": "https://chikuba-s.co.jp/facility",
+   "checked": "2026-12-27",
+   "visit": {
+    "row": 43,
+    "access": "dayVisit",
+    "hours": "15:00〜19:00(最終入館19:00、退館20:00)",
+    "closed": "記載なし",
+    "adult": "1100",
+    "source": "https://chikuba-s.co.jp/facility",
+    "asOf": "2026-12-27"
+   }
   },
   {
-   "id": "niseko-parkhyatt",
+   "id": "hokkaido-kirin-no-yu-tomamu",
+   "region": "hokkaido",
+   "name_en": "Kirin no Yu Tomamu",
+   "type": "resort_onsen",
+   "address_ja": "北海道勇払郡占冠村",
+   "address_from": "municipality",
+   "name_ja": "木林の湯(星野リゾート トマム)",
+   "tattoo": "cover",
+   "note_en": "For shared visitor facilities, cover fully within eight 8 x 10 cm patches.",
+   "source": "https://hoshinoresorts.com/ja/sp/faq/hotelinfo/",
+   "checked": "2026-12-26",
+   "visit": {
+    "row": 44,
+    "access": "dayVisit",
+    "hours": "12:00〜23:00(最終受付22:00)",
+    "closed": "営業期間2026-12-01〜2027-04-05(冬)。4月・11月に休業あり",
+    "adult": "1500",
+    "source": "https://www.snowtomamu.jp/winter/spa/kirin.php",
+    "asOf": "2026-12-26の写し(料金ページ)"
+   }
+  },
+  {
+   "id": "hokkaido-omo7-asahikawa-sauna-plateau",
+   "region": "hokkaido",
+   "name_en": "OMO7 Asahikawa Sauna Plateau",
+   "type": "resort_onsen",
+   "address_ja": "北海道旭川市",
+   "address_from": "municipality",
+   "name_ja": "OMO7旭川(サウナ プラトー)",
+   "tattoo": "conditional",
+   "note_en": "Access may be refused for designs that could alarm other guests. Check first.",
+   "source": "https://hoshinoresorts.com/ja/hotels/omo7asahikawa/sp/plateau/",
+   "checked": "2026-12-27",
+   "visit": {
+    "row": 45,
+    "access": "guestsOnly",
+    "hours": "15:30〜24:00(最終受付23:30)、5:00〜9:00(最終受付8:30)",
+    "closed": "年中無休(ホテル休館日を除く)",
+    "adult": "-",
+    "source": "https://hoshinoresorts.com/ja/hotels/omo7asahikawa/sp/plateau/",
+    "asOf": "2026-12-27"
+   }
+  },
+  {
+   "id": "hokkaido-premier-hotel-cabin-asahikawa",
+   "region": "hokkaido",
+   "name_en": "Premier Hotel Cabin Asahikawa",
+   "type": "resort_onsen",
+   "address_ja": "北海道旭川市",
+   "address_from": "municipality",
+   "name_ja": "プレミアホテル-CABIN-旭川",
+   "tattoo": "ng",
+   "note_en": "Tattoos are not allowed in the public bath.",
+   "source": "https://cabin.kenhotels.com/asahikawa/spa/",
+   "checked": "2026-12-27",
+   "visit": {
+    "row": 46,
+    "access": "dayVisit",
+    "hours": "14:00〜23:00(最終受付22:00)",
+    "closed": "記載なし",
+    "adult": "1000(タオル付1200)",
+    "source": "https://cabin.kenhotels.com/asahikawa/spa/",
+    "asOf": "日付不明の写し(2026-12-27に確認)"
+   }
+  },
+  {
+   "id": "hokkaido-takasago-onsen",
+   "region": "hokkaido",
+   "name_en": "Takasago Onsen",
+   "type": "day_onsen",
+   "address_ja": "北海道旭川市",
+   "address_from": "municipality",
+   "name_ja": "旭川 高砂温泉",
+   "tattoo": "ng",
+   "note_en": "Tattoos are not allowed in the public bath.",
+   "source": "https://www.takasagoonsen.com/",
+   "checked": "2026-12-27",
+   "visit": {
+    "row": 47,
+    "access": "dayVisit",
+    "hours": "6:00〜23:00",
+    "closed": "記載なし",
+    "adult": "平日午前650、平日午後850、土日祝950",
+    "source": "https://www.takasagoonsen.com/spa/",
+    "asOf": "2026-12-27"
+   }
+  },
+  {
+   "id": "hokkaido-premier-hotel-cabin-sapporo",
+   "region": "hokkaido",
+   "name_en": "Premier Hotel Cabin Sapporo",
+   "type": "resort_onsen",
+   "address_ja": "北海道札幌市",
+   "address_from": "municipality",
+   "name_ja": "プレミアホテル-CABIN-札幌",
+   "tattoo": "ng",
+   "note_en": "Tattoos are not allowed in the public bath.",
+   "source": "https://cabin.kenhotels.com/sapporo/spa/",
+   "checked": "2026-12-26",
+   "visit": {
+    "row": 48,
+    "access": "dayVisit",
+    "hours": "13:30〜23:00(最終受付22:00)",
+    "closed": "記載なし",
+    "adult": "2750",
+    "source": "https://cabin.kenhotels.com/sapporo/spa/",
+    "asOf": "2026-12-26の写し"
+   }
+  },
+  {
+   "id": "hokkaido-jozankei-shika-no-yu",
+   "region": "hokkaido",
+   "name_en": "Jozankei Shika no Yu",
+   "type": "day_onsen",
+   "address_ja": "北海道札幌市南区",
+   "address_from": "municipality",
+   "name_ja": "定山渓 鹿の湯",
+   "tattoo": "ng",
+   "note_en": "Tattoos are not allowed in the public bath.",
+   "source": "https://shikanoyu.co.jp/shikanoyu/spa/shika/",
+   "checked": "2026-12-26",
+   "visit": {
+    "row": 49,
+    "access": "dayVisit",
+    "hours": "6:00〜9:30(受付終了8:30)、13:00〜21:00(受付終了20:00)",
+    "closed": "記載なし(月・木は清掃で14:00から)",
+    "adult": "1500(朝風呂1000)",
+    "source": "https://shikanoyu.co.jp/shikanoyu/spa/day",
+    "asOf": "2026-12-26の写し(日帰りページ)"
+   }
+  },
+  {
+   "id": "hokkaido-jozankei-view-hotel",
+   "region": "hokkaido",
+   "name_en": "Jozankei View Hotel",
+   "type": "resort_onsen",
+   "address_ja": "北海道札幌市南区",
+   "address_from": "municipality",
+   "name_ja": "定山渓ビューホテル",
+   "tattoo": "ng",
+   "note_en": "Tattoos are not allowed in the public bath.",
+   "source": "https://jozankeiview.com/faq/",
+   "checked": "2026-12-27",
+   "visit": {
+    "row": 50,
+    "access": "dayVisit",
+    "hours": "平日14:00〜21:00(最終受付20:00)、土日祝11:00〜15:00(最終受付14:00)",
+    "closed": "記載なし",
+    "adult": "平日1500(大浴場のみ)、土日祝3000(プール込み)",
+    "source": "https://jozankeiview.com/faq/",
+    "asOf": "日付不明の写し(2026-12-27に確認)"
+   }
+  },
+  {
+   "id": "hokkaido-jozankei-mori-no-uta",
+   "region": "hokkaido",
+   "name_en": "Jozankei Mori no Uta",
+   "type": "resort_onsen",
+   "address_ja": "北海道札幌市南区",
+   "address_from": "municipality",
+   "name_ja": "定山渓鶴雅リゾートスパ 森の謌",
+   "tattoo": "ng",
+   "note_en": "Tattoos are not allowed in the public bath.",
+   "source": "https://www.morino-uta.com/faq/",
+   "checked": "2026-12-27",
+   "visit": {
+    "row": 51,
+    "access": "packageVisit",
+    "hours": "11:30〜14:30(最終入場14:00)",
+    "closed": "火曜・水曜",
+    "adult": "3900(ランチビュッフェ付き)",
+    "source": "https://www.morino-uta.com/dayplans/lunch/",
+    "asOf": "2026-12-27"
+   }
+  },
+  {
+   "id": "hokkaido-noboribetsu-manseikaku",
+   "region": "hokkaido",
+   "name_en": "Noboribetsu Manseikaku",
+   "type": "day_onsen",
+   "address_ja": "北海道登別市",
+   "address_from": "municipality",
+   "name_ja": "登別万世閣",
+   "tattoo": "ng",
+   "note_en": "Tattoos are not allowed in the public bath.",
+   "source": "https://www.noboribetsu-manseikaku.jp/faq/",
+   "checked": "2026-12-27",
+   "visit": {
+    "row": 52,
+    "access": "dayVisit",
+    "hours": "7:00〜9:30(最終受付9:00)、13:30〜20:00(最終受付18:00)",
+    "closed": "記載なし",
+    "adult": "1300",
+    "source": "https://www.noboribetsu-manseikaku.jp/spa/daytrip/",
+    "asOf": "2026-12-27"
+   }
+  },
+  {
+   "id": "hokkaido-kai-poroto",
+   "region": "hokkaido",
+   "name_en": "KAI Poroto",
+   "type": "resort_onsen",
+   "address_ja": "北海道白老郡白老町",
+   "address_from": "municipality",
+   "name_ja": "界 ポロト(日帰りは「○湯」)",
+   "tattoo": "cover",
+   "note_en": "For shared visitor facilities, cover fully within eight 8 x 10 cm patches.",
+   "source": "https://hoshinoresorts.com/ja/sp/faq/hotelinfo/",
+   "checked": "2026-12-27",
+   "visit": {
+    "row": 53,
+    "access": "dayVisit",
+    "hours": "8:00〜11:00(最終入場10:30)、13:00〜21:30(最終入場21:00)",
+    "closed": "休館日はホテルに準じる",
+    "adult": "1500",
+    "source": "https://hoshinoresorts.com/ja/sp/faq/hotelinfo/",
+    "asOf": "2026-12-27"
+   }
+  },
+  {
+   "id": "hokkaido-nanporo-onsen-heart-heart",
+   "region": "hokkaido",
+   "name_en": "Nanporo Onsen Heart & Heart",
+   "type": "resort_onsen",
+   "address_ja": "北海道空知郡南幌町",
+   "address_from": "municipality",
+   "name_ja": "寛ぎの宿 なんぽろ温泉ハート&ハート",
+   "tattoo": "ng",
+   "note_en": "Tattoos are not allowed in the public bath.",
+   "source": "https://nanporo-onsen.ambix.biz/onsen/",
+   "checked": "2026-12-27",
+   "visit": {
+    "row": 54,
+    "access": "dayVisit",
+    "hours": "10:00〜22:00",
+    "closed": "記載なし",
+    "adult": "750",
+    "source": "https://nanporo-onsen.ambix.biz/onsen/",
+    "asOf": "2026-12-27"
+   }
+  },
+  {
+   "id": "niseko-niseko-grand-hotel",
    "region": "niseko",
-   "name_en": "Park Hyatt Niseko Hanazono (onsen)",
-   "name_ja": "パーク ハイアット ニセコ HANAZONO",
+   "name_en": "Niseko Grand Hotel",
    "type": "resort_onsen",
-   "address_ja": "北海道虻田郡倶知安町字岩尾別328-47",
-   "tattoo": "ok",
-   "note_en": "The hotel's official spa page says it has no restrictions on tattoos in its onsen.",
-   "source": "https://www.hyatt.com/park-hyatt/en-US/ctsph-park-hyatt-niseko-hanazono/spa",
-   "checked": "2026-12-20",
-   "address_source": "https://www.hyatt.com/park-hyatt/en-US/ctsph-park-hyatt-niseko-hanazono/spa",
-   "address_from": "official"
+   "address_ja": "北海道虻田郡ニセコ町",
+   "address_from": "municipality",
+   "name_ja": "ニセコグランドホテル",
+   "tattoo": "conditional",
+   "note_en": "Japanese-style traditional tattoos are not allowed. Check your design before visiting.",
+   "source": "https://niseko-grand.com/onsen/",
+   "checked": "2026-12-27",
+   "visit": {
+    "row": 55,
+    "access": "dayVisit",
+    "hours": "11:30〜22:00(最終受付21:00)",
+    "closed": "記載なし",
+    "adult": "1300",
+    "source": "https://niseko-grand.com/onsen/",
+    "asOf": "日付不明の写し(2026-12-27に確認)"
+   }
   },
   {
-   "id": "niseko-kanronomori",
+   "id": "niseko-niseko-northern-resort-annupuri",
    "region": "niseko",
-   "name_en": "Hotel Kanronomori (Niseko Konbu Onsen)",
-   "name_ja": "ニセコ昆布温泉 ホテル甘露の森",
+   "name_en": "Niseko Northern Resort Annupuri",
    "type": "resort_onsen",
-   "address_ja": "北海道虻田郡ニセコ町ニセコ415",
-   "tattoo": "ok",
-   "note_en": "The official FAQ says guests with tattoos can bathe if they keep to bathing manners. Cover stickers are sold and private baths are available.",
-   "source": "https://kanronomori.com/faq.html",
-   "checked": "2026-12-20",
-   "address_source": "https://kanronomori.com/faq.html",
-   "address_from": "official"
+   "address_ja": "北海道虻田郡ニセコ町",
+   "address_from": "municipality",
+   "name_ja": "ニセコノーザンリゾート・アンヌプリ",
+   "tattoo": "ng",
+   "note_en": "Tattoos are not allowed in the public bath.",
+   "source": "https://www.niseko-northern.com/hotspring/",
+   "checked": "2026-12-27",
+   "visit": {
+    "row": 56,
+    "access": "guestsOnly",
+    "hours": "6:00〜9:00、13:00〜24:00",
+    "closed": "記載なし",
+    "adult": "-",
+    "source": "https://www.niseko-northern.com/hotspring/",
+    "asOf": "2026-12-27"
+   }
   },
   {
-   "id": "niseko-mokunosho",
+   "id": "niseko-chalet-ivy-hirafu",
    "region": "niseko",
-   "name_en": "Tsuruga Bessou Moku no Sho (Niseko Konbu Onsen)",
-   "name_ja": "ニセコ昆布温泉 鶴雅別荘 杢の抄",
-   "type": "resort_onsen",
-   "address_ja": "北海道虻田郡ニセコ町字ニセコ393",
-   "tattoo": "ng",
-   "note_en": "The official FAQ says guests with tattoos cannot use the shared hot springs or baths.",
-   "source": "https://www.mokunosho.com/en/faq/",
-   "checked": "2026-12-20",
-   "address_source": "https://www.mokunosho.com/en/faq/",
-   "address_from": "official"
-  },
-  {
-   "id": "hakuba-happonoyu",
-   "region": "hakuba",
-   "name_en": "Hakuba Happo Onsen Happo no Yu",
-   "name_ja": "白馬八方温泉 八方の湯",
+   "name_en": "Chalet Ivy Hirafu",
    "type": "day_onsen",
-   "address_ja": "長野県北安曇郡白馬村北城5701-2",
+   "address_ja": "北海道虻田郡倶知安町",
+   "address_from": "municipality",
+   "name_ja": "シャレーアイビー ヒラフ",
    "tattoo": "ok",
-   "note_en": "The operator's official FAQ for the Hakuba Happo Onsen baths says guests with tattoos can use them.",
-   "source": "https://hakuba-happo-onsen.jp/inquiry/",
-   "checked": "2026-12-20",
-   "address_source": "https://hakuba-happo-onsen.jp/dayuse/",
-   "address_from": "official"
+   "note_en": "Tattoos permitted. Check access to individual baths before visiting.",
+   "source": "https://chaletivy.com/hirafu/frequently-asked-questions/",
+   "checked": "2026-12-26",
+   "visit": {
+    "row": 57,
+    "access": "bookPrivate",
+    "hours": "貸切温泉12:00〜24:00(最終受付23:00)",
+    "closed": "記載なし",
+    "adult": "貸切1回10000(宿泊者以外)",
+    "source": "https://chaletivy.com/hirafu/wellness/",
+    "asOf": "2026-12-26の写し"
+   }
   },
   {
-   "id": "hakuba-mimizukunoyu",
-   "region": "hakuba",
-   "name_en": "Hakuba Happo Onsen Mimizuku no Yu",
-   "name_ja": "白馬八方温泉 みみずくの湯",
+   "id": "aomori-aomoriya-motoyu",
+   "region": "aomori",
+   "name_en": "Aomoriya Motoyu",
    "type": "day_onsen",
-   "address_ja": "長野県北安曇郡白馬村大字北城八方口5480-1",
-   "tattoo": "ok",
-   "note_en": "The operator's official FAQ for the Hakuba Happo Onsen baths says guests with tattoos can use them.",
-   "source": "https://hakuba-happo-onsen.jp/inquiry/",
-   "checked": "2026-12-20",
-   "address_source": "https://hakuba-happo-onsen.jp/dayuse/",
-   "address_from": "official"
+   "address_ja": "青森県三沢市",
+   "address_from": "municipality",
+   "name_ja": "青森屋 元湯",
+   "tattoo": "cover",
+   "note_en": "For shared visitor facilities, cover fully within eight 8 x 10 cm patches.",
+   "source": "https://hoshinoresorts.com/ja/sp/faq/hotelinfo/",
+   "checked": "2026-12-27",
+   "visit": {
+    "row": 58,
+    "access": "dayVisit",
+    "hours": "9:00〜21:00",
+    "closed": "休館日はホテルに準じる",
+    "adult": "530",
+    "source": "https://hoshinoresorts.com/ja/sp/faq/hotelinfo/",
+    "asOf": "2026-12-27"
+   }
   },
   {
-   "id": "hakuba-obinatanoyu",
-   "region": "hakuba",
-   "name_en": "Hakuba Happo Onsen Obinata no Yu",
-   "name_ja": "白馬八方温泉 おびなたの湯",
+   "id": "aomori-gokurakuyu-hachinohe",
+   "region": "aomori",
+   "name_en": "Gokurakuyu Hachinohe",
    "type": "day_onsen",
-   "address_ja": "長野県北安曇郡白馬村大字北城八方9346-1",
-   "tattoo": "ok",
-   "note_en": "The operator's official FAQ for the Hakuba Happo Onsen baths says guests with tattoos can use them.",
-   "source": "https://hakuba-happo-onsen.jp/inquiry/",
-   "checked": "2026-12-20",
-   "address_source": "https://hakuba-happo-onsen.jp/dayuse/",
-   "address_from": "official"
+   "address_ja": "青森県八戸市",
+   "address_from": "municipality",
+   "name_ja": "八戸 極楽湯",
+   "tattoo": "ng",
+   "note_en": "Tattoos are not allowed in the public bath.",
+   "source": "https://hachinohe.gokurakuyu.jp/guide/",
+   "checked": "2026-12-27",
+   "visit": {
+    "row": 59,
+    "access": "dayVisit",
+    "hours": "6:00〜23:00(最終入館は終了30分前)",
+    "closed": "年中無休",
+    "adult": "530",
+    "source": "https://hachinohe.gokurakuyu.jp/guide/",
+    "asOf": "2026-12-27"
+   }
   },
   {
-   "id": "hakuba-satonoyu",
-   "region": "hakuba",
-   "name_en": "Hakuba Happo Onsen Sato no Yu",
-   "name_ja": "白馬八方温泉 郷の湯",
+   "id": "aomori-kai-tsugaru",
+   "region": "aomori",
+   "name_en": "KAI Tsugaru",
+   "type": "resort_onsen",
+   "address_ja": "青森県南津軽郡大鰐町",
+   "address_from": "municipality",
+   "name_ja": "界 津軽",
+   "tattoo": "conditional",
+   "note_en": "Access may be refused for designs that could alarm other guests. Check first.",
+   "source": "https://hoshinoresorts.com/ja/sp/faq/hotelinfo/",
+   "checked": "2026-12-27",
+   "visit": {
+    "row": 60,
+    "access": "guestsOnly",
+    "hours": "記載なし",
+    "closed": "記載なし",
+    "adult": "-",
+    "source": "https://hoshinoresorts.com/ja/sp/faq/hotelinfo/",
+    "asOf": "2026-12-27"
+   }
+  },
+  {
+   "id": "aomori-umi-no-shizuku",
+   "region": "aomori",
+   "name_en": "Umi no Shizuku",
    "type": "day_onsen",
-   "address_ja": "長野県北安曇郡白馬村大字北城八方5170",
+   "address_ja": "青森県西津軽郡鰺ヶ沢町",
+   "address_from": "municipality",
+   "name_ja": "湯処 海のしずく",
    "tattoo": "ok",
-   "note_en": "The operator's official FAQ for the Hakuba Happo Onsen baths says guests with tattoos can use them.",
-   "source": "https://hakuba-happo-onsen.jp/inquiry/",
-   "checked": "2026-12-20",
-   "address_source": "https://hakuba-happo-onsen.jp/dayuse/",
-   "address_from": "official"
+   "note_en": "Tattoos permitted. Check access to individual baths before visiting.",
+   "source": "https://yu-dokoro-uminoshizuku.jimdofree.com/%E8%A8%AD%E5%82%99%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6/",
+   "checked": "2026-12-27",
+   "visit": {
+    "row": 61,
+    "access": "dayVisit",
+    "hours": "8:00〜21:00",
+    "closed": "記載なし",
+    "adult": "370",
+    "source": "https://yu-dokoro-uminoshizuku.jimdofree.com/%E3%81%94%E5%88%A9%E7%94%A8%E6%96%99%E9%87%91/",
+    "asOf": "2026-12-27"
+   }
   },
   {
-   "id": "nikko-asaya",
-   "region": "nikko",
-   "name_en": "Kinugawa Onsen Asaya Hotel",
-   "name_ja": "鬼怒川温泉あさやホテル",
+   "id": "iwate-ooedo-onsen-monogatari-iwate-hanamaki",
+   "region": "iwate",
+   "name_en": "Ooedo Onsen Monogatari Iwate Hanamaki",
    "type": "resort_onsen",
-   "address_ja": "栃木県日光市鬼怒川温泉滝813",
+   "address_ja": "岩手県花巻市",
+   "address_from": "municipality",
+   "name_ja": "大江戸温泉物語 Premium 岩手花巻",
    "tattoo": "cover",
-   "note_en": "Hotel guests only (no day visitors). The official FAQ says the large baths are refused to tattooed guests unless a small tattoo can be covered with cover seals.",
-   "source": "https://www.asaya-hotel.co.jp/faq/",
-   "checked": "2026-12-20",
-   "address_source": "https://www.asaya-hotel.co.jp/faq/",
-   "address_from": "official"
+   "note_en": "Use designated paid patches to cover completely. Check the two-patch limit before booking.",
+   "source": "https://www.ooedoonsen.jp/terms/?section=stay",
+   "checked": "2026-12-27",
+   "visit": {
+    "row": 62,
+    "access": "dayVisit",
+    "hours": "7:00～10:00、15:00～24:00(最終受付22:00)",
+    "closed": "記載なし",
+    "adult": "平日900円/土日祝1,200円/繁忙日1,400円",
+    "source": "https://www.ooedoonsen.jp/hanamaki/day_trip/",
+    "asOf": "2026-12-27"
+   }
   },
   {
-   "id": "nikko-kinugawaonsenhotel",
-   "region": "nikko",
-   "name_en": "Kinugawa Onsen Hotel",
-   "name_ja": "鬼怒川温泉ホテル",
+   "id": "miyagi-ooedo-onsen-monogatari-sendai-sakunami",
+   "region": "miyagi",
+   "name_en": "Ooedo Onsen Monogatari Sendai Sakunami",
    "type": "resort_onsen",
-   "address_ja": "栃木県日光市鬼怒川温泉滝545",
+   "address_ja": "宮城県仙台市",
+   "address_from": "municipality",
+   "name_ja": "大江戸温泉物語 Premium 仙台作並",
    "tattoo": "cover",
-   "note_en": "The official bath page says tattoos are refused, but guests can use the bath if the tattoo is hidden with a cover sticker. If not, use the in-room or private bath.",
-   "source": "https://www.kinugawaonsenhotel.com/spa/keikoku.php",
-   "checked": "2026-12-20",
-   "address_source": "https://www.kinugawaonsenhotel.com/spa/keikoku.php",
-   "address_from": "official"
+   "note_en": "Use designated paid patches to cover completely. Check the two-patch limit before booking.",
+   "source": "https://www.ooedoonsen.jp/terms/?section=stay",
+   "checked": "2026-12-27",
+   "visit": {
+    "row": 63,
+    "access": "dayVisit",
+    "hours": "7:00～10:00、15:00～24:00(最終受付22:00)",
+    "closed": "記載なし",
+    "adult": "平日900円/土日祝1,200円/繁忙日1,400円",
+    "source": "https://www.ooedoonsen.jp/sakunami/day_trip/",
+    "asOf": "2026-12-27"
+   }
   },
   {
-   "id": "ikaho-yokotekan",
-   "region": "ikaho",
-   "name_en": "Ikaho Onsen Yokotekan",
-   "name_ja": "伊香保温泉 横手館",
+   "id": "miyagi-hotel-new-mitoya",
+   "region": "miyagi",
+   "name_en": "Hotel New Mitoya",
    "type": "resort_onsen",
-   "address_ja": "群馬県渋川市伊香保町伊香保11",
-   "tattoo": "cover",
-   "note_en": "The official FAQ asks guests not to bathe with exposed tattoos and to use a tattoo cover.",
-   "source": "https://www.yokotekan.com/faq/",
-   "checked": "2026-12-20",
-   "address_source": "https://www.yokotekan.com/faq/",
-   "address_from": "official"
-  },
-  {
-   "id": "ikaho-tenbo",
-   "region": "ikaho",
-   "name_en": "Ikaho Onsen Hotel Tenbo (Appare bath)",
-   "name_ja": "伊香保温泉 ホテル天坊(天晴大浴場)",
-   "type": "resort_onsen",
-   "address_ja": "群馬県渋川市伊香保町伊香保396-20",
+   "address_ja": "宮城県仙台市太白区",
+   "address_from": "municipality",
+   "name_ja": "仙台 秋保温泉 ホテルニュー水戸屋",
    "tattoo": "ng",
-   "note_en": "The official bath page says guests with tattoos cannot bathe.",
-   "source": "https://www.tenbo.com/onsen/appare/",
-   "checked": "2026-12-20",
-   "address_source": "https://www.tenbo.com/onsen/appare/",
-   "address_from": "official"
+   "note_en": "Tattoos are not allowed in the public bath.",
+   "source": "https://www.mitoya-group.co.jp/faq.html",
+   "checked": "2026-12-26",
+   "visit": {
+    "row": 64,
+    "access": "dayVisit",
+    "hours": "11:00〜15:00(最終受付14:30)",
+    "closed": "記載なし",
+    "adult": "1650",
+    "source": "https://www.mitoya-group.co.jp/faq.html",
+    "asOf": "2026-12-26の写し"
+   }
   },
   {
-   "id": "atami-fuga",
-   "region": "atami",
-   "name_en": "Atami Fuga",
-   "name_ja": "熱海風雅",
+   "id": "miyagi-kai-akiu",
+   "region": "miyagi",
+   "name_en": "KAI Akiu",
    "type": "resort_onsen",
-   "address_ja": "静岡県熱海市梅園町16-8",
-   "tattoo": "cover",
-   "note_en": "Hotel guests only (no day visitors). The hotel's bath page links to the group rule: tattoos small enough for two of the hotel's cover stickers (10 x 15 cm, sold at the front) are allowed.",
-   "source": "https://relohotels.com/faq/%E9%A4%A8%E5%86%85%E6%96%BD%E8%A8%AD%E5%88%A9%E7%94%A8%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6/7086/",
-   "checked": "2026-12-20",
-   "address_source": "https://www.atami-fuga.com/hotspring",
-   "address_from": "official"
+   "address_ja": "宮城県仙台市太白区",
+   "address_from": "municipality",
+   "name_ja": "界 秋保",
+   "tattoo": "conditional",
+   "note_en": "Access may be refused for designs that could alarm other guests. Check first.",
+   "source": "https://hoshinoresorts.com/ja/sp/faq/hotelinfo/",
+   "checked": "2026-12-27",
+   "visit": {
+    "row": 65,
+    "access": "guestsOnly",
+    "hours": "記載なし",
+    "closed": "記載なし",
+    "adult": "-",
+    "source": "https://hoshinoresorts.com/ja/sp/faq/hotelinfo/",
+    "asOf": "2026-12-27"
+   }
   },
   {
-   "id": "gero-ogawaya",
-   "region": "gero",
-   "name_en": "Gero Onsen Ogawaya",
-   "name_ja": "下呂温泉 小川屋",
+   "id": "miyagi-hotel-zuiho",
+   "region": "miyagi",
+   "name_en": "Hotel Zuiho",
    "type": "resort_onsen",
-   "address_ja": "岐阜県下呂市湯之島570",
+   "address_ja": "宮城県仙台市太白区",
+   "address_from": "municipality",
+   "name_ja": "秋保温泉 ホテル瑞鳳",
    "tattoo": "ng",
-   "note_en": "The official bath page says guests with tattoos cannot bathe. Day-use bathing is offered.",
-   "source": "https://www.gero-ogawaya.net/hotspring/public_bath/",
-   "checked": "2026-12-20",
-   "address_source": "https://www.gero-ogawaya.net/hotspring/public_bath/",
-   "address_from": "official"
+   "note_en": "Tattoos are not allowed in the public bath.",
+   "source": "https://www.zuiho.jp/faq/",
+   "checked": "2026-12-27",
+   "visit": {
+    "row": 66,
+    "access": "dayVisit",
+    "hours": "10:00〜15:00(最終受付14:00)",
+    "closed": "定期メンテナンス日(2026年は5/20〜22、7/14・15、12/15・16)",
+    "adult": "1320",
+    "source": "https://www.zuiho.jp/day/",
+    "asOf": "2026-12-27"
+   }
   },
   {
-   "id": "gero-yamagataya",
-   "region": "gero",
-   "name_en": "Gero Onsen Yamagataya",
-   "name_ja": "下呂温泉 山形屋",
+   "id": "miyagi-shintoro-no-yu",
+   "region": "miyagi",
+   "name_en": "Shintoro no Yu",
+   "type": "day_onsen",
+   "address_ja": "宮城県大崎市",
+   "address_from": "municipality",
+   "name_ja": "しんとろの湯",
+   "tattoo": "conditional",
+   "note_en": "Large tattoos are not permitted.",
+   "source": "https://www.shintoro1126.com/",
+   "checked": "2026-12-27",
+   "visit": {
+    "row": 67,
+    "access": "dayVisit",
+    "hours": "9:00〜20:30(最終受付20:00)",
+    "closed": "年中無休(7月に点検休業あり)",
+    "adult": "500",
+    "source": "https://www.city.osaki.miyagi.jp/shisei/soshikikarasagasu/narukosogoushisho/chiikishinkoka/4/1/3373.html",
+    "asOf": "2026-12-27"
+   }
+  },
+  {
+   "id": "miyagi-ooedo-onsen-monogatari-masuya",
+   "region": "miyagi",
+   "name_en": "Ooedo Onsen Monogatari Masuya",
    "type": "resort_onsen",
-   "address_ja": "岐阜県下呂市湯之島260-1",
+   "address_ja": "宮城県大崎市",
+   "address_from": "municipality",
+   "name_ja": "大江戸温泉物語 ますや",
    "tattoo": "cover",
-   "note_en": "The official FAQ says tattooed guests cannot use the large or open-air baths, unless the tattoo can be fully hidden with a special sticker.",
-   "source": "https://www.geroyamagataya.com/faq/",
-   "checked": "2026-12-20",
-   "address_source": "https://www.geroyamagataya.com/faq/",
-   "address_from": "official"
+   "note_en": "Use designated paid patches to cover completely. Check the two-patch limit before booking.",
+   "source": "https://www.ooedoonsen.jp/terms/?section=stay",
+   "checked": "2026-12-27",
+   "visit": {
+    "row": 68,
+    "access": "dayVisit",
+    "hours": "7:00～10:00、15:00～24:00(最終受付22:00)。火曜・木曜は清掃のため15:00から",
+    "closed": "記載なし",
+    "adult": "平日1,070円/土日祝1,320円/繁忙日1,520円",
+    "source": "https://www.ooedoonsen.jp/masuya/day_trip/",
+    "asOf": "2026-12-27"
+   }
   },
   {
-   "id": "gero-suimeikan",
-   "region": "gero",
-   "name_en": "Gero Onsen Suimeikan",
-   "name_ja": "下呂温泉 水明館",
+   "id": "miyagi-ooedo-onsen-monogatari-kounkaku",
+   "region": "miyagi",
+   "name_en": "Ooedo Onsen Monogatari Kounkaku",
    "type": "resort_onsen",
-   "address_ja": "岐阜県下呂市幸田1268",
-   "tattoo": "ng",
-   "note_en": "The official bath page refuses tattoos of any style, and also stickers and body paint. Day-use bathing is offered at two baths.",
-   "source": "https://www.suimeikan.co.jp/hotspring/",
-   "checked": "2026-12-20",
-   "address_source": "https://www.kankou-gifu.jp/spot/detail_4856.html",
-   "address_from": "official"
+   "address_ja": "宮城県大崎市",
+   "address_from": "municipality",
+   "name_ja": "大江戸温泉物語 幸雲閣",
+   "tattoo": "cover",
+   "note_en": "Use designated paid patches to cover completely. Check the two-patch limit before booking.",
+   "source": "https://www.ooedoonsen.jp/terms/?section=stay",
+   "checked": "2026-10-14",
+   "visit": {
+    "row": 69,
+    "access": "dayVisit",
+    "hours": "7:00～10:00、15:00～24:00(最終受付22:00)",
+    "closed": "記載なし",
+    "adult": "平日1,070円/土日祝1,320円/繁忙日1,520円",
+    "source": "https://www.ooedoonsen.jp/kounkaku/day_trip/",
+    "asOf": "2026-10-14の写し"
+   }
   },
   {
-   "id": "dogo-miyu",
-   "region": "dogo",
-   "name_en": "Dogo Miyu",
-   "name_ja": "道後温泉 道後御湯",
+   "id": "miyagi-ooedo-onsen-monogatari-hotel-sokan",
+   "region": "miyagi",
+   "name_en": "Ooedo Onsen Monogatari Hotel Sokan",
    "type": "resort_onsen",
-   "address_ja": "愛媛県松山市道後鷺谷町2-20",
+   "address_ja": "宮城県宮城郡松島町",
+   "address_from": "municipality",
+   "name_ja": "大江戸温泉物語 Premium ホテル壮観",
+   "tattoo": "cover",
+   "note_en": "Use designated paid patches to cover completely. Check the two-patch limit before booking.",
+   "source": "https://www.ooedoonsen.jp/terms/?section=stay",
+   "checked": "2026-12-27",
+   "visit": {
+    "row": 70,
+    "access": "dayVisit",
+    "hours": "7:00～10:00、15:00～24:00(最終受付22:00)",
+    "closed": "記載なし",
+    "adult": "平日1,050円/土日祝1,300円/繁忙日1,500円",
+    "source": "https://www.ooedoonsen.jp/sohkan/day_trip/",
+    "asOf": "2026-12-27"
+   }
+  },
+  {
+   "id": "yamagata-kogenyu",
+   "region": "yamagata",
+   "name_en": "Kogenyu",
+   "type": "day_onsen",
+   "address_ja": "山形県上山市",
+   "address_from": "municipality",
+   "name_ja": "高源ゆ",
+   "tattoo": "ok",
+   "note_en": "Tattoos permitted. Check access to individual baths before visiting.",
+   "source": "https://kogenyu.com/faq/",
+   "checked": "2026-12-27",
+   "visit": {
+    "row": 71,
+    "access": "dayVisit",
+    "hours": "冬期12:00〜19:00。通常期6:00〜12:00と平日14:00〜20:00・土日祝14:00〜21:00",
+    "closed": "冬期は木曜。通常期は木曜午前と第3木曜",
+    "adult": "800",
+    "source": "https://kogenyu.com/fee/",
+    "asOf": "2026-12-27"
+   }
+  },
+  {
+   "id": "fukushima-ooedo-onsen-monogatari-aizu",
+   "region": "fukushima",
+   "name_en": "Ooedo Onsen Monogatari Aizu",
+   "type": "resort_onsen",
+   "address_ja": "福島県会津若松市",
+   "address_from": "municipality",
+   "name_ja": "大江戸温泉物語 あいづ",
+   "tattoo": "cover",
+   "note_en": "Use designated paid patches to cover completely. Check the two-patch limit before booking.",
+   "source": "https://www.ooedoonsen.jp/terms/?section=stay",
+   "checked": "2026-12-25",
+   "visit": {
+    "row": 72,
+    "access": "dayVisit",
+    "hours": "6:00～9:00、10:00～23:00(最終受付22:00)",
+    "closed": "記載なし",
+    "adult": "平日780円/土日祝840円/繁忙日1,040円",
+    "source": "https://www.ooedoonsen.jp/aizu/day_trip/",
+    "asOf": "2026-12-25の写し"
+   }
+  },
+  {
+   "id": "fukushima-ooedo-onsen-monogatari-higashiyama-grand-hotel",
+   "region": "fukushima",
+   "name_en": "Ooedo Onsen Monogatari Higashiyama Grand Hotel",
+   "type": "resort_onsen",
+   "address_ja": "福島県会津若松市",
+   "address_from": "municipality",
+   "name_ja": "大江戸温泉物語 東山グランドホテル",
+   "tattoo": "cover",
+   "note_en": "Use designated paid patches to cover completely. Check the two-patch limit before booking.",
+   "source": "https://www.ooedoonsen.jp/terms/?section=stay",
+   "checked": "2026-12-25",
+   "visit": {
+    "row": 73,
+    "access": "dayVisit",
+    "hours": "7:00～10:00、15:00～24:00(最終受付22:00)",
+    "closed": "記載なし",
+    "adult": "平日1,000円/土日祝1,100円/繁忙日1,650円",
+    "source": "https://www.ooedoonsen.jp/higashiyama/day_trip/",
+    "asOf": "2026-12-25の写し"
+   }
+  },
+  {
+   "id": "fukushima-yumori-onsen-hostel",
+   "region": "fukushima",
+   "name_en": "Yumori Onsen Hostel",
+   "type": "day_onsen",
+   "address_ja": "福島県福島市",
+   "address_from": "municipality",
+   "name_ja": "YUMORI ONSEN HOSTEL",
    "tattoo": "private_only",
-   "note_en": "Hotel guests only (no day visitors). The official FAQ says the shared view bath is refused to tattooed guests, but the open-air bath in your own room can be used.",
-   "source": "https://www.dogomiyu.jp/faq/",
-   "checked": "2026-12-20",
-   "address_source": "https://www.dogomiyu.jp/faq/",
-   "address_from": "official"
+   "note_en": "Use private baths only. Confirm reservations and extra fees in advance.",
+   "source": "https://yumori-hostel.jp/daytrip/",
+   "checked": "2026-12-27",
+   "visit": {
+    "row": 74,
+    "access": "dayVisit",
+    "hours": "月〜金・日11:00〜18:00(滞在19:00まで)、土11:00〜15:00(滞在16:00まで)。貸切の受付11:00〜19:00",
+    "closed": "毎週木曜・第1月曜",
+    "adult": "700。貸切は1回60分1500〜4000",
+    "source": "https://yumori-hostel.jp/daytrip/",
+    "asOf": "2026-12-27"
+   }
   },
   {
-   "id": "dogo-hakuro",
-   "region": "dogo",
-   "name_en": "Dogo hakuro",
-   "name_ja": "道後温泉 道後hakuro",
+   "id": "nikko-ooedo-onsen-monogatari-kinugawa-kanko-hotel",
+   "region": "nikko",
+   "name_en": "Ooedo Onsen Monogatari Kinugawa Kanko Hotel",
    "type": "resort_onsen",
-   "address_ja": "愛媛県松山市道後鷺谷町3-1",
+   "address_ja": "栃木県日光市",
+   "address_from": "municipality",
+   "name_ja": "大江戸温泉物語 Premium 鬼怒川観光ホテル",
+   "tattoo": "cover",
+   "note_en": "Use designated paid patches to cover completely. Check the two-patch limit before booking.",
+   "source": "https://www.ooedoonsen.jp/terms/?section=stay",
+   "checked": "2026-12-25",
+   "visit": {
+    "row": 75,
+    "access": "dayVisit",
+    "hours": "7:00～10:00、15:00～24:00(最終受付22:00)",
+    "closed": "記載なし",
+    "adult": "平日2,200円/土日祝2,400円/繁忙日2,600円",
+    "source": "https://www.ooedoonsen.jp/kinugawa-kanko/day_trip/",
+    "asOf": "2026-12-25の写し"
+   }
+  },
+  {
+   "id": "nikko-ooedo-onsen-monogatari-hotel-kinugawa-gyoen",
+   "region": "nikko",
+   "name_en": "Ooedo Onsen Monogatari Hotel Kinugawa Gyoen",
+   "type": "resort_onsen",
+   "address_ja": "栃木県日光市",
+   "address_from": "municipality",
+   "name_ja": "大江戸温泉物語 ホテル鬼怒川御苑",
+   "tattoo": "cover",
+   "note_en": "Use designated paid patches to cover completely. Check the two-patch limit before booking.",
+   "source": "https://www.ooedoonsen.jp/terms/?section=stay",
+   "checked": "2026-12-23",
+   "visit": {
+    "row": 76,
+    "access": "dayVisit",
+    "hours": "7:00～10:00、15:00～24:00(最終受付22:00)",
+    "closed": "記載なし",
+    "adult": "平日1,000円/土日祝1,400円/繁忙日1,600円",
+    "source": "https://www.ooedoonsen.jp/kinugawa-gyoen/day_trip/",
+    "asOf": "2026-12-23の写し"
+   }
+  },
+  {
+   "id": "tochigi-ooedo-onsen-monogatari-hotel-new-shiobara",
+   "region": "tochigi",
+   "name_en": "Ooedo Onsen Monogatari Hotel New Shiobara",
+   "type": "resort_onsen",
+   "address_ja": "栃木県那須塩原市",
+   "address_from": "municipality",
+   "name_ja": "大江戸温泉物語 Premium ホテルニュー塩原",
+   "tattoo": "cover",
+   "note_en": "Use designated paid patches to cover completely. Check the two-patch limit before booking.",
+   "source": "https://www.ooedoonsen.jp/terms/?section=stay",
+   "checked": "2026-12-27",
+   "visit": {
+    "row": 77,
+    "access": "dayVisit",
+    "hours": "7:00～10:00、15:00～24:00(最終受付22:00)",
+    "closed": "記載なし",
+    "adult": "平日1,050円/土日祝1,550円/繁忙日1,750円",
+    "source": "https://www.ooedoonsen.jp/newshiobara/day_trip/",
+    "asOf": "2026-12-27"
+   }
+  },
+  {
+   "id": "gunma-ooedo-onsen-monogatari-matsunoi",
+   "region": "gunma",
+   "name_en": "Ooedo Onsen Monogatari Matsunoi",
+   "type": "resort_onsen",
+   "address_ja": "群馬県利根郡みなかみ町",
+   "address_from": "municipality",
+   "name_ja": "大江戸温泉物語 Premium 松乃井",
+   "tattoo": "cover",
+   "note_en": "Use designated paid patches to cover completely. Check the two-patch limit before booking.",
+   "source": "https://www.ooedoonsen.jp/terms/?section=stay",
+   "checked": "2026-12-27",
+   "visit": {
+    "row": 78,
+    "access": "dayVisit",
+    "hours": "7:00～10:00、15:00～24:00(最終受付22:00)",
+    "closed": "記載なし",
+    "adult": "平日1,150円/土日祝1,400円/繁忙日1,600円",
+    "source": "https://www.ooedoonsen.jp/matsunoi/day_trip/",
+    "asOf": "2026-12-27"
+   }
+  },
+  {
+   "id": "ikaho-ooedo-onsen-monogatari-ikaho",
+   "region": "ikaho",
+   "name_en": "Ooedo Onsen Monogatari Ikaho",
+   "type": "resort_onsen",
+   "address_ja": "群馬県渋川市",
+   "address_from": "municipality",
+   "name_ja": "大江戸温泉物語 Premium 伊香保",
+   "tattoo": "cover",
+   "note_en": "Use designated paid patches to cover completely. Check the two-patch limit before booking.",
+   "source": "https://www.ooedoonsen.jp/terms/?section=stay",
+   "checked": "2026-12-27",
+   "visit": {
+    "row": 79,
+    "access": "dayVisit",
+    "hours": "7:00～10:00、15:00～24:00(最終受付22:00)",
+    "closed": "記載なし",
+    "adult": "平日1,150円/土日祝1,400円/繁忙日1,600円",
+    "source": "https://www.ooedoonsen.jp/ikaho/day_trip/",
+    "asOf": "2026-12-27"
+   }
+  },
+  {
+   "id": "chiba-ooedo-onsen-monogatari-kimitsu-no-mori",
+   "region": "chiba",
+   "name_en": "Ooedo Onsen Monogatari Kimitsu no Mori",
+   "type": "resort_onsen",
+   "address_ja": "千葉県君津市",
+   "address_from": "municipality",
+   "name_ja": "大江戸温泉物語 君津の森",
+   "tattoo": "cover",
+   "note_en": "Use designated paid patches to cover completely. Check the two-patch limit before booking.",
+   "source": "https://www.ooedoonsen.jp/terms/?section=stay",
+   "checked": "2026-12-25",
+   "visit": {
+    "row": 80,
+    "access": "dayVisit",
+    "hours": "11:00～20:00(最終入場19:00)",
+    "closed": "記載なし",
+    "adult": "平日620円/土日祝800円/繁忙日1,000円",
+    "source": "https://www.ooedoonsen.jp/kimitsu/day_trip/",
+    "asOf": "2026-12-25の写し"
+   }
+  },
+  {
+   "id": "tokyo-dormy-inn-express-asakusa",
+   "region": "tokyo",
+   "name_en": "Dormy Inn Express Asakusa",
+   "type": "resort_onsen",
+   "address_ja": "東京都台東区",
+   "address_from": "municipality",
+   "name_ja": "ドーミーインEXPRESS浅草",
+   "tattoo": "cover",
+   "note_en": "Ask at reception. Tattoos must fit under a waterproof cover.",
+   "source": "https://dormy-hotels.com/dormyinn/hotels/asakusa/spa/",
+   "checked": "2026-12-24",
+   "visit": {
+    "row": 81,
+    "access": "guestsOnly",
+    "hours": "宿泊者 月～木は男性15:00～翌10:00、金土日祝は女性15:00～20:00・男性20:30～翌10:00",
+    "closed": "記載なし",
+    "adult": "宿泊者だけ",
+    "source": "https://dormy-hotels.com/dormyinn/hotels/asakusa/faq",
+    "asOf": "2026-12-24の写し"
+   }
+  },
+  {
+   "id": "tokyo-onyado-nono-asakusa",
+   "region": "tokyo",
+   "name_en": "Onyado Nono Asakusa",
+   "type": "resort_onsen",
+   "address_ja": "東京都台東区",
+   "address_from": "municipality",
+   "name_ja": "御宿 野乃 浅草",
+   "tattoo": "cover",
+   "note_en": "Use a full cover (8 x 10 cm). Ask reception about availability.",
+   "source": "https://dormy-hotels.com/dormyinn/hotels/nono_asakusa/spa/",
+   "checked": "2026-12-26",
+   "visit": {
+    "row": 82,
+    "access": "guestsOnly",
+    "hours": "宿泊者 15:00～翌10:00",
+    "closed": "記載なし",
+    "adult": "宿泊者だけ",
+    "source": "https://dormy-hotels.com/dormyinn/hotels/nono_asakusa/faq",
+    "asOf": "2026-12-26の写し"
+   }
+  },
+  {
+   "id": "tokyo-heiwajima-onsen",
+   "region": "tokyo",
+   "name_en": "Heiwajima Onsen",
+   "type": "day_onsen",
+   "address_ja": "東京都大田区",
+   "address_from": "municipality",
+   "name_ja": "天然温泉 平和島",
+   "tattoo": "cover",
+   "note_en": "Use up to four designated patches sold here.",
+   "source": "https://www.heiwajima-onsen.jp/price/",
+   "checked": "2026-12-27",
+   "visit": {
+    "row": 83,
+    "access": "dayVisit",
+    "hours": "24時間営業(清掃で使えない時間:ビューイングスパ2:30～6:00、シャイニングスパ6:00～9:30)",
+    "closed": "記載なし(年末年始も営業)",
+    "adult": "平日2,400円、土日祝2,900円(ゆったりプラン・最大7時間・タオルと館内着付き)",
+    "source": "https://www.heiwajima-onsen.jp/",
+    "asOf": "2026-12-27"
+   }
+  },
+  {
+   "id": "tokyo-dormy-inn-premium-shibuya-jingumae",
+   "region": "tokyo",
+   "name_en": "Dormy Inn Premium Shibuya Jingumae",
+   "type": "resort_onsen",
+   "address_ja": "東京都渋谷区",
+   "address_from": "municipality",
+   "name_ja": "ドーミーインPREMIUM渋谷神宮前",
    "tattoo": "ng",
-   "note_en": "Hotel guests only (no day visitors). The official FAQ says guests with tattoos cannot use the large bath.",
-   "source": "https://www.dogohakuro.jp/faq/",
+   "note_en": "Tattoos are not allowed in the public bath.",
+   "source": "https://dormy-hotels.com/dormyinn/hotels/shibuya/spa/",
+   "checked": "2026-12-24",
+   "visit": {
+    "row": 84,
+    "access": "guestsOnly",
+    "hours": "宿泊者 15:00～翌10:00",
+    "closed": "記載なし",
+    "adult": "宿泊者だけ",
+    "source": "https://dormy-hotels.com/dormyinn/hotels/shibuya/faq",
+    "asOf": "2026-12-24の写し"
+   }
+  },
+  {
+   "id": "tokyo-manyo-no-yu-machida",
+   "region": "tokyo",
+   "name_en": "Manyo no Yu Machida",
+   "type": "day_onsen",
+   "address_ja": "東京都町田市",
+   "address_from": "municipality",
+   "name_ja": "万葉の湯 町田館",
+   "tattoo": "cover",
+   "note_en": "Cover fully with designated facility patches.",
+   "source": "https://manyo.co.jp/machida/tatoorules/",
+   "checked": "2026-12-27",
+   "visit": {
+    "row": 85,
+    "access": "dayVisit",
+    "hours": "24時間営業(基本の入館料で居られるのは10:00～深夜3:00)",
+    "closed": "年中無休(メンテナンス休館日あり)",
+    "adult": "2,950円(マル得セット)。入浴のみ1,190円(ロッカー代690円別)",
+    "source": "https://manyo.co.jp/machida/higaerionsen/",
+    "asOf": "2026-12-27"
+   }
+  },
+  {
+   "id": "kanagawa-la-vista-kannonzaki-terrace",
+   "region": "kanagawa",
+   "name_en": "La Vista Kannonzaki Terrace",
+   "type": "resort_onsen",
+   "address_ja": "神奈川県横須賀市",
+   "address_from": "municipality",
+   "name_ja": "ラビスタ観音崎テラス",
+   "tattoo": "private_only",
+   "note_en": "Use private baths only. Confirm reservations and extra fees in advance.",
+   "source": "https://dormy-hotels.com/resort/hotels/la_kannonzaki/faq/",
+   "checked": "2026-12-26",
+   "visit": {
+    "row": 86,
+    "access": "guestsOnly",
+    "hours": "宿泊者 大浴場15:00～24:00、5:00～10:00。貸切風呂は24時間",
+    "closed": "記載なし",
+    "adult": "宿泊者だけ",
+    "source": "https://dormy-hotels.com/resort/hotels/la_kannonzaki/hotspring/",
+    "asOf": "2026-12-26の写し"
+   }
+  },
+  {
+   "id": "kanagawa-manyo-no-yu-hadano",
+   "region": "kanagawa",
+   "name_en": "Manyo no Yu Hadano",
+   "type": "day_onsen",
+   "address_ja": "神奈川県秦野市",
+   "address_from": "municipality",
+   "name_ja": "はだの・湯河原温泉 万葉の湯",
+   "tattoo": "cover",
+   "note_en": "Cover completely with up to two designated patches (max. 11 x 20 cm). Ask before entering.",
+   "source": "https://www.manyo.co.jp/hadano/tatoo_manyo/",
    "checked": "2026-12-20",
-   "address_source": "https://www.dogohakuro.jp/faq/",
-   "address_from": "official"
+   "visit": {
+    "row": 87,
+    "access": "dayVisit",
+    "hours": "24時間営業(基本の入館料で居られるのは10:00～深夜3:00)",
+    "closed": "年中無休(メンテナンスの臨時休業あり)",
+    "adult": "2,380円(マル得セット)",
+    "source": "https://www.manyo.co.jp/hadano/price/",
+    "asOf": "2026-12-20の写し"
+   }
+  },
+  {
+   "id": "hakone-laforet-hakone-gora-yunosumika",
+   "region": "hakone",
+   "name_en": "Laforet Hakone Gora Yunosumika",
+   "type": "resort_onsen",
+   "address_ja": "神奈川県足柄下郡箱根町",
+   "address_from": "municipality",
+   "name_ja": "ラフォーレ箱根強羅 湯の棲",
+   "tattoo": "cover",
+   "note_en": "Use at most two 8 x 10 cm patches.",
+   "source": "https://www.laforet.co.jp/gora/faq/facilities/",
+   "checked": "2026-12-27",
+   "visit": {
+    "row": 88,
+    "access": "guestsOnly",
+    "hours": "宿泊者 6:00～10:00、12:00～24:00(木曜は15:00～)",
+    "closed": "記載なし",
+    "adult": "宿泊者だけ",
+    "source": "https://www.laforet.co.jp/gora/hotspring/",
+    "asOf": "2026-12-27"
+   }
+  },
+  {
+   "id": "hakone-yunosato-okada",
+   "region": "hakone",
+   "name_en": "Yunosato Okada",
+   "type": "day_onsen",
+   "address_ja": "神奈川県足柄下郡箱根町",
+   "address_from": "municipality",
+   "name_ja": "湯の里おかだ",
+   "tattoo": "ng",
+   "note_en": "Tattoos are not allowed in the public bath.",
+   "source": "https://www.yunosato-y.jp/",
+   "checked": "2026-12-26",
+   "visit": {
+    "row": 89,
+    "access": "dayVisit",
+    "hours": "11:00～23:00(最終入場22:00)。早朝6:00～9:00",
+    "closed": "記載なし(2027年1月12～14日は休館、15日11時から再開)",
+    "adult": "1,650円",
+    "source": "https://www.yunosato-y.jp/",
+    "asOf": "2026-12-26の写し"
+   }
+  },
+  {
+   "id": "hakone-yoshiike-ryokan",
+   "region": "hakone",
+   "name_en": "Yoshiike Ryokan",
+   "type": "resort_onsen",
+   "address_ja": "神奈川県足柄下郡箱根町",
+   "address_from": "municipality",
+   "name_ja": "箱根湯本温泉 吉池旅館",
+   "tattoo": "cover",
+   "note_en": "Use at most two 10 x 14 cm patches.",
+   "source": "https://www.yoshiike.org/faq/",
+   "checked": "2026-12-27",
+   "visit": {
+    "row": 90,
+    "access": "dayVisit",
+    "hours": "13:00～22:00(最終受付20:00)",
+    "closed": "記載なし(臨時休業あり)",
+    "adult": "2,200円",
+    "source": "https://www.yoshiike.org/day_trip/",
+    "asOf": "2026-12-27"
+   }
+  },
+  {
+   "id": "toyama-onyado-nono-toyama",
+   "region": "toyama",
+   "name_en": "Onyado Nono Toyama",
+   "type": "resort_onsen",
+   "address_ja": "富山県富山市",
+   "address_from": "municipality",
+   "name_ja": "御宿 野乃 富山",
+   "tattoo": "conditional",
+   "note_en": "Generally not permitted. Ask this branch whether they provide covers and what size and number are allowed.",
+   "source": "https://dormy-hotels.com/dormyinn/hotels/nono_toyama/faq",
+   "checked": "2026-12-25",
+   "visit": {
+    "row": 91,
+    "access": "dayVisit",
+    "hours": "朝風呂6:00～9:00(最終8:00)/昼風呂15:00～21:00(最終20:00)",
+    "closed": "記載なし",
+    "adult": "朝 平日900円・土日祝1,000円/昼 平日1,200円・土日祝1,500円",
+    "source": "https://dormy-hotels.com/dormyinn/hotels/nono_toyama/spa/",
+    "asOf": "2026-12-25の写し"
+   }
+  },
+  {
+   "id": "toyama-ooedo-onsen-monogatari-unazuki-grand-hotel",
+   "region": "toyama",
+   "name_en": "Ooedo Onsen Monogatari Unazuki Grand Hotel",
+   "type": "resort_onsen",
+   "address_ja": "富山県黒部市",
+   "address_from": "municipality",
+   "name_ja": "大江戸温泉物語 宇奈月グランドホテル",
+   "tattoo": "cover",
+   "note_en": "Use designated paid patches to cover completely. Check the two-patch limit before booking.",
+   "source": "https://www.ooedoonsen.jp/terms/?section=stay",
+   "checked": "2026-12-27",
+   "visit": {
+    "row": 92,
+    "access": "dayVisit",
+    "hours": "7:00～10:00、15:00～24:00(最終受付22:00)",
+    "closed": "記載なし",
+    "adult": "平日700円/土日祝1,000円/繁忙日1,200円",
+    "source": "https://www.ooedoonsen.jp/unazuki-gh/day_trip/",
+    "asOf": "2026-12-27"
+   }
+  },
+  {
+   "id": "ishikawa-ooedo-onsen-monogatari-kaga-maruya",
+   "region": "ishikawa",
+   "name_en": "Ooedo Onsen Monogatari Kaga Maruya",
+   "type": "resort_onsen",
+   "address_ja": "石川県加賀市",
+   "address_from": "municipality",
+   "name_ja": "大江戸温泉物語 Premium 加賀まるや",
+   "tattoo": "cover",
+   "note_en": "Use designated paid patches to cover completely. Check the two-patch limit before booking.",
+   "source": "https://www.ooedoonsen.jp/terms/?section=stay",
+   "checked": "2026-12-27",
+   "visit": {
+    "row": 93,
+    "access": "dayVisit",
+    "hours": "7:00～10:00、15:00～24:00(最終受付22:00)",
+    "closed": "記載なし",
+    "adult": "平日900円/土日祝1,200円/繁忙日1,400円",
+    "source": "https://www.ooedoonsen.jp/kagamaruya/day_trip/",
+    "asOf": "2026-12-27"
+   }
+  },
+  {
+   "id": "ishikawa-ooedo-onsen-monogatari-yamashitaya",
+   "region": "ishikawa",
+   "name_en": "Ooedo Onsen Monogatari Yamashitaya",
+   "type": "resort_onsen",
+   "address_ja": "石川県加賀市",
+   "address_from": "municipality",
+   "name_ja": "大江戸温泉物語 Premium 山下家",
+   "tattoo": "cover",
+   "note_en": "Use designated paid patches to cover completely. Check the two-patch limit before booking.",
+   "source": "https://www.ooedoonsen.jp/terms/?section=stay",
+   "checked": "2026-12-27",
+   "visit": {
+    "row": 94,
+    "access": "dayVisit",
+    "hours": "7:00～10:00、15:00～24:00(最終受付22:00)",
+    "closed": "記載なし",
+    "adult": "平日1,240円/土日祝1,790円/繁忙日1,990円",
+    "source": "https://www.ooedoonsen.jp/yamashitaya/day_trip/",
+    "asOf": "2026-12-27"
+   }
+  },
+  {
+   "id": "ishikawa-ooedo-onsen-monogatari-nagayama",
+   "region": "ishikawa",
+   "name_en": "Ooedo Onsen Monogatari Nagayama",
+   "type": "resort_onsen",
+   "address_ja": "石川県加賀市",
+   "address_from": "municipality",
+   "name_ja": "大江戸温泉物語 ながやま",
+   "tattoo": "cover",
+   "note_en": "Use designated paid patches to cover completely. Check the two-patch limit before booking.",
+   "source": "https://www.ooedoonsen.jp/terms/?section=stay",
+   "checked": "2026-12-27",
+   "visit": {
+    "row": 95,
+    "access": "dayVisit",
+    "hours": "7:00～10:00、15:00～24:00(最終受付22:00)",
+    "closed": "記載なし",
+    "adult": "平日1,020円/土日祝1,020円/繁忙日1,220円",
+    "source": "https://www.ooedoonsen.jp/nagayama/day_trip/",
+    "asOf": "2026-12-27"
+   }
+  },
+  {
+   "id": "ishikawa-ooedo-onsen-monogatari-yamashiro-saichoraku",
+   "region": "ishikawa",
+   "name_en": "Ooedo Onsen Monogatari Yamashiro Saichoraku",
+   "type": "resort_onsen",
+   "address_ja": "石川県加賀市",
+   "address_from": "municipality",
+   "name_ja": "大江戸温泉物語 山代彩朝楽",
+   "tattoo": "cover",
+   "note_en": "Use designated paid patches to cover completely. Check the two-patch limit before booking.",
+   "source": "https://www.ooedoonsen.jp/terms/?section=stay",
+   "checked": "2026-12-27",
+   "visit": {
+    "row": 96,
+    "access": "dayVisit",
+    "hours": "7:00～10:00、15:00～24:00(最終受付22:00)",
+    "closed": "記載なし",
+    "adult": "平日700円/土日祝1,000円/繁忙日1,200円",
+    "source": "https://www.ooedoonsen.jp/yamashiro-saichoraku/day_trip/",
+    "asOf": "2026-12-27"
+   }
+  },
+  {
+   "id": "ishikawa-ooedo-onsen-monogatari-awazu-grand-hotel",
+   "region": "ishikawa",
+   "name_en": "Ooedo Onsen Monogatari Awazu Grand Hotel",
+   "type": "resort_onsen",
+   "address_ja": "石川県小松市",
+   "address_from": "municipality",
+   "name_ja": "大江戸温泉物語 あわづグランドホテル",
+   "tattoo": "cover",
+   "note_en": "Use designated paid patches to cover completely. Check the two-patch limit before booking.",
+   "source": "https://www.ooedoonsen.jp/terms/?section=stay",
+   "checked": "2026-12-27",
+   "visit": {
+    "row": 97,
+    "access": "dayVisit",
+    "hours": "7:00～10:00、15:00～24:00(最終受付22:00)",
+    "closed": "記載なし",
+    "adult": "平日700円/土日祝1,000円/繁忙日1,200円",
+    "source": "https://www.ooedoonsen.jp/awazu-gh/day_trip/",
+    "asOf": "2026-12-27"
+   }
+  },
+  {
+   "id": "ishikawa-ooedo-onsen-monogatari-wanwan-resort-awazu",
+   "region": "ishikawa",
+   "name_en": "Ooedo Onsen Monogatari Wanwan Resort Awazu",
+   "type": "resort_onsen",
+   "address_ja": "石川県小松市",
+   "address_from": "municipality",
+   "name_ja": "大江戸温泉物語 わんわんリゾート 粟津",
+   "tattoo": "cover",
+   "note_en": "Use designated paid patches to cover completely. Check the two-patch limit before booking.",
+   "source": "https://www.ooedoonsen.jp/terms/?section=stay",
+   "checked": "2026-12-27",
+   "visit": {
+    "row": 98,
+    "access": "packageVisit",
+    "hours": "15:00～24:00(最終受付22:00)。食事は17:00～21:30",
+    "closed": "記載なし",
+    "adult": "平日3,600円/土日祝4,300円/繁忙日6,200円(入浴付ディナーバイキング)",
+    "source": "https://www.ooedoonsen.jp/wanwan-awazu/day_trip/",
+    "asOf": "2026-12-27"
+   }
+  },
+  {
+   "id": "fuji-fujiyama-onsen",
+   "region": "fuji",
+   "name_en": "Fujiyama Onsen",
+   "type": "day_onsen",
+   "address_ja": "山梨県富士吉田市",
+   "address_from": "municipality",
+   "name_ja": "ふじやま温泉",
+   "tattoo": "cover",
+   "note_en": "Use up to two designated patches to cover fully.",
+   "source": "https://www.fujiyamaonsen.jp/faq.html",
+   "checked": "2026-12-26",
+   "visit": {
+    "row": 99,
+    "access": "dayPaused",
+    "hours": "休館中(ふだんは朝風呂6:30～9:00、通常10:00～)",
+    "closed": "施設点検で年に数日",
+    "adult": "休館中のため記載なし",
+    "source": "https://www.fujiyamaonsen.jp/price.html",
+    "asOf": "2026-12-26の写し"
+   }
+  },
+  {
+   "id": "gifu-ooedo-onsen-monogatari-enakyo",
+   "region": "gifu",
+   "name_en": "Ooedo Onsen Monogatari Enakyo",
+   "type": "resort_onsen",
+   "address_ja": "岐阜県恵那市",
+   "address_from": "municipality",
+   "name_ja": "大江戸温泉物語 Premium 恵那峡",
+   "tattoo": "cover",
+   "note_en": "Use designated paid patches to cover completely. Check the two-patch limit before booking.",
+   "source": "https://www.ooedoonsen.jp/terms/?section=stay",
+   "checked": "2026-12-27",
+   "visit": {
+    "row": 100,
+    "access": "dayVisit",
+    "hours": "7:00～10:00、15:00～24:00(最終受付22:00)",
+    "closed": "記載なし",
+    "adult": "平日900円/土日祝1,200円/繁忙日1,400円",
+    "source": "https://www.ooedoonsen.jp/enakyo/day_trip/",
+    "asOf": "2026-12-27"
+   }
+  },
+  {
+   "id": "shizuoka-ooedo-onsen-monogatari-ito-hotel-new-okabe",
+   "region": "shizuoka",
+   "name_en": "Ooedo Onsen Monogatari Ito Hotel New Okabe",
+   "type": "resort_onsen",
+   "address_ja": "静岡県伊東市",
+   "address_from": "municipality",
+   "name_ja": "大江戸温泉物語 Premium 伊東ホテルニュー岡部",
+   "tattoo": "cover",
+   "note_en": "Use designated paid patches to cover completely. Check the two-patch limit before booking.",
+   "source": "https://www.ooedoonsen.jp/terms/?section=stay",
+   "checked": "2026-12-27",
+   "visit": {
+    "row": 101,
+    "access": "dayVisit",
+    "hours": "7:00～10:00、15:00～24:00(最終受付22:00)",
+    "closed": "記載なし",
+    "adult": "平日1,500円/土日祝1,750円/繁忙日1,950円",
+    "source": "https://www.ooedoonsen.jp/ito/day_trip/",
+    "asOf": "2026-12-27"
+   }
+  },
+  {
+   "id": "shizuoka-konohana-no-yu",
+   "region": "shizuoka",
+   "name_en": "Konohana no Yu",
+   "type": "day_onsen",
+   "address_ja": "静岡県御殿場市",
+   "address_from": "municipality",
+   "name_ja": "木の花の湯",
+   "tattoo": "ok",
+   "note_en": "Tattoos permitted. Check access to individual baths before visiting.",
+   "source": "https://www.gotemba-konohananoyu.jp/news/70",
+   "checked": "2026-12-26",
+   "visit": {
+    "row": 102,
+    "access": "dayVisit",
+    "hours": "10:30～22:00(最終受付21:00)",
+    "closed": "記載なし",
+    "adult": "平日1,800円/土日祝2,200円",
+    "source": "https://www.gotemba-konohananoyu.jp/news/70",
+    "asOf": "2026-12-26の写し"
+   }
+  },
+  {
+   "id": "shizuoka-manyo-no-yu-numazu",
+   "region": "shizuoka",
+   "name_en": "Manyo no Yu Numazu",
+   "type": "day_onsen",
+   "address_ja": "静岡県沼津市",
+   "address_from": "municipality",
+   "name_ja": "沼津・湯河原温泉 万葉の湯",
+   "tattoo": "cover",
+   "note_en": "Cover completely with up to two designated patches (max. 11 x 20 cm). Ask before entering.",
+   "source": "https://www.manyo.co.jp/numazu/tatoorule/",
+   "checked": "2026-12-27",
+   "visit": {
+    "row": 103,
+    "access": "dayVisit",
+    "hours": "24時間(8:00～10:00は清掃で入浴不可)",
+    "closed": "年2回の点検で臨時休館",
+    "adult": "平日1,900円/土日祝2,400円",
+    "source": "https://www.manyo.co.jp/numazu/price",
+    "asOf": "2026-12-27"
+   }
+  },
+  {
+   "id": "atami-heartpia-atami",
+   "region": "atami",
+   "name_en": "Heartpia Atami",
+   "type": "day_onsen",
+   "address_ja": "静岡県熱海市",
+   "address_from": "municipality",
+   "name_ja": "ハートピア熱海",
+   "tattoo": "ng",
+   "note_en": "Tattoos are not allowed in the public bath.",
+   "source": "https://h-atami.com/faq/",
+   "checked": "2026-12-27",
+   "visit": {
+    "row": 104,
+    "access": "dayPaused",
+    "hours": "休止中(日帰り)",
+    "closed": "休止中",
+    "adult": "記載なし",
+    "source": "https://h-atami.com/faq/",
+    "asOf": "2026-12-27"
+   }
+  },
+  {
+   "id": "atami-ooedo-onsen-monogatari-atami",
+   "region": "atami",
+   "name_en": "Ooedo Onsen Monogatari Atami",
+   "type": "resort_onsen",
+   "address_ja": "静岡県熱海市",
+   "address_from": "municipality",
+   "name_ja": "大江戸温泉物語 Premium あたみ",
+   "tattoo": "cover",
+   "note_en": "Use designated paid patches to cover completely. Check the two-patch limit before booking.",
+   "source": "https://www.ooedoonsen.jp/terms/?section=stay",
+   "checked": "2026-12-25",
+   "visit": {
+    "row": 105,
+    "access": "dayVisit",
+    "hours": "7:00～10:00、15:00～24:00(最終受付22:00)。花火大会の日は最終入館19:00",
+    "closed": "記載なし",
+    "adult": "平日1,600円/土日祝2,000円/繁忙日2,200円",
+    "source": "https://www.ooedoonsen.jp/atami/day_trip/",
+    "asOf": "2026-12-25の写し"
+   }
+  },
+  {
+   "id": "atami-hiratsuru",
+   "region": "atami",
+   "name_en": "Hiratsuru",
+   "type": "resort_onsen",
+   "address_ja": "静岡県熱海市",
+   "address_from": "municipality",
+   "name_ja": "湯の宿 平鶴",
+   "tattoo": "private_only",
+   "note_en": "Use private baths only. Confirm reservations and extra fees in advance.",
+   "source": "https://hiraturu.com/faq/",
+   "checked": "2026-12-26",
+   "visit": {
+    "row": 106,
+    "access": "dayVisit",
+    "hours": "貸切 11:00～19:45(14:00以降は宿泊優先)/大浴場 11:00～15:00・18:00～19:40(退館時間)",
+    "closed": "記載なし",
+    "adult": "貸切 45分3,850円(1～4名)/大浴場1,100円",
+    "source": "https://hiraturu.com/dayuse/",
+    "asOf": "2026-12-26の写し"
+   }
+  },
+  {
+   "id": "aichi-ninjin-yu",
+   "region": "aichi",
+   "name_en": "Ninjin Yu",
+   "type": "day_onsen",
+   "address_ja": "愛知県豊橋市",
+   "address_from": "municipality",
+   "name_ja": "人蔘湯",
+   "tattoo": "ok",
+   "note_en": "Tattoos permitted. Check access to individual baths before visiting.",
+   "source": "https://yutonamisha.com/contact/",
+   "checked": "2026-12-27",
+   "visit": {
+    "row": 107,
+    "access": "dayVisit",
+    "hours": "14:00～24:00(日曜は9:00～24:00)",
+    "closed": "水曜",
+    "adult": "550円",
+    "source": "https://yutonamisha.com/sento/ninjinyu/",
+    "asOf": "2026-12-27"
+   }
+  },
+  {
+   "id": "mie-ichinoyu",
+   "region": "mie",
+   "name_en": "Ichinoyu",
+   "type": "day_onsen",
+   "address_ja": "三重県伊賀市",
+   "address_from": "municipality",
+   "name_ja": "一乃湯",
+   "tattoo": "ok",
+   "note_en": "Tattoos permitted. Check access to individual baths before visiting.",
+   "source": "https://yutonamisha.com/contact/",
+   "checked": "2026-12-27",
+   "visit": {
+    "row": 108,
+    "access": "dayVisit",
+    "hours": "14:00～23:00",
+    "closed": "木曜",
+    "adult": "500円",
+    "source": "https://yutonamisha.com/sento/ichinoyu/",
+    "asOf": "2026-12-27"
+   }
+  },
+  {
+   "id": "mie-ooedo-onsen-monogatari-ise-shima",
+   "region": "mie",
+   "name_en": "Ooedo Onsen Monogatari Ise Shima",
+   "type": "resort_onsen",
+   "address_ja": "三重県志摩市",
+   "address_from": "municipality",
+   "name_ja": "大江戸温泉物語 Premium 伊勢志摩",
+   "tattoo": "cover",
+   "note_en": "Use designated paid patches to cover completely. Check the two-patch limit before booking.",
+   "source": "https://www.ooedoonsen.jp/terms/?section=stay",
+   "checked": "2026-12-27",
+   "visit": {
+    "row": 109,
+    "access": "dayVisit",
+    "hours": "7:00～10:00、15:00～24:00(最終受付22:00)",
+    "closed": "記載なし",
+    "adult": "平日1,514円/土日祝1,520円/繁忙日1,720円",
+    "source": "https://www.ooedoonsen.jp/iseshima/day_trip/",
+    "asOf": "2026-12-27"
+   }
+  },
+  {
+   "id": "mie-ooedo-onsen-monogatari-shima-saichoraku",
+   "region": "mie",
+   "name_en": "Ooedo Onsen Monogatari Shima Saichoraku",
+   "type": "resort_onsen",
+   "address_ja": "三重県志摩市",
+   "address_from": "municipality",
+   "name_ja": "大江戸温泉物語 Premium 志摩彩朝楽",
+   "tattoo": "cover",
+   "note_en": "Use designated paid patches to cover completely. Check the two-patch limit before booking.",
+   "source": "https://www.ooedoonsen.jp/terms/?section=stay",
+   "checked": "2026-12-27",
+   "visit": {
+    "row": 110,
+    "access": "dayVisit",
+    "hours": "7:00～10:00、15:00～24:00(最終受付22:00)",
+    "closed": "記載なし",
+    "adult": "平日1,514円/土日祝1,520円/繁忙日1,720円",
+    "source": "https://www.ooedoonsen.jp/shima-saichoraku/day_trip/",
+    "asOf": "2026-12-27"
+   }
+  },
+  {
+   "id": "mie-ooedo-onsen-monogatari-toba-saichoraku",
+   "region": "mie",
+   "name_en": "Ooedo Onsen Monogatari Toba Saichoraku",
+   "type": "resort_onsen",
+   "address_ja": "三重県鳥羽市",
+   "address_from": "municipality",
+   "name_ja": "大江戸温泉物語 Premium 鳥羽彩朝楽",
+   "tattoo": "cover",
+   "note_en": "Use designated paid patches to cover completely. Check the two-patch limit before booking.",
+   "source": "https://www.ooedoonsen.jp/terms/?section=stay",
+   "checked": "2026-12-26",
+   "visit": {
+    "row": 111,
+    "access": "dayVisit",
+    "hours": "7:00～10:00、15:00～24:00(最終受付22:00)",
+    "closed": "記載なし",
+    "adult": "平日900円/土日祝1,200円/繁忙日1,400円",
+    "source": "https://www.ooedoonsen.jp/toba-saichoraku/day_trip/",
+    "asOf": "2026-12-26の写し"
+   }
+  },
+  {
+   "id": "shiga-yokiyu",
+   "region": "shiga",
+   "name_en": "Yokiyu",
+   "type": "day_onsen",
+   "address_ja": "滋賀県大津市",
+   "address_from": "municipality",
+   "name_ja": "容輝湯",
+   "tattoo": "ok",
+   "note_en": "Tattoos permitted. Check access to individual baths before visiting.",
+   "source": "https://yutonamisha.com/contact/",
+   "checked": "2026-12-26",
+   "visit": {
+    "row": 112,
+    "access": "dayVisit",
+    "hours": "14:00～24:00(日曜は8:00～24:00)",
+    "closed": "火曜",
+    "adult": "550円",
+    "source": "https://yutonamisha.com/sento/yokiyu/",
+    "asOf": "2026-12-26の写し"
+   }
+  },
+  {
+   "id": "kyoto-minamoto-yu",
+   "region": "kyoto",
+   "name_en": "Minamoto Yu",
+   "type": "day_onsen",
+   "address_ja": "京都府京都市上京区",
+   "address_from": "municipality",
+   "name_ja": "源湯",
+   "tattoo": "ok",
+   "note_en": "Tattoos permitted. Check access to individual baths before visiting.",
+   "source": "https://yutonamisha.com/contact/",
+   "checked": "2026-12-27",
+   "visit": {
+    "row": 113,
+    "access": "dayVisit",
+    "hours": "14:00～25:00",
+    "closed": "火曜",
+    "adult": "550円",
+    "source": "https://yutonamisha.com/sento/minamotoyu/",
+    "asOf": "2026-12-27"
+   }
+  },
+  {
+   "id": "kyoto-sauna-no-umeyu",
+   "region": "kyoto",
+   "name_en": "Sauna no Umeyu",
+   "type": "day_onsen",
+   "address_ja": "京都府京都市下京区",
+   "address_from": "municipality",
+   "name_ja": "サウナの梅湯",
+   "tattoo": "ok",
+   "note_en": "Tattoos permitted. Check access to individual baths before visiting.",
+   "source": "https://yutonamisha.com/contact/",
+   "checked": "2026-12-27",
+   "visit": {
+    "row": 114,
+    "access": "dayVisit",
+    "hours": "6:00～26:00",
+    "closed": "木曜",
+    "adult": "550円",
+    "source": "https://yutonamisha.com/sento/umeyu/",
+    "asOf": "2026-12-27"
+   }
+  },
+  {
+   "id": "kyoto-gokoyu",
+   "region": "kyoto",
+   "name_en": "Gokoyu",
+   "type": "day_onsen",
+   "address_ja": "京都府京都市下京区",
+   "address_from": "municipality",
+   "name_ja": "五香湯",
+   "tattoo": "ok",
+   "note_en": "Tattoos permitted. Check access to individual baths before visiting.",
+   "source": "https://global.kyoto.travel/resource/global/download/24-pdf.pdf",
+   "checked": "2026-12-27",
+   "visit": {
+    "row": 115,
+    "access": "dayVisit",
+    "hours": "平日14:30～24:30/日曜7:00～24:00/祝日11:00～24:00",
+    "closed": "月曜・第3火曜",
+    "adult": "550円",
+    "source": "https://global.kyoto.travel/resource/global/download/24-pdf.pdf",
+    "asOf": "2026-12-27"
+   }
+  },
+  {
+   "id": "kyoto-makoto-no-yu",
+   "region": "kyoto",
+   "name_en": "Makoto no Yu",
+   "type": "resort_onsen",
+   "address_ja": "京都府京都市下京区",
+   "address_from": "municipality",
+   "name_ja": "誠の湯(湯の宿 松栄)",
+   "tattoo": "ng",
+   "note_en": "Tattoos are not allowed in the public bath.",
+   "source": "https://global.kyoto.travel/resource/global/download/24-pdf.pdf",
+   "checked": "2026-12-27",
+   "visit": {
+    "row": 116,
+    "access": "dayVisit",
+    "hours": "8:00～22:00(最終受付)",
+    "closed": "無休",
+    "adult": "1,000円～",
+    "source": "https://global.kyoto.travel/resource/global/download/24-pdf.pdf",
+    "asOf": "2026-12-27"
+   }
+  },
+  {
+   "id": "kyoto-tron-onsen-inari",
+   "region": "kyoto",
+   "name_en": "Tron Onsen Inari",
+   "type": "day_onsen",
+   "address_ja": "京都府京都市中京区",
+   "address_from": "municipality",
+   "name_ja": "トロン温泉稲荷",
+   "tattoo": "ok",
+   "note_en": "Tattoos permitted. Check access to individual baths before visiting.",
+   "source": "https://global.kyoto.travel/resource/global/download/24-pdf.pdf",
+   "checked": "2026-12-27",
+   "visit": {
+    "row": 117,
+    "access": "dayVisit",
+    "hours": "月～木16:00～23:00/土15:30～23:00/日9:30～23:00",
+    "closed": "金曜",
+    "adult": "550円",
+    "source": "https://global.kyoto.travel/resource/global/download/24-pdf.pdf",
+    "asOf": "2026-12-27"
+   }
+  },
+  {
+   "id": "kyoto-mibu-hana-no-yu",
+   "region": "kyoto",
+   "name_en": "Mibu Hana no Yu",
+   "type": "day_onsen",
+   "address_ja": "京都府京都市中京区",
+   "address_from": "municipality",
+   "name_ja": "壬生温泉 はなの湯",
+   "tattoo": "ng",
+   "note_en": "Tattoos are not allowed in the public bath.",
+   "source": "https://global.kyoto.travel/resource/global/download/24-pdf.pdf",
+   "checked": "2026-12-27",
+   "visit": {
+    "row": 118,
+    "access": "dayVisit",
+    "hours": "10:00～24:00(最終受付)",
+    "closed": "無休",
+    "adult": "890円～",
+    "source": "https://global.kyoto.travel/resource/global/download/24-pdf.pdf",
+    "asOf": "2026-12-27"
+   }
+  },
+  {
+   "id": "kyoto-fushimi-chikara-no-yu",
+   "region": "kyoto",
+   "name_en": "Fushimi Chikara no Yu",
+   "type": "day_onsen",
+   "address_ja": "京都府京都市伏見区",
+   "address_from": "municipality",
+   "name_ja": "伏見 力の湯",
+   "tattoo": "ng",
+   "note_en": "Tattoos are not allowed in the public bath.",
+   "source": "https://chikara-u.com/price/",
+   "checked": "2026-12-26",
+   "visit": {
+    "row": 119,
+    "access": "dayVisit",
+    "hours": "日～木10:00～23:00/金土10:00～24:00(最終受付は終了30分前)",
+    "closed": "記載なし",
+    "adult": "平日850円/土日祝950円",
+    "source": "https://chikara-u.com/price/",
+    "asOf": "2026-12-26の写し"
+   }
+  },
+  {
+   "id": "kyoto-funaoka-onsen",
+   "region": "kyoto",
+   "name_en": "Funaoka Onsen",
+   "type": "day_onsen",
+   "address_ja": "京都府京都市北区",
+   "address_from": "municipality",
+   "name_ja": "船岡温泉",
+   "tattoo": "ok",
+   "note_en": "Tattoos permitted. Check access to individual baths before visiting.",
+   "source": "https://global.kyoto.travel/resource/global/download/24-pdf.pdf",
+   "checked": "2026-12-27",
+   "visit": {
+    "row": 120,
+    "access": "dayVisit",
+    "hours": "15:00～23:30(日曜は8:00～)",
+    "closed": "火曜",
+    "adult": "550円",
+    "source": "https://global.kyoto.travel/resource/global/download/24-pdf.pdf",
+    "asOf": "2026-12-27"
+   }
+  },
+  {
+   "id": "kyoto-kamogawa-yu",
+   "region": "kyoto",
+   "name_en": "Kamogawa Yu",
+   "type": "day_onsen",
+   "address_ja": "京都府京都市左京区",
+   "address_from": "municipality",
+   "name_ja": "鴨川湯",
+   "tattoo": "ok",
+   "note_en": "Tattoos permitted. Check access to individual baths before visiting.",
+   "source": "https://yutonamisha.com/contact/",
+   "checked": "2026-12-10",
+   "visit": {
+    "row": 121,
+    "access": "dayVisit",
+    "hours": "14:00～25:00(日曜は8:00～25:00)",
+    "closed": "火曜",
+    "adult": "550円",
+    "source": "https://yutonamisha.com/sento/kamogawayu/",
+    "asOf": "2026-12-10の写し"
+   }
+  },
+  {
+   "id": "kyoto-nizaemon-no-yu",
+   "region": "kyoto",
+   "name_en": "Nizaemon no Yu",
+   "type": "day_onsen",
+   "address_ja": "京都府京都市西京区",
+   "address_from": "municipality",
+   "name_ja": "京都桂温泉 仁左衛門の湯",
+   "tattoo": "ng",
+   "note_en": "Tattoos are not allowed in the public bath.",
+   "source": "https://global.kyoto.travel/resource/global/download/24-pdf.pdf",
+   "checked": "2026-12-27",
+   "visit": {
+    "row": 122,
+    "access": "dayVisit",
+    "hours": "10:00～24:30(最終受付。日祝は8:00～)",
+    "closed": "無休",
+    "adult": "900円～",
+    "source": "https://global.kyoto.travel/resource/global/download/24-pdf.pdf",
+    "asOf": "2026-12-27"
+   }
+  },
+  {
+   "id": "osaka-ogi-onsen",
+   "region": "osaka",
+   "name_en": "Ogi Onsen",
+   "type": "day_onsen",
+   "address_ja": "大阪府大東市",
+   "address_from": "municipality",
+   "name_ja": "扇温泉",
+   "tattoo": "ok",
+   "note_en": "Tattoos permitted. Check access to individual baths before visiting.",
+   "source": "https://yutonamisha.com/contact/",
+   "checked": "2026-12-27",
+   "visit": {
+    "row": 123,
+    "access": "dayVisit",
+    "hours": "14:00～24:00",
+    "closed": "木曜",
+    "adult": "600円",
+    "source": "https://yutonamisha.com/sento/扇温泉/",
+    "asOf": "2026-12-27"
+   }
+  },
+  {
+   "id": "osaka-omo7-osaka-yuya",
+   "region": "osaka",
+   "name_en": "OMO7 Osaka Yuya",
+   "type": "resort_onsen",
+   "address_ja": "大阪府大阪市",
+   "address_from": "municipality",
+   "name_ja": "OMO7大阪 by 星野リゾート 湯屋",
+   "tattoo": "conditional",
+   "note_en": "Access may be refused for designs that could alarm other guests. Check first.",
+   "source": "https://hoshinoresorts.com/ja/hotels/omo7osaka/activities/9781/",
+   "checked": "2026-12-27",
+   "visit": {
+    "row": 124,
+    "access": "guestsOnly",
+    "hours": "宿泊者 6:00～10:00/15:00～24:00",
+    "closed": "記載なし",
+    "adult": "宿泊者だけ(1人1泊1,000円)",
+    "source": "https://hoshinoresorts.com/ja/hotels/omo7osaka/activities/9781/",
+    "asOf": "2026-12-27"
+   }
+  },
+  {
+   "id": "osaka-pearl-onsen",
+   "region": "osaka",
+   "name_en": "Pearl Onsen",
+   "type": "day_onsen",
+   "address_ja": "大阪府大阪市東成区",
+   "address_from": "municipality",
+   "name_ja": "パール温泉",
+   "tattoo": "ok",
+   "note_en": "Tattoos permitted. Check access to individual baths before visiting.",
+   "source": "https://yutonamisha.com/contact/",
+   "checked": "2026-12-27",
+   "visit": {
+    "row": 125,
+    "access": "dayVisit",
+    "hours": "14:00～24:00",
+    "closed": "水曜",
+    "adult": "600円",
+    "source": "https://yutonamisha.com/sento/パール温泉/",
+    "asOf": "2026-12-27"
+   }
+  },
+  {
+   "id": "osaka-miyano-yu",
+   "region": "osaka",
+   "name_en": "Miyano Yu",
+   "type": "day_onsen",
+   "address_ja": "大阪府門真市",
+   "address_from": "municipality",
+   "name_ja": "みやの湯",
+   "tattoo": "ok",
+   "note_en": "Tattoos permitted. Check access to individual baths before visiting.",
+   "source": "https://yutonamisha.com/contact/",
+   "checked": "2026-12-27",
+   "visit": {
+    "row": 126,
+    "access": "dayVisit",
+    "hours": "14:00～24:30(日曜は8:00～24:30)",
+    "closed": "火曜",
+    "adult": "600円",
+    "source": "https://yutonamisha.com/sento/miyanoyu/",
+    "asOf": "2026-12-27"
+   }
+  },
+  {
+   "id": "hyogo-kobe-harborland-manyo-club",
+   "region": "hyogo",
+   "name_en": "Kobe Harborland Manyo Club",
+   "type": "day_onsen",
+   "address_ja": "兵庫県神戸市中央区",
+   "address_from": "municipality",
+   "name_ja": "神戸ハーバーランド温泉 万葉倶楽部",
+   "tattoo": "cover",
+   "note_en": "Cover completely with up to two designated patches (max. 11 x 20 cm). Ask before entering.",
+   "source": "https://www.manyo.co.jp/kobe/tatoorules/",
+   "checked": "2026-12-27",
+   "visit": {
+    "row": 127,
+    "access": "dayVisit",
+    "hours": "24時間",
+    "closed": "年中無休(点検の臨時休館あり)",
+    "adult": "2,950円",
+    "source": "https://www.manyo.co.jp/kobe/price",
+    "asOf": "2026-12-27"
+   }
+  },
+  {
+   "id": "hyogo-minatogawa-yu",
+   "region": "hyogo",
+   "name_en": "Minatogawa Yu",
+   "type": "day_onsen",
+   "address_ja": "兵庫県神戸市兵庫区",
+   "address_from": "municipality",
+   "name_ja": "湊河湯",
+   "tattoo": "ok",
+   "note_en": "Tattoos permitted. Check access to individual baths before visiting.",
+   "source": "https://yutonamisha.com/contact/",
+   "checked": "2026-12-27",
+   "visit": {
+    "row": 128,
+    "access": "dayVisit",
+    "hours": "13:00～23:00",
+    "closed": "火曜",
+    "adult": "500円",
+    "source": "https://yutonamisha.com/sento/minatogawayu/",
+    "asOf": "2026-12-27"
+   }
+  },
+  {
+   "id": "hyogo-arima-kin-no-yu",
+   "region": "hyogo",
+   "name_en": "Arima Kin no Yu",
+   "type": "day_onsen",
+   "address_ja": "兵庫県神戸市北区",
+   "address_from": "municipality",
+   "name_ja": "有馬本温泉 金の湯",
+   "tattoo": "ok",
+   "note_en": "Tattoos permitted. Check access to individual baths before visiting.",
+   "source": "https://www.feel-kobe.jp/en/attractions/detail_1089.html",
+   "checked": "2026-12-26",
+   "visit": {
+    "row": 129,
+    "access": "dayVisit",
+    "hours": "8:00～22:00(最終受付21:30)",
+    "closed": "第2・第4火曜(祝日なら翌日)、1月1日",
+    "adult": "平日650円/土日祝800円",
+    "source": "https://arimaspa-kingin.jp/kin-01.htm",
+    "asOf": "2026-12-26の写し(時間・料金)"
+   }
+  },
+  {
+   "id": "hyogo-ooedo-onsen-monogatari-miyoshiya",
+   "region": "hyogo",
+   "name_en": "Ooedo Onsen Monogatari Miyoshiya",
+   "type": "resort_onsen",
+   "address_ja": "兵庫県美方郡新温泉町",
+   "address_from": "municipality",
+   "name_ja": "大江戸温泉物語 三好屋",
+   "tattoo": "cover",
+   "note_en": "Use designated paid patches to cover completely. Check the two-patch limit before booking.",
+   "source": "https://www.ooedoonsen.jp/terms/?section=stay",
+   "checked": "2026-12-27",
+   "visit": {
+    "row": 130,
+    "access": "dayVisit",
+    "hours": "7:00～10:00、15:00～24:00(最終受付22:00)",
+    "closed": "記載なし",
+    "adult": "平日700円/土日祝1,000円/繁忙日1,200円",
+    "source": "https://www.ooedoonsen.jp/miyoshiya/day_trip/",
+    "asOf": "2026-12-27"
+   }
+  },
+  {
+   "id": "kinosaki-ooedo-onsen-monogatari-kinosaki",
+   "region": "kinosaki",
+   "name_en": "Ooedo Onsen Monogatari Kinosaki",
+   "type": "resort_onsen",
+   "address_ja": "兵庫県豊岡市",
+   "address_from": "municipality",
+   "name_ja": "大江戸温泉物語 Premium きのさき",
+   "tattoo": "cover",
+   "note_en": "Use designated paid patches to cover completely. Check the two-patch limit before booking.",
+   "source": "https://www.ooedoonsen.jp/terms/?section=stay",
+   "checked": "2026-12-27",
+   "visit": {
+    "row": 131,
+    "access": "packageVisit",
+    "hours": "15:00～24:00(最終受付22:00)。食事は17:00～21:30",
+    "closed": "記載なし",
+    "adult": "平日4,200円/土日祝5,100円/繁忙日7,300円(入浴付ディナーバイキング)",
+    "source": "https://www.ooedoonsen.jp/kinosaki/day_trip/",
+    "asOf": "2026-12-27"
+   }
+  },
+  {
+   "id": "wakayama-ooedo-onsen-monogatari-nanki-kushimoto",
+   "region": "wakayama",
+   "name_en": "Ooedo Onsen Monogatari Nanki Kushimoto",
+   "type": "resort_onsen",
+   "address_ja": "和歌山県東牟婁郡串本町",
+   "address_from": "municipality",
+   "name_ja": "大江戸温泉物語 南紀串本",
+   "tattoo": "cover",
+   "note_en": "Use designated paid patches to cover completely. Check the two-patch limit before booking.",
+   "source": "https://www.ooedoonsen.jp/terms/?section=stay",
+   "checked": "2026-11-10",
+   "visit": {
+    "row": 132,
+    "access": "dayVisit",
+    "hours": "7:00～10:00、15:00～24:00(最終受付22:00)",
+    "closed": "記載なし",
+    "adult": "平日1,250円/土日祝1,250円/繁忙日1,450円",
+    "source": "https://www.ooedoonsen.jp/kushimoto/day_trip/",
+    "asOf": "2026-11-10の写し"
+   }
+  },
+  {
+   "id": "wakayama-ooedo-onsen-monogatari-shirahama-saichoraku",
+   "region": "wakayama",
+   "name_en": "Ooedo Onsen Monogatari Shirahama Saichoraku",
+   "type": "resort_onsen",
+   "address_ja": "和歌山県西牟婁郡白浜町",
+   "address_from": "municipality",
+   "name_ja": "大江戸温泉物語 Premium 白浜彩朝楽",
+   "tattoo": "cover",
+   "note_en": "Use designated paid patches to cover completely. Check the two-patch limit before booking.",
+   "source": "https://www.ooedoonsen.jp/terms/?section=stay",
+   "checked": "2026-11-08",
+   "visit": {
+    "row": 133,
+    "access": "dayVisit",
+    "hours": "7:00～10:00、15:00～24:00(最終受付22:00)",
+    "closed": "記載なし",
+    "adult": "平日900円/土日祝1,200円/繁忙日1,400円",
+    "source": "https://www.ooedoonsen.jp/shirahama-saichoraku/day_trip/",
+    "asOf": "2026-11-08の写し"
+   }
+  },
+  {
+   "id": "wakayama-ooedo-onsen-monogatari-shirahama-gyoen",
+   "region": "wakayama",
+   "name_en": "Ooedo Onsen Monogatari Shirahama Gyoen",
+   "type": "resort_onsen",
+   "address_ja": "和歌山県西牟婁郡白浜町",
+   "address_from": "municipality",
+   "name_ja": "大江戸温泉物語 Premium 白浜御苑",
+   "tattoo": "cover",
+   "note_en": "Use designated paid patches to cover completely. Check the two-patch limit before booking.",
+   "source": "https://www.ooedoonsen.jp/terms/?section=stay",
+   "checked": "2026-12-22",
+   "visit": {
+    "row": 134,
+    "access": "dayVisit",
+    "hours": "7:00～10:00、15:00～24:00(最終受付22:00)",
+    "closed": "記載なし",
+    "adult": "平日900円/土日祝1,200円/繁忙日1,400円",
+    "source": "https://www.ooedoonsen.jp/shirahamagyoen/day_trip/",
+    "asOf": "2026-12-22の写し"
+   }
+  },
+  {
+   "id": "tottori-ooedo-onsen-monogatari-saiki-bekkan",
+   "region": "tottori",
+   "name_en": "Ooedo Onsen Monogatari Saiki Bekkan",
+   "type": "resort_onsen",
+   "address_ja": "鳥取県東伯郡三朝町",
+   "address_from": "municipality",
+   "name_ja": "大江戸温泉物語 Premium 斉木別館",
+   "tattoo": "cover",
+   "note_en": "Use designated paid patches to cover completely. Check the two-patch limit before booking.",
+   "source": "https://www.ooedoonsen.jp/terms/?section=stay",
+   "checked": "2026-12-25",
+   "visit": {
+    "row": 135,
+    "access": "dayVisit",
+    "hours": "7:00～10:00、15:00～24:00(最終受付22:00)",
+    "closed": "記載なし",
+    "adult": "平日900円/土日祝1,200円/繁忙日1,400円",
+    "source": "https://www.ooedoonsen.jp/saikibekkan/day_trip/",
+    "asOf": "2026-12-25の写し"
+   }
+  },
+  {
+   "id": "tottori-ooedo-onsen-monogatari-kaike",
+   "region": "tottori",
+   "name_en": "Ooedo Onsen Monogatari Kaike",
+   "type": "resort_onsen",
+   "address_ja": "鳥取県米子市",
+   "address_from": "municipality",
+   "name_ja": "大江戸温泉物語 かいけ",
+   "tattoo": "cover",
+   "note_en": "Use designated paid patches to cover completely. Check the two-patch limit before booking.",
+   "source": "https://www.ooedoonsen.jp/terms/?section=stay",
+   "checked": "2026-12-27",
+   "visit": {
+    "row": 136,
+    "access": "dayVisit",
+    "hours": "7:00～10:00、15:00～24:00(最終受付22:00)",
+    "closed": "記載なし",
+    "adult": "平日700円/土日祝1,000円/繁忙日1,200円",
+    "source": "https://www.ooedoonsen.jp/kaike/day_trip/",
+    "asOf": "2026-12-27"
+   }
+  },
+  {
+   "id": "shimane-kimachi-omori-no-yu",
+   "region": "shimane",
+   "name_en": "Kimachi Omori no Yu",
+   "type": "day_onsen",
+   "address_ja": "島根県松江市",
+   "address_from": "municipality",
+   "name_ja": "きまち温泉 大森の湯",
+   "tattoo": "cover",
+   "note_en": "Cover fully with facility patches (12.8 x 18.2 cm).",
+   "source": "https://oomorinoyu.com/howto/",
+   "checked": "2026-12-27",
+   "visit": {
+    "row": 137,
+    "access": "dayVisit",
+    "hours": "10:00～21:00(最終受付20:30)",
+    "closed": "年中無休",
+    "adult": "平日880円/休日980円",
+    "source": "https://oomorinoyu.com/information/",
+    "asOf": "2026-12-27"
+   }
+  },
+  {
+   "id": "shimane-onyado-nono-matsue",
+   "region": "shimane",
+   "name_en": "Onyado Nono Matsue",
+   "type": "resort_onsen",
+   "address_ja": "島根県松江市",
+   "address_from": "municipality",
+   "name_ja": "御宿 野乃 松江",
+   "tattoo": "conditional",
+   "note_en": "Generally not permitted. Ask this branch whether they provide covers and what size and number are allowed.",
+   "source": "https://dormy-hotels.com/dormyinn/hotels/nono_matsue/faq",
+   "checked": "2026-12-20",
+   "visit": {
+    "row": 138,
+    "access": "guestsOnly",
+    "hours": "宿泊者 15:00～翌10:00(サウナは1:00～5:00休止)",
+    "closed": "記載なし",
+    "adult": "宿泊者だけ",
+    "source": "https://dormy-hotels.com/dormyinn/hotels/nono_matsue/spa",
+    "asOf": "2026-12-20の写し(温泉ページ)"
+   }
+  },
+  {
+   "id": "okayama-okutsuso",
+   "region": "okayama",
+   "name_en": "Okutsuso",
+   "type": "resort_onsen",
+   "address_ja": "岡山県鏡野町",
+   "address_from": "municipality",
+   "name_ja": "奥津温泉 奥津荘",
+   "tattoo": "conditional",
+   "note_en": "Access may be refused for designs that could alarm other guests. Check first.",
+   "source": "https://okutsuso.com/spa/",
+   "checked": "2026-12-27",
+   "visit": {
+    "row": 139,
+    "access": "dayVisit",
+    "hours": "10:45～14:30(最終受付14:00)",
+    "closed": "休館日と不定期の点検日(事前に電話で確認)",
+    "adult": "1,000円",
+    "source": "https://okutsuso.com/dtb/",
+    "asOf": "2026-12-27"
+   }
+  },
+  {
+   "id": "yamaguchi-yuno-onsen-hozanen",
+   "region": "yamaguchi",
+   "name_en": "Yuno Onsen Hozanen",
+   "type": "day_onsen",
+   "address_ja": "山口県周南市",
+   "address_from": "municipality",
+   "name_ja": "湯野温泉 芳山園",
+   "tattoo": "private_only",
+   "note_en": "Use private baths only. Confirm reservations and extra fees in advance.",
+   "source": "https://www.houzanen.com/en/",
+   "checked": "2026-12-27",
+   "visit": {
+    "row": 140,
+    "access": "dayVisit",
+    "hours": "貸切 11:00～20:00(電話で予約)/大浴場 11:00～21:00(最終受付20:00)",
+    "closed": "不定(月ごと。2026年12月は3・10・16・17・24日)",
+    "adult": "貸切 入浴料880円+貸切料2,200円(50分)/大浴場 平日1,100円・土日祝1,300円",
+    "source": "https://www.houzanen.com/en/",
+    "asOf": "2026-12-27"
+   }
+  },
+  {
+   "id": "tokushima-obokekyo-mannaka",
+   "region": "tokushima",
+   "name_en": "Obokekyo Mannaka",
+   "type": "resort_onsen",
+   "address_ja": "徳島県三好市",
+   "address_from": "municipality",
+   "name_ja": "峡谷の湯宿 大歩危峡まんなか",
+   "tattoo": "ng",
+   "note_en": "Tattoos are not allowed in the public bath.",
+   "source": "https://mannaka.co.jp/hotel/daytrip/",
+   "checked": "2026-12-26",
+   "visit": {
+    "row": 141,
+    "access": "dayVisit",
+    "hours": "日帰り 12:00～16:00(最終受付15:00)",
+    "closed": "記載なし",
+    "adult": "700円(中学生以上)",
+    "source": "https://mannaka.co.jp/hotel/daytrip/",
+    "asOf": "2026-12-26の写し"
+   }
+  },
+  {
+   "id": "tokushima-kamiyama-onsen",
+   "region": "tokushima",
+   "name_en": "Kamiyama Onsen",
+   "type": "day_onsen",
+   "address_ja": "徳島県神山町",
+   "address_from": "municipality",
+   "name_ja": "神山温泉",
+   "tattoo": "ng",
+   "note_en": "Tattoos are not allowed in the public bath.",
+   "source": "https://kamiyama-spa.com/onsen/",
+   "checked": "2026-12-27",
+   "visit": {
+    "row": 142,
+    "access": "dayVisit",
+    "hours": "10:00～20:00",
+    "closed": "毎月第4火曜日(祝日は営業)",
+    "adult": "680円",
+    "source": "https://kamiyama-spa.com/onsen/",
+    "asOf": "2026-12-27"
+   }
+  },
+  {
+   "id": "kagawa-ooedo-onsen-monogatari-hotel-reoma-no-mori",
+   "region": "kagawa",
+   "name_en": "Ooedo Onsen Monogatari Hotel Reoma no Mori",
+   "type": "resort_onsen",
+   "address_ja": "香川県丸亀市",
+   "address_from": "municipality",
+   "name_ja": "大江戸温泉物語 ホテルレオマの森",
+   "tattoo": "cover",
+   "note_en": "Use designated paid patches to cover completely. Check the two-patch limit before booking.",
+   "source": "https://www.ooedoonsen.jp/terms/?section=stay",
+   "checked": "2026-12-26",
+   "visit": {
+    "row": 143,
+    "access": "dayVisit",
+    "hours": "7:00～10:00、11:30～24:00(最終受付22:00)",
+    "closed": "記載なし",
+    "adult": "平日1,300円/土日祝1,300円/繁忙日1,500円",
+    "source": "https://www.ooedoonsen.jp/reomanomori/day_trip/",
+    "asOf": "2026-12-26の写し"
+   }
+  },
+  {
+   "id": "kagawa-kirara",
+   "region": "kagawa",
+   "name_en": "Kirara",
+   "type": "day_onsen",
+   "address_ja": "香川県高松市",
+   "address_from": "municipality",
+   "name_ja": "天然温泉きらら",
+   "tattoo": "ng",
+   "note_en": "Tattoos are not allowed in the public bath.",
+   "source": "https://www.kiraraonsen.com/",
+   "checked": "2026-12-27",
+   "visit": {
+    "row": 144,
+    "access": "dayVisit",
+    "hours": "6:00～24:00(最終受付23:00)",
+    "closed": "年中無休(第3火曜日は17時から)",
+    "adult": "750円(中学生以上)",
+    "source": "https://www.kiraraonsen.com/",
+    "asOf": "2026-12-27"
+   }
+  },
+  {
+   "id": "dogo-ooedo-onsen-monogatari-dogo",
+   "region": "dogo",
+   "name_en": "Ooedo Onsen Monogatari Dogo",
+   "type": "resort_onsen",
+   "address_ja": "愛媛県松山市",
+   "address_from": "municipality",
+   "name_ja": "大江戸温泉物語 道後",
+   "tattoo": "cover",
+   "note_en": "Use designated paid patches to cover completely. Check the two-patch limit before booking.",
+   "source": "https://www.ooedoonsen.jp/terms/?section=stay",
+   "checked": "2026-12-27",
+   "visit": {
+    "row": 145,
+    "access": "dayVisit",
+    "hours": "7:00～10:00、15:00～24:00(最終受付22:00)",
+    "closed": "記載なし",
+    "adult": "平日1,200円/土日祝1,600円/繁忙日1,800円",
+    "source": "https://www.ooedoonsen.jp/dogo/day_trip/",
+    "asOf": "2026-12-27"
+   }
+  },
+  {
+   "id": "kochi-tosa-pokapoka-onsen",
+   "region": "kochi",
+   "name_en": "Tosa Pokapoka Onsen",
+   "type": "day_onsen",
+   "address_ja": "高知県高知市",
+   "address_from": "municipality",
+   "name_ja": "土佐ぽかぽか温泉",
+   "tattoo": "ng",
+   "note_en": "Tattoos are not allowed in the public bath.",
+   "source": "https://pokaon-tosa.com/guide",
+   "checked": "2026-12-27",
+   "visit": {
+    "row": 146,
+    "access": "dayVisit",
+    "hours": "9:00～25:00(最終受付24:30)",
+    "closed": "第3木曜日",
+    "adult": "850円(中学生以上)",
+    "source": "https://pokaon-tosa.com/guide",
+    "asOf": "2026-12-27"
+   }
+  },
+  {
+   "id": "fukuoka-yunosaka-kurume-onsen",
+   "region": "fukuoka",
+   "name_en": "Yunosaka Kurume Onsen",
+   "type": "day_onsen",
+   "address_ja": "福岡県久留米市",
+   "address_from": "municipality",
+   "name_ja": "湯の坂 久留米温泉",
+   "tattoo": "ng",
+   "note_en": "Tattoos are not allowed in the public bath.",
+   "source": "https://kurume-onsen.com/wp/spa/",
+   "checked": "2026-12-27",
+   "visit": {
+    "row": 147,
+    "access": "dayVisit",
+    "hours": "月～土 10:00～深夜1:00／日 7:00～深夜1:00(最終受付24:00)",
+    "closed": "記載なし",
+    "adult": "3時間 平日880円・土日祝930円／一日 平日1,600円・土日祝1,800円",
+    "source": "https://kurume-onsen.com/wp/spa/",
+    "asOf": "2026-12-27"
+   }
+  },
+  {
+   "id": "fukuoka-otogi-no-mori",
+   "region": "fukuoka",
+   "name_en": "Otogi no Mori",
+   "type": "day_onsen",
+   "address_ja": "福岡県北九州市八幡西区",
+   "address_from": "municipality",
+   "name_ja": "本城天然温泉 おとぎの杜",
+   "tattoo": "ng",
+   "note_en": "Tattoos are not allowed in the public bath.",
+   "source": "https://otogi-mori.com/usecharge",
+   "checked": "2026-12-27",
+   "visit": {
+    "row": 148,
+    "access": "dayVisit",
+    "hours": "月～土 10:00～25:00／日 7:00～25:00(最終受付24:00)",
+    "closed": "記載なし(定休日の案内は画像で読めず)",
+    "adult": "平日1,080円・土日祝1,180円(朝風呂990円)",
+    "source": "https://otogi-mori.com/usecharge",
+    "asOf": "2026-12-27"
+   }
+  },
+  {
+   "id": "fukuoka-fuku-no-yu-kasuga",
+   "region": "fukuoka",
+   "name_en": "Fuku no Yu Kasuga",
+   "type": "day_onsen",
+   "address_ja": "福岡県春日市",
+   "address_from": "municipality",
+   "name_ja": "ふくの湯 春日店",
+   "tattoo": "ng",
+   "note_en": "Tattoos are not allowed in the public bath.",
+   "source": "https://www.fukunoyu.com/kasuga/",
+   "checked": "2026-12-27",
+   "visit": {
+    "row": 149,
+    "access": "dayVisit",
+    "hours": "9:00～翌3:00(最終受付 翌2:30)",
+    "closed": "年中無休",
+    "adult": "平日850円・土日祝950円",
+    "source": "https://www.fukunoyu.com/kasuga/fee/",
+    "asOf": "2026-12-27"
+   }
+  },
+  {
+   "id": "fukuoka-namiha-no-yu",
+   "region": "fukuoka",
+   "name_en": "Namiha no Yu",
+   "type": "day_onsen",
+   "address_ja": "福岡県福岡市博多区",
+   "address_from": "municipality",
+   "name_ja": "みなと温泉 波葉の湯",
+   "tattoo": "ng",
+   "note_en": "Tattoos are not allowed in the public bath.",
+   "source": "https://namiha.jp/info/",
+   "checked": "2026-12-26",
+   "visit": {
+    "row": 150,
+    "access": "dayVisit",
+    "hours": "10:00～23:00(最終受付22:15)",
+    "closed": "年中無休(年数回の設備点検休業あり)",
+    "adult": "平日1,150円・土日祝1,300円(中学生以上)",
+    "source": "https://namiha.jp/info/",
+    "asOf": "2026-12-26の写し"
+   }
+  },
+  {
+   "id": "fukuoka-nakagawa-seiryu",
+   "region": "fukuoka",
+   "name_en": "Nakagawa Seiryu",
+   "type": "day_onsen",
+   "address_ja": "福岡県那珂川市",
+   "address_from": "municipality",
+   "name_ja": "源泉野天風呂 那珂川清滝",
+   "tattoo": "ng",
+   "note_en": "Tattoos are not allowed in the public bath.",
+   "source": "https://www.nakagawaseiryu.jp/price.html",
+   "checked": "2026-12-26",
+   "visit": {
+    "row": 151,
+    "access": "dayVisit",
+    "hours": "10:00～23:00(最終入館22:00)",
+    "closed": "毎週木曜日",
+    "adult": "平日1,400円・土日祝1,600円＋入湯税70円",
+    "source": "https://www.nakagawaseiryu.jp/price.html",
+    "asOf": "2026-12-26の写し"
+   }
+  },
+  {
+   "id": "saga-saga-komorebi",
+   "region": "saga",
+   "name_en": "Saga Komorebi",
+   "type": "day_onsen",
+   "address_ja": "佐賀県佐賀市",
+   "address_from": "municipality",
+   "name_ja": "源泉掛け流し温泉 佐賀の湯処 こもれび",
+   "tattoo": "ng",
+   "note_en": "Tattoos are not allowed in the public bath.",
+   "source": "https://www.komorebi.spa/重要/刺青、タトゥーのある方の入館は一切お断りして/",
+   "checked": "2026-12-27",
+   "visit": {
+    "row": 152,
+    "access": "dayVisit",
+    "hours": "月～土 9:00～25:00／日祝・特別日 7:00～25:00(最終入館24:00)",
+    "closed": "年中無休(メンテナンス休館あり)",
+    "adult": "平日1,080円・土日祝1,280円",
+    "source": "https://www.komorebi.spa/guide/",
+    "asOf": "2026-12-27"
+   }
+  },
+  {
+   "id": "saga-ooedo-onsen-monogatari-ureshinokan",
+   "region": "saga",
+   "name_en": "Ooedo Onsen Monogatari Ureshinokan",
+   "type": "resort_onsen",
+   "address_ja": "佐賀県嬉野市",
+   "address_from": "municipality",
+   "name_ja": "大江戸温泉物語 嬉野館",
+   "tattoo": "cover",
+   "note_en": "Use designated paid patches to cover completely. Check the two-patch limit before booking.",
+   "source": "https://www.ooedoonsen.jp/terms/?section=stay",
+   "checked": "2026-12-26",
+   "visit": {
+    "row": 153,
+    "access": "dayVisit",
+    "hours": "7:00～10:00、15:00～24:00(最終受付22:00)",
+    "closed": "記載なし",
+    "adult": "平日750円/土日祝1,050円/繁忙日1,250円",
+    "source": "https://www.ooedoonsen.jp/ureshinokan/day_trip/",
+    "asOf": "2026-12-26の写し"
+   }
+  },
+  {
+   "id": "nagasaki-ooedo-onsen-monogatari-saikaibashi",
+   "region": "nagasaki",
+   "name_en": "Ooedo Onsen Monogatari Saikaibashi",
+   "type": "resort_onsen",
+   "address_ja": "長崎県佐世保市",
+   "address_from": "municipality",
+   "name_ja": "大江戸温泉物語 Premium 西海橋",
+   "tattoo": "cover",
+   "note_en": "Use designated paid patches to cover completely. Check the two-patch limit before booking.",
+   "source": "https://www.ooedoonsen.jp/terms/?section=stay",
+   "checked": "2026-12-27",
+   "visit": {
+    "row": 154,
+    "access": "dayVisit",
+    "hours": "7:00～10:00、15:00～24:00(最終受付22:00)",
+    "closed": "記載なし",
+    "adult": "平日800円/土日祝1,600円/繁忙日1,800円",
+    "source": "https://www.ooedoonsen.jp/saikaibashi/day_trip/",
+    "asOf": "2026-12-27"
+   }
+  },
+  {
+   "id": "nagasaki-ooedo-onsen-monogatari-hotel-ranpu",
+   "region": "nagasaki",
+   "name_en": "Ooedo Onsen Monogatari Hotel Ranpu",
+   "type": "resort_onsen",
+   "address_ja": "長崎県平戸市",
+   "address_from": "municipality",
+   "name_ja": "大江戸温泉物語 ホテル蘭風",
+   "tattoo": "cover",
+   "note_en": "Use designated paid patches to cover completely. Check the two-patch limit before booking.",
+   "source": "https://www.ooedoonsen.jp/terms/?section=stay",
+   "checked": "2026-12-27",
+   "visit": {
+    "row": 155,
+    "access": "dayVisit",
+    "hours": "7:00～10:00、15:00～24:00(最終受付22:00)",
+    "closed": "記載なし",
+    "adult": "平日700円/土日祝1,000円/繁忙日1,200円",
+    "source": "https://www.ooedoonsen.jp/ranpu/day_trip/",
+    "asOf": "2026-12-27"
+   }
+  },
+  {
+   "id": "nagasaki-ooedo-onsen-monogatari-unzen-toyokan",
+   "region": "nagasaki",
+   "name_en": "Ooedo Onsen Monogatari Unzen Toyokan",
+   "type": "resort_onsen",
+   "address_ja": "長崎県雲仙市",
+   "address_from": "municipality",
+   "name_ja": "大江戸温泉物語 雲仙東洋館",
+   "tattoo": "cover",
+   "note_en": "Use designated paid patches to cover completely. Check the two-patch limit before booking.",
+   "source": "https://www.ooedoonsen.jp/terms/?section=stay",
+   "checked": "2026-12-27",
+   "visit": {
+    "row": 156,
+    "access": "dayVisit",
+    "hours": "7:00～10:00、15:00～24:00(最終受付22:00)",
+    "closed": "記載なし",
+    "adult": "平日700円/土日祝1,000円/繁忙日1,200円",
+    "source": "https://www.ooedoonsen.jp/unzen-toyokan/day_trip/",
+    "asOf": "2026-12-27"
+   }
+  },
+  {
+   "id": "nagasaki-unzen-miyazaki-ryokan",
+   "region": "nagasaki",
+   "name_en": "Unzen Miyazaki Ryokan",
+   "type": "resort_onsen",
+   "address_ja": "長崎県雲仙市",
+   "address_from": "municipality",
+   "name_ja": "雲仙宮崎旅館",
+   "tattoo": "ng",
+   "note_en": "Tattoos are not allowed in the public bath.",
+   "source": "https://miyazaki-ryokan.co.jp/hotspring/",
+   "checked": "2026-12-27",
+   "visit": {
+    "row": 157,
+    "access": "guestsOnly",
+    "hours": "宿泊者 15:00～24:00／5:00～9:00",
+    "closed": "記載なし",
+    "adult": "宿泊者だけ",
+    "source": "https://miyazaki-ryokan.co.jp/hotspring/",
+    "asOf": "2026-12-27"
+   }
+  },
+  {
+   "id": "kumamoto-ooedo-onsen-monogatari-amakusa-hotel-kameya",
+   "region": "kumamoto",
+   "name_en": "Ooedo Onsen Monogatari Amakusa Hotel Kameya",
+   "type": "resort_onsen",
+   "address_ja": "熊本県上天草市",
+   "address_from": "municipality",
+   "name_ja": "大江戸温泉物語 天草ホテル亀屋",
+   "tattoo": "cover",
+   "note_en": "Use designated paid patches to cover completely. Check the two-patch limit before booking.",
+   "source": "https://www.ooedoonsen.jp/terms/?section=stay",
+   "checked": "2026-12-27",
+   "visit": {
+    "row": 158,
+    "access": "packageVisit",
+    "hours": "15:00～24:00(最終受付22:00)",
+    "closed": "記載なし",
+    "adult": "平日3,600円/土日祝4,300円/繁忙日6,200円(入浴付ディナーバイキング)",
+    "source": "https://www.ooedoonsen.jp/amakusa-kameya/day_trip/",
+    "asOf": "2026-12-27"
+   }
+  },
+  {
+   "id": "kumamoto-yumerindo",
+   "region": "kumamoto",
+   "name_en": "Yumerindo",
+   "type": "day_onsen",
+   "address_ja": "熊本県南小国町",
+   "address_from": "municipality",
+   "name_ja": "夢龍胆",
+   "tattoo": "conditional",
+   "note_en": "Only small fashion tattoos may be accepted. Declare in advance and be considerate of others.",
+   "source": "https://www.yumerindo.com/hot_spring/",
+   "checked": "2026-12-27",
+   "visit": {
+    "row": 159,
+    "access": "dayVisit",
+    "hours": "日帰り 8:30～19:00(18:30受付終了)",
+    "closed": "記載なし(月・金は集中清掃で日帰りは15:00まで不可)",
+    "adult": "660円",
+    "source": "https://www.yumerindo.com/hot_spring/",
+    "asOf": "2026-12-27"
+   }
+  },
+  {
+   "id": "kumamoto-ryokan-ichinoi",
+   "region": "kumamoto",
+   "name_en": "Ryokan Ichinoi",
+   "type": "resort_onsen",
+   "address_ja": "熊本県南小国町",
+   "address_from": "municipality",
+   "name_ja": "黒川温泉 旅館 壱の井",
+   "tattoo": "ok",
+   "note_en": "Tattoos permitted. Check access to individual baths before visiting.",
+   "source": "https://www.ichinoi.jp/faq/",
+   "checked": "2026-12-26",
+   "visit": {
+    "row": 160,
+    "access": "outdoorOnly",
+    "hours": "日帰り(露天風呂) 10:00～15:00",
+    "closed": "不定休(休館日の一覧あり)",
+    "adult": "600円",
+    "source": "https://www.ichinoi.jp/onsen-hopping/",
+    "asOf": "2026-12-26の写し"
+   }
+  },
+  {
+   "id": "kumamoto-kame-no-yu-by-hatago-inn",
+   "region": "kumamoto",
+   "name_en": "Kame no Yu by Hatago Inn",
+   "type": "day_onsen",
+   "address_ja": "熊本県熊本市東区",
+   "address_from": "municipality",
+   "name_ja": "亀の湯 by HATAGO INN",
+   "tattoo": "private_only",
+   "note_en": "Use private baths only. Confirm reservations and extra fees in advance.",
+   "source": "https://www.hatagoinn.com/kamenoyu/faq/",
+   "checked": "2026-12-27",
+   "visit": {
+    "row": 161,
+    "access": "dayVisit",
+    "hours": "貸切 11:00～22:00(最終受付21:00)／内湯 6:00～23:00・露天 11:00～22:30",
+    "closed": "定休日なし",
+    "adult": "貸切60分 2,300～4,000円／大浴場550円",
+    "source": "https://www.hatagoinn.com/kamenoyu/faq/",
+    "asOf": "2026-12-27"
+   }
+  },
+  {
+   "id": "kumamoto-the-blossom-kumamoto",
+   "region": "kumamoto",
+   "name_en": "The Blossom Kumamoto",
+   "type": "resort_onsen",
+   "address_ja": "熊本県熊本市西区",
+   "address_from": "municipality",
+   "name_ja": "THE BLOSSOM KUMAMOTO",
+   "tattoo": "cover",
+   "note_en": "Cover fully with 10 x 10 cm patches from reception, up to two per design.",
+   "source": "https://www.jrk-hotels.co.jp/wordpress/wp-content/uploads/2024/04/9936646faa4fbcc9a4d9ce64e68a37f9.pdf",
+   "checked": "2026-12-27",
+   "visit": {
+    "row": 162,
+    "access": "guestsOnly",
+    "hours": "宿泊者 15:00～25:00／翌6:00～10:00",
+    "closed": "記載なし",
+    "adult": "宿泊者だけ",
+    "source": "https://www.jrk-hotels.co.jp/en/Kumamoto/facilities/",
+    "asOf": "2026-12-27"
+   }
+  },
+  {
+   "id": "beppu-oyado-yunooka",
+   "region": "beppu",
+   "name_en": "Oyado Yunooka",
+   "type": "day_onsen",
+   "address_ja": "大分県別府市",
+   "address_from": "municipality",
+   "name_ja": "おやど 湯の丘",
+   "tattoo": "ok",
+   "note_en": "Tattoos permitted. Check access to individual baths before visiting.",
+   "source": "https://beppu-tourism.com/onsen/oyadoyunooka/",
+   "checked": "2026-12-27",
+   "visit": {
+    "row": 163,
+    "access": "dayVisit",
+    "hours": "10:00〜20:00(15時以降は要問合せ)",
+    "closed": "木曜",
+    "adult": "1室2500(4名まで)",
+    "source": "https://beppu-tourism.com/onsen/oyadoyunooka/",
+    "asOf": "2026-12-27"
+   }
+  },
+  {
+   "id": "beppu-myoban-yunosato",
+   "region": "beppu",
+   "name_en": "Myoban Yunosato",
+   "type": "day_onsen",
+   "address_ja": "大分県別府市",
+   "address_from": "municipality",
+   "name_ja": "みょうばん湯の里",
+   "tattoo": "ok",
+   "note_en": "Tattoos permitted. Check access to individual baths before visiting.",
+   "source": "https://beppu-tourism.com/onsen/myoban-yunosato/",
+   "checked": "2026-12-27",
+   "visit": {
+    "row": 164,
+    "access": "dayVisit",
+    "hours": "大露天岩風呂・内湯 10:00〜20:00(受付19:00まで)/貸切湯 10:00〜19:00(受付18:00まで)",
+    "closed": "年中無休",
+    "adult": "800(貸切湯は1時間2000〜)",
+    "source": "https://beppu-tourism.com/onsen/myoban-yunosato/",
+    "asOf": "2026-12-27"
+   }
+  },
+  {
+   "id": "beppu-yume-hinoki-daibutsu-onsen",
+   "region": "beppu",
+   "name_en": "Yume Hinoki Daibutsu Onsen",
+   "type": "public_bath",
+   "address_ja": "大分県別府市",
+   "address_from": "municipality",
+   "name_ja": "ゆめひのきの湯 大仏温泉",
+   "tattoo": "ok",
+   "note_en": "Tattoos permitted. Check access to individual baths before visiting.",
+   "source": "https://beppu-tourism.com/onsen/yumehinokinoyu/",
+   "checked": "2026-12-09",
+   "visit": {
+    "row": 165,
+    "access": "dayVisit",
+    "hours": "11:30〜17:30(貸切予約制。当日の電話受付は15:30まで)",
+    "closed": "不定休",
+    "adult": "碧の湯800/茜の湯600(45分・貸切)",
+    "source": "https://beppu-tourism.com/onsen/yumehinokinoyu/",
+    "asOf": "2026-12-09の写し"
+   }
+  },
+  {
+   "id": "beppu-kamitanoyu-kunititen-onsen",
+   "region": "beppu",
+   "name_en": "Kamitanoyu Kunititen Onsen",
+   "type": "public_bath",
+   "address_ja": "大分県別府市",
+   "address_from": "municipality",
+   "name_ja": "上田の湯九日天温泉",
+   "tattoo": "ok",
+   "note_en": "Tattoos permitted. Check access to individual baths before visiting.",
+   "source": "https://beppu-tourism.com/onsen/kamitanoyu-kunititen-onsen/",
+   "checked": "2026-11-21",
+   "visit": {
+    "row": 166,
+    "access": "dayVisit",
+    "hours": "6:30〜10:30/14:00〜22:00",
+    "closed": "年1回(不定休)",
+    "adult": "150(大人の区分の記載なし)",
+    "source": "https://beppu-tourism.com/onsen/kamitanoyu-kunititen-onsen/",
+    "asOf": "2026-11-21の写し"
+   }
+  },
+  {
+   "id": "beppu-furosen",
+   "region": "beppu",
+   "name_en": "Furosen",
+   "type": "public_bath",
+   "address_ja": "大分県別府市",
+   "address_from": "municipality",
+   "name_ja": "不老泉",
+   "tattoo": "ok",
+   "note_en": "Tattoos permitted. Check access to individual baths before visiting.",
+   "source": "https://beppu-tourism.com/onsen/furousen/",
+   "checked": "2026-12-27",
+   "visit": {
+    "row": 167,
+    "access": "dayVisit",
+    "hours": "6:30〜22:30(14:00〜15:00は清掃で入浴不可)",
+    "closed": "第1月曜(祝日のときは変更の場合あり)",
+    "adult": "300(中学生以上)",
+    "source": "https://beppu-tourism.com/onsen/furousen/",
+    "asOf": "2026-12-27"
+   }
+  },
+  {
+   "id": "beppu-kiyosen",
+   "region": "beppu",
+   "name_en": "Kiyosen",
+   "type": "public_bath",
+   "address_ja": "大分県別府市",
+   "address_from": "municipality",
+   "name_ja": "亀陽泉",
+   "tattoo": "ok",
+   "note_en": "Tattoos permitted. Check access to individual baths before visiting.",
+   "source": "https://beppu-tourism.com/onsen/kiyosen/",
+   "checked": "2026-12-27",
+   "visit": {
+    "row": 168,
+    "access": "dayVisit",
+    "hours": "6:30〜22:30(14:00〜15:00は清掃で入浴不可)",
+    "closed": "第1水曜(祝日の場合翌日)",
+    "adult": "250(中学生以上)",
+    "source": "https://beppu-tourism.com/onsen/kiyosen/",
+    "asOf": "2026-12-27"
+   }
+  },
+  {
+   "id": "beppu-okata-no-yu",
+   "region": "beppu",
+   "name_en": "Okata no Yu",
+   "type": "public_bath",
+   "address_ja": "大分県別府市",
+   "address_from": "municipality",
+   "name_ja": "別府大平山温泉 おかたの湯",
+   "tattoo": "ok",
+   "note_en": "Tattoos permitted. Check access to individual baths before visiting.",
+   "source": "https://beppu-tourism.com/onsen/okatano-yu/",
+   "checked": "2026-12-27",
+   "visit": {
+    "row": 169,
+    "access": "dayVisit",
+    "hours": "平日11:00〜23:00/土日祝9:00〜23:00(受付22:00まで。待ち時間が1時間の場合は21時受付終了)",
+    "closed": "不定休(年に数日あり)",
+    "adult": "60分1800〜(1室)",
+    "source": "https://beppu-tourism.com/onsen/okatano-yu/",
+    "asOf": "2026-12-27"
+   }
+  },
+  {
+   "id": "beppu-beppu-onsen-hoyoland",
+   "region": "beppu",
+   "name_en": "Beppu Onsen Hoyoland",
+   "type": "public_bath",
+   "address_ja": "大分県別府市",
+   "address_from": "municipality",
+   "name_ja": "別府温泉保養ランド",
+   "tattoo": "ok",
+   "note_en": "Tattoos permitted. Check access to individual baths before visiting.",
+   "source": "https://beppu-tourism.com/onsen/beppu-onsen-hoyo-rando/",
+   "checked": "2026-12-27",
+   "visit": {
+    "row": 170,
+    "access": "dayVisit",
+    "hours": "9:00〜20:00",
+    "closed": "なし",
+    "adult": "1500",
+    "source": "https://beppu-tourism.com/onsen/beppu-onsen-hoyo-rando/",
+    "asOf": "2026-12-27"
+   }
+  },
+  {
+   "id": "beppu-yamanami-no-yu",
+   "region": "beppu",
+   "name_en": "Yamanami no Yu",
+   "type": "public_bath",
+   "address_ja": "大分県別府市",
+   "address_from": "municipality",
+   "name_ja": "別府鉄輪温泉やまなみの湯",
+   "tattoo": "ok",
+   "note_en": "Tattoos permitted. Check access to individual baths before visiting.",
+   "source": "https://beppu-tourism.com/onsen/beppukannawaonsen-yamanaminoyu/",
+   "checked": "2026-12-01",
+   "visit": {
+    "row": 171,
+    "access": "dayVisit",
+    "hours": "12:00〜翌8:40",
+    "closed": "なし",
+    "adult": "平日630/休日780(中学生以上。家族風呂60分は平日2300・休日2600)",
+    "source": "https://beppu-tourism.com/onsen/beppukannawaonsen-yamanaminoyu/",
+    "asOf": "2026-12-01の写し"
+   }
+  },
+  {
+   "id": "beppu-kitamatogahama-onsen",
+   "region": "beppu",
+   "name_en": "Kitamatogahama Onsen",
+   "type": "public_bath",
+   "address_ja": "大分県別府市",
+   "address_from": "municipality",
+   "name_ja": "北的ヶ浜町温泉",
+   "tattoo": "ok",
+   "note_en": "Tattoos permitted. Check access to individual baths before visiting.",
+   "source": "https://beppu-tourism.com/onsen/kitamatogahama-onsen/",
+   "checked": "2026-12-27",
+   "visit": {
+    "row": 172,
+    "access": "dayVisit",
+    "hours": "6:30〜22:00",
+    "closed": "第1・第3水曜",
+    "adult": "100(大人の区分の記載なし)",
+    "source": "https://beppu-tourism.com/onsen/kitamatogahama-onsen/",
+    "asOf": "2026-12-27"
+   }
+  },
+  {
+   "id": "beppu-minamimatogahama-onsen",
+   "region": "beppu",
+   "name_en": "Minamimatogahama Onsen",
+   "type": "public_bath",
+   "address_ja": "大分県別府市",
+   "address_from": "municipality",
+   "name_ja": "南的ヶ浜温泉",
+   "tattoo": "ok",
+   "note_en": "Tattoos permitted. Check access to individual baths before visiting.",
+   "source": "https://beppu-tourism.com/onsen/minamimatogahama-onsen/",
+   "checked": "2026-12-27",
+   "visit": {
+    "row": 173,
+    "access": "dayVisit",
+    "hours": "11:00〜22:00",
+    "closed": "第1・第3日曜",
+    "adult": "200(大人の区分の記載なし)",
+    "source": "https://beppu-tourism.com/onsen/minamimatogahama-onsen/",
+    "asOf": "2026-12-27"
+   }
+  },
+  {
+   "id": "beppu-jigokubaru-onsen",
+   "region": "beppu",
+   "name_en": "Jigokubaru Onsen",
+   "type": "public_bath",
+   "address_ja": "大分県別府市",
+   "address_from": "municipality",
+   "name_ja": "地獄原温泉",
+   "tattoo": "ok",
+   "note_en": "Tattoos permitted. Check access to individual baths before visiting.",
+   "source": "https://beppu-tourism.com/onsen/jigokubaru-onsen/",
+   "checked": "2026-12-27",
+   "visit": {
+    "row": 174,
+    "access": "dayVisit",
+    "hours": "10:00〜17:00",
+    "closed": "なし",
+    "adult": "100(大人の区分の記載なし)",
+    "source": "https://beppu-tourism.com/onsen/jigokubaru-onsen/",
+    "asOf": "2026-12-27"
+   }
+  },
+  {
+   "id": "beppu-ooedo-onsen-monogatari-hotel-fugetsu",
+   "region": "beppu",
+   "name_en": "Ooedo Onsen Monogatari Hotel Fugetsu",
+   "type": "resort_onsen",
+   "address_ja": "大分県別府市",
+   "address_from": "municipality",
+   "name_ja": "大江戸温泉物語 Premium ホテル風月",
+   "tattoo": "cover",
+   "note_en": "Use designated paid patches to cover completely. Check the two-patch limit before booking.",
+   "source": "https://www.ooedoonsen.jp/terms/?section=stay",
+   "checked": "2026-12-27",
+   "visit": {
+    "row": 175,
+    "access": "dayVisit",
+    "hours": "7:00～10:00、15:00～24:00(最終受付22:00)",
+    "closed": "記載なし",
+    "adult": "平日1,200円/土日祝1,760円/繁忙日1,960円",
+    "source": "https://www.ooedoonsen.jp/fugetsu/day_trip/",
+    "asOf": "2026-12-27"
+   }
+  },
+  {
+   "id": "beppu-ooedo-onsen-monogatari-beppu-seifu",
+   "region": "beppu",
+   "name_en": "Ooedo Onsen Monogatari Beppu Seifu",
+   "type": "resort_onsen",
+   "address_ja": "大分県別府市",
+   "address_from": "municipality",
+   "name_ja": "大江戸温泉物語 別府清風",
+   "tattoo": "cover",
+   "note_en": "Use designated paid patches to cover completely. Check the two-patch limit before booking.",
+   "source": "https://www.ooedoonsen.jp/terms/?section=stay",
+   "checked": "2026-12-27",
+   "visit": {
+    "row": 176,
+    "access": "packageVisit",
+    "hours": "15:00～24:00(最終受付22:00)",
+    "closed": "記載なし",
+    "adult": "平日3,600円/土日祝4,300円/繁忙日6,200円(入浴付ディナーバイキング)",
+    "source": "https://www.ooedoonsen.jp/beppu/day_trip/",
+    "asOf": "2026-12-27"
+   }
+  },
+  {
+   "id": "beppu-oku-myoban-sanso",
+   "region": "beppu",
+   "name_en": "Oku Myoban Sanso",
+   "type": "resort_onsen",
+   "address_ja": "大分県別府市",
+   "address_from": "municipality",
+   "name_ja": "奥みょうばん山荘",
+   "tattoo": "ok",
+   "note_en": "Tattoos permitted. Check access to individual baths before visiting.",
+   "source": "https://beppu-tourism.com/onsen/okumyobansanso/",
+   "checked": "2026-12-27",
+   "visit": {
+    "row": 177,
+    "access": "dayVisit",
+    "hours": "10:00〜20:00",
+    "closed": "平日の火曜",
+    "adult": "600(税込・1時間まで・一人当たり)",
+    "source": "https://beppu-tourism.com/onsen/okumyobansanso/",
+    "asOf": "2026-12-27"
+   }
+  },
+  {
+   "id": "beppu-kotobuki-onsen",
+   "region": "beppu",
+   "name_en": "Kotobuki Onsen",
+   "type": "public_bath",
+   "address_ja": "大分県別府市",
+   "address_from": "municipality",
+   "name_ja": "寿温泉",
+   "tattoo": "ok",
+   "note_en": "Tattoos permitted. Check access to individual baths before visiting.",
+   "source": "https://beppu-tourism.com/onsen/kotobuki-onsen/",
+   "checked": "2026-12-27",
+   "visit": {
+    "row": 178,
+    "access": "dayVisit",
+    "hours": "13:00〜深夜0:00",
+    "closed": "不定",
+    "adult": "300(大人の区分の記載なし)",
+    "source": "https://beppu-tourism.com/onsen/kotobuki-onsen/",
+    "asOf": "2026-12-27"
+   }
+  },
+  {
+   "id": "beppu-onyado-nono-beppu",
+   "region": "beppu",
+   "name_en": "Onyado Nono Beppu",
+   "type": "resort_onsen",
+   "address_ja": "大分県別府市",
+   "address_from": "municipality",
+   "name_ja": "御宿 野乃 別府",
+   "tattoo": "ng",
+   "note_en": "Tattoos are not allowed in the public bath.",
+   "source": "https://dormy-hotels.com/dormyinn/hotels/nono_beppu/spa/",
+   "checked": "2026-12-26",
+   "visit": {
+    "row": 179,
+    "access": "guestsOnly",
+    "hours": "宿泊者 15:00～翌10:00",
+    "closed": "記載なし",
+    "adult": "宿泊者だけ",
+    "source": "https://dormy-hotels.com/dormyinn/hotels/nono_beppu/faq",
+    "asOf": "2026-12-26の写し"
+   }
+  },
+  {
+   "id": "beppu-aratama-ryokan",
+   "region": "beppu",
+   "name_en": "Aratama Ryokan",
+   "type": "resort_onsen",
+   "address_ja": "大分県別府市",
+   "address_from": "municipality",
+   "name_ja": "新玉旅館",
+   "tattoo": "ok",
+   "note_en": "Tattoos permitted. Check access to individual baths before visiting.",
+   "source": "https://beppu-tourism.com/onsen/aratama-ryokan/",
+   "checked": "2026-12-27",
+   "visit": {
+    "row": 180,
+    "access": "dayVisit",
+    "hours": "12:30〜15:30(前日までの要予約)",
+    "closed": "不定休",
+    "adult": "貸切風呂 1名1500/2名2000",
+    "source": "https://beppu-tourism.com/onsen/aratama-ryokan/",
+    "asOf": "2026-12-27"
+   }
+  },
+  {
+   "id": "beppu-hinode-onsen",
+   "region": "beppu",
+   "name_en": "Hinode Onsen",
+   "type": "public_bath",
+   "address_ja": "大分県別府市",
+   "address_from": "municipality",
+   "name_ja": "日の出温泉",
+   "tattoo": "ok",
+   "note_en": "Tattoos permitted. Check access to individual baths before visiting.",
+   "source": "https://beppu-tourism.com/onsen/hinode-onsen/",
+   "checked": "2026-12-27",
+   "visit": {
+    "row": 181,
+    "access": "dayVisit",
+    "hours": "7:00〜12:00/14:30〜23:00",
+    "closed": "なし",
+    "adult": "200(大人の区分の記載なし)",
+    "source": "https://beppu-tourism.com/onsen/hinode-onsen/",
+    "asOf": "2026-12-27"
+   }
+  },
+  {
+   "id": "beppu-myoban-yama-no-yu",
+   "region": "beppu",
+   "name_en": "Myoban Yama no Yu",
+   "type": "public_bath",
+   "address_ja": "大分県別府市",
+   "address_from": "municipality",
+   "name_ja": "明礬山の湯",
+   "tattoo": "ok",
+   "note_en": "Tattoos permitted. Check access to individual baths before visiting.",
+   "source": "https://beppu-tourism.com/onsen/myoban-yamanoyu/",
+   "checked": "2026-12-27",
+   "visit": {
+    "row": 182,
+    "access": "closedNow",
+    "hours": "休業中(休業前の案内:展望岩風呂13:00〜19:00・最終受付18:00/家族風呂13:00〜19:30・最終受付18:30)",
+    "closed": "休業中(休業前の案内:毎週火曜、祝祭日なら翌日)",
+    "adult": "休業中(休業前の案内:展望風呂500/貸切家族風呂1時間1500)",
+    "source": "https://beppu-tourism.com/onsen/myoban-yamanoyu/",
+    "asOf": "2026-12-27"
+   }
+  },
+  {
+   "id": "beppu-suehiro-onsen",
+   "region": "beppu",
+   "name_en": "Suehiro Onsen",
+   "type": "public_bath",
+   "address_ja": "大分県別府市",
+   "address_from": "municipality",
+   "name_ja": "末広温泉",
+   "tattoo": "ok",
+   "note_en": "Tattoos permitted. Check access to individual baths before visiting.",
+   "source": "https://beppu-tourism.com/onsen/suehiro-onsen/",
+   "checked": "2026-12-08",
+   "visit": {
+    "row": 183,
+    "access": "dayVisit",
+    "hours": "7:00〜11:00/14:00〜22:00",
+    "closed": "毎月15日",
+    "adult": "200(学生は半額)",
+    "source": "https://beppu-tourism.com/onsen/suehiro-onsen/",
+    "asOf": "2026-12-08の写し"
+   }
+  },
+  {
+   "id": "beppu-mori-no-yu-resort",
+   "region": "beppu",
+   "name_en": "Mori no Yu Resort",
+   "type": "resort_onsen",
+   "address_ja": "大分県別府市",
+   "address_from": "municipality",
+   "name_ja": "杜の湯リゾート",
+   "tattoo": "ok",
+   "note_en": "Tattoos permitted. Check access to individual baths before visiting.",
+   "source": "https://beppu-tourism.com/onsen/morinoyu-resort/",
+   "checked": "2026-12-27",
+   "visit": {
+    "row": 184,
+    "access": "dayVisit",
+    "hours": "4〜10月 15:00〜22:00(最終入場21:30)/11〜3月 15:00〜21:00(最終入場20:30)",
+    "closed": "不定(天候で臨時休業あり)",
+    "adult": "1300(風呂のみ)/2500(サウナ付き)",
+    "source": "https://beppu-tourism.com/onsen/morinoyu-resort/",
+    "asOf": "2026-12-27"
+   }
+  },
+  {
+   "id": "beppu-higashimachi-onsen",
+   "region": "beppu",
+   "name_en": "Higashimachi Onsen",
+   "type": "public_bath",
+   "address_ja": "大分県別府市",
+   "address_from": "municipality",
+   "name_ja": "東町温泉",
+   "tattoo": "ok",
+   "note_en": "Tattoos permitted. Check access to individual baths before visiting.",
+   "source": "https://beppu-tourism.com/onsen/higashimati-onsen/",
+   "checked": "2026-11-11",
+   "visit": {
+    "row": 185,
+    "access": "dayVisit",
+    "hours": "5:30〜22:45",
+    "closed": "なし(大雨の場合は入浴できないことあり)",
+    "adult": "200(大人の区分の記載なし)",
+    "source": "https://beppu-tourism.com/onsen/higashimati-onsen/",
+    "asOf": "2026-11-11の写し"
+   }
+  },
+  {
+   "id": "beppu-sakurayu",
+   "region": "beppu",
+   "name_en": "Sakurayu",
+   "type": "public_bath",
+   "address_ja": "大分県別府市",
+   "address_from": "municipality",
+   "name_ja": "桜湯",
+   "tattoo": "ok",
+   "note_en": "Tattoos permitted. Check access to individual baths before visiting.",
+   "source": "https://beppu-tourism.com/onsen/sakurayu/",
+   "checked": "2026-12-27",
+   "visit": {
+    "row": 186,
+    "access": "dayVisit",
+    "hours": "平日11:00〜24:00/土日祝10:00〜25:00(大浴場の最終受付22:00、家族風呂の受付は閉店1時間前)",
+    "closed": "年中無休",
+    "adult": "大浴場 平日500/土日祝700(家族風呂1時間2000〜3000。大型連休料金あり)",
+    "source": "https://www.sakurayu.net/",
+    "asOf": "2026-12-27"
+   }
+  },
+  {
+   "id": "beppu-baien-onsen",
+   "region": "beppu",
+   "name_en": "Baien Onsen",
+   "type": "public_bath",
+   "address_ja": "大分県別府市",
+   "address_from": "municipality",
+   "name_ja": "梅園温泉",
+   "tattoo": "ok",
+   "note_en": "Tattoos permitted. Check access to individual baths before visiting.",
+   "source": "https://beppu-tourism.com/onsen/umezono-onsen/",
+   "checked": "2026-12-08",
+   "visit": {
+    "row": 187,
+    "access": "dayVisit",
+    "hours": "11:00〜22:00",
+    "closed": "第4金曜",
+    "adult": "300(一般。会員は200)",
+    "source": "https://beppu-tourism.com/onsen/umezono-onsen/",
+    "asOf": "2026-12-08の写し"
+   }
+  },
+  {
+   "id": "beppu-nageshi-onsen",
+   "region": "beppu",
+   "name_en": "Nageshi Onsen",
+   "type": "public_bath",
+   "address_ja": "大分県別府市",
+   "address_from": "municipality",
+   "name_ja": "永石温泉",
+   "tattoo": "ok",
+   "note_en": "Tattoos permitted. Check access to individual baths before visiting.",
+   "source": "https://beppu-tourism.com/onsen/nageshi-onsen/",
+   "checked": "2026-12-27",
+   "visit": {
+    "row": 188,
+    "access": "dayVisit",
+    "hours": "6:30〜22:30(14:00〜15:00は清掃で入浴不可)",
+    "closed": "第2火曜(祝日のときは変更の場合あり)",
+    "adult": "200(中学生以上)",
+    "source": "https://beppu-tourism.com/onsen/nageshi-onsen/",
+    "asOf": "2026-12-27"
+   }
+  },
+  {
+   "id": "beppu-hamada-onsen",
+   "region": "beppu",
+   "name_en": "Hamada Onsen",
+   "type": "public_bath",
+   "address_ja": "大分県別府市",
+   "address_from": "municipality",
+   "name_ja": "浜田温泉",
+   "tattoo": "ok",
+   "note_en": "Tattoos permitted. Check access to individual baths before visiting.",
+   "source": "https://beppu-tourism.com/onsen/hamada-onsen/",
+   "checked": "2026-12-23",
+   "visit": {
+    "row": 189,
+    "access": "dayVisit",
+    "hours": "6:30〜22:30(14:00〜15:00は清掃で入浴不可)",
+    "closed": "第1木曜(祝日のときは変更の場合あり)",
+    "adult": "200(中学生以上)",
+    "source": "https://beppu-tourism.com/onsen/hamada-onsen/",
+    "asOf": "2026-12-23の写し"
+   }
+  },
+  {
+   "id": "beppu-hamawaki-onsen",
+   "region": "beppu",
+   "name_en": "Hamawaki Onsen",
+   "type": "public_bath",
+   "address_ja": "大分県別府市",
+   "address_from": "municipality",
+   "name_ja": "浜脇温泉",
+   "tattoo": "ok",
+   "note_en": "Tattoos permitted. Check access to individual baths before visiting.",
+   "source": "https://beppu-tourism.com/onsen/hamawaki-onsen/",
+   "checked": "2026-12-01",
+   "visit": {
+    "row": 190,
+    "access": "dayVisit",
+    "hours": "6:30〜25:00(14:00〜15:00は清掃で入浴不可)",
+    "closed": "第3月曜(祝日のときは変更の場合あり)",
+    "adult": "200(中学生以上)",
+    "source": "https://beppu-tourism.com/onsen/hamawaki-onsen/",
+    "asOf": "2026-12-01の写し"
+   }
+  },
+  {
+   "id": "beppu-kaimonji-onsen",
+   "region": "beppu",
+   "name_en": "Kaimonji Onsen",
+   "type": "public_bath",
+   "address_ja": "大分県別府市",
+   "address_from": "municipality",
+   "name_ja": "海門寺温泉",
+   "tattoo": "ok",
+   "note_en": "Tattoos permitted. Check access to individual baths before visiting.",
+   "source": "https://beppu-tourism.com/onsen/kankaiji-onsen/",
+   "checked": "2026-12-27",
+   "visit": {
+    "row": 191,
+    "access": "dayVisit",
+    "hours": "6:30〜22:30(14:00〜15:00は清掃で入浴不可)",
+    "closed": "第2月曜(祝日のときは変更の場合あり)",
+    "adult": "250(中学生以上)",
+    "source": "https://beppu-tourism.com/onsen/kankaiji-onsen/",
+    "asOf": "2026-12-27"
+   }
+  },
+  {
+   "id": "beppu-shibu-no-yu",
+   "region": "beppu",
+   "name_en": "Shibu no Yu",
+   "type": "public_bath",
+   "address_ja": "大分県別府市",
+   "address_from": "municipality",
+   "name_ja": "渋の湯",
+   "tattoo": "ok",
+   "note_en": "Tattoos permitted. Check access to individual baths before visiting.",
+   "source": "https://beppu-tourism.com/onsen/shibunoyu/",
+   "checked": "2026-12-24",
+   "visit": {
+    "row": 192,
+    "access": "dayVisit",
+    "hours": "6:30〜21:00(最終入場20:30)",
+    "closed": "なし",
+    "adult": "100(必ずコインロッカーを利用)",
+    "source": "https://beppu-tourism.com/onsen/shibunoyu/",
+    "asOf": "2026-12-24の写し"
+   }
+  },
+  {
+   "id": "beppu-yumotoya-ryokan",
+   "region": "beppu",
+   "name_en": "Yumotoya Ryokan",
+   "type": "resort_onsen",
+   "address_ja": "大分県別府市",
+   "address_from": "municipality",
+   "name_ja": "湯元屋旅館",
+   "tattoo": "ok",
+   "note_en": "Tattoos permitted. Check access to individual baths before visiting.",
+   "source": "https://beppu-tourism.com/onsen/yumotoya-ryokan/",
+   "checked": "2026-12-27",
+   "visit": {
+    "row": 193,
+    "access": "dayVisit",
+    "hours": "10:00〜14:00(受付13:30まで)",
+    "closed": "不定休",
+    "adult": "500(貸切50分・1名あたり)",
+    "source": "https://beppu-tourism.com/onsen/yumotoya-ryokan/",
+    "asOf": "2026-12-27"
+   }
+  },
+  {
+   "id": "beppu-yuya-ebisu",
+   "region": "beppu",
+   "name_en": "Yuya Ebisu",
+   "type": "public_bath",
+   "address_ja": "大分県別府市",
+   "address_from": "municipality",
+   "name_ja": "湯屋えびす",
+   "tattoo": "ok",
+   "note_en": "Tattoos permitted. Check access to individual baths before visiting.",
+   "source": "https://beppu-tourism.com/onsen/yuya-ebisu/",
+   "checked": "2026-11-08",
+   "visit": {
+    "row": 194,
+    "access": "dayVisit",
+    "hours": "大浴場 10:00〜22:00(最終受付21:00)/貸切露天 平日11:00〜20:00・土日祝と大型連休10:00〜20:00(最終受付19:00)",
+    "closed": "不定休(月に一度メンテナンス休み)",
+    "adult": "1300(大浴場。貸切露天1時間は平日2300/2000・休日2500)",
+    "source": "https://beppu-tourism.com/onsen/yuya-ebisu/",
+    "asOf": "2026-11-08の写し"
+   }
+  },
+  {
+   "id": "beppu-yuyama-no-sato-wasabito",
+   "region": "beppu",
+   "name_en": "Yuyama no Sato Wasabito",
+   "type": "public_bath",
+   "address_ja": "大分県別府市",
+   "address_from": "municipality",
+   "name_ja": "湯山の里 和さび人",
+   "tattoo": "ok",
+   "note_en": "Tattoos permitted. Check access to individual baths before visiting.",
+   "source": "https://beppu-tourism.com/onsen/yuyamanosato-wasabijin/",
+   "checked": "2026-12-27",
+   "visit": {
+    "row": 195,
+    "access": "dayVisit",
+    "hours": "10:00〜15:00(要予約)",
+    "closed": "木曜・年末年始",
+    "adult": "1名40分3000/2名75分は1名あたり3000/3名60分3000",
+    "source": "https://beppu-tourism.com/onsen/yuyamanosato-wasabijin/",
+    "asOf": "2026-12-27"
+   }
+  },
+  {
+   "id": "beppu-yuyama-no-sato-onsen",
+   "region": "beppu",
+   "name_en": "Yuyama no Sato Onsen",
+   "type": "public_bath",
+   "address_ja": "大分県別府市",
+   "address_from": "municipality",
+   "name_ja": "湯山の里温泉",
+   "tattoo": "ok",
+   "note_en": "Tattoos permitted. Check access to individual baths before visiting.",
+   "source": "https://beppu-tourism.com/onsen/yuyamanosatoonsen/",
+   "checked": "2026-12-27",
+   "visit": {
+    "row": 196,
+    "access": "dayVisit",
+    "hours": "9:00〜受付17:00(事務所横の家族風呂は20:00まで。日が沈むと営業終了)",
+    "closed": "不定休",
+    "adult": "900(露天風呂)/家族湯60分1500〜2500",
+    "source": "https://beppu-tourism.com/onsen/yuyamanosatoonsen/",
+    "asOf": "2026-12-27"
+   }
+  },
+  {
+   "id": "beppu-utopia-hamawaki",
+   "region": "beppu",
+   "name_en": "Utopia Hamawaki",
+   "type": "public_bath",
+   "address_ja": "大分県別府市",
+   "address_from": "municipality",
+   "name_ja": "湯都ピア浜脇",
+   "tattoo": "ok",
+   "note_en": "Tattoos permitted. Check access to individual baths before visiting.",
+   "source": "https://beppu-tourism.com/onsen/yuto-pier-hamawaki/",
+   "checked": "2026-12-27",
+   "visit": {
+    "row": 197,
+    "access": "dayVisit",
+    "hours": "10:00〜22:00(最終受付21:00)",
+    "closed": "毎週火曜(祝日の場合は翌日)",
+    "adult": "700(中学生以上)",
+    "source": "https://beppu-tourism.com/onsen/yuto-pier-hamawaki/",
+    "asOf": "2026-12-27"
+   }
+  },
+  {
+   "id": "beppu-teruyu-onsen",
+   "region": "beppu",
+   "name_en": "Teruyu Onsen",
+   "type": "public_bath",
+   "address_ja": "大分県別府市",
+   "address_from": "municipality",
+   "name_ja": "照湯温泉",
+   "tattoo": "ok",
+   "note_en": "Tattoos permitted. Check access to individual baths before visiting.",
+   "source": "https://beppu-tourism.com/onsen/teruyu-onsen/",
+   "checked": "2026-12-27",
+   "visit": {
+    "row": 198,
+    "access": "dayVisit",
+    "hours": "9:00〜21:00",
+    "closed": "なし",
+    "adult": "300(大人の区分の記載なし)",
+    "source": "https://beppu-tourism.com/onsen/teruyu-onsen/",
+    "asOf": "2026-12-27"
+   }
+  },
+  {
+   "id": "beppu-tanoyu-onsen",
+   "region": "beppu",
+   "name_en": "Tanoyu Onsen",
+   "type": "public_bath",
+   "address_ja": "大分県別府市",
+   "address_from": "municipality",
+   "name_ja": "田の湯温泉",
+   "tattoo": "ok",
+   "note_en": "Tattoos permitted. Check access to individual baths before visiting.",
+   "source": "https://beppu-tourism.com/onsen/tanoyu-onsen/",
+   "checked": "2026-12-27",
+   "visit": {
+    "row": 199,
+    "access": "dayVisit",
+    "hours": "6:30〜22:30(14:00〜15:00は清掃で入浴不可)",
+    "closed": "第1火曜(祝日のときは変更の場合あり)",
+    "adult": "200(中学生以上)",
+    "source": "https://beppu-tourism.com/onsen/tanoyu-onsen/",
+    "asOf": "2026-12-27"
+   }
+  },
+  {
+   "id": "beppu-shiraito-no-taki-onsen",
+   "region": "beppu",
+   "name_en": "Shiraito no Taki Onsen",
+   "type": "public_bath",
+   "address_ja": "大分県別府市",
+   "address_from": "municipality",
+   "name_ja": "白糸の滝温泉",
+   "tattoo": "ok",
+   "note_en": "Tattoos permitted. Check access to individual baths before visiting.",
+   "source": "https://beppu-tourism.com/onsen/shiraitonotaki-onsen/",
+   "checked": "2026-12-27",
+   "visit": {
+    "row": 200,
+    "access": "dayVisit",
+    "hours": "10:30〜20:00",
+    "closed": "毎週木曜(天候不順は要確認)",
+    "adult": "50分 平日1000/土日祝1500/大型連休・お盆・年末年始2000(大人2人と小学生以下3人まで。平日は1人追加ごとに+500)",
+    "source": "https://beppu-tourism.com/onsen/shiraitonotaki-onsen/",
+    "asOf": "2026-12-27"
+   }
+  },
+  {
+   "id": "beppu-keirin-onsen",
+   "region": "beppu",
+   "name_en": "Keirin Onsen",
+   "type": "public_bath",
+   "address_ja": "大分県別府市",
+   "address_from": "municipality",
+   "name_ja": "競輪温泉",
+   "tattoo": "ok",
+   "note_en": "Tattoos permitted. Check access to individual baths before visiting.",
+   "source": "https://beppu-tourism.com/onsen/keirinonsen/",
+   "checked": "2026-12-27",
+   "visit": {
+    "row": 201,
+    "access": "dayVisit",
+    "hours": "7:00〜22:00(最終受付21:30)",
+    "closed": "毎月10日・20日",
+    "adult": "200",
+    "source": "https://beppu-tourism.com/onsen/keirinonsen/",
+    "asOf": "2026-12-27"
+   }
+  },
+  {
+   "id": "beppu-kamiya-onsen",
+   "region": "beppu",
+   "name_en": "Kamiya Onsen",
+   "type": "public_bath",
+   "address_ja": "大分県別府市",
+   "address_from": "municipality",
+   "name_ja": "紙屋温泉",
+   "tattoo": "ok",
+   "note_en": "Tattoos permitted. Check access to individual baths before visiting.",
+   "source": "https://beppu-tourism.com/onsen/kamiya-onsen/",
+   "checked": "2026-11-07",
+   "visit": {
+    "row": 202,
+    "access": "dayVisit",
+    "hours": "13:00〜21:30",
+    "closed": "記載なし",
+    "adult": "300(大人の区分の記載なし)",
+    "source": "https://beppu-tourism.com/onsen/kamiya-onsen/",
+    "asOf": "2026-11-07の写し"
+   }
+  },
+  {
+   "id": "beppu-shibai-no-yu",
+   "region": "beppu",
+   "name_en": "Shibai no Yu",
+   "type": "public_bath",
+   "address_ja": "大分県別府市",
+   "address_from": "municipality",
+   "name_ja": "芝居の湯(別府市コミュニティーセンター)",
+   "tattoo": "ok",
+   "note_en": "Tattoos permitted. Check access to individual baths before visiting.",
+   "source": "https://beppu-tourism.com/onsen/shibainoyu/",
+   "checked": "2026-12-27",
+   "visit": {
+    "row": 203,
+    "access": "dayVisit",
+    "hours": "11:00〜21:00(最終受付20:30)",
+    "closed": "火曜",
+    "adult": "300(中学生以上)",
+    "source": "https://beppu-tourism.com/onsen/shibainoyu/",
+    "asOf": "2026-12-27"
+   }
+  },
+  {
+   "id": "beppu-sabo-takasaki-no-yu",
+   "region": "beppu",
+   "name_en": "Sabo Takasaki no Yu",
+   "type": "public_bath",
+   "address_ja": "大分県別府市",
+   "address_from": "municipality",
+   "name_ja": "茶房たかさきの湯",
+   "tattoo": "ok",
+   "note_en": "Tattoos permitted. Check access to individual baths before visiting.",
+   "source": "https://beppu-tourism.com/onsen/sabotakasakinoyu/",
+   "checked": "2026-12-27",
+   "visit": {
+    "row": 204,
+    "access": "dayVisit",
+    "hours": "10:00〜15:30(15時オーダーストップ。喫茶の営業時間)",
+    "closed": "火・水・木曜(ほか不定休あり)",
+    "adult": "喫茶の利用者は無料(入浴だけの利用は不可)",
+    "source": "https://beppu-tourism.com/gourmet/sabou-takasaki/",
+    "asOf": "2026-12-27"
+   }
+  },
+  {
+   "id": "beppu-chosenji-yakushiyu",
+   "region": "beppu",
+   "name_en": "Chosenji Yakushiyu",
+   "type": "public_bath",
+   "address_ja": "大分県別府市",
+   "address_from": "municipality",
+   "name_ja": "長泉寺 薬師湯",
+   "tattoo": "ok",
+   "note_en": "Tattoos permitted. Check access to individual baths before visiting.",
+   "source": "https://beppu-tourism.com/onsen/chousen-ji-yakushiyu/",
+   "checked": "2026-12-01",
+   "visit": {
+    "row": 205,
+    "access": "dayVisit",
+    "hours": "10:00〜16:00",
+    "closed": "不定休",
+    "adult": "お賽銭(金額の記載なし。玄関で署名が必要)",
+    "source": "https://beppu-tourism.com/onsen/chousen-ji-yakushiyu/",
+    "asOf": "2026-12-01の写し"
+   }
+  },
+  {
+   "id": "beppu-hidamari-onsen-hana-no-yu",
+   "region": "beppu",
+   "name_en": "Hidamari Onsen Hana no Yu",
+   "type": "public_bath",
+   "address_ja": "大分県別府市",
+   "address_from": "municipality",
+   "name_ja": "陽だまり温泉 花の湯",
+   "tattoo": "ok",
+   "note_en": "Tattoos permitted. Check access to individual baths before visiting.",
+   "source": "https://beppu-tourism.com/onsen/hidamarionsen-hananoyu/",
+   "checked": "2026-10-11",
+   "visit": {
+    "row": 206,
+    "access": "dayVisit",
+    "hours": "10:00〜23:00",
+    "closed": "なし",
+    "adult": "60分 平日1800/土日祝2000(1室か1人かの記載なし。平日10:00〜17:00はサービスタイム1人600)",
+    "source": "https://beppu-tourism.com/onsen/hidamarionsen-hananoyu/",
+    "asOf": "2026-10-11の写し"
+   }
+  },
+  {
+   "id": "beppu-ekimae-koto-onsen",
+   "region": "beppu",
+   "name_en": "Ekimae Koto Onsen",
+   "type": "public_bath",
+   "address_ja": "大分県別府市",
+   "address_from": "municipality",
+   "name_ja": "駅前高等温泉",
+   "tattoo": "ok",
+   "note_en": "Tattoos permitted. Check access to individual baths before visiting.",
+   "source": "https://beppu-tourism.com/onsen/ekimaekotoonsen/",
+   "checked": "2026-12-27",
+   "visit": {
+    "row": 207,
+    "access": "dayVisit",
+    "hours": "8:00〜23:00(宿泊者がいる場合のみ6:00〜深夜0:00)",
+    "closed": "第1月曜",
+    "adult": "250",
+    "source": "https://beppu-tourism.com/onsen/ekimaekotoonsen/",
+    "asOf": "2026-12-27"
+   }
+  },
+  {
+   "id": "beppu-oniishi-no-yu",
+   "region": "beppu",
+   "name_en": "Oniishi no Yu",
+   "type": "public_bath",
+   "address_ja": "大分県別府市",
+   "address_from": "municipality",
+   "name_ja": "鬼石の湯",
+   "tattoo": "ok",
+   "note_en": "Tattoos permitted. Check access to individual baths before visiting.",
+   "source": "https://beppu-tourism.com/onsen/oniishinoyu/",
+   "checked": "2026-12-27",
+   "visit": {
+    "row": 208,
+    "access": "dayVisit",
+    "hours": "10:00〜22:00(大浴場の受付21:30まで、家族風呂の受付21:00まで)",
+    "closed": "毎月1日(土日祝なら翌平日)",
+    "adult": "620(大浴場。貸切60分は2000/3300)",
+    "source": "https://beppu-tourism.com/onsen/oniishinoyu/",
+    "asOf": "2026-12-27"
+   }
+  },
+  {
+   "id": "oita-yufuin-hotel-shuhokan",
+   "region": "oita",
+   "name_en": "Yufuin Hotel Shuhokan",
+   "type": "resort_onsen",
+   "address_ja": "大分県由布市",
+   "address_from": "municipality",
+   "name_ja": "ゆふいんホテル秀峰館",
+   "tattoo": "cover",
+   "note_en": "Fully conceal tattoos with covers. Check the size and number permitted.",
+   "source": "https://www.shuhokan.jp/spa/",
+   "checked": "2026-12-27",
+   "visit": {
+    "row": 209,
+    "access": "dayPaused",
+    "hours": "宿泊者 5:00～9:00／15:00～24:00",
+    "closed": "記載なし",
+    "adult": "日帰りの営業なし",
+    "source": "https://www.shuhokan.jp/spa/",
+    "asOf": "2026-12-27"
+   }
+  },
+  {
+   "id": "miyazaki-aoshima-fisherman-s-beachside-hostel-spa",
+   "region": "miyazaki",
+   "name_en": "Aoshima Fisherman's Beachside Hostel & Spa",
+   "type": "day_onsen",
+   "address_ja": "宮崎県宮崎市",
+   "address_from": "municipality",
+   "name_ja": "青島フィッシャーマンズビーチサイドホステル＆スパ",
+   "tattoo": "ng",
+   "note_en": "Tattoos are not allowed in the public bath.",
+   "source": "https://aoshima-hostel.com/hotspring/",
+   "checked": "2026-12-27",
+   "visit": {
+    "row": 210,
+    "access": "dayVisit",
+    "hours": "6:00～22:00(最終受付21:30)",
+    "closed": "基本なし(設備点検で3日ほど全館休館)",
+    "adult": "700円(13才以上)",
+    "source": "https://aoshima-hostel.com/hotspring/",
+    "asOf": "2026-12-27"
+   }
+  },
+  {
+   "id": "kagoshima-saraku-sand-bath-hall",
+   "region": "kagoshima",
+   "name_en": "Saraku Sand Bath Hall",
+   "type": "day_onsen",
+   "address_ja": "鹿児島県指宿市",
+   "address_from": "municipality",
+   "name_ja": "砂むし会館 砂楽",
+   "tattoo": "conditional",
+   "note_en": "Restrictions apply. Confirm the specific conditions directly before visiting.",
+   "source": "https://www.ibusuki-saraku.jp/ja/faq",
+   "checked": "2026-12-27",
+   "visit": {
+    "row": 211,
+    "access": "dayVisit",
+    "hours": "8:30～21:00(最終受付20:00)",
+    "closed": "記載なし(2026年は7/6～10、12/14～18が休館)",
+    "adult": "砂むし＋大浴場2,100円／砂むし1,500円／大浴場800円",
+    "source": "https://www.ibusuki-saraku.jp/ja",
+    "asOf": "2026-12-27"
+   }
+  },
+  {
+   "id": "kagoshima-kirishima-hotel",
+   "region": "kagoshima",
+   "name_en": "Kirishima Hotel",
+   "type": "resort_onsen",
+   "address_ja": "鹿児島県霧島市",
+   "address_from": "municipality",
+   "name_ja": "霧島ホテル 硫黄谷庭園大浴場",
+   "tattoo": "ng",
+   "note_en": "Tattoos are not allowed in the public bath.",
+   "source": "https://www.kirishima-hotel.jp/faq/",
+   "checked": "2026-12-27",
+   "visit": {
+    "row": 212,
+    "access": "dayVisit",
+    "hours": "日帰り 11:00～17:00",
+    "closed": "不定休(急に休む場合あり)",
+    "adult": "1,200円",
+    "source": "https://www.kirishima-hotel.jp/faq/",
+    "asOf": "2026-12-27"
+   }
+  },
+  {
+   "id": "kagoshima-shiroyama-hotel-satsuma-no-yu",
+   "region": "kagoshima",
+   "name_en": "Shiroyama Hotel Satsuma no Yu",
+   "type": "resort_onsen",
+   "address_ja": "鹿児島県鹿児島市",
+   "address_from": "municipality",
+   "name_ja": "城山ホテル鹿児島 展望露天温泉 さつま乃湯",
+   "tattoo": "ng",
+   "note_en": "Tattoos are not allowed in the public bath.",
+   "source": "https://www.shiroyama-g.co.jp/spa/satsuma",
+   "checked": "2026-12-26",
+   "visit": {
+    "row": 213,
+    "access": "dayVisit",
+    "hours": "日帰り 13:00～21:00",
+    "closed": "記載なし",
+    "adult": "3,500円",
+    "source": "https://www.shiroyama-g.co.jp/spa/satsuma",
+    "asOf": "2026-12-26の写し"
+   }
+  },
+  {
+   "id": "okinawa-spa-junglia",
+   "region": "okinawa",
+   "name_en": "Spa Junglia",
+   "type": "day_onsen",
+   "address_ja": "沖縄県今帰仁村",
+   "address_from": "municipality",
+   "name_ja": "スパ ジャングリア",
+   "tattoo": "ok",
+   "note_en": "Tattoos permitted. Check access to individual baths before visiting.",
+   "source": "https://www.junglia.jp/get-ready?section=reservation-pass",
+   "checked": "2026-12-27",
+   "visit": {
+    "row": 214,
+    "access": "dayVisit",
+    "hours": "13:00～20:00が基本(日で変わる。最終受付は閉館1時間前)",
+    "closed": "記載なし(営業カレンダーで確認)",
+    "adult": "2,640円(12才以上)",
+    "source": "https://support.junglia.jp/hc/ja/articles/58466708990361-%E3%82%B9%E3%83%91%E3%81%AE%E5%96%B6%E6%A5%AD%E6%99%82%E9%96%93%E3%81%AF%E4%BD%95%E6%99%82%E3%81%A7%E3%81%99%E3%81%8B",
+    "asOf": "2026-12-27"
+   }
+  },
+  {
+   "id": "okinawa-terme-villa-chula-u",
+   "region": "okinawa",
+   "name_en": "Terme Villa Chula-U",
+   "type": "day_onsen",
+   "address_ja": "沖縄県北谷町",
+   "address_from": "municipality",
+   "name_ja": "Terme VILLA ちゅらーゆ",
+   "tattoo": "cover",
+   "note_en": "One tattoo only. It must fit under one facility patch (11 x 20 cm).",
+   "source": "https://dormy-hotels.com/spa/chula-u/qa/",
+   "checked": "2026-12-27",
+   "visit": {
+    "row": 215,
+    "access": "dayVisit",
+    "hours": "9:00～23:00(最終受付22:00)／朝風呂 7:00～9:00",
+    "closed": "記載なし",
+    "adult": "1,800円(朝風呂1,000円)",
+    "source": "https://dormy-hotels.com/spa/chula-u/price/",
+    "asOf": "2026-12-27"
+   }
+  },
+  {
+   "id": "okinawa-lequ-okinawa-chatan-spa-resort",
+   "region": "okinawa",
+   "name_en": "Lequ Okinawa Chatan Spa & Resort",
+   "type": "resort_onsen",
+   "address_ja": "沖縄県北谷町",
+   "address_from": "municipality",
+   "name_ja": "レクー沖縄北谷スパ＆リゾート",
+   "tattoo": "cover",
+   "note_en": "Cover fully with up to two 8 x 10 cm patches from reception.",
+   "source": "https://vessel-hotel.jp/lequ/okinawa/spa/hot_spring/",
+   "checked": "2026-12-27",
+   "visit": {
+    "row": 216,
+    "access": "dayVisit",
+    "hours": "6:00～10:00(最終入場9:30)／15:00～翌1:00(最終入場23:00)",
+    "closed": "記載なし",
+    "adult": "1,500円(13歳～)",
+    "source": "https://vessel-hotel.jp/lequ/okinawa/spa/hot_spring/",
+    "asOf": "2026-12-27"
+   }
+  },
+  {
+   "id": "okinawa-yuinchi-hotel-enjin-no-yu",
+   "region": "okinawa",
+   "name_en": "Yuinchi Hotel Enjin no Yu",
+   "type": "resort_onsen",
+   "address_ja": "沖縄県南城市",
+   "address_from": "municipality",
+   "name_ja": "ユインチホテル南城 天然温泉さしき 猿人の湯",
+   "tattoo": "private_only",
+   "note_en": "Use private baths only. Confirm reservations and extra fees in advance.",
+   "source": "https://www.yuinchi.jp/faq/",
+   "checked": "2026-12-26",
+   "visit": {
+    "row": 217,
+    "access": "dayVisit",
+    "hours": "貸切湯 9:30～23:00(最終受付21:30・要予約)／大浴場 6:30～23:00(最終受付22:30)",
+    "closed": "年中無休(台風などで休む場合あり)",
+    "adult": "貸切湯90分 一般1名6,000円・2名10,000円／大浴場2,050円＋入湯税150円",
+    "source": "https://www.yuinchi.jp/heal/private-bath/",
+    "asOf": "2026-12-26の写し"
+   }
+  },
+  {
+   "id": "okinawa-spa-halekulani",
+   "region": "okinawa",
+   "name_en": "Spa Halekulani",
+   "type": "resort_onsen",
+   "address_ja": "沖縄県恩納村",
+   "address_from": "municipality",
+   "name_ja": "スパ ハレクラニ(ハレクラニ沖縄)",
+   "tattoo": "conditional",
+   "note_en": "Staff may request covers depending on tattoo size and design.",
+   "source": "https://www.okinawa.halekulani.com/spa/",
+   "checked": "2026-12-27",
+   "visit": {
+    "row": 218,
+    "access": "guestsOnly",
+    "hours": "宿泊者 11:00～23:00(スパ全体)",
+    "closed": "記載なし",
+    "adult": "宿泊者だけ",
+    "source": "https://www.okinawa.halekulani.com/faq/",
+    "asOf": "2026-12-27"
+   }
+  },
+  {
+   "id": "okinawa-orion-motobu-churaumi-no-yu",
+   "region": "okinawa",
+   "name_en": "Orion Motobu Churaumi no Yu",
+   "type": "resort_onsen",
+   "address_ja": "沖縄県本部町",
+   "address_from": "municipality",
+   "name_ja": "ジュラ紀温泉 美ら海の湯(オリオンホテル モトブ リゾート＆スパ)",
+   "tattoo": "ng",
+   "note_en": "Tattoos are not allowed in the public bath.",
+   "source": "https://www.okinawaresort-orion.com/onsen/",
+   "checked": "2026-12-27",
+   "visit": {
+    "row": 219,
+    "access": "dayVisit",
+    "hours": "6:00～10:00(最終受付9:30)／15:00～24:00(最終受付23:00)",
+    "closed": "年中無休",
+    "adult": "2,150円",
+    "source": "https://www.okinawaresort-orion.com/onsen/",
+    "asOf": "2026-12-27"
+   }
+  },
+  {
+   "id": "okinawa-senagajima-ryujin-no-yu",
+   "region": "okinawa",
+   "name_en": "Senagajima Ryujin no Yu",
+   "type": "resort_onsen",
+   "address_ja": "沖縄県豊見城市",
+   "address_from": "municipality",
+   "name_ja": "琉球温泉 瀬長島ホテル 龍神の湯",
+   "tattoo": "conditional",
+   "note_en": "No tattoos except on special tattoo admission days. Check the date first.",
+   "source": "https://www.resorts.co.jp/senaga/ryujinhotspring",
+   "checked": "2026-12-26",
+   "visit": {
+    "row": 220,
+    "access": "dayVisit",
+    "hours": "6:00～24:00(最終受付23:00)",
+    "closed": "年中無休(荒天時は臨時休業あり)",
+    "adult": "2,000円",
+    "source": "https://www.resorts.co.jp/senaga/ryujinhotspring",
+    "asOf": "2026-12-26の写し"
+   }
+  },
+  {
+   "id": "okinawa-hotel-sansui-naha-naminoue-no-yu",
+   "region": "okinawa",
+   "name_en": "Hotel Sansui Naha Naminoue no Yu",
+   "type": "day_onsen",
+   "address_ja": "沖縄県那覇市",
+   "address_from": "municipality",
+   "name_ja": "HOTEL SANSUI NAHA 琉球温泉 波之上の湯",
+   "tattoo": "conditional",
+   "note_en": "Complete the required declaration before bathing.",
+   "source": "https://www.resorts.co.jp/sansuinaha/faq",
+   "checked": "2026-12-27",
+   "visit": {
+    "row": 221,
+    "access": "dayVisit",
+    "hours": "6:00～11:00／14:00～24:00(最終入場23:30)",
+    "closed": "記載なし",
+    "adult": "2,000円(中学生以上)",
+    "source": "https://www.resorts.co.jp/sansuinaha/hotspring",
+    "asOf": "2026-12-27"
+   }
   }
  ]
 }

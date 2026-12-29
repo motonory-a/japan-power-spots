@@ -105,12 +105,14 @@ def add_reviews(shops, keys):
                     not re.search(r'(?:^|\.)(?:gnavi\.co\.jp|gorp\.jp|tabelog\.com|hotpepper\.jp)$',p.hostname), n)
         # Reuse the same source list for all six locales.
         shop['review'] = {'facts':review['facts'], 'refs':list(dict.fromkeys(refs))}
-        if n in (94, 203, 318, 412):
+        # 203は富山大和の2026年末の全館休業表と、つな八富山店の元日欄が一致。
+        # 曜日がずれた店舗PDFから開店・閉店時刻は補わない。
+        if n in (94, 318, 412):
             if n in (94,318):
                 shop.pop('days', None)
                 shop.pop('days_source', None)
             else:
-                for day in (['2027-01-01'] if n == 203 else ['2027-01-02','2027-01-03']):
+                for day in ('2027-01-02','2027-01-03'):
                     shop.get('days', {}).pop(day, None)
         if n in (65,120,126,127,412):
             shop.pop('hours', None)

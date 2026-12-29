@@ -7,10 +7,13 @@ root = Path(__file__).resolve().parents[1]
 src = root / 'scripts/food_shops'
 data = root / 'data/food-shops'
 names = {(r['spot_id'], r['name']): int(r['no']) for r in csv.DictReader((src/'numbers.csv').open())}
-shops = {names[s['spot_id'], s['name']]: s for p in data.glob('??.json') for s in json.loads(p.read_text())['shops']}
+shops = {names[s['spot_id'], s['name']]: s for p in data.glob('??.json') for s in json.loads(p.read_text())['shops'] if (s['spot_id'],s['name']) in names}
 assert shops.keys() == set(names.values()) - {79, 141}
 assert len(shops) == 420
 for num, name, message in csv.reader((src/'visit.csv').open()):
+    if int(num) in (94,126,127,412):
+        assert 'visit' not in shops[int(num)] and shops[int(num)]['review']
+        continue
     assert shops[int(num)]['name'] == name and shops[int(num)]['visit'] == message
 for path in (src/'world').glob('*.jsonl'):
     for line in path.read_text().splitlines():
@@ -22,6 +25,13 @@ for path in (src/'world').glob('*.jsonl'):
         dest = shops[n]['world'][row['lang'].replace('zh-Hant', 'zh')]
         for key in ('intro', 'description', 'dish', 'note'):
             if key in row['fields']:
+                if n==94 and key=='description':
+                    text=dest[key]
+                    assert text!=row['fields'][key] and '16500' in ''.join(c for c in text if c.isdigit()) and '10' in text
+                    continue
+                if (n in (94,126,127,412) and key=='note') or (n==126 and key=='description'):
+                    assert key not in dest and 'regularNote' not in dest
+                    continue
                 assert row['fields'][key] == dest.get(key, dest.get('regularNote')), (n, path, key)
 
 def check(n, words):
@@ -42,7 +52,7 @@ check(292, ['夕食 小学校 単品','dinner primary carte','晚餐 小學 單�
 check(30, ['おせち 特別 7:00 10:00','osechi special 07:00 10:00','御節 特別 7:00 10:00',
            '오세치 특별 7:00 10:00','osechi spécial 7 10','osechi especial 7:00 10:00'])
 check(109, ['通常 予約不可','No bookings somen','素麵 不接受預約','소면 예약할 없어요','Pas réservation somen','No reservas somen'])
-check(94, ['優先 締切','overrides last','優先 最後','우선 마감','priment dernière','prevalece último'])
+assert shops[94]['review']['ask'] and 'visit' not in shops[94] and not shops[94].get('days')
 for d in range(1,5):
     code, message = shops[30]['days'][f'2027-01-0{d}']
     assert code == 4 and '7:00–10:00' in message and ('おせち' if d < 3 else '正月特別メニュー') in message

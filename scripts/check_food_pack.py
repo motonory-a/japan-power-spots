@@ -30,16 +30,23 @@ def catalog():
             require(n not in numbers.values() and n not in EXCLUDED and k not in numbers, r)
             numbers[k] = n
     shops = {}
+    from food_shops.approved450 import selected
+    additions = {identity(r['spot_id'],r['name']) for r in selected(folder)[0]}
     addresses = defaultdict(list)
     names = set()
     for file in sorted((ROOT / 'data/food-shops').glob('??.json')):
         for s in json.loads(file.read_text())['shops']:
-            n = numbers[identity(s['spot_id'], s['name'])]
+            ident = identity(s['spot_id'], s['name'])
+            if ident in additions:
+                additions.remove(ident)
+                continue  # The original pack checks 422 numbered records only.
+            n = numbers[ident]
             url = urldefrag(s['url']).url.rstrip('/')
             require(n not in shops and (url, s['name']) not in names, n)
             names.add((url, s['name']))
             addresses[url].append(n)
             shops[n] = s
+    require(not additions, "追加55店の欠落")
     require(set(numbers.values()) - shops.keys() == HELD, '保留2件の配布禁止')
     # 旧形式の翻訳検査でも保留行の照合は必要。配布用データには戻さない。
     for source in folder.glob('PSJ*.jsonl'):
@@ -105,4 +112,3 @@ if __name__ == '__main__':
     data = catalog()
     if args.folder:
         print('保留を除く候補', len(read_pack(args.folder, data)))
-
