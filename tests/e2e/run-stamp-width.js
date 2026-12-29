@@ -6,7 +6,7 @@ const { pathToFileURL } = require('node:url');
 async function checkStampWidth(browser) {
   const failures = [];
   for (const mobile of [true, false]) {
-    for (const width of [320, 360, 390, 393, 640, 641, 1280]) {
+    for (const width of [320, 360, 375, 376, 377, 390, 393, 640, 641, 1280]) {
       const ctx = await browser.newContext({
         viewport: { width, height: 800 }, isMobile: mobile, hasTouch: mobile, serviceWorkers: 'block'
       });
@@ -28,10 +28,16 @@ async function checkStampWidth(browser) {
                    box.right > Math.min(book.right, bounds.right) + 0.5 || box.width <= 0;
           }).length;
           const font = Math.min(...stamps.map(s => parseFloat(getComputedStyle(s.querySelector('.stamp-name')).fontSize)));
-          return { client: root.clientWidth, scroll: root.scrollWidth, outside, font };
+          // Fractional link overflow may be rounded away by scrollWidth.
+          const links = [...document.querySelectorAll('#toplink .lang-link')];
+          const linksFit = links.length === 5 && links.every(link => {
+            const box = link.getBoundingClientRect();
+            return box.width > 0 && box.left >= 0 && box.right <= root.clientWidth;
+          });
+          return { client: root.clientWidth, scroll: root.scrollWidth, outside, font, linksFit };
         });
         console.log(mobile ? 'mobile' : 'desktop', width, result);
-        if (result.client !== width || result.scroll > result.client || result.outside || result.font < 14)
+        if (result.client !== width || result.scroll > result.client || result.outside || result.font < 14 || !result.linksFit)
           failures.push({ mobile, width, ...result });
       } finally {
         await ctx.close();
