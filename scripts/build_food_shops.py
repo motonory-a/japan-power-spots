@@ -283,6 +283,8 @@ def build(*, include_selected=True):
     if include_selected:
         from food_shops.approved450 import selected
         accepted, extra_locales = selected(SRC)
+        from food_shops.selected727 import append_727
+        append_727(SRC, accepted, extra_locales)
         sources.append(('approved450', enumerate((dict(r,status='ok') for r in accepted), 1)))
     for path, records in sources:
         for n, r in records:
