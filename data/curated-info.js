@@ -312,12 +312,12 @@ var CURATED_INFO = {
   Q620860: {"name": "雲仙岳", "official": "https://www.nagasaki-tabinet.com/guide/62928", "address": "長崎県雲仙市小浜町雲仙", "access": "仁田峠（雲仙仁田峠駐車場、環境保全協力金100円〜）から妙見岳経由で普賢岳まで往復3〜4時間程度。妙見岳までは雲仙ロープウェイも利用可。仁田峠循環道路の通行は8時から。「雲仙」バス停から池ノ原園地経由で仁田峠まで徒歩約1時間", "notes": "主峰の普賢岳は1359m。平成新山（1483m）は警戒区域で立入禁止。紅葉茶屋〜あざみ谷間は通行止め", "sources": [["雲仙普賢岳（ながさき旅ネット・長崎県観光連盟）", "https://www.nagasaki-tabinet.com/guide/62928"]], "checked": "2026-11-04"},
   Q2857960: {"name": "青井阿蘇神社", "official": "https://aoisan.jp/", "address": "熊本県人吉市上青井町118", "deities": ["健磐龍命", "阿蘇津媛命", "國造速甕玉命"], "notes": "大同元年（806年）創建。本殿など5棟が国宝", "sources": [["アクセス（青井阿蘇神社公式）", "https://aoisan.jp/access/"], ["神（青井阿蘇神社公式）", "https://aoisan.jp/about/kami/"]], "checked": "2026-11-04"},
   Q704430: {"name": "鵜戸神宮", "official": "https://www.kanko-miyazaki.jp/spot/1003", "address": "宮崎県日南市宮浦3232", "hours": "開門 6:00〜18:00", "fee": "境内無料", "access": "JR宮崎駅から宮崎交通バス「飫肥」行きで約1時間30分、「鵜戸神宮」下車徒歩約10分。車は宮崎空港から約45分、宮崎ICから約50分。無料駐車場400台", "notes": "日向灘に面した岬の洞窟内に朱塗りの本殿がある。本殿前から「運玉」を約12m先の亀石のくぼみに投げ入れる運玉投げで知られる。2017年に一帯が国の名勝「鵜戸」に指定", "sources": [["鵜戸神宮（みやざき観光ナビ・宮崎県観光協会）", "https://www.kanko-miyazaki.jp/spot/1003"]], "checked": "2026-11-04"},
-  Q704686: {"name": "宮崎神宮", "official": "https://miyazakijingu.or.jp/publics/index/25/", "address": "宮崎県宮崎市神宮2-4-1", "hours": "通年 神門 5:30〜17:30、幣殿 6:00〜17:30", "fee": "無料", "access": "JR宮崎神宮駅から徒歩10分。無料駐車場300台（社務所前・西神苑）", "deities": ["神武天皇", "鵜鷀草葺不合尊", "玉依姫命"], "notes": "「神武さま」の名で親しまれる。現社殿は明治40年建立で日向の狭野杉を使用", "sources": [["宮﨑神宮（みやざき観光ナビ・宮崎県観光協会）", "https://www.kanko-miyazaki.jp/spot/1209"], ["所在地・利用案内", "https://miyazakijingu.or.jp/publics/index/25/"]], "checked": "2026-12-27"},
+  Q704686: {"name": "宮崎神宮", "official": "https://miyazakijingu.or.jp/publics/index/25/", "address": "宮崎県宮崎市神宮2-4-1", "hours": "通常 神門 5:30〜17:30、幣殿 6:00〜17:30", "fee": "無料", "access": "JR宮崎神宮駅から徒歩10分。無料駐車場300台（社務所前・西神苑）", "deities": ["神武天皇", "鵜鷀草葺不合尊", "玉依姫命"], "notes": "「神武さま」の名で親しまれる。現社殿は明治40年建立で日向の狭野杉を使用", "sources": [["宮﨑神宮（みやざき観光ナビ・宮崎県観光協会）", "https://www.kanko-miyazaki.jp/spot/1209"], ["所在地・利用案内", "https://miyazakijingu.or.jp/publics/index/25/"]], "checked": "2026-12-27"},
   Q3047222: {"name": "江田神社", "official": "https://www.miyazaki-city.tourism.or.jp/spot/10014", "address": "宮崎県宮崎市阿波岐原町産母127", "fee": "なし", "access": "宮交シティから宮崎市フェニックス自然動物園行きバスで約40分「江田神社」下車／車で宮崎駅から約15分。駐車場あり", "deities": ["伊邪那岐命", "伊邪那美命"], "notes": "9:00～17:00（観光協会掲載の営業時間）。「みそぎ発祥の地」「祝詞発祥の地」とされ、『延喜式』にも名が見える。境内の「みそぎ池」は伊邪那岐命が黄泉の国から戻って身を清めた所と伝わる", "sources": [["江田神社｜宮崎市観光協会（公式）", "https://www.miyazaki-city.tourism.or.jp/spot/10014"]], "checked": "2026-11-04"},
   Q2857985: {"name": "青島神社", "official": "https://aoshima-jinja.jp/", "address": "宮崎県宮崎市青島2丁目13番1号", "hours": "参拝は6:00から日没まで。御守・御朱印の授与は夏8:00／冬8:30～17:00（正月は別）", "access": "JR日南線 青島駅から徒歩約10分／宮崎ICから国道220号を日南方面へ約15分、宮崎空港から約15分。青島参道から島内へは車は入れない", "deities": ["彦火火出見命", "豊玉姫命", "塩筒大神"], "notes": "彦火火出見命が海宮から帰った地とされる。弥生橋を渡って参拝し、絵馬のトンネル「祈りの古道」の先にビロウ樹に囲まれた元宮がある。日向神話館のみ入館料あり。", "sources": [["参拝時間のお知らせ｜青島神社（公式）", "https://aoshima-jinja.jp/news/sample-news2/"], ["由緒・アクセス｜青島神社（公式）", "https://aoshima-jinja.jp/history/"], ["青島神社｜みやざき観光ナビ（公式）", "https://www.kanko-miyazaki.jp/spot/1207"]], "checked": "2026-11-04"},
   Q3541675: {"name": "都農神社 日向國一之宮", "official": "https://www.kanko-miyazaki.jp/spot/1098", "address": "宮崎県児湯郡都農町川北13294", "hours": "常時参拝可（正月・夏祭・冬祭の時期は要確認）", "access": "JR都農駅から車で約7分・徒歩約25分／東九州自動車道 都農ICから約5分／JR宮崎駅から車で約1時間10分", "deities": ["大己貴命"], "notes": "日向国一之宮。大己貴命（大国主命）は病気平癒・縁結び・子孫繁栄・商売繁盛の神とされる。「神の石神事」「撫で大国」「撫でうさぎ」などがある。", "sources": [["都農神社｜みやざき観光ナビ（公式）", "https://www.kanko-miyazaki.jp/spot/1098"]], "checked": "2026-11-04"},
   Q3321904: {"name": "韓国岳", "official": "https://www.kanko-miyazaki.jp/spot/1010", "address": "宮崎県えびの市原田", "access": "えびの高原の韓国岳登山口から山頂まで約1時間30分。駐車場200台（1日500円）", "notes": "標高1700mで霧島連山の最高峰。山頂から大浪池を一周する周回コースは約9.7km・約4時間40分。霧島山（新燃岳・硫黄山）の火山活動で周辺の道路・登山道の一部が立入禁止のため、事前に最新情報の確認が必要。問い合わせはえびの市観光商工課（0984-35-1114）、えびのエコミュージアムセンター（0984-33-3002）。", "sources": [["韓国岳｜みやざき観光ナビ（公式）", "https://www.kanko-miyazaki.jp/spot/1010"]], "checked": "2026-11-04"},
-  Q704622: {"name": "霧島神宮", "official": "https://kirishimajingu.or.jp/", "address": "鹿児島県霧島市霧島田口2608-5", "hours": "境内は参拝自由。祈願・授与所の受付は8:00～17:00", "fee": "参拝無料", "access": "JR日豊本線 霧島神宮駅から霧島いわさきホテル行きバスで約15分「霧島神宮」下車すぐ／鹿児島空港から霧島神宮アクセスバスで約1時間／九州自動車道 溝辺鹿児島空港ICから約40分。無料駐車場約500台", "deities": ["ニニギノミコト"], "notes": "天孫降臨神話のニニギノミコトを祀る。創建は6世紀頃と伝わり、現社殿は1715年に島津吉貴が寄進。本殿・幣殿・拝殿は令和4年に国宝に指定、登廊下と勅使殿は重要文化財。2027年の正月の授与所：1月1日0時〜22時、2日7時30分〜21時、3日7時30分〜20時、4〜11日8時〜18時。祈願：1日0時〜19時、2日8時〜18時30分、3日8時〜18時、4〜11日8時〜17時（変わる場合あり）", "sources": [["交通アクセス｜霧島神宮（公式）", "https://kirishimajingu.or.jp/access/"], ["霧島神宮｜鹿児島県観光サイト かごしまの旅（公式）", "https://www.kagoshima-kankou.com/guide/10113"], ["令和9年 初詣のご案内（公式）", "https://kirishimajingu.or.jp/uncategorized/%E4%BB%A4%E5%92%8C9%E5%B9%B4%E3%80%80%E5%88%9D%E8%A9%A3%E3%81%AE%E3%81%94%E6%A1%88%E5%86%85"]], "checked": "2026-11-04"},
+  Q704622: {"name": "霧島神宮", "official": "https://kirishimajingu.or.jp/", "address": "鹿児島県霧島市霧島田口2608-5", "hours": "境内は参拝自由。祈願・授与所の受付は8:00～17:00", "fee": "参拝無料", "access": "JR日豊本線 霧島神宮駅から霧島いわさきホテル行きバスで約15分「霧島神宮」下車すぐ／鹿児島空港から霧島神宮アクセスバスで約1時間／九州自動車道 溝辺鹿児島空港ICから約40分。無料駐車場約500台", "deities": ["ニニギノミコト"], "notes": "天孫降臨神話のニニギノミコトを祀る。創建は6世紀頃と伝わり、現社殿は1715年に島津吉貴が寄進。本殿・幣殿・拝殿は令和4年に国宝に指定、登廊下と勅使殿は重要文化財。2027年の正月の授与所：1月1日0時〜22時、2日7時〜21時、3日7時〜20時、4〜11日8時〜17時30分。祈願：1日0時〜19時、2日8時〜18時30分、3日8時〜18時、4〜11日8時〜17時（変わる場合あり）", "sources": [["交通アクセス｜霧島神宮（公式）", "https://kirishimajingu.or.jp/access/"], ["霧島神宮｜鹿児島県観光サイト かごしまの旅（公式）", "https://www.kagoshima-kankou.com/guide/10113"], ["令和9年 初詣のご案内（公式）", "https://kirishimajingu.or.jp/uncategorized/%E4%BB%A4%E5%92%8C9%E5%B9%B4%E3%80%80%E5%88%9D%E8%A9%A3%E3%81%AE%E3%81%94%E6%A1%88%E5%86%85"]], "checked": "2026-11-04"},
   Q704695: {"name": "鹿児島神宮", "official": "https://kagoshima-jingu.jp/", "address": "鹿児島県霧島市隼人町内2496番地", "hours": "参拝8:30～17:00（御祈願受付は8:30～16:30）", "access": "JR日豊本線 隼人駅から徒歩15分／鹿児島交通バス「鹿児島神宮前」下車徒歩5分（便数少なめ）／東九州自動車道 隼人西ICから車で10分、九州自動車道 空港ICから車で20分。無料駐車場計200台", "deities": ["彦火火出見尊", "豊玉比売命"], "notes": "主祭神の彦火火出見尊は山幸彦のこと。海幸彦・山幸彦の神話ゆかりの地で、創建は神代とされ、境内は高千穂宮跡と伝わる。", "sources": [["トップページ｜鹿児島神宮（公式）", "https://kagoshima-jingu.jp/index.php"], ["アクセス｜鹿児島神宮（公式）", "https://kagoshima-jingu.jp/access.php"], ["鹿児島神宮｜霧島市（公式）", "https://www.city-kirishima.jp/kirikan/shisetsu/kanko-leisure/020.html"]], "checked": "2026-11-04"},
   Q3136198: {"name": "枚聞神社", "official": "https://ibusuki.or.jp/tourism/view/hirakikishrine/", "address": "鹿児島県指宿市開聞十町1366", "access": "JR開聞駅から徒歩約10分／車は指宿方面から国道226号を西へ、十町交差点を右折してすぐ。無料駐車場50台", "deities": ["大日孁貴命"], "notes": "大日孁貴命ほか8柱を祀る薩摩一の宮。航海・交通安全や漁業の守護神として信仰された。朱塗りの本殿は県指定文化財。国の重要文化財「松梅蒔絵櫛笥」は1月頃と5月頃に約1か月公開。", "sources": [["枚聞神社｜いぶすき観光ネット（公式）", "https://ibusuki.or.jp/tourism/view/hirakikishrine/"], ["枚聞神社｜鹿児島県観光サイト かごしまの旅（公式）", "https://www.kagoshima-kankou.com/guide/10701"]], "checked": "2026-11-04"},
   Q11398800: {"name": "加紫久利神社", "official": "https://www.kagoshima-kankou.com/guide/10028", "address": "鹿児島県出水市下鯖町1272", "hours": "8:00～18:00", "fee": "無料", "access": "JR出水駅から車で約15分／肥薩おれんじ鉄道 米ノ津駅から車で約10分。無料駐車場約50台", "notes": "薩摩二ノ宮。『延喜式』に載る薩摩国の2社のうちの1社。西南戦争で全焼し、現社殿は昭和36年に地元有志の寄付で再建。春に稲作の手順を演じる「庭祭」がある。", "sources": [["加紫久利神社｜鹿児島県観光サイト かごしまの旅（公式）", "https://www.kagoshima-kankou.com/guide/10028"], ["加紫久利神社｜鹿児島県 バリアフリー情報（公式）", "https://www.pref.kagoshima.jp/suisuinavi/18131.html"]], "checked": "2026-11-04"},
@@ -683,6 +683,75 @@ var CURATED_INFO = {
   Q11419625: {"name": "四十九所神社", "official": "https://www.kagoshima-kankou.com/guide/11779", "address": "鹿児島県肝属郡肝付町新富5580", "notes": "天神七代・地神五代など約49柱を祀ることが社名の由来。永観2年（984年）に伊勢神宮から分霊を受けて創建と伝わる。10月第3日曜の流鏑馬は県の無形民俗文化財で、射手は地元の中学2年生が務める。拝殿は2021年5月に建て替えられた。", "sources": [["四十九所神社 | 観光スポット | 【公式】鹿児島県観光サイト かごしまの旅", "https://www.kagoshima-kankou.com/guide/11779"]], "checked": "2026-11-04"},
   Q11408100: {"name": "南洲神社", "official": "https://www.kagoshima-yokanavi.jp/spot/10019", "address": "鹿児島県鹿児島市上竜尾町2-1（南洲公園内）", "access": "カゴシマシティビュー「西郷南洲顕彰館（南洲公園）前」下車すぐ。鹿児島中央駅から車で約15分。", "deities": ["西郷隆盛"], "notes": "南洲公園内にあり、隣の南洲墓地には西南戦争で戦死した薩軍の将士が眠る。毎年7月17・18日に六月灯がある。隣接の西郷南洲顕彰館は9:00～17:00、月曜（祝日の場合は翌平日）と12月29日～1月1日休館、一般400円（鹿児島市民は300円）。駐車場あり。", "sources": [["西郷南洲顕彰館（南洲墓地・南洲神社） | 観光スポット | 【公式】鹿児島市の観光・旅行情報サイト｜かごしま市観光ナビ", "https://www.kagoshima-yokanavi.jp/spot/10019"]], "checked": "2026-11-04"}
 };
+
+// Special hours are local to the named counter or gate. Keep ordinary reception hours separate.
+(function () {
+  var labels = {
+    title: ['2027年初詣', 'New Year 2027', '2027年新年參拜', '2027년 새해 참배', 'Nouvel An 2027', 'Año Nuevo 2027', '2027年新年参拜'],
+    gate: ['開門予定','Gate hours (planned)','預定開門時間','개문 예정 시간','Ouverture prévue','Apertura prevista','预计开门时间'],
+    visit: ['参拝','Visiting hours','參拜時間','참배 시간','Visites','Visitas','参拜时间'],
+    main: ['本社参拝（中宮祠を除く）','Main shrine only (not Chugushi)','僅本社（不含中宮祠）','본사만 해당 (주구시 제외)','Sanctuaire principal uniquement (hors Chugushi)','Solo santuario principal (no Chugushi)','仅本社（不含中宫祠）'],
+    upper: ['上宮','Upper shrine','上宮','상궁','Sanctuaire supérieur','Santuario superior','上宫'],
+    desk: ['授与所の予定','Amulet counter (planned)','授與所預定時間','수여소 예정 시간','Distribution des amulettes (prévision)','Mostrador de amuletos (previsto)','授予处预计时间'],
+    entry: ['開門〜最終入場予定','Opening to last admission (planned)','開門至最後入場（預定）','개문~입장 마감 예정','Ouverture à dernière entrée (prévision)','Apertura hasta última entrada (previsto)','开门至最后入场（预计）'],
+    close: ['閉門','Gate closes','關門','폐문','Fermeture','Cierre','关门'],
+    night: ['夜間も参拝可','Open overnight','通宵開放','밤샘 참배 가능','Ouvert toute la nuit','Abierto toda la noche','通宵开放'],
+    bronze: ['銅鳥居','Bronze torii','銅鳥居','청동 도리이','Torii de bronze','Torii de bronce','铜鸟居'],
+    inner: ['八足門内','Inside Yatsuashimon','八足門內','야쓰아시몬 안쪽','Accès par Yatsuashimon','Acceso por Yatsuashimon','八足门内'],
+    torii2: ['二ノ鳥居','Second torii','第二鳥居','두 번째 도리이','Deuxième torii','Segundo torii','第二鸟居'],
+    middle: ['中門','Middle gate','中門','중문','Porte centrale','Puerta central','中门'],
+    jan6on: ['1月6日以降','From Jan 6','1月6日起','1월 6일부터','À partir du 6 janv.','Desde el 6 ene.','1月6日起'],
+    buddhaHall: ['大仏殿（中門から入堂）','Great Buddha Hall (enter through the Middle Gate)','大佛殿（由中門進入）','대불전(중문으로 입장)','Pavillon du Grand Bouddha (entrée par la porte centrale)','Salón del Gran Buda (entrada por la puerta central)','大佛殿（从中门进入）'],
+    freeVisit: ['無料','Free admission','免費參拜','무료 입장','Entrée libre','Entrada gratuita','免费参拜'],
+    paidVisit: ['通常拝観（有料）','Regular admission fees apply','恢復一般收費','일반 관람(유료)','Visite au tarif habituel','Entrada de pago a la tarifa habitual','恢复正常收费'],
+    tower: ['楼門','Romon gate','樓門','누문','Porte Romon','Puerta Romon','楼门'],
+    all: ['終日','24 hours','全天','24시간','24 h/24','24 horas','全天'],
+    open: ['再開','Reopens','重開','다시 개방','Réouverture','Reapertura','重开']
+  };
+  // D = December 2026, J = January 2027. One timetable feeds all editions.
+  var schedules = {
+    Q287165: ['https://www.meijijingu.or.jp/hatsumoude/', '{gate} {D31} 06:40 → {J1} 18:30 ({night}) / {J2}–{J3} 06:40–18:00'],
+    Q696362: ['https://izumooyashiro.or.jp/r9_sinnen_old', '{bronze} {D31} ({night}), {J2} 06:00 / {inner} {D31} 23:00, {J2} 06:40 / {tower} {J1} 00:00, {J2} 06:40'],
+    Q687168: ['https://www.isejingu.or.jp/topics/wvljw9wc.html', '{visit} {D31} 05:00 → {J4} 20:00 ({night}) / {J5}–{J6} 05:00–20:00'],
+    Q710786: ['https://www.dazaifutenmangu.or.jp/archives/2005', '{gate} {D31} 06:30 → {J4} 21:00 ({night})'],
+    Q703633: ['https://www.musashiichinomiya-hikawa.or.jp/news/115/', '{desk} {J1} 00:00–21:30 / {J2} 07:30–20:30 / {J3} 07:30–20:00 / {J4} 07:30–18:30 / {J5} 08:00–18:30 / {J6} 08:00–18:00 / {J7} 08:00–17:30'],
+    Q712824: ['https://kibitujinja.com/news/920.html', '{gate} {D31} 05:00–18:00, 23:00 → {J1} 20:00 / {J2}–{J5} 06:00–20:00 / {jan6on} 06:00–18:00'],
+    Q700448: ['https://www.kamigamojinja.jp/2026121213058/',
+      '{torii2} {D31} 05:30 → {J1} 18:00 / {J2}–{J5} 05:30–17:00' +
+      ' · {tower} {D31} 08:00–17:00 / {J1} 00:00–17:30 / {J2}–{J5} 07:00–16:30' +
+      ' · {middle} {J1} 00:00–17:00 / {J2}–{J5} 08:00–16:00'],
+    Q460367: ['https://www.todaiji.or.jp/ritual-261204/', '{buddhaHall} {J1} 00:00–08:00 {freeVisit} / 08:00– {paidVisit}'],
+    Q11633343: ['https://www.isejingu.or.jp/topics/wvljw9wc.html', '{visit} {D31} 05:00 → {J4} 20:00 ({night}) / {J5}–{J6} 05:00–20:00'],
+    Q705949: ['https://sumiyoshitaisha.net/newyear/', '{gate} {D31} 22:00 → {J1} 20:00 ({night}) / {J2}–{J3} 06:00–19:00 / {J4}–{J5} 06:00–18:00'],
+    Q714742: ['https://hakozakigu.or.jp/2026/11/24/1126/', '{visit} {J1} 00:00 → {J2} 21:00 ({night}) / {J3} 06:00–21:00'],
+    Q701927: ['http://www.futarasan.jp/info2027/', '{main} {D31} → {J1} 17:00 / {J2}–{J3} 06:00–17:00 / {J4}–{J8} 07:00–16:00 / {J9}–{J11} 08:00–15:50 / {J12}– 07:00–16:00'],
+    Q715632: ['https://www.usajinguu.com/ja/news/7719', '{upper} {J1} 00:00–20:00 / {J2}–{J3} 06:00–20:00'],
+    Q704686: ['https://miyazakijingu.or.jp/publics/index/41/detail=1/b_id=163/r_id=703/sp_ssid=7', '{gate} {J1} 00:00–18:30 / {J2}–{J3} 05:30–18:30 / {J4}–{J7} 05:30–17:30'],
+    Q704622: ['https://kirishimajingu.or.jp/uncategorized/%E4%BB%A4%E5%92%8C9%E5%B9%B4%E3%80%80%E5%88%9D%E8%A9%A3%E3%81%AE%E3%81%94%E6%A1%88%E5%86%85', '{desk} {J1} 00:00–22:00 / {J2} 07:00–21:00 / {J3} 07:00–20:00 / {J4}–{J11} 08:00–17:30'],
+    Q133753: ['https://www.shiogamajinja.jp/', '{close} {J1} 20:00 / {J2}–{J3} 18:00'],
+    Q710086: ['https://ikutajinja.or.jp/newyear', '{entry} {J1} 00:00–20:20 / {J2} 07:00–19:20 / {J3} 07:00–18:20'],
+    Q631373: ['https://kashiigu.com/reiwa9_shogatu_jikan/', '{D31} {close} 18:00, {open} 23:30 / {J1}–{J7} {all}'],
+    Q403338: ['https://takebetaisha.jp/information/%e4%bb%a4%e5%92%8c9%e5%b9%b4%e3%80%80%e5%b9%b4%e6%9c%ab%e5%b9%b4%e5%a7%8b%e3%81%ae%e3%81%8a%e7%9f%a5%e3%82%89%e3%81%9b/', '{gate} {D31} 05:00–17:00, 23:45 → {J1} 19:00 / {J2}–{J3} 05:00–18:30'],
+    Q385793: ['https://osakatemmangu.or.jp/4528', '{gate} {D31} 06:00–21:00 / {J1} 00:00–20:00 / {J2}–{J3} 06:00–19:00']
+  };
+  Object.keys(schedules).forEach(function (id) {
+    var row = schedules[id], spot = CURATED_INFO[id];
+    spot.newYear2027 = {
+      url: row[0],
+      text: function (lang) {
+        var i = ['ja','en','zh','ko','fr','es','zh-cn'].indexOf(String(lang).toLowerCase());
+        if (i < 0) i = 1;
+        return labels.title[i] + ' · ' + row[1].replace(/\{(\w+)\}/g, function (_, key) {
+          if (labels[key]) return labels[key][i];
+          var dec = key[0] === 'D', d = key.slice(1);
+          return [(dec?'12':'1')+'月'+d+'日', (dec?'Dec ':'Jan ')+d, (dec?'12':'1')+'月'+d+'日',
+            (dec?'12':'1')+'월 '+d+'일', d+(dec?' déc.':' janv.'), d+(dec?' dic.':' ene.'), (dec?'12':'1')+'月'+d+'日'][i];
+        });
+      }
+    };
+  });
+})();
+
 
 // Read the Japanese date when opening a card, even across midnight in a long-lived tab.
 (function (clock) {

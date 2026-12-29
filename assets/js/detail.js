@@ -89,13 +89,19 @@
     box.append(el('h3', null, '参拝の基本情報'));
     if (v) {
       var dl = el('dl', 'meta');
-      [['所在地', v.address], ['参拝時間', v.hours, 'hours'], ['料金', v.fee, 'fee'], ['アクセス', v.access], ['御祭神', v.deities && v.deities.join('・')], ['補足', v.notes]].forEach(function (r) {
+      var special = v.newYear2027;
+      if (special) {
+        var hours = el('dd', null, special.text('ja') + ' ');
+        hours.append(link('年始の公式案内', special.url));
+        dl.append(el('dt', null, '年末年始'), hours);
+      }
+      [['所在地', v.address], [special ? '通常の参拝時間' : '参拝時間', v.hours, 'hours'], ['料金', v.fee, 'fee'], ['アクセス', v.access], ['御祭神', v.deities && v.deities.join('・')], ['補足', v.notes]].forEach(function (r) {
         if (!r[1]) return;
         var value = el('dd', null, r[1]);
         if (r[2]) value.dataset.visitField = r[2];
         dl.append(el('dt', null, r[0]), value);
       });
-      if (!v.hours) dl.append(el('dt', null, '参拝時間'), el('dd', 'muted', '参拝時間は未確認です。お出かけ前に寺社へご確認ください。'));
+      if (!v.hours) dl.append(el('dt', null, '参拝時間'), el('dd', 'muted', (special ? '通常の' : '') + '参拝時間は未確認です。お出かけ前に寺社へご確認ください。'));
       if (v.official) { var dd = el('dd'); dd.append(link(v.official.replace(/^https?:\/\//, '').replace(/\/$/, ''), v.official)); dl.append(el('dt', null, '公式サイト'), dd); }
       box.append(dl);
       var src = el('p', 'small src');

@@ -460,6 +460,12 @@
     if (blessings.length) why.append(el('li', null, U('tradFor', { w: blessings.map(wishText).join(SEP) })));
     if (s.verified) why.append(el('li', 'en-ok', U('checkedOfficial')));
     if (why.childNodes.length) body.append(why);
+    var special = s.verified && s.verified.newYear2027;
+    if (special) {
+      var notice = el('p', 'note', special.text(LANG) + ' ');
+      notice.append(link(special.url, U('officialSite'), 'en-link'));
+      body.append(notice);
+    }
 
     if (days.length) {
       {
