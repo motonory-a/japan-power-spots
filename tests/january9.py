@@ -25,6 +25,10 @@ for name in names:
     body = re.sub(r'<nav class="languages".*?</nav>', '', article, flags=re.S)
     links = set(re.findall(r'href="(2027-\d+.html)"', body))
     assert len(links) >= 2 and links <= names - {name}, name
+    related = re.search(r'<ul class="related">(.*?)</ul>', article, re.S)
+    assert related, name
+    # Two links elsewhere on the page cannot replace the related-articles list.
+    assert len(set(re.findall(r'href="(2027-\d+.html)"', related.group(1)))) >= 2, name
 print('9 articles, 18 related links, 10 sitemap entries OK')
 seven = Path("season/2027-07.html").read_text()
 eight = Path("season/2027-08.html").read_text()

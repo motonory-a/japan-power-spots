@@ -18,3 +18,45 @@
 2. ★の根拠が取れなければ前年と当年を分け、当年の断定を外す。中止や安全上の不明点があれば対象記事は保留し、一覧・関連記事・サイトマップも同時に調整する。本文修正時はFAQの構造化データ・検索説明・一覧も照合する。
 3. python3 tests/january9.py を実行。公開前の先端を控え、代表承認後だけ通常のPages公開手順で反映。トップ→特集一覧→9記事→各関連2本と地図をスマホで確認。サイトマップと正規URLの応答、検索除外の有無を再確認。
 4. 誤りが見つかったら公開担当が本差分を戻す。記事自体の撤回は依存する追加分から逆に戻し、一覧・トップ・サイトマップを同じ公開前版に合わせる。再配布後、キャッシュのある端末でも誤案内が残らないことを確認。
+
+## 年始9本の確認は2回のみ
+1. 12/27実施済み。12/30朝は下の出典を開き直し、更新日・対象年・臨時のお知らせと、上の表の未確認項目を照合。各URL末尾の確認欄にJST、差分、担当を記入。PDFは紙面で時刻・申込期限と見物条件を区別する。前年記事・取得失敗は未確認とし、推測で補わない。
+2. 変更が確認できた場合だけ scripts/season77/番号.txt の6列と各言語の本文・FAQ・説明を合わせる。python3 tests/january9.py と node tests/season77.cjs で関連リンク・数字・幅360/393・文字100/130%を検査。下書きで独立点検へ。自動公開や毎日の予約なし。
+
+|番号と出典順|公式ページ|12/27|12/30朝|
+|---|---|---|---|
+|01a|[公式](https://www.naritasan.or.jp/lp_special/qa/)|取得済み|未|
+|01b|[公式](https://www.naritasan.or.jp/lp_special/event_info/)|取得済み|未|
+|01c|[公式](https://sumiyoshitaisha.net/newyear/)|取得済み|未|
+|01d|[公式](https://osakatemmangu.or.jp/4442)|取得済み|未|
+|02a|[公式](https://t-navi.city.taito.lg.jp/spot/1082)|取得済み|未|
+|02b|[公式](https://www.nihonbashi-shichifukujin.gr.jp/)|取得済み|未|
+|02c|[公式](https://www.suitengu.or.jp/post/hatsumode)|取得済み|未|
+|02d|[公式](https://www.tokyo-walkingmap.metro.tokyo.lg.jp/map/detail/289)|取得済み|未|
+|03a|[公式](https://www.imamiya-ebisu.jp/archives/2726)|取得済み|未|
+|03b|[公式](https://www.imamiya-ebisu.jp/archives/4457)|取得済み|未|
+|03c|[公式](https://nishinomiya-ebisu.com/event/mutsuki/)|取得済み|未|
+|03d|[公式](https://nishinomiya-ebisu.jp/tookaebisu/item.html)|取得済み|未|
+|03e|[公式](https://www.kyoto-ebisu.jp/)|取得済み|未|
+|03f|[公式](https://www.kyoto-ebisu.jp/tooka.html)|取得済み|未|
+|04a|[公式](https://www.city.taito.lg.jp/event/kanko/usokaenosinzi.html)|取得済み|未|
+|04b|[公式](https://www.dazaifutenmangu.or.jp/omatsuri/usokae-onisube)|取得済み|未|
+|04c|[公式](https://osakatemmangu.or.jp/4442)|取得済み|未|
+|04d|[公式](https://osakatemmangu.or.jp/saijireki)|取得済み|未|
+|05a|[公式](https://www.town.oiso.kanagawa.jp/isotabi/meguru/pagedate/14419.html)|取得済み|未|
+|05b|[公式](https://www.town.oiso.kanagawa.jp/soshiki/kyoiku/shogaigakushu/tanto/syogai_gakusyu/culture/18534.html)|取得済み|未|
+|05c|[公式](https://kodaira-shinmeigu.jp/furufuda.html)|取得済み|未|
+|06a|[公式](https://www.pref.nagano.lg.jp/suwachi/suwachi-shokan/kanko/omiwatari.html)|取得済み|未|
+|06b|[公式](https://www.city.suwa.lg.jp/site/enjoy/36684.html)|取得済み|未|
+|07a|[公式](https://www.zojoji.or.jp/pdf/r9_mamemaki_form.pdf)|取得済み|未|
+|07b|[公式](https://honmonji.jp/news/img/schedule/setsubun.pdf)|取得済み|未|
+|07c|[公式](https://honmonji.jp/news/schedule.html)|取得済み|未|
+|07d|[公式](https://www.senso-ji.jp/annual_event/05.html)|取得済み|未|
+|07e|[公式](https://www.naritasan.or.jp/lp_special/access/)|取得済み|未|
+|08a|[公式](https://inari.jp/rite/%E5%88%9D%E5%8D%88%E5%A4%A7%E7%A5%AD/)|取得済み|未|
+|08b|[公式](https://kanko.city.kita.lg.jp/event/593-2/)|取得済み|未|
+|08c|[公式](https://toyokawainari-tokyo.jp/wp/?p=1530)|取得済み|未|
+|16a|[公式](https://shinagawa-kanko.or.jp/spot/ebarajinja/)|取得済み|未|
+|16b|[公式](https://www.sakura.jingu.net/news.html)|取得済み|未|
+|16c|[公式](https://www.sakura.jingu.net/access.html)|取得済み|未|
+|16d|[公式](https://t-navi.city.taito.lg.jp/spot/1018)|取得済み|未|
