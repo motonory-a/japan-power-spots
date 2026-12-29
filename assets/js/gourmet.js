@@ -117,17 +117,14 @@
   if (mosaic) ['海鮮丼', '広島風お好み焼き', 'ひつまぶし', '長崎ちゃんぽん', '鯛めし', 'タコライス'].forEach(function (n) {
     var ph = P[n]; if (!ph) return; var i = el('img'); i.src = ph[0].replace('/250px-', '/500px-'); i.alt = ''; i.decoding = 'async'; mosaic.append(i);
   });
-  var total = 0; PREFS.forEach(function (p) { total += (G[p[0]] || []).length; });
-  var cnt = document.getElementById('g-total'); if (cnt) cnt.textContent = String(total);
-
   // 読みもの（食べ方ガイド・門前グルメ）への入口。写真つきで目に入る位置に
   var READ = {
-    ja: ['はじめての方へ', '日本の食べ方ガイド', 'お箸のタブー・お通し・チップなど10のこと', '門前グルメと神さまの食', '神饌・精進料理・縁起物のお話', 'ご当地グルメランキング', '県ごとの名物TOP5とお店ベスト3'],
-    en: ['New to Japan?', 'How to Eat in Japan', 'Chopstick taboos, otōshi, tipping and more', 'Food of Shrines and Temples', 'Offerings, temple cuisine and lucky foods', 'Local Food Rankings', 'Top 5 dishes per prefecture and top 3 places'],
-    zh: ['第一次來日本？', '日本用餐指南', '筷子禁忌、小菜、小費等10件事', '門前美食與神明的食物', '神饌、精進料理與吉祥食物', '在地美食排行榜', '各縣名產前五名與名店前三名'],
-    ko: ['일본이 처음이라면', '일본 식사 가이드', '젓가락 금기·오토시·팁 등 10가지', '신사 앞 먹거리와 신의 음식', '신찬·쇼진 요리·길한 음식 이야기', '향토 음식 랭킹', '지역별 명물 TOP5와 맛집 베스트 3'],
-    fr: ['Première fois au Japon ?', 'Manger au Japon', 'Baguettes, otōshi, pourboire et plus', 'La cuisine des sanctuaires et des temples', 'Offrandes, cuisine des temples, mets porte-bonheur', 'Classements de la cuisine locale', 'Top 5 des plats et top 3 des adresses'],
-    es: ['¿Primera vez en Japón?', 'Cómo comer en Japón', 'Palillos, otōshi, propinas y más', 'La comida de santuarios y templos', 'Ofrendas, cocina de templos y comidas de suerte', 'Rankings de comida local', 'Top 5 platos y top 3 de sitios']
+    ja: ['はじめての方へ', '日本の食べ方ガイド', 'お箸のタブー・お通し・チップなど10のこと', '門前グルメと神さまの食', '神饌・精進料理・縁起物のお話', 'ご当地グルメランキング', '都道府県別の名物と、エリア別のお店'],
+    en: ['New to Japan?', 'How to Eat in Japan', 'Chopstick taboos, otōshi, tipping and more', 'Food of Shrines and Temples', 'Offerings, temple cuisine and lucky foods', 'Local Food Rankings', 'Regional dishes and selected places to eat'],
+    zh: ['第一次來日本？', '日本用餐指南', '筷子禁忌、小菜、小費等10件事', '門前美食與神明的食物', '神饌、精進料理與吉祥食物', '在地美食排行榜', '各縣市名產與部分餐廳'],
+    ko: ['일본이 처음이라면', '일본 식사 가이드', '젓가락 금기·오토시·팁 등 10가지', '신사 앞 먹거리와 신의 음식', '신찬·쇼진 요리·길한 음식 이야기', '향토 음식 랭킹', '지역 명물과 일부 음식점'],
+    fr: ['Première fois au Japon ?', 'Manger au Japon', 'Baguettes, otōshi, pourboire et plus', 'La cuisine des sanctuaires et des temples', 'Offrandes, cuisine des temples, mets porte-bonheur', 'Classements de la cuisine locale', 'Spécialités régionales et sélection de restaurants'],
+    es: ['¿Primera vez en Japón?', 'Cómo comer en Japón', 'Palillos, otōshi, propinas y más', 'La comida de santuarios y templos', 'Ofrendas, cocina de templos y comidas de suerte', 'Rankings de comida local', 'Especialidades regionales y restaurantes seleccionados']
   }[lang] || null;
   if (READ) {
     var rd = el('div', 'g-read'); rd.append(el('p', 'g-read-t', READ[0]));

@@ -154,7 +154,7 @@ await check('3 日別が分からない店は「公式の案内で確認」を�
 });
 // 点検NEWYEAR-04。館の時刻は店の営業時刻として出さず、受け渡しだけの日は食べられる店に並べない。
 await check('年末年始 館の時刻だけの元日は「館の予定」(6言語)',async () => {
-  const words = {'':'館の予定。店は公式で確認',en:'Building hours only',zh:'僅確認商場時間',ko:'건물 일정만 확인',fr:'Horaires du bâtiment',es:'Solo consta el horario del edificio'};
+  const words = {"": "施設の予定です。この店の営業は未確認です。", "en": "These hours are for the building. We haven’t confirmed whether this shop is open.", "zh": "這是整棟商場的安排，這家店是否營業仍待確認。", "ko": "시설 전체 일정입니다. 이 매장의 영업 여부는 아직 확인되지 않았습니다.", "fr": "Ces horaires concernent le bâtiment. L’ouverture de ce commerce reste à confirmer.", "es": "Este horario corresponde al recinto. Aún no se ha confirmado si abre este local."};
   for (const [lang,word] of Object.entries(words)) {
     const {ctx,page} = await setup({at:'2027-01-01T12:00:00+09:00'});
     try {

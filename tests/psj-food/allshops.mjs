@@ -196,7 +196,7 @@ await check('A 期間中の全店×前後を含む12日×6言語:日別表に無
         }
         if (language !== 'ja') continue;
         if ((now?.[0] === 0) !== r.detail.includes('今日はお休み')) bad.push(at + ' 今日はお休み、が表と違う');
-        if (now?.[0] === 2 && !/^館の予定/.test(r.rest)) bad.push(at + ' 館の予定');
+        if (now?.[0] === 2 && !/^施設の予定/.test(r.rest)) bad.push(at + ' 館の予定');
         // 夜・売店・朝食だけなどの日は、断りを一覧の札にもくわしい画面にも出す。
         if (now?.[0] === 4 && !(plain(r.rest).endsWith(plain(localDay(now[1],language))) && r.days.some(([,x]) => x === now[1]))) bad.push(at + ' 断りが出ていない');
         // 今日が営業と分かっていない店を、営業と言わない。
