@@ -532,6 +532,11 @@ ${LANG === 'en' ? fs.readFileSync(r('data/editions/official-guides-en.html'), 'u
 
 // ---------- 書き出し ----------
 function write(rel, html) {
+  if (rel === 'index.html' && OUT === LANG && ['en','fr','zh'].includes(LANG)) {
+    html = html.replace('<body class=', '<body data-home-flow class=');
+    // Keep a word boundary when the small-screen layout hides the forced line break.
+    if (LANG !== 'zh') html = html.replace(/(<a class="ed-door" [^\n]*?)<br>/g, '$1 <br>');
+  }
   if (OUT === LANG && ["en","zh","ko","es","fr"].includes(LANG)) {
     const fast = require("./fast-edition");
     if (rel === "index.html") html = fast.home(html);
