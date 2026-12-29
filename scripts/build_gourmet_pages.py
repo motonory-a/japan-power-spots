@@ -9,6 +9,7 @@ L = {
  'fr': ('fr', 'Guide de la cuisine locale | Les plats des 47 préfectures en photos', 'De Hokkaido à Okinawa : plats régionaux, spécialités et douceurs des 47 préfectures du Japon, en photos.', 'Guide de la cuisine locale', 'De Hokkaido à Okinawa, <strong id="g-total">300</strong> plats.<br>Le plat local à goûter après la visite d’un lieu sacré.', '← Japan Power Spot Journey', 'Les photos viennent de Wikimedia Commons, sauf celles marquées « AI image », qui sont des illustrations créées par IA. Touchez une photo pour l’agrandir : l’auteur et la licence (ou la mention d’illustration) s’affichent.', 'Les saisons et horaires peuvent changer. Vérifiez avant de partir.', 'Japan Power Spot Journey', 'fr_FR'),
  'es': ('es', 'Guía de comida local | Los platos de las 47 prefecturas en fotos', 'De Hokkaido a Okinawa: platos regionales, especialidades y dulces de las 47 prefecturas de Japón, con fotos.', 'Guía de comida local', 'De Hokkaido a Okinawa, <strong id="g-total">300</strong> platos.<br>El plato local para probar después de visitar un lugar sagrado.', '← Japan Power Spot Journey', 'Las fotos son de Wikimedia Commons, salvo las marcadas «AI image», que son ilustraciones hechas con IA. Toca una foto para verla grande, con el autor y la licencia (o el aviso de ilustración).', 'Las temporadas y horarios pueden cambiar. Compruébalo antes de ir.', 'Japan Power Spot Journey', 'es_ES'),
 }
+FOOD = {'en': 'Places to eat near sacred sites', 'zh': '參拜美食搜尋（聖地附近的店家）', 'ko': '참배길 먹거리 찾기(성지 근처 가게)', 'fr': 'Où manger près des lieux sacrés', 'es': 'Dónde comer cerca de los lugares sagrados'}  # 参拝グルメ(food.html)への入口
 for code, (hl, title, desc, h1, lead, back, f1, f2, site, loc) in L.items():
     s = src
     s = s.replace('<html lang="ja" data-glang="ja" data-spots="./">', f'<html lang="{hl}" data-glang="{code}" data-spots="./">')
@@ -25,6 +26,7 @@ for code, (hl, title, desc, h1, lead, back, f1, f2, site, loc) in L.items():
     s = s.replace('<a href="./">← 開運パワースポット巡り</a>', f'<a href="./">{back}</a>')
     s = s.replace('<h1>ご当地グルメ図鑑</h1>', f'<h1>{h1}</h1>')
     s = re.sub(r'<p class="g-lead">.*?</p>', f'<p class="g-lead">{lead}</p>', s, flags=re.S)
+    s = re.sub(r'<a class="g-go" href="food.html">.*?</a>', '<a class="g-go" href="food.html">' + FOOD[code] + '</a>', s)
     s = re.sub(r'<footer class="g-foot">.*?</footer>', f'<footer class="g-foot">\n  <p>{f1}</p>\n  <p>{f2}</p>\n  <p><a href="./">{site}</a> · Akki</p>\n</footer>', s, flags=re.S)
     if code != 'en':
         s = s.replace('<script src="../data/gourmet.js"></script>', '<script src="../data/gourmet.js"></script>\n<script src="../data/gourmet-' + code + '.js"></script>')

@@ -1,0 +1,1379 @@
+通番,spot_id,店名,日付,状態,時刻,出典URL,確認日,根拠の種類
+1,osm-w555110597,ふくすけ,2027-01-01,営業,0:00–5:00の営業図掲載（昼は未確認）,https://okageyokocho.com/main/wp-content/uploads/2026/12/26-27%E5%B9%B4%E6%9C%AB%E5%B9%B4%E5%A7%8B%E5%96%B6%E6%A5%AD%E6%99%82%E9%96%93_HP.pdf,2026-12-26,施設の公式
+2,osm-w555110597,五十鈴川カフェ,2026-12-31,営業,21時〜翌5時の営業図に掲載。開店時刻・昼は未確認,https://okageyokocho.com/main/wp-content/uploads/2026/12/26-27%E5%B9%B4%E6%9C%AB%E5%B9%B4%E5%A7%8B%E5%96%B6%E6%A5%AD%E6%99%82%E9%96%93_HP.pdf,2026-12-26,施設の公式
+2,osm-w555110597,五十鈴川カフェ,2027-01-01,営業,0時〜5時の営業図に掲載。個店の開閉時刻・昼は未確認,https://okageyokocho.com/main/wp-content/uploads/2026/12/26-27%E5%B9%B4%E6%9C%AB%E5%B9%B4%E5%A7%8B%E5%96%B6%E6%A5%AD%E6%99%82%E9%96%93_HP.pdf,2026-12-26,施設の公式
+3,osm-w555110597,海老丸,2027-01-01,営業,0:00–5:00の営業図掲載（昼は未確認）,https://okageyokocho.com/main/wp-content/uploads/2026/12/26-27%E5%B9%B4%E6%9C%AB%E5%B9%B4%E5%A7%8B%E5%96%B6%E6%A5%AD%E6%99%82%E9%96%93_HP.pdf,2026-12-26,施設の公式
+8,osm-w52958212,そば処 田中屋,2026-12-31,営業,予約品受渡のみ。店内飲食なし。曜日不一致で時刻未確認,https://soba-tanakaya.jp/,2026-12-26,店の公式
+11,osm-w173154847,浅草梅園 浅草本店,2026-12-31,営業,10:00–18:00,https://www.asakusa-umezono.co.jp/blog/asakusa-year-end-hours,2026-12-26,店の公式
+11,osm-w173154847,浅草梅園 浅草本店,2027-01-01,営業,10:00–19:00,https://www.asakusa-umezono.co.jp/blog/asakusa-year-end-hours,2026-12-26,店の公式
+11,osm-w173154847,浅草梅園 浅草本店,2027-01-02,営業,10:00–19:00,https://www.asakusa-umezono.co.jp/blog/asakusa-year-end-hours,2026-12-26,店の公式
+11,osm-w173154847,浅草梅園 浅草本店,2027-01-03,営業,10:00–19:00,https://www.asakusa-umezono.co.jp/blog/asakusa-year-end-hours,2026-12-26,店の公式
+11,osm-w173154847,浅草梅園 浅草本店,2027-01-04,営業,10:00–18:00,https://www.asakusa-umezono.co.jp/blog/asakusa-year-end-hours,2026-12-26,店の公式
+11,osm-w173154847,浅草梅園 浅草本店,2027-01-05,営業,10:00–18:00,https://www.asakusa-umezono.co.jp/blog/asakusa-year-end-hours,2026-12-26,店の公式
+11,osm-w173154847,浅草梅園 浅草本店,2027-01-06,営業,売店のみ・時刻未確認（甘味処休み）,https://www.asakusa-umezono.co.jp/blog/asakusa-year-end-hours,2026-12-26,店の公式
+13,osm-w173154847,甘味処 西山,2026-12-29,休み,,https://www.asakusa-nishiyama.com/blog/calendar/,2026-12-26,店の公式
+13,osm-w173154847,甘味処 西山,2026-12-30,営業,12:00–18:00,https://www.asakusa-nishiyama.com/blog/calendar/,2026-12-26,店の公式
+15,osm-w173154847,浅草今半 国際通り本店,2026-12-29,営業,11:30–20:30（最終入店18:30、注文19:30まで）,https://www.asakusaimahan.co.jp/archives/7186,2026-12-26,店の公式
+15,osm-w173154847,浅草今半 国際通り本店,2026-12-30,営業,11:30–20:30（最終入店18:30、注文19:30まで）,https://www.asakusaimahan.co.jp/archives/7186,2026-12-26,店の公式
+15,osm-w173154847,浅草今半 国際通り本店,2026-12-31,営業,11:30–20:30（最終入店18:30、注文19:30まで）,https://www.asakusaimahan.co.jp/archives/7186,2026-12-26,店の公式
+15,osm-w173154847,浅草今半 国際通り本店,2027-01-01,営業,11:30–20:30（最終入店18:30、注文19:30まで）,https://www.asakusaimahan.co.jp/archives/7186,2026-12-26,店の公式
+15,osm-w173154847,浅草今半 国際通り本店,2027-01-02,営業,11:30–20:30（最終入店18:30、注文19:30まで）,https://www.asakusaimahan.co.jp/archives/7186,2026-12-26,店の公式
+15,osm-w173154847,浅草今半 国際通り本店,2027-01-03,営業,11:30–20:30（最終入店18:30、注文19:30まで）,https://www.asakusaimahan.co.jp/archives/7186,2026-12-26,店の公式
+15,osm-w173154847,浅草今半 国際通り本店,2027-01-04,営業,11:30–21:30（14:30–16:00案内休止）,https://www.asakusaimahan.co.jp/archives/7186,2026-12-26,店の公式
+15,osm-w173154847,浅草今半 国際通り本店,2027-01-05,営業,11:30–21:30（14:30–16:00案内休止）,https://www.asakusaimahan.co.jp/archives/7186,2026-12-26,店の公式
+15,osm-w173154847,浅草今半 国際通り本店,2027-01-06,休み,,https://www.asakusaimahan.co.jp/archives/7186,2026-12-26,店の公式
+15,osm-w173154847,浅草今半 国際通り本店,2027-01-07,営業,11:30–21:30（14:30–16:00案内休止）,https://www.asakusaimahan.co.jp/archives/7186,2026-12-26,店の公式
+16,osm-w469908925,CAFÉ 杜のテラス,2026-12-31,休み,,https://www.meijikinenkan.gr.jp/forestterrace/news/2026/12/post-95.html,2026-12-26,施設の公式
+16,osm-w469908925,CAFÉ 杜のテラス,2027-01-01,営業,9:00–閉門,https://www.meijikinenkan.gr.jp/forestterrace/news/2026/12/post-95.html,2026-12-26,施設の公式
+16,osm-w469908925,CAFÉ 杜のテラス,2027-01-02,営業,9:00–閉門,https://www.meijikinenkan.gr.jp/forestterrace/news/2026/12/post-95.html,2026-12-26,施設の公式
+16,osm-w469908925,CAFÉ 杜のテラス,2027-01-03,営業,9:00–閉門,https://www.meijikinenkan.gr.jp/forestterrace/news/2026/12/post-95.html,2026-12-26,施設の公式
+16,osm-w469908925,CAFÉ 杜のテラス,2027-01-04,営業,9:00–閉門,https://www.meijikinenkan.gr.jp/forestterrace/news/2026/12/post-95.html,2026-12-26,施設の公式
+16,osm-w469908925,CAFÉ 杜のテラス,2027-01-05,営業,9:00–閉門,https://www.meijikinenkan.gr.jp/forestterrace/news/2026/12/post-95.html,2026-12-26,施設の公式
+16,osm-w469908925,CAFÉ 杜のテラス,2027-01-06,営業,9:00–閉門,https://www.meijikinenkan.gr.jp/forestterrace/news/2026/12/post-95.html,2026-12-26,施設の公式
+17,osm-w469908925,CAFÉ 杜のテラス2nd,2026-12-31,営業,12:00から終夜,https://www.meijikinenkan.gr.jp/forestterrace/news/2026/12/post-95.html,2026-12-26,施設の公式
+17,osm-w469908925,CAFÉ 杜のテラス2nd,2027-01-01,営業,前夜からの終夜分のみ確認。日中未確認,https://www.meijikinenkan.gr.jp/forestterrace/news/2026/12/post-95.html,2026-12-26,施設の公式
+17,osm-w469908925,CAFÉ 杜のテラス2nd,2027-01-02,営業,9:00–閉門,https://www.meijikinenkan.gr.jp/forestterrace/news/2026/12/post-95.html,2026-12-26,施設の公式
+17,osm-w469908925,CAFÉ 杜のテラス2nd,2027-01-03,営業,9:00–閉門,https://www.meijikinenkan.gr.jp/forestterrace/news/2026/12/post-95.html,2026-12-26,施設の公式
+17,osm-w469908925,CAFÉ 杜のテラス2nd,2027-01-04,営業,9:00–閉門,https://www.meijikinenkan.gr.jp/forestterrace/news/2026/12/post-95.html,2026-12-26,施設の公式
+17,osm-w469908925,CAFÉ 杜のテラス2nd,2027-01-05,営業,9:00–閉門,https://www.meijikinenkan.gr.jp/forestterrace/news/2026/12/post-95.html,2026-12-26,施設の公式
+17,osm-w469908925,CAFÉ 杜のテラス2nd,2027-01-06,営業,9:00–閉門,https://www.meijikinenkan.gr.jp/forestterrace/news/2026/12/post-95.html,2026-12-26,施設の公式
+18,osm-w469908925,NOODLE ＆ RICE BOWL,2026-12-31,営業,12:00から終夜,https://www.meijikinenkan.gr.jp/forestterrace/news/2026/12/post-95.html,2026-12-26,施設の公式
+18,osm-w469908925,NOODLE ＆ RICE BOWL,2027-01-01,営業,前夜からの終夜分のみ確認。日中未確認,https://www.meijikinenkan.gr.jp/forestterrace/news/2026/12/post-95.html,2026-12-26,施設の公式
+18,osm-w469908925,NOODLE ＆ RICE BOWL,2027-01-02,営業,10:00–閉門,https://www.meijikinenkan.gr.jp/forestterrace/news/2026/12/post-95.html,2026-12-26,施設の公式
+18,osm-w469908925,NOODLE ＆ RICE BOWL,2027-01-03,営業,10:00–閉門,https://www.meijikinenkan.gr.jp/forestterrace/news/2026/12/post-95.html,2026-12-26,施設の公式
+18,osm-w469908925,NOODLE ＆ RICE BOWL,2027-01-04,営業,10:00–閉門,https://www.meijikinenkan.gr.jp/forestterrace/news/2026/12/post-95.html,2026-12-26,施設の公式
+18,osm-w469908925,NOODLE ＆ RICE BOWL,2027-01-05,営業,10:00–閉門,https://www.meijikinenkan.gr.jp/forestterrace/news/2026/12/post-95.html,2026-12-26,施設の公式
+18,osm-w469908925,NOODLE ＆ RICE BOWL,2027-01-06,営業,10:00–閉門,https://www.meijikinenkan.gr.jp/forestterrace/news/2026/12/post-95.html,2026-12-26,施設の公式
+19,osm-w469908925,レストラン よよぎ,2026-12-31,営業,16:00まで（開店未確認）,https://www.meijikinenkan.gr.jp/forestterrace/news/2026/12/post-95.html,2026-12-26,施設の公式
+19,osm-w469908925,レストラン よよぎ,2027-01-01,営業,11:00–閉門,https://www.meijikinenkan.gr.jp/forestterrace/news/2026/12/post-95.html,2026-12-26,施設の公式
+19,osm-w469908925,レストラン よよぎ,2027-01-02,営業,11:00–閉門,https://www.meijikinenkan.gr.jp/forestterrace/news/2026/12/post-95.html,2026-12-26,施設の公式
+19,osm-w469908925,レストラン よよぎ,2027-01-03,営業,11:00–閉門,https://www.meijikinenkan.gr.jp/forestterrace/news/2026/12/post-95.html,2026-12-26,施設の公式
+19,osm-w469908925,レストラン よよぎ,2027-01-04,営業,11:00–閉門,https://www.meijikinenkan.gr.jp/forestterrace/news/2026/12/post-95.html,2026-12-26,施設の公式
+19,osm-w469908925,レストラン よよぎ,2027-01-05,営業,11:00–閉門,https://www.meijikinenkan.gr.jp/forestterrace/news/2026/12/post-95.html,2026-12-26,施設の公式
+19,osm-w469908925,レストラン よよぎ,2027-01-06,営業,11:00–閉門,https://www.meijikinenkan.gr.jp/forestterrace/news/2026/12/post-95.html,2026-12-26,施設の公式
+21,osm-w336641107,井筒八ッ橋本舗 清水店,2026-12-30,営業,9:00–17:30,https://www.yatsuhashi.co.jp/shop/index.html,2026-12-26,店の公式
+21,osm-w336641107,井筒八ッ橋本舗 清水店,2026-12-31,営業,9:00–17:00,https://www.yatsuhashi.co.jp/shop/index.html,2026-12-26,店の公式
+21,osm-w336641107,井筒八ッ橋本舗 清水店,2027-01-01,営業,9:00–17:00,https://www.yatsuhashi.co.jp/shop/index.html,2026-12-26,店の公式
+21,osm-w336641107,井筒八ッ橋本舗 清水店,2027-01-02,営業,9:00–17:00,https://www.yatsuhashi.co.jp/shop/index.html,2026-12-26,店の公式
+22,osm-w328903218,井筒八ッ橋本舗 祇園本店,2026-12-30,営業,10:30–18:00（売店）,https://www.yatsuhashi.co.jp/shop/shop01.html,2026-12-26,店の公式
+22,osm-w328903218,井筒八ッ橋本舗 祇園本店,2026-12-31,営業,10:30–18:00（売店）,https://www.yatsuhashi.co.jp/shop/shop01.html,2026-12-26,店の公式
+22,osm-w328903218,井筒八ッ橋本舗 祇園本店,2027-01-01,営業,10:30–18:00（売店）,https://www.yatsuhashi.co.jp/shop/shop01.html,2026-12-26,店の公式
+22,osm-w328903218,井筒八ッ橋本舗 祇園本店,2027-01-02,営業,10:30–18:00（売店）,https://www.yatsuhashi.co.jp/shop/shop01.html,2026-12-26,店の公式
+22,osm-w328903218,井筒八ッ橋本舗 祇園本店,2027-01-03,営業,10:30–18:00（売店）,https://www.yatsuhashi.co.jp/shop/shop01.html,2026-12-26,店の公式
+23,osm-w328903218,鍵善良房 四条本店,2026-12-29,営業,販売9:30–18:00／喫茶10:00–18:00（注文17:30まで）,https://www.kagizen.co.jp/blogs/news/2026%E5%B9%B4%E6%9C%AB-2027%E5%B9%B4%E5%A7%8B%E3%81%AE%E5%96%B6%E6%A5%AD%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6,2026-12-26,店の公式
+23,osm-w328903218,鍵善良房 四条本店,2026-12-30,営業,販売9:30–18:00／喫茶10:00–18:00（注文17:30まで）,https://www.kagizen.co.jp/blogs/news/2026%E5%B9%B4%E6%9C%AB-2027%E5%B9%B4%E5%A7%8B%E3%81%AE%E5%96%B6%E6%A5%AD%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6,2026-12-26,店の公式
+23,osm-w328903218,鍵善良房 四条本店,2026-12-31,営業,販売9:30–18:00／喫茶10:00–18:00（注文17:30まで）,https://www.kagizen.co.jp/blogs/news/2026%E5%B9%B4%E6%9C%AB-2027%E5%B9%B4%E5%A7%8B%E3%81%AE%E5%96%B6%E6%A5%AD%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6,2026-12-26,店の公式
+23,osm-w328903218,鍵善良房 四条本店,2027-01-01,休み,,https://www.kagizen.co.jp/blogs/news/2026%E5%B9%B4%E6%9C%AB-2027%E5%B9%B4%E5%A7%8B%E3%81%AE%E5%96%B6%E6%A5%AD%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6,2026-12-26,店の公式
+23,osm-w328903218,鍵善良房 四条本店,2027-01-02,休み,,https://www.kagizen.co.jp/blogs/news/2026%E5%B9%B4%E6%9C%AB-2027%E5%B9%B4%E5%A7%8B%E3%81%AE%E5%96%B6%E6%A5%AD%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6,2026-12-26,店の公式
+23,osm-w328903218,鍵善良房 四条本店,2027-01-03,営業,販売9:30–18:00／喫茶10:00–18:00（注文17:30まで）,https://www.kagizen.co.jp/blogs/news/2026%E5%B9%B4%E6%9C%AB-2027%E5%B9%B4%E5%A7%8B%E3%81%AE%E5%96%B6%E6%A5%AD%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6,2026-12-26,店の公式
+24,osm-w328903218,伊藤久右衛門 祇園四条店茶房,2026-12-29,営業,時刻未確認（年内無休・3日再開）,https://www.itohkyuemon.co.jp/corporate/shop/gion/,2026-12-26,店の公式
+24,osm-w328903218,伊藤久右衛門 祇園四条店茶房,2026-12-30,営業,時刻未確認（年内無休・3日再開）,https://www.itohkyuemon.co.jp/corporate/shop/gion/,2026-12-26,店の公式
+24,osm-w328903218,伊藤久右衛門 祇園四条店茶房,2026-12-31,営業,時刻未確認（年内無休・3日再開）,https://www.itohkyuemon.co.jp/corporate/shop/gion/,2026-12-26,店の公式
+24,osm-w328903218,伊藤久右衛門 祇園四条店茶房,2027-01-01,休み,,https://www.itohkyuemon.co.jp/corporate/shop/gion/,2026-12-26,店の公式
+24,osm-w328903218,伊藤久右衛門 祇園四条店茶房,2027-01-02,休み,,https://www.itohkyuemon.co.jp/corporate/shop/gion/,2026-12-26,店の公式
+24,osm-w328903218,伊藤久右衛門 祇園四条店茶房,2027-01-03,営業,時刻未確認（年内無休・3日再開）,https://www.itohkyuemon.co.jp/corporate/shop/gion/,2026-12-26,店の公式
+25,osm-w328903218,伊藤久右衛門 清水産寧坂店,2026-12-29,営業,時刻未確認（年内無休・3日再開）,https://www.itohkyuemon.co.jp/corporate/shop/sanneizaka/,2026-12-26,店の公式
+25,osm-w328903218,伊藤久右衛門 清水産寧坂店,2026-12-30,営業,時刻未確認（年内無休・3日再開）,https://www.itohkyuemon.co.jp/corporate/shop/sanneizaka/,2026-12-26,店の公式
+25,osm-w328903218,伊藤久右衛門 清水産寧坂店,2026-12-31,営業,時刻未確認（年内無休・3日再開）,https://www.itohkyuemon.co.jp/corporate/shop/sanneizaka/,2026-12-26,店の公式
+25,osm-w328903218,伊藤久右衛門 清水産寧坂店,2027-01-01,休み,,https://www.itohkyuemon.co.jp/corporate/shop/sanneizaka/,2026-12-26,店の公式
+25,osm-w328903218,伊藤久右衛門 清水産寧坂店,2027-01-02,休み,,https://www.itohkyuemon.co.jp/corporate/shop/sanneizaka/,2026-12-26,店の公式
+25,osm-w328903218,伊藤久右衛門 清水産寧坂店,2027-01-03,営業,時刻未確認（年内無休・3日再開）,https://www.itohkyuemon.co.jp/corporate/shop/sanneizaka/,2026-12-26,店の公式
+29,osm-w96291583,伊藤久右衛門 伏見稲荷店,2026-12-29,営業,時刻未確認（年内無休・3日再開）,https://www.itohkyuemon.co.jp/corporate/shop/fushimi/,2026-12-26,店の公式
+29,osm-w96291583,伊藤久右衛門 伏見稲荷店,2026-12-30,営業,時刻未確認（年内無休・3日再開）,https://www.itohkyuemon.co.jp/corporate/shop/fushimi/,2026-12-26,店の公式
+29,osm-w96291583,伊藤久右衛門 伏見稲荷店,2026-12-31,営業,時刻未確認（年内無休・3日再開）,https://www.itohkyuemon.co.jp/corporate/shop/fushimi/,2026-12-26,店の公式
+29,osm-w96291583,伊藤久右衛門 伏見稲荷店,2027-01-01,休み,,https://www.itohkyuemon.co.jp/corporate/shop/fushimi/,2026-12-26,店の公式
+29,osm-w96291583,伊藤久右衛門 伏見稲荷店,2027-01-02,休み,,https://www.itohkyuemon.co.jp/corporate/shop/fushimi/,2026-12-26,店の公式
+29,osm-w96291583,伊藤久右衛門 伏見稲荷店,2027-01-03,営業,時刻未確認（年内無休・3日再開）,https://www.itohkyuemon.co.jp/corporate/shop/fushimi/,2026-12-26,店の公式
+30,osm-w96291583,和食 浮橋,2027-01-01,営業,時刻未確認,https://jrwest-hotels.jp/granvia-kyoto/restaurant/ukihashi/,2026-12-26,施設の公式
+30,osm-w96291583,和食 浮橋,2027-01-02,営業,時刻未確認,https://jrwest-hotels.jp/granvia-kyoto/restaurant/ukihashi/,2026-12-26,施設の公式
+30,osm-w96291583,和食 浮橋,2027-01-03,営業,時刻未確認,https://jrwest-hotels.jp/granvia-kyoto/restaurant/ukihashi/,2026-12-26,施設の公式
+36,osm-w1306168429,にしき堂 宮島店,2027-01-01,営業,10:00–18:00（ソフト休止）,https://www.nisikido.co.jp/info/20261220083000.html,2026-12-26,店の公式
+36,osm-w1306168429,にしき堂 宮島店,2027-01-02,営業,10:00–18:00（ソフト休止）,https://www.nisikido.co.jp/info/20261220083000.html,2026-12-26,店の公式
+36,osm-w1306168429,にしき堂 宮島店,2027-01-03,営業,10:00–18:00（ソフト休止）,https://www.nisikido.co.jp/info/20261220083000.html,2026-12-26,店の公式
+43,osm-w139583694,神椿,2026-12-29,営業,10:00–17:00（カフェのみ、注文16:30まで）,https://kamitsubaki.com/news/post-1330/,2026-12-26,店の公式
+43,osm-w139583694,神椿,2026-12-30,営業,10:00–17:00（カフェのみ、注文16:30まで）,https://kamitsubaki.com/news/post-1330/,2026-12-26,店の公式
+43,osm-w139583694,神椿,2026-12-31,営業,10:00–17:00（カフェのみ、注文16:30まで）,https://kamitsubaki.com/news/post-1330/,2026-12-26,店の公式
+43,osm-w139583694,神椿,2027-01-01,営業,10:00–17:00（カフェのみ、注文16:30まで）,https://kamitsubaki.com/news/post-1330/,2026-12-26,店の公式
+43,osm-w139583694,神椿,2027-01-02,営業,10:00–17:00（カフェのみ、注文16:30まで）,https://kamitsubaki.com/news/post-1330/,2026-12-26,店の公式
+43,osm-w139583694,神椿,2027-01-03,営業,10:00–17:00（カフェのみ、注文16:30まで）,https://kamitsubaki.com/news/post-1330/,2026-12-26,店の公式
+43,osm-w139583694,神椿,2027-01-04,営業,10:00–17:00（カフェのみ、注文16:30まで）,https://kamitsubaki.com/news/post-1330/,2026-12-26,店の公式
+43,osm-w139583694,神椿,2027-01-05,営業,10:00–17:00（カフェのみ、注文16:30まで）,https://kamitsubaki.com/news/post-1330/,2026-12-26,店の公式
+43,osm-w139583694,神椿,2027-01-06,営業,レストラン再開・時刻未確認,https://kamitsubaki.com/news/post-1330/,2026-12-26,店の公式
+51,osm-w29178625,そばじ アトレ川崎店,2026-12-29,営業,10:00–22:30（注文21:30まで）,https://www.atre.co.jp/storage/pdf/news/tnp1261202153824.pdf,2026-12-26,施設の公式
+51,osm-w29178625,そばじ アトレ川崎店,2026-12-30,営業,10:00–22:30（注文21:30まで）,https://www.atre.co.jp/storage/pdf/news/tnp1261202153824.pdf,2026-12-26,施設の公式
+51,osm-w29178625,そばじ アトレ川崎店,2026-12-31,営業,10:00–22:30（注文21:30まで）,https://www.atre.co.jp/storage/pdf/news/tnp1261202153824.pdf,2026-12-26,施設の公式
+51,osm-w29178625,そばじ アトレ川崎店,2027-01-01,休み,,https://www.atre.co.jp/storage/pdf/news/tnp1261202153824.pdf,2026-12-26,施設の公式
+51,osm-w29178625,そばじ アトレ川崎店,2027-01-02,営業,10:00–21:00（注文20:00まで）,https://www.atre.co.jp/storage/pdf/news/tnp1261202153824.pdf,2026-12-26,施設の公式
+51,osm-w29178625,そばじ アトレ川崎店,2027-01-03,営業,10:00–21:00（注文20:10まで）,https://www.atre.co.jp/storage/pdf/news/tnp1261202153824.pdf,2026-12-26,施設の公式
+51,osm-w29178625,そばじ アトレ川崎店,2027-01-04,営業,10:00–23:00（注文22:00まで）,https://www.atre.co.jp/storage/pdf/news/tnp1261202153824.pdf,2026-12-26,施設の公式
+51,osm-w29178625,そばじ アトレ川崎店,2027-01-05,営業,7:00–23:00（料理22:15・飲物22:30まで）,https://www.atre.co.jp/storage/pdf/news/tnp1261202153824.pdf,2026-12-26,施設の公式
+52,osm-w29178625,コーヒーミルク アトレ川崎店,2026-12-29,営業,7:00–21:00,https://www.atre.co.jp/storage/pdf/news/tnp1261202153824.pdf,2026-12-26,施設の公式
+52,osm-w29178625,コーヒーミルク アトレ川崎店,2026-12-30,営業,7:00–21:00,https://www.atre.co.jp/storage/pdf/news/tnp1261202153824.pdf,2026-12-26,施設の公式
+52,osm-w29178625,コーヒーミルク アトレ川崎店,2026-12-31,営業,7:00–19:00（注文18:50まで）,https://www.atre.co.jp/storage/pdf/news/tnp1261202153824.pdf,2026-12-26,施設の公式
+52,osm-w29178625,コーヒーミルク アトレ川崎店,2027-01-01,休み,,https://www.atre.co.jp/storage/pdf/news/tnp1261202153824.pdf,2026-12-26,施設の公式
+52,osm-w29178625,コーヒーミルク アトレ川崎店,2027-01-02,営業,10:00–20:00（注文19:50まで）,https://www.atre.co.jp/storage/pdf/news/tnp1261202153824.pdf,2026-12-26,施設の公式
+52,osm-w29178625,コーヒーミルク アトレ川崎店,2027-01-03,営業,7:00–21:00,https://www.atre.co.jp/storage/pdf/news/tnp1261202153824.pdf,2026-12-26,施設の公式
+52,osm-w29178625,コーヒーミルク アトレ川崎店,2027-01-04,営業,7:00–21:00,https://www.atre.co.jp/storage/pdf/news/tnp1261202153824.pdf,2026-12-26,施設の公式
+52,osm-w29178625,コーヒーミルク アトレ川崎店,2027-01-05,営業,7:00–21:00,https://www.atre.co.jp/storage/pdf/news/tnp1261202153824.pdf,2026-12-26,施設の公式
+54,osm-w29178625,こめらく 海鮮ごはんと和のスープ。アトレ川崎店,2026-12-29,営業,8:00–21:00,https://www.atre.co.jp/storage/pdf/news/tnp1261202153824.pdf,2026-12-26,施設の公式
+54,osm-w29178625,こめらく 海鮮ごはんと和のスープ。アトレ川崎店,2026-12-30,営業,8:00–21:00,https://www.atre.co.jp/storage/pdf/news/tnp1261202153824.pdf,2026-12-26,施設の公式
+54,osm-w29178625,こめらく 海鮮ごはんと和のスープ。アトレ川崎店,2026-12-31,営業,8:00–19:00（注文18:30まで）,https://www.atre.co.jp/storage/pdf/news/tnp1261202153824.pdf,2026-12-26,施設の公式
+54,osm-w29178625,こめらく 海鮮ごはんと和のスープ。アトレ川崎店,2027-01-01,休み,,https://www.atre.co.jp/storage/pdf/news/tnp1261202153824.pdf,2026-12-26,施設の公式
+54,osm-w29178625,こめらく 海鮮ごはんと和のスープ。アトレ川崎店,2027-01-02,営業,10:00–20:00（注文19:30まで）,https://www.atre.co.jp/storage/pdf/news/tnp1261202153824.pdf,2026-12-26,施設の公式
+54,osm-w29178625,こめらく 海鮮ごはんと和のスープ。アトレ川崎店,2027-01-03,営業,8:00–21:00,https://www.atre.co.jp/storage/pdf/news/tnp1261202153824.pdf,2026-12-26,施設の公式
+54,osm-w29178625,こめらく 海鮮ごはんと和のスープ。アトレ川崎店,2027-01-04,営業,8:00–21:00,https://www.atre.co.jp/storage/pdf/news/tnp1261202153824.pdf,2026-12-26,施設の公式
+54,osm-w29178625,こめらく 海鮮ごはんと和のスープ。アトレ川崎店,2027-01-05,営業,8:00–21:00,https://www.atre.co.jp/storage/pdf/news/tnp1261202153824.pdf,2026-12-26,施設の公式
+55,osm-w29178625,おむすび権米衛 アトレ川崎店,2026-12-29,営業,6:00–21:00（店内席7時から）,https://www.atre.co.jp/storage/pdf/news/tnp1261202153824.pdf,2026-12-26,施設の公式
+55,osm-w29178625,おむすび権米衛 アトレ川崎店,2026-12-30,営業,6:00–21:00（店内席7時から）,https://www.atre.co.jp/storage/pdf/news/tnp1261202153824.pdf,2026-12-26,施設の公式
+55,osm-w29178625,おむすび権米衛 アトレ川崎店,2026-12-31,営業,6:00–19:00,https://www.atre.co.jp/storage/pdf/news/tnp1261202153824.pdf,2026-12-26,施設の公式
+55,osm-w29178625,おむすび権米衛 アトレ川崎店,2027-01-01,休み,,https://www.atre.co.jp/storage/pdf/news/tnp1261202153824.pdf,2026-12-26,施設の公式
+55,osm-w29178625,おむすび権米衛 アトレ川崎店,2027-01-02,営業,10:00–20:00,https://www.atre.co.jp/storage/pdf/news/tnp1261202153824.pdf,2026-12-26,施設の公式
+55,osm-w29178625,おむすび権米衛 アトレ川崎店,2027-01-03,営業,6:00–21:00（店内席7時から）,https://www.atre.co.jp/storage/pdf/news/tnp1261202153824.pdf,2026-12-26,施設の公式
+55,osm-w29178625,おむすび権米衛 アトレ川崎店,2027-01-04,営業,6:00–21:00（店内席7時から）,https://www.atre.co.jp/storage/pdf/news/tnp1261202153824.pdf,2026-12-26,施設の公式
+55,osm-w29178625,おむすび権米衛 アトレ川崎店,2027-01-05,営業,6:00–21:00（店内席7時から）,https://www.atre.co.jp/storage/pdf/news/tnp1261202153824.pdf,2026-12-26,施設の公式
+56,osm-w34550401,鎌倉ウィッチ シァル鎌倉店,2026-12-30,館の予定・店は未確認,,https://www.jryscc.co.jp/cial/kamakura/files/topics/194_1.png,2026-12-26,施設の公式
+56,osm-w34550401,鎌倉ウィッチ シァル鎌倉店,2026-12-31,館の予定・店は未確認,,https://www.jryscc.co.jp/cial/kamakura/files/topics/194_1.png,2026-12-26,施設の公式
+56,osm-w34550401,鎌倉ウィッチ シァル鎌倉店,2027-01-01,館の予定・店は未確認,,https://www.jryscc.co.jp/cial/kamakura/files/topics/194_1.png,2026-12-26,施設の公式
+56,osm-w34550401,鎌倉ウィッチ シァル鎌倉店,2027-01-02,館の予定・店は未確認,,https://www.jryscc.co.jp/cial/kamakura/files/topics/194_1.png,2026-12-26,施設の公式
+56,osm-w34550401,鎌倉ウィッチ シァル鎌倉店,2027-01-03,館の予定・店は未確認,,https://www.jryscc.co.jp/cial/kamakura/files/topics/194_1.png,2026-12-26,施設の公式
+56,osm-w34550401,鎌倉ウィッチ シァル鎌倉店,2027-01-04,館の予定・店は未確認,,https://www.jryscc.co.jp/cial/kamakura/files/topics/194_1.png,2026-12-26,施設の公式
+56,osm-w34550401,鎌倉ウィッチ シァル鎌倉店,2027-01-05,館の予定・店は未確認,,https://www.jryscc.co.jp/cial/kamakura/files/topics/194_1.png,2026-12-26,施設の公式
+56,osm-w34550401,鎌倉ウィッチ シァル鎌倉店,2027-01-06,館の予定・店は未確認,,https://www.jryscc.co.jp/cial/kamakura/files/topics/194_1.png,2026-12-26,施設の公式
+56,osm-w34550401,鎌倉ウィッチ シァル鎌倉店,2027-01-07,館の予定・店は未確認,,https://www.jryscc.co.jp/cial/kamakura/files/topics/194_1.png,2026-12-26,施設の公式
+57,osm-w34550401,鎌倉まめや シァル鎌倉店,2026-12-30,館の予定・店は未確認,,https://www.jryscc.co.jp/cial/kamakura/files/topics/194_1.png,2026-12-26,施設の公式
+57,osm-w34550401,鎌倉まめや シァル鎌倉店,2026-12-31,館の予定・店は未確認,,https://www.jryscc.co.jp/cial/kamakura/files/topics/194_1.png,2026-12-26,施設の公式
+57,osm-w34550401,鎌倉まめや シァル鎌倉店,2027-01-01,館の予定・店は未確認,,https://www.jryscc.co.jp/cial/kamakura/files/topics/194_1.png,2026-12-26,施設の公式
+57,osm-w34550401,鎌倉まめや シァル鎌倉店,2027-01-02,館の予定・店は未確認,,https://www.jryscc.co.jp/cial/kamakura/files/topics/194_1.png,2026-12-26,施設の公式
+57,osm-w34550401,鎌倉まめや シァル鎌倉店,2027-01-03,館の予定・店は未確認,,https://www.jryscc.co.jp/cial/kamakura/files/topics/194_1.png,2026-12-26,施設の公式
+57,osm-w34550401,鎌倉まめや シァル鎌倉店,2027-01-04,館の予定・店は未確認,,https://www.jryscc.co.jp/cial/kamakura/files/topics/194_1.png,2026-12-26,施設の公式
+57,osm-w34550401,鎌倉まめや シァル鎌倉店,2027-01-05,館の予定・店は未確認,,https://www.jryscc.co.jp/cial/kamakura/files/topics/194_1.png,2026-12-26,施設の公式
+57,osm-w34550401,鎌倉まめや シァル鎌倉店,2027-01-06,館の予定・店は未確認,,https://www.jryscc.co.jp/cial/kamakura/files/topics/194_1.png,2026-12-26,施設の公式
+57,osm-w34550401,鎌倉まめや シァル鎌倉店,2027-01-07,館の予定・店は未確認,,https://www.jryscc.co.jp/cial/kamakura/files/topics/194_1.png,2026-12-26,施設の公式
+58,osm-w34550401,レ・ザンジュ シァル鎌倉店,2026-12-30,館の予定・店は未確認,,https://www.jryscc.co.jp/cial/kamakura/files/topics/194_1.png,2026-12-26,施設の公式
+58,osm-w34550401,レ・ザンジュ シァル鎌倉店,2026-12-31,館の予定・店は未確認,,https://www.jryscc.co.jp/cial/kamakura/files/topics/194_1.png,2026-12-26,施設の公式
+58,osm-w34550401,レ・ザンジュ シァル鎌倉店,2027-01-01,館の予定・店は未確認,,https://www.jryscc.co.jp/cial/kamakura/files/topics/194_1.png,2026-12-26,施設の公式
+58,osm-w34550401,レ・ザンジュ シァル鎌倉店,2027-01-02,館の予定・店は未確認,,https://www.jryscc.co.jp/cial/kamakura/files/topics/194_1.png,2026-12-26,施設の公式
+58,osm-w34550401,レ・ザンジュ シァル鎌倉店,2027-01-03,館の予定・店は未確認,,https://www.jryscc.co.jp/cial/kamakura/files/topics/194_1.png,2026-12-26,施設の公式
+58,osm-w34550401,レ・ザンジュ シァル鎌倉店,2027-01-04,館の予定・店は未確認,,https://www.jryscc.co.jp/cial/kamakura/files/topics/194_1.png,2026-12-26,施設の公式
+58,osm-w34550401,レ・ザンジュ シァル鎌倉店,2027-01-05,館の予定・店は未確認,,https://www.jryscc.co.jp/cial/kamakura/files/topics/194_1.png,2026-12-26,施設の公式
+58,osm-w34550401,レ・ザンジュ シァル鎌倉店,2027-01-06,館の予定・店は未確認,,https://www.jryscc.co.jp/cial/kamakura/files/topics/194_1.png,2026-12-26,施設の公式
+58,osm-w34550401,レ・ザンジュ シァル鎌倉店,2027-01-07,館の予定・店は未確認,,https://www.jryscc.co.jp/cial/kamakura/files/topics/194_1.png,2026-12-26,施設の公式
+59,osm-w34550401,鎌倉こまち市場 風凛 シァル鎌倉店,2026-12-30,営業,11:00–22:00,https://www.jryscc.co.jp/cial/kamakura/files/topics/194_1.png,2026-12-26,施設の公式
+59,osm-w34550401,鎌倉こまち市場 風凛 シァル鎌倉店,2026-12-31,営業,11:00–16:00（注文15時まで）,https://www.jryscc.co.jp/cial/kamakura/files/topics/194_1.png,2026-12-26,施設の公式
+59,osm-w34550401,鎌倉こまち市場 風凛 シァル鎌倉店,2027-01-01,営業,11:00–20:00（注文60分前まで）,https://www.jryscc.co.jp/cial/kamakura/files/topics/194_1.png,2026-12-26,施設の公式
+59,osm-w34550401,鎌倉こまち市場 風凛 シァル鎌倉店,2027-01-02,営業,11:00–21:00（注文60分前まで）,https://www.jryscc.co.jp/cial/kamakura/files/topics/194_1.png,2026-12-26,施設の公式
+59,osm-w34550401,鎌倉こまち市場 風凛 シァル鎌倉店,2027-01-03,営業,11:00–21:00（注文60分前まで）,https://www.jryscc.co.jp/cial/kamakura/files/topics/194_1.png,2026-12-26,施設の公式
+59,osm-w34550401,鎌倉こまち市場 風凛 シァル鎌倉店,2027-01-04,営業,11:00–22:00,https://www.jryscc.co.jp/cial/kamakura/files/topics/194_1.png,2026-12-26,施設の公式
+59,osm-w34550401,鎌倉こまち市場 風凛 シァル鎌倉店,2027-01-05,営業,11:00–22:00,https://www.jryscc.co.jp/cial/kamakura/files/topics/194_1.png,2026-12-26,施設の公式
+59,osm-w34550401,鎌倉こまち市場 風凛 シァル鎌倉店,2027-01-06,営業,11:00–22:00,https://www.jryscc.co.jp/cial/kamakura/files/topics/194_1.png,2026-12-26,施設の公式
+59,osm-w34550401,鎌倉こまち市場 風凛 シァル鎌倉店,2027-01-07,営業,11:00–22:00,https://www.jryscc.co.jp/cial/kamakura/files/topics/194_1.png,2026-12-26,施設の公式
+60,osm-w34550401,CAFE LEXCEL シァル鎌倉店,2026-12-30,営業,7:00–21:00,https://www.jryscc.co.jp/cial/kamakura/files/topics/194_1.png,2026-12-26,施設の公式
+60,osm-w34550401,CAFE LEXCEL シァル鎌倉店,2026-12-31,営業,8:00–18:00（注文17:30まで）,https://www.jryscc.co.jp/cial/kamakura/files/topics/194_1.png,2026-12-26,施設の公式
+60,osm-w34550401,CAFE LEXCEL シァル鎌倉店,2027-01-01,営業,7:00–19:00（注文30分前まで）,https://www.jryscc.co.jp/cial/kamakura/files/topics/194_1.png,2026-12-26,施設の公式
+60,osm-w34550401,CAFE LEXCEL シァル鎌倉店,2027-01-02,営業,7:00–20:00（注文30分前まで）,https://www.jryscc.co.jp/cial/kamakura/files/topics/194_1.png,2026-12-26,施設の公式
+60,osm-w34550401,CAFE LEXCEL シァル鎌倉店,2027-01-03,営業,7:00–20:00（注文30分前まで）,https://www.jryscc.co.jp/cial/kamakura/files/topics/194_1.png,2026-12-26,施設の公式
+60,osm-w34550401,CAFE LEXCEL シァル鎌倉店,2027-01-04,営業,7:00–21:00（注文20:30まで）,https://www.jryscc.co.jp/cial/kamakura/files/topics/194_1.png,2026-12-26,施設の公式
+60,osm-w34550401,CAFE LEXCEL シァル鎌倉店,2027-01-05,営業,7:00–21:00（注文20:30まで）,https://www.jryscc.co.jp/cial/kamakura/files/topics/194_1.png,2026-12-26,施設の公式
+60,osm-w34550401,CAFE LEXCEL シァル鎌倉店,2027-01-06,営業,7:00–21:00（注文20:30まで）,https://www.jryscc.co.jp/cial/kamakura/files/topics/194_1.png,2026-12-26,施設の公式
+60,osm-w34550401,CAFE LEXCEL シァル鎌倉店,2027-01-07,営業,7:00–21:00（注文20:30まで）,https://www.jryscc.co.jp/cial/kamakura/files/topics/194_1.png,2026-12-26,施設の公式
+64,osm-r7397603,江の島カフェ,2026-12-29,営業,11:00–17:00（食事16時、飲物・ソフト16時半まで）,https://enospa.net/_wp/wp-content/uploads/2026/12/261204_newyear.pdf,2026-12-26,施設の公式
+64,osm-r7397603,江の島カフェ,2026-12-30,営業,11:00–17:00（食事16時、飲物・ソフト16時半まで）,https://enospa.net/_wp/wp-content/uploads/2026/12/261204_newyear.pdf,2026-12-26,施設の公式
+64,osm-r7397603,江の島カフェ,2026-12-31,営業,11:00–17:00（食事16時、飲物・ソフト16時半まで）,https://enospa.net/_wp/wp-content/uploads/2026/12/261204_newyear.pdf,2026-12-26,施設の公式
+64,osm-r7397603,江の島カフェ,2027-01-01,営業,11:00–18:00（食事17時、飲物・ソフト17時半まで）,https://enospa.net/_wp/wp-content/uploads/2026/12/261204_newyear.pdf,2026-12-26,施設の公式
+64,osm-r7397603,江の島カフェ,2027-01-02,営業,11:00–18:00（食事17時、飲物・ソフト17時半まで）,https://enospa.net/_wp/wp-content/uploads/2026/12/261204_newyear.pdf,2026-12-26,施設の公式
+64,osm-r7397603,江の島カフェ,2027-01-03,営業,11:00–18:00（食事17時、飲物・ソフト17時半まで）,https://enospa.net/_wp/wp-content/uploads/2026/12/261204_newyear.pdf,2026-12-26,施設の公式
+64,osm-r7397603,江の島カフェ,2027-01-04,営業,11:00–17:00（注文16時まで）,https://enospa.net/_wp/wp-content/uploads/2026/12/261204_newyear.pdf,2026-12-26,施設の公式
+71,osm-w388017091,西洋料理 明治の館,2026-12-29,休み,,https://www.meiji-yakata.com/information/nikkosogyo/2341/,2026-12-26,店の公式
+71,osm-w388017091,西洋料理 明治の館,2026-12-30,休み,,https://www.meiji-yakata.com/information/nikkosogyo/2341/,2026-12-26,店の公式
+71,osm-w388017091,西洋料理 明治の館,2026-12-31,休み,,https://www.meiji-yakata.com/information/nikkosogyo/2341/,2026-12-26,店の公式
+72,osm-w388017091,カフェレストラン ふじもと,2026-12-29,休み,,https://www.meiji-yakata.com/information/nikkosogyo/2341/,2026-12-26,店の公式
+72,osm-w388017091,カフェレストラン ふじもと,2026-12-30,休み,,https://www.meiji-yakata.com/information/nikkosogyo/2341/,2026-12-26,店の公式
+72,osm-w388017091,カフェレストラン ふじもと,2026-12-31,休み,,https://www.meiji-yakata.com/information/nikkosogyo/2341/,2026-12-26,店の公式
+72,osm-w388017091,カフェレストラン ふじもと,2027-01-05,休み,,https://www.meiji-yakata.com/information/nikkosogyo/2341/,2026-12-26,店の公式
+72,osm-w388017091,カフェレストラン ふじもと,2027-01-06,休み,,https://www.meiji-yakata.com/information/nikkosogyo/2341/,2026-12-26,店の公式
+73,osm-w388017091,ステーキハウス みはし,2026-12-29,休み,,https://www.meiji-yakata.com/information/nikkosogyo/2341/,2026-12-26,店の公式
+73,osm-w388017091,ステーキハウス みはし,2026-12-30,休み,,https://www.meiji-yakata.com/information/nikkosogyo/2341/,2026-12-26,店の公式
+73,osm-w388017091,ステーキハウス みはし,2026-12-31,休み,,https://www.meiji-yakata.com/information/nikkosogyo/2341/,2026-12-26,店の公式
+73,osm-w388017091,ステーキハウス みはし,2027-01-07,休み,,https://www.meiji-yakata.com/information/nikkosogyo/2341/,2026-12-26,店の公式
+74,osm-w388017091,霧降高原 山のレストラン,2026-12-29,休み,,https://www.meiji-yakata.com/information/nikkosogyo/2341/,2026-12-26,店の公式
+74,osm-w388017091,霧降高原 山のレストラン,2026-12-30,休み,,https://www.meiji-yakata.com/information/nikkosogyo/2341/,2026-12-26,店の公式
+74,osm-w388017091,霧降高原 山のレストラン,2026-12-31,休み,,https://www.meiji-yakata.com/information/nikkosogyo/2341/,2026-12-26,店の公式
+74,osm-w388017091,霧降高原 山のレストラン,2027-01-05,休み,,https://www.meiji-yakata.com/information/nikkosogyo/2341/,2026-12-26,店の公式
+74,osm-w388017091,霧降高原 山のレストラン,2027-01-06,休み,,https://www.meiji-yakata.com/information/nikkosogyo/2341/,2026-12-26,店の公式
+83,osm-w293866479,塩そば専門店 麺屋ギャオス 秩父店,2026-12-30,営業,11:00–14:30,https://gyaos-ramen.com/shop/chichibu/,2026-12-26,店の公式
+83,osm-w293866479,塩そば専門店 麺屋ギャオス 秩父店,2026-12-31,休み,,https://gyaos-ramen.com/shop/chichibu/,2026-12-26,店の公式
+83,osm-w293866479,塩そば専門店 麺屋ギャオス 秩父店,2027-01-01,営業,11:00–14:30／17:30–22:30,https://gyaos-ramen.com/shop/chichibu/,2026-12-26,店の公式
+83,osm-w293866479,塩そば専門店 麺屋ギャオス 秩父店,2027-01-02,営業,11:00–14:30／17:30–22:30,https://gyaos-ramen.com/shop/chichibu/,2026-12-26,店の公式
+83,osm-w293866479,塩そば専門店 麺屋ギャオス 秩父店,2027-01-03,営業,11:00–14:30,https://gyaos-ramen.com/shop/chichibu/,2026-12-26,店の公式
+90,osm-w268941518,お座敷お好焼き・鉄板焼 じねん坊,2026-12-29,休み,,https://www.teppan-jinenbou.com/,2026-12-26,店の公式
+90,osm-w268941518,お座敷お好焼き・鉄板焼 じねん坊,2026-12-30,休み,,https://www.teppan-jinenbou.com/,2026-12-26,店の公式
+90,osm-w268941518,お座敷お好焼き・鉄板焼 じねん坊,2026-12-31,休み,,https://www.teppan-jinenbou.com/,2026-12-26,店の公式
+90,osm-w268941518,お座敷お好焼き・鉄板焼 じねん坊,2027-01-01,営業,昼のみ・時刻未確認,https://www.teppan-jinenbou.com/,2026-12-26,店の公式
+90,osm-w268941518,お座敷お好焼き・鉄板焼 じねん坊,2027-01-02,営業,昼のみ・時刻未確認,https://www.teppan-jinenbou.com/,2026-12-26,店の公式
+90,osm-w268941518,お座敷お好焼き・鉄板焼 じねん坊,2027-01-03,営業,昼のみ・時刻未確認,https://www.teppan-jinenbou.com/,2026-12-26,店の公式
+90,osm-w268941518,お座敷お好焼き・鉄板焼 じねん坊,2027-01-04,休み,,https://www.teppan-jinenbou.com/,2026-12-26,店の公式
+90,osm-w268941518,お座敷お好焼き・鉄板焼 じねん坊,2027-01-05,休み,,https://www.teppan-jinenbou.com/,2026-12-26,店の公式
+90,osm-w268941518,お座敷お好焼き・鉄板焼 じねん坊,2027-01-06,休み,,https://www.teppan-jinenbou.com/,2026-12-26,店の公式
+91,osm-r8453890,宮きしめん 神宮店,2026-12-30,営業,9:00–16:30,https://www.miyakishimen.co.jp/news/?id=1524554716-077558,2026-12-26,店の公式
+91,osm-r8453890,宮きしめん 神宮店,2026-12-31,営業,9:00–16:30／22:00–24:00,https://www.miyakishimen.co.jp/news/?id=1524554716-077558,2026-12-26,店の公式
+91,osm-r8453890,宮きしめん 神宮店,2027-01-01,営業,0:00–4:30／8:30–18:00,https://www.miyakishimen.co.jp/news/?id=1524554716-077558,2026-12-26,店の公式
+91,osm-r8453890,宮きしめん 神宮店,2027-01-02,営業,8:30–18:00,https://www.miyakishimen.co.jp/news/?id=1524554716-077558,2026-12-26,店の公式
+91,osm-r8453890,宮きしめん 神宮店,2027-01-03,営業,8:30–18:00,https://www.miyakishimen.co.jp/news/?id=1524554716-077558,2026-12-26,店の公式
+91,osm-r8453890,宮きしめん 神宮店,2027-01-04,営業,9:00–17:30／22:00–24:00,https://www.miyakishimen.co.jp/news/?id=1524554716-077558,2026-12-26,店の公式
+91,osm-r8453890,宮きしめん 神宮店,2027-01-05,営業,0:00–4:30／9:00–16:30,https://www.miyakishimen.co.jp/news/?id=1524554716-077558,2026-12-26,店の公式
+92,osm-r8453890,宮きしめん 神宮東店,2026-12-30,営業,11:00–20:00（注文締切）,https://www.miyakishimen.co.jp/news/?id=1640657547-422099,2026-12-26,店の公式
+92,osm-r8453890,宮きしめん 神宮東店,2026-12-31,営業,11:00–18:00（注文締切）,https://www.miyakishimen.co.jp/news/?id=1640657547-422099,2026-12-26,店の公式
+92,osm-r8453890,宮きしめん 神宮東店,2027-01-01,営業,11:00–20:00（注文締切）,https://www.miyakishimen.co.jp/news/?id=1640657547-422099,2026-12-26,店の公式
+92,osm-r8453890,宮きしめん 神宮東店,2027-01-02,営業,11:00–20:00（注文締切）,https://www.miyakishimen.co.jp/news/?id=1640657547-422099,2026-12-26,店の公式
+92,osm-r8453890,宮きしめん 神宮東店,2027-01-03,営業,11:00–20:00（注文締切）,https://www.miyakishimen.co.jp/news/?id=1640657547-422099,2026-12-26,店の公式
+92,osm-r8453890,宮きしめん 神宮東店,2027-01-04,営業,11:00–20:00（注文締切）,https://www.miyakishimen.co.jp/news/?id=1640657547-422099,2026-12-26,店の公式
+92,osm-r8453890,宮きしめん 神宮東店,2027-01-05,営業,11:00–20:00（注文締切）,https://www.miyakishimen.co.jp/news/?id=1640657547-422099,2026-12-26,店の公式
+92,osm-r8453890,宮きしめん 神宮東店,2027-01-06,営業,11:00–20:00（注文締切）,https://www.miyakishimen.co.jp/news/?id=1640657547-422099,2026-12-26,店の公式
+92,osm-r8453890,宮きしめん 神宮東店,2027-01-07,営業,11:00–20:00（注文締切）,https://www.miyakishimen.co.jp/news/?id=1640657547-422099,2026-12-26,店の公式
+93,osm-r8453890,あつた蓬莱軒 本店（陣屋）,2026-12-29,営業,11:30–14:00、16:30–20:30（各注文締切）,https://www.houraiken.com/shared/img/index/yasumil.jpg,2026-12-26,店の公式
+93,osm-r8453890,あつた蓬莱軒 本店（陣屋）,2026-12-30,休み,,https://www.houraiken.com/shared/img/index/yasumil.jpg,2026-12-26,店の公式
+93,osm-r8453890,あつた蓬莱軒 本店（陣屋）,2026-12-31,休み,,https://www.houraiken.com/shared/img/index/yasumil.jpg,2026-12-26,店の公式
+93,osm-r8453890,あつた蓬莱軒 本店（陣屋）,2027-01-01,休み,,https://www.houraiken.com/shared/img/index/yasumil.jpg,2026-12-26,店の公式
+93,osm-r8453890,あつた蓬莱軒 本店（陣屋）,2027-01-02,営業,11:00–19:00（注文締切）,https://www.houraiken.com/shared/img/index/yasumil.jpg,2026-12-26,店の公式
+93,osm-r8453890,あつた蓬莱軒 本店（陣屋）,2027-01-03,営業,11:00–19:00（注文締切）,https://www.houraiken.com/shared/img/index/yasumil.jpg,2026-12-26,店の公式
+93,osm-r8453890,あつた蓬莱軒 本店（陣屋）,2027-01-04,営業,11:00–19:00（注文締切）,https://www.houraiken.com/shared/img/index/yasumil.jpg,2026-12-26,店の公式
+93,osm-r8453890,あつた蓬莱軒 本店（陣屋）,2027-01-05,営業,11:00–19:00（注文締切）,https://www.houraiken.com/shared/img/index/yasumil.jpg,2026-12-26,店の公式
+93,osm-r8453890,あつた蓬莱軒 本店（陣屋）,2027-01-06,休み,,https://www.houraiken.com/shared/img/index/yasumil.jpg,2026-12-26,店の公式
+93,osm-r8453890,あつた蓬莱軒 本店（陣屋）,2027-01-07,営業,11:30–14:00、16:30–20:30（各注文締切）,https://www.houraiken.com/shared/img/index/yasumil.jpg,2026-12-26,店の公式
+94,osm-r8453890,あつた蓬莱軒 神宮店,2026-12-29,休み,,https://www.houraiken.com/shared/img/index/yasumil.jpg,2026-12-26,店の公式
+94,osm-r8453890,あつた蓬莱軒 神宮店,2026-12-30,休み,,https://www.houraiken.com/shared/img/index/yasumil.jpg,2026-12-26,店の公式
+94,osm-r8453890,あつた蓬莱軒 神宮店,2026-12-31,休み,,https://www.houraiken.com/shared/img/index/yasumil.jpg,2026-12-26,店の公式
+94,osm-r8453890,あつた蓬莱軒 神宮店,2027-01-01,休み,,https://www.houraiken.com/shared/img/index/yasumil.jpg,2026-12-26,店の公式
+94,osm-r8453890,あつた蓬莱軒 神宮店,2027-01-02,営業,11:00–19:00（注文締切）,https://www.houraiken.com/shared/img/index/yasumil.jpg,2026-12-26,店の公式
+94,osm-r8453890,あつた蓬莱軒 神宮店,2027-01-03,営業,11:00–19:00（注文締切）,https://www.houraiken.com/shared/img/index/yasumil.jpg,2026-12-26,店の公式
+94,osm-r8453890,あつた蓬莱軒 神宮店,2027-01-04,営業,11:00–19:00（注文締切）,https://www.houraiken.com/shared/img/index/yasumil.jpg,2026-12-26,店の公式
+94,osm-r8453890,あつた蓬莱軒 神宮店,2027-01-05,営業,11:00–19:00（注文締切）,https://www.houraiken.com/shared/img/index/yasumil.jpg,2026-12-26,店の公式
+94,osm-r8453890,あつた蓬莱軒 神宮店,2027-01-06,営業,11:00–19:00（注文締切）,https://www.houraiken.com/shared/img/index/yasumil.jpg,2026-12-26,店の公式
+94,osm-r8453890,あつた蓬莱軒 神宮店,2027-01-07,営業,11:00–19:00（注文締切）,https://www.houraiken.com/shared/img/index/yasumil.jpg,2026-12-26,店の公式
+96,osm-w186423245,éo（エ・オ）（あべのハルカス近鉄本店）,2027-01-01,休み,,https://abenoharukas.d-kintetsu.co.jp/business-hours/,2026-12-26,施設の公式
+97,osm-w186423245,すし 古径（あべのハルカス近鉄本店）,2027-01-01,休み,,https://abenoharukas.d-kintetsu.co.jp/business-hours/,2026-12-26,施設の公式
+98,osm-w186423245,花外楼（あべのハルカス近鉄本店）,2027-01-01,休み,,https://abenoharukas.d-kintetsu.co.jp/business-hours/,2026-12-26,施設の公式
+99,osm-w186423245,大阪 竹葉亭（あべのハルカス近鉄本店）,2027-01-01,休み,,https://abenoharukas.d-kintetsu.co.jp/business-hours/,2026-12-26,施設の公式
+100,osm-w186423245,鉄板焼＆ワイン En（あべのハルカス近鉄本店）,2027-01-01,休み,,https://abenoharukas.d-kintetsu.co.jp/business-hours/,2026-12-26,施設の公式
+101,osm-w1134481286,春日荷茶屋,2026-12-29,休み,,https://www.kasugataisha.or.jp/ninaijyaya/,2026-12-26,施設の公式
+106,osm-w592051568,三輪山本 お食事処,2026-12-29,休み,,https://www.miwayama.co.jp/common/pdf/info261204.pdf,2026-12-26,店の公式
+106,osm-w592051568,三輪山本 お食事処,2026-12-30,休み,,https://www.miwayama.co.jp/common/pdf/info261204.pdf,2026-12-26,店の公式
+106,osm-w592051568,三輪山本 お食事処,2026-12-31,休み,,https://www.miwayama.co.jp/common/pdf/info261204.pdf,2026-12-26,店の公式
+106,osm-w592051568,三輪山本 お食事処,2027-01-01,休み,,https://www.miwayama.co.jp/common/pdf/info261204.pdf,2026-12-26,店の公式
+106,osm-w592051568,三輪山本 お食事処,2027-01-02,休み,,https://www.miwayama.co.jp/common/pdf/info261204.pdf,2026-12-26,店の公式
+106,osm-w592051568,三輪山本 お食事処,2027-01-03,休み,,https://www.miwayama.co.jp/common/pdf/info261204.pdf,2026-12-26,店の公式
+107,osm-w592051568,三輪そうめん 勇製麺,2026-12-29,営業,9:00–17:00,https://miwasoumen.co.jp/news/31914/,2026-12-26,店の公式
+107,osm-w592051568,三輪そうめん 勇製麺,2026-12-30,営業,9:00–17:00,https://miwasoumen.co.jp/news/31914/,2026-12-26,店の公式
+107,osm-w592051568,三輪そうめん 勇製麺,2026-12-31,休み,,https://miwasoumen.co.jp/news/31914/,2026-12-26,店の公式
+107,osm-w592051568,三輪そうめん 勇製麺,2027-01-01,休み,,https://miwasoumen.co.jp/news/31914/,2026-12-26,店の公式
+107,osm-w592051568,三輪そうめん 勇製麺,2027-01-02,休み,,https://miwasoumen.co.jp/news/31914/,2026-12-26,店の公式
+107,osm-w592051568,三輪そうめん 勇製麺,2027-01-03,休み,,https://miwasoumen.co.jp/news/31914/,2026-12-26,店の公式
+107,osm-w592051568,三輪そうめん 勇製麺,2027-01-04,休み,,https://miwasoumen.co.jp/news/31914/,2026-12-26,店の公式
+107,osm-w592051568,三輪そうめん 勇製麺,2027-01-05,休み,,https://miwasoumen.co.jp/news/31914/,2026-12-26,店の公式
+107,osm-w592051568,三輪そうめん 勇製麺,2027-01-06,営業,9:00–17:00,https://miwasoumen.co.jp/news/31914/,2026-12-26,店の公式
+108,osm-w592051568,ゐざさ 近鉄大和八木駅売店,2026-12-30,営業,9:30–18:00,https://www.izasa.co.jp/blog/news/nenmatsu-5134/,2026-12-26,店の公式
+108,osm-w592051568,ゐざさ 近鉄大和八木駅売店,2026-12-31,営業,9:30–18:00,https://www.izasa.co.jp/blog/news/nenmatsu-5134/,2026-12-26,店の公式
+108,osm-w592051568,ゐざさ 近鉄大和八木駅売店,2027-01-01,営業,9:30–18:00,https://www.izasa.co.jp/blog/news/nenmatsu-5134/,2026-12-26,店の公式
+108,osm-w592051568,ゐざさ 近鉄大和八木駅売店,2027-01-02,営業,9:30–18:00,https://www.izasa.co.jp/blog/news/nenmatsu-5134/,2026-12-26,店の公式
+108,osm-w592051568,ゐざさ 近鉄大和八木駅売店,2027-01-03,営業,9:30–18:00,https://www.izasa.co.jp/blog/news/nenmatsu-5134/,2026-12-26,店の公式
+109,osm-w592051568,池利 三輪素麺茶屋 千寿亭,2026-12-29,休み,,https://www.ikeri.co.jp/senjyutei/,2026-12-26,店の公式
+109,osm-w592051568,池利 三輪素麺茶屋 千寿亭,2026-12-30,休み,,https://www.ikeri.co.jp/senjyutei/,2026-12-26,店の公式
+109,osm-w592051568,池利 三輪素麺茶屋 千寿亭,2026-12-31,休み,,https://www.ikeri.co.jp/senjyutei/,2026-12-26,店の公式
+109,osm-w592051568,池利 三輪素麺茶屋 千寿亭,2027-01-01,休み,,https://www.ikeri.co.jp/senjyutei/,2026-12-26,店の公式
+109,osm-w592051568,池利 三輪素麺茶屋 千寿亭,2027-01-02,営業,年始営業開始・時刻未確認,https://www.ikeri.co.jp/senjyutei/,2026-12-26,店の公式
+118,osm-w1363855538,花菱,2026-12-30,休み,,https://www.hanabishi-web.jp/news/2026/12/21/3355/,2026-12-26,店の公式
+118,osm-w1363855538,花菱,2026-12-31,休み,,https://www.hanabishi-web.jp/news/2026/12/21/3355/,2026-12-26,店の公式
+118,osm-w1363855538,花菱,2027-01-01,休み,,https://www.hanabishi-web.jp/news/2026/12/21/3355/,2026-12-26,店の公式
+118,osm-w1363855538,花菱,2027-01-02,休み,,https://www.hanabishi-web.jp/news/2026/12/21/3355/,2026-12-26,店の公式
+118,osm-w1363855538,花菱,2027-01-03,休み,,https://www.hanabishi-web.jp/news/2026/12/21/3355/,2026-12-26,店の公式
+118,osm-w1363855538,花菱,2027-01-04,休み,,https://www.hanabishi-web.jp/news/2026/12/21/3355/,2026-12-26,店の公式
+118,osm-w1363855538,花菱,2027-01-05,休み,,https://www.hanabishi-web.jp/news/2026/12/21/3355/,2026-12-26,店の公式
+123,wd-Q917195,比叡山峰道レストラン,2026-12-29,営業,短縮予定10:00–15:30（注文15:00まで、道路規制に注意）,https://www.hieizan.co.jp/web/wp-content/uploads/2026/12/f87805a778c0911633af541f292ddf11.png,2026-12-26,施設の公式
+123,wd-Q917195,比叡山峰道レストラン,2026-12-30,休み,,https://www.hieizan.co.jp/gourmet/minemichi/,2026-12-26,店の公式
+123,wd-Q917195,比叡山峰道レストラン,2026-12-31,休み,,https://www.hieizan.co.jp/gourmet/minemichi/,2026-12-26,店の公式
+123,wd-Q917195,比叡山峰道レストラン,2027-01-01,営業,10:00–17:00（積雪・道路規制に注意）,https://www.hieizan.co.jp/web/wp-content/uploads/2026/12/f87805a778c0911633af541f292ddf11.png,2026-12-26,施設の公式
+123,wd-Q917195,比叡山峰道レストラン,2027-01-02,営業,10:00–17:00（積雪・道路規制に注意）,https://www.hieizan.co.jp/web/wp-content/uploads/2026/12/f87805a778c0911633af541f292ddf11.png,2026-12-26,施設の公式
+123,wd-Q917195,比叡山峰道レストラン,2027-01-03,営業,10:00–17:00（積雪・道路規制に注意）,https://www.hieizan.co.jp/web/wp-content/uploads/2026/12/f87805a778c0911633af541f292ddf11.png,2026-12-26,施設の公式
+123,wd-Q917195,比叡山峰道レストラン,2027-01-07,休み,,https://www.hieizan.co.jp/gourmet/minemichi/,2026-12-26,店の公式
+125,wd-Q917195,手打蕎麦 鶴屋喜八,2026-12-30,営業,11:00–17:00（注文16:30まで）,https://www.tsurukisoba.com/info/1314/,2026-12-26,店の公式
+125,wd-Q917195,手打蕎麦 鶴屋喜八,2026-12-31,営業,11:00–19:00（注文18:30まで）,https://www.tsurukisoba.com/info/1314/,2026-12-26,店の公式
+125,wd-Q917195,手打蕎麦 鶴屋喜八,2027-01-01,休み,,https://www.tsurukisoba.com/info/1314/,2026-12-26,店の公式
+125,wd-Q917195,手打蕎麦 鶴屋喜八,2027-01-02,営業,11:00–17:00（注文16:30まで）,https://www.tsurukisoba.com/info/1314/,2026-12-26,店の公式
+125,wd-Q917195,手打蕎麦 鶴屋喜八,2027-01-03,営業,11:00–17:00（注文16:30まで）,https://www.tsurukisoba.com/info/1314/,2026-12-26,店の公式
+125,wd-Q917195,手打蕎麦 鶴屋喜八,2027-01-04,営業,11:00–17:00（注文16:30まで）,https://www.tsurukisoba.com/info/1314/,2026-12-26,店の公式
+125,wd-Q917195,手打蕎麦 鶴屋喜八,2027-01-05,営業,11:00–16:00（注文15:30まで）,https://www.tsurukisoba.com/info/1314/,2026-12-26,店の公式
+126,osm-n1389203060,萩月庵千ひろ,2026-12-30,休み,,https://shimosuwaonsen.jp/wp-content/uploads/2026/12/26-27-unasoba-list.pdf,2026-12-26,観光・自治体（参考）
+127,wd-Q135194094,蕎麦屋みのり 秋宮前店,2026-12-30,休み,,https://shimosuwaonsen.jp/wp-content/uploads/2026/12/26-27-shop-list.pdf,2026-12-26,観光・自治体（参考）
+127,wd-Q135194094,蕎麦屋みのり 秋宮前店,2026-12-31,休み,,https://shimosuwaonsen.jp/wp-content/uploads/2026/12/26-27-shop-list.pdf,2026-12-26,観光・自治体（参考）
+127,wd-Q135194094,蕎麦屋みのり 秋宮前店,2027-01-01,休み,,https://shimosuwaonsen.jp/wp-content/uploads/2026/12/26-27-shop-list.pdf,2026-12-26,観光・自治体（参考）
+127,wd-Q135194094,蕎麦屋みのり 秋宮前店,2027-01-02,休み,,https://shimosuwaonsen.jp/wp-content/uploads/2026/12/26-27-shop-list.pdf,2026-12-26,観光・自治体（参考）
+127,wd-Q135194094,蕎麦屋みのり 秋宮前店,2027-01-03,休み,,https://shimosuwaonsen.jp/wp-content/uploads/2026/12/26-27-shop-list.pdf,2026-12-26,観光・自治体（参考）
+128,osm-n1389203060,食堂 暁316,2026-12-31,休み,,https://shimosuwaonsen.jp/wp-content/uploads/2026/12/26-27-shop-list.pdf,2026-12-26,観光・自治体（参考）
+128,osm-n1389203060,食堂 暁316,2027-01-01,休み,,https://shimosuwaonsen.jp/wp-content/uploads/2026/12/26-27-shop-list.pdf,2026-12-26,観光・自治体（参考）
+128,osm-n1389203060,食堂 暁316,2027-01-04,休み,,https://shimosuwaonsen.jp/wp-content/uploads/2026/12/26-27-shop-list.pdf,2026-12-26,観光・自治体（参考）
+129,osm-n1389203060,お茶処 花結び,2026-12-29,営業,10:00–16:00,https://shimosuwaonsen.jp/wp-content/uploads/2026/12/26-27-shop-list.pdf,2026-12-26,観光・自治体（参考）
+129,osm-n1389203060,お茶処 花結び,2026-12-30,営業,10:00–16:00,https://shimosuwaonsen.jp/wp-content/uploads/2026/12/26-27-shop-list.pdf,2026-12-26,観光・自治体（参考）
+129,osm-n1389203060,お茶処 花結び,2026-12-31,休み,,https://shimosuwaonsen.jp/wp-content/uploads/2026/12/26-27-shop-list.pdf,2026-12-26,観光・自治体（参考）
+129,osm-n1389203060,お茶処 花結び,2027-01-01,休み,,https://shimosuwaonsen.jp/wp-content/uploads/2026/12/26-27-shop-list.pdf,2026-12-26,観光・自治体（参考）
+129,osm-n1389203060,お茶処 花結び,2027-01-02,休み,,https://shimosuwaonsen.jp/wp-content/uploads/2026/12/26-27-shop-list.pdf,2026-12-26,観光・自治体（参考）
+129,osm-n1389203060,お茶処 花結び,2027-01-03,休み,,https://shimosuwaonsen.jp/wp-content/uploads/2026/12/26-27-shop-list.pdf,2026-12-26,観光・自治体（参考）
+129,osm-n1389203060,お茶処 花結び,2027-01-04,休み,,https://shimosuwaonsen.jp/wp-content/uploads/2026/12/26-27-shop-list.pdf,2026-12-26,観光・自治体（参考）
+130,wd-Q135194094,諏訪御湖鶴酒造場 蔵元直営ショップ,2026-12-29,営業,10:00–16:30（通常枠）,https://www.mikotsuru.com/information/%e5%b9%b4%e6%9c%ab%e5%b9%b4%e5%a7%8b%e3%81%ae%e5%96%b6%e6%a5%ad%e3%81%ab%e3%81%a4%e3%81%84%e3%81%a6%e3%81%94%e6%a1%88%e5%86%85/,2026-12-26,店の公式
+130,wd-Q135194094,諏訪御湖鶴酒造場 蔵元直営ショップ,2026-12-30,休み,,https://www.mikotsuru.com/information/%e5%b9%b4%e6%9c%ab%e5%b9%b4%e5%a7%8b%e3%81%ae%e5%96%b6%e6%a5%ad%e3%81%ab%e3%81%a4%e3%81%84%e3%81%a6%e3%81%94%e6%a1%88%e5%86%85/,2026-12-26,店の公式
+130,wd-Q135194094,諏訪御湖鶴酒造場 蔵元直営ショップ,2026-12-31,休み,,https://www.mikotsuru.com/information/%e5%b9%b4%e6%9c%ab%e5%b9%b4%e5%a7%8b%e3%81%ae%e5%96%b6%e6%a5%ad%e3%81%ab%e3%81%a4%e3%81%84%e3%81%a6%e3%81%94%e6%a1%88%e5%86%85/,2026-12-26,店の公式
+130,wd-Q135194094,諏訪御湖鶴酒造場 蔵元直営ショップ,2027-01-01,営業,9:00–14:00（販売のみ）,https://www.mikotsuru.com/information/%e5%b9%b4%e6%9c%ab%e5%b9%b4%e5%a7%8b%e3%81%ae%e5%96%b6%e6%a5%ad%e3%81%ab%e3%81%a4%e3%81%84%e3%81%a6%e3%81%94%e6%a1%88%e5%86%85/,2026-12-26,店の公式
+130,wd-Q135194094,諏訪御湖鶴酒造場 蔵元直営ショップ,2027-01-02,営業,9:00–14:00（販売のみ）,https://www.mikotsuru.com/information/%e5%b9%b4%e6%9c%ab%e5%b9%b4%e5%a7%8b%e3%81%ae%e5%96%b6%e6%a5%ad%e3%81%ab%e3%81%a4%e3%81%84%e3%81%a6%e3%81%94%e6%a1%88%e5%86%85/,2026-12-26,店の公式
+130,wd-Q135194094,諏訪御湖鶴酒造場 蔵元直営ショップ,2027-01-03,営業,9:00–14:00（販売のみ）,https://www.mikotsuru.com/information/%e5%b9%b4%e6%9c%ab%e5%b9%b4%e5%a7%8b%e3%81%ae%e5%96%b6%e6%a5%ad%e3%81%ab%e3%81%a4%e3%81%84%e3%81%a6%e3%81%94%e6%a1%88%e5%86%85/,2026-12-26,店の公式
+130,wd-Q135194094,諏訪御湖鶴酒造場 蔵元直営ショップ,2027-01-04,休み,,https://www.mikotsuru.com/information/%e5%b9%b4%e6%9c%ab%e5%b9%b4%e5%a7%8b%e3%81%ae%e5%96%b6%e6%a5%ad%e3%81%ab%e3%81%a4%e3%81%84%e3%81%a6%e3%81%94%e6%a1%88%e5%86%85/,2026-12-26,店の公式
+130,wd-Q135194094,諏訪御湖鶴酒造場 蔵元直営ショップ,2027-01-05,休み,,https://www.mikotsuru.com/information/%e5%b9%b4%e6%9c%ab%e5%b9%b4%e5%a7%8b%e3%81%ae%e5%96%b6%e6%a5%ad%e3%81%ab%e3%81%a4%e3%81%84%e3%81%a6%e3%81%94%e6%a1%88%e5%86%85/,2026-12-26,店の公式
+130,wd-Q135194094,諏訪御湖鶴酒造場 蔵元直営ショップ,2027-01-06,休み,,https://www.mikotsuru.com/information/%e5%b9%b4%e6%9c%ab%e5%b9%b4%e5%a7%8b%e3%81%ae%e5%96%b6%e6%a5%ad%e3%81%ab%e3%81%a4%e3%81%84%e3%81%a6%e3%81%94%e6%a1%88%e5%86%85/,2026-12-26,店の公式
+130,wd-Q135194094,諏訪御湖鶴酒造場 蔵元直営ショップ,2027-01-07,営業,10:00–16:30（通常枠）,https://www.mikotsuru.com/information/%e5%b9%b4%e6%9c%ab%e5%b9%b4%e5%a7%8b%e3%81%ae%e5%96%b6%e6%a5%ad%e3%81%ab%e3%81%a4%e3%81%84%e3%81%a6%e3%81%94%e6%a1%88%e5%86%85/,2026-12-26,店の公式
+131,osm-w220401982,ナカジマ会館,2026-12-31,館の予定・店は未確認,,https://www.eki-midori.com/m_info/nagano/2026/12/18614.php,2026-12-26,施設の公式
+131,osm-w220401982,ナカジマ会館,2027-01-01,休み,,https://www.eki-midori.com/m_info/nagano/2026/12/18614.php,2026-12-26,施設の公式
+131,osm-w220401982,ナカジマ会館,2027-01-02,営業,7:00–20:00,https://www.eki-midori.com/m_info/nagano/2026/12/18614.php,2026-12-26,施設の公式
+132,osm-w220401982,信州蕎麦の草笛 MIDORI長野店,2026-12-31,館の予定・店は未確認,,https://www.eki-midori.com/m_info/nagano/2026/12/18614.php,2026-12-26,施設の公式
+132,osm-w220401982,信州蕎麦の草笛 MIDORI長野店,2027-01-01,休み,,https://www.eki-midori.com/m_info/nagano/2026/12/18614.php,2026-12-26,施設の公式
+132,osm-w220401982,信州蕎麦の草笛 MIDORI長野店,2027-01-02,館の予定・店は未確認,,https://www.eki-midori.com/m_info/nagano/2026/12/18614.php,2026-12-26,施設の公式
+132,osm-w220401982,信州蕎麦の草笛 MIDORI長野店,2027-01-03,館の予定・店は未確認,,https://www.eki-midori.com/m_info/nagano/2026/12/18614.php,2026-12-26,施設の公式
+133,osm-w220401982,横町カフェ,2026-12-29,営業,10:00–17:00（注文16:30まで）,https://www.yawataya.co.jp/news/2026/12/year-end-holidays-2027.php,2026-12-26,店の公式
+133,osm-w220401982,横町カフェ,2026-12-30,営業,10:00–17:00（注文16:30まで）,https://www.yawataya.co.jp/news/2026/12/year-end-holidays-2027.php,2026-12-26,店の公式
+133,osm-w220401982,横町カフェ,2026-12-31,営業,10:00–17:00（注文16:30まで）,https://www.yawataya.co.jp/news/2026/12/year-end-holidays-2027.php,2026-12-26,店の公式
+133,osm-w220401982,横町カフェ,2027-01-01,営業,10:00–17:00（注文16:30まで）,https://www.yawataya.co.jp/news/2026/12/year-end-holidays-2027.php,2026-12-26,店の公式
+133,osm-w220401982,横町カフェ,2027-01-02,営業,10:00–17:00（注文16:30まで）,https://www.yawataya.co.jp/news/2026/12/year-end-holidays-2027.php,2026-12-26,店の公式
+133,osm-w220401982,横町カフェ,2027-01-03,営業,10:00–17:00（注文16:30まで）,https://www.yawataya.co.jp/news/2026/12/year-end-holidays-2027.php,2026-12-26,店の公式
+133,osm-w220401982,横町カフェ,2027-01-04,営業,10:00–17:00（注文16:30まで）,https://www.yawataya.co.jp/news/2026/12/year-end-holidays-2027.php,2026-12-26,店の公式
+133,osm-w220401982,横町カフェ,2027-01-05,営業,10:00–17:00（注文16:30まで）,https://www.yawataya.co.jp/news/2026/12/year-end-holidays-2027.php,2026-12-26,店の公式
+133,osm-w220401982,横町カフェ,2027-01-06,休み,,https://www.yawataya.co.jp/news/2026/12/year-end-holidays-2027.php,2026-12-26,店の公式
+133,osm-w220401982,横町カフェ,2027-01-07,営業,10:00–17:00（注文16:30まで）,https://www.yawataya.co.jp/news/2026/12/year-end-holidays-2027.php,2026-12-26,店の公式
+135,osm-w220401982,八幡屋礒五郎 本店,2026-12-29,営業,9:00–18:30,https://www.yawataya.co.jp/news/2026/12/year-end-holidays-2027.php,2026-12-26,店の公式
+135,osm-w220401982,八幡屋礒五郎 本店,2026-12-30,営業,9:00–18:30,https://www.yawataya.co.jp/news/2026/12/year-end-holidays-2027.php,2026-12-26,店の公式
+135,osm-w220401982,八幡屋礒五郎 本店,2026-12-31,営業,9:00–18:30,https://www.yawataya.co.jp/news/2026/12/year-end-holidays-2027.php,2026-12-26,店の公式
+135,osm-w220401982,八幡屋礒五郎 本店,2027-01-01,営業,9:00–18:30,https://www.yawataya.co.jp/news/2026/12/year-end-holidays-2027.php,2026-12-26,店の公式
+135,osm-w220401982,八幡屋礒五郎 本店,2027-01-02,営業,9:00–18:30,https://www.yawataya.co.jp/news/2026/12/year-end-holidays-2027.php,2026-12-26,店の公式
+135,osm-w220401982,八幡屋礒五郎 本店,2027-01-03,営業,9:00–18:30,https://www.yawataya.co.jp/news/2026/12/year-end-holidays-2027.php,2026-12-26,店の公式
+135,osm-w220401982,八幡屋礒五郎 本店,2027-01-04,営業,9:00–18:30,https://www.yawataya.co.jp/news/2026/12/year-end-holidays-2027.php,2026-12-26,店の公式
+135,osm-w220401982,八幡屋礒五郎 本店,2027-01-05,営業,9:00–18:30,https://www.yawataya.co.jp/news/2026/12/year-end-holidays-2027.php,2026-12-26,店の公式
+135,osm-w220401982,八幡屋礒五郎 本店,2027-01-06,営業,9:00–18:30,https://www.yawataya.co.jp/news/2026/12/year-end-holidays-2027.php,2026-12-26,店の公式
+135,osm-w220401982,八幡屋礒五郎 本店,2027-01-07,営業,9:00–18:30,https://www.yawataya.co.jp/news/2026/12/year-end-holidays-2027.php,2026-12-26,店の公式
+140,osm-r11975106,道の駅 瀬女,2026-12-29,休み,,https://city-hakusan.com/shopping/road_station_sena/,2026-12-26,店の公式
+140,osm-r11975106,道の駅 瀬女,2026-12-30,休み,,https://city-hakusan.com/shopping/road_station_sena/,2026-12-26,店の公式
+140,osm-r11975106,道の駅 瀬女,2026-12-31,休み,,https://city-hakusan.com/shopping/road_station_sena/,2026-12-26,店の公式
+140,osm-r11975106,道の駅 瀬女,2027-01-01,休み,,https://city-hakusan.com/shopping/road_station_sena/,2026-12-26,店の公式
+140,osm-r11975106,道の駅 瀬女,2027-01-02,休み,,https://city-hakusan.com/shopping/road_station_sena/,2026-12-26,店の公式
+140,osm-r11975106,道の駅 瀬女,2027-01-03,休み,,https://city-hakusan.com/shopping/road_station_sena/,2026-12-26,店の公式
+140,osm-r11975106,道の駅 瀬女,2027-01-06,休み,,https://city-hakusan.com/shopping/road_station_sena/,2026-12-26,店の公式
+140,osm-r11975106,道の駅 瀬女,2027-01-07,休み,,https://city-hakusan.com/shopping/road_station_sena/,2026-12-26,店の公式
+144,osm-n2466304476,道の駅のと千里浜 ファーマーズベーカリー,2026-12-31,休み,,https://noto-chirihama.com/news/2574/,2026-12-26,施設の公式
+144,osm-n2466304476,道の駅のと千里浜 ファーマーズベーカリー,2027-01-01,休み,,https://noto-chirihama.com/news/2574/,2026-12-26,施設の公式
+144,osm-n2466304476,道の駅のと千里浜 ファーマーズベーカリー,2027-01-02,休み,,https://noto-chirihama.com/news/2574/,2026-12-26,施設の公式
+144,osm-n2466304476,道の駅のと千里浜 ファーマーズベーカリー,2027-01-03,休み,,https://noto-chirihama.com/news/2574/,2026-12-26,施設の公式
+144,osm-n2466304476,道の駅のと千里浜 ファーマーズベーカリー,2027-01-06,休み,,https://noto-chirihama.com/news/2574/,2026-12-26,施設の公式
+145,osm-n2466304476,道の駅のと千里浜 かわんちまーと,2026-12-31,館の予定・店は未確認,,https://noto-chirihama.com/news/2574/,2026-12-26,施設の公式
+145,osm-n2466304476,道の駅のと千里浜 かわんちまーと,2027-01-01,館の予定・店は未確認,,https://noto-chirihama.com/news/2574/,2026-12-26,施設の公式
+145,osm-n2466304476,道の駅のと千里浜 かわんちまーと,2027-01-02,館の予定・店は未確認,,https://noto-chirihama.com/news/2574/,2026-12-26,施設の公式
+145,osm-n2466304476,道の駅のと千里浜 かわんちまーと,2027-01-03,館の予定・店は未確認,,https://noto-chirihama.com/news/2574/,2026-12-26,施設の公式
+145,osm-n2466304476,道の駅のと千里浜 かわんちまーと,2027-01-06,休み,,https://noto-chirihama.com/news/2574/,2026-12-26,施設の公式
+147,osm-w427344589,道の駅むなかた おふくろ食堂はまゆう,2026-12-31,休み,,https://www.michinoekimunakata.co.jp/pages/15/,2026-12-26,施設の公式
+147,osm-w427344589,道の駅むなかた おふくろ食堂はまゆう,2027-01-01,休み,,https://www.michinoekimunakata.co.jp/pages/15/,2026-12-26,施設の公式
+147,osm-w427344589,道の駅むなかた おふくろ食堂はまゆう,2027-01-02,休み,,https://www.michinoekimunakata.co.jp/pages/15/,2026-12-26,施設の公式
+147,osm-w427344589,道の駅むなかた おふくろ食堂はまゆう,2027-01-03,休み,,https://www.michinoekimunakata.co.jp/pages/15/,2026-12-26,施設の公式
+147,osm-w427344589,道の駅むなかた おふくろ食堂はまゆう,2027-01-04,休み,,https://www.michinoekimunakata.co.jp/pages/15/,2026-12-26,施設の公式
+147,osm-w427344589,道の駅むなかた おふくろ食堂はまゆう,2027-01-05,休み,,https://www.michinoekimunakata.co.jp/pages/15/,2026-12-26,施設の公式
+148,osm-w427344589,道の駅むなかた 米粉パン工房 姫の穂,2026-12-31,休み,,https://www.michinoekimunakata.co.jp/pages/15/,2026-12-26,施設の公式
+148,osm-w427344589,道の駅むなかた 米粉パン工房 姫の穂,2027-01-01,休み,,https://www.michinoekimunakata.co.jp/pages/15/,2026-12-26,施設の公式
+148,osm-w427344589,道の駅むなかた 米粉パン工房 姫の穂,2027-01-02,休み,,https://www.michinoekimunakata.co.jp/pages/15/,2026-12-26,施設の公式
+148,osm-w427344589,道の駅むなかた 米粉パン工房 姫の穂,2027-01-03,休み,,https://www.michinoekimunakata.co.jp/pages/15/,2026-12-26,施設の公式
+148,osm-w427344589,道の駅むなかた 米粉パン工房 姫の穂,2027-01-04,休み,,https://www.michinoekimunakata.co.jp/pages/15/,2026-12-26,施設の公式
+148,osm-w427344589,道の駅むなかた 米粉パン工房 姫の穂,2027-01-05,休み,,https://www.michinoekimunakata.co.jp/pages/15/,2026-12-26,施設の公式
+149,osm-w427344589,道の駅むなかた 宗像や,2026-12-31,休み,,https://www.michinoekimunakata.co.jp/pages/15/,2026-12-26,施設の公式
+149,osm-w427344589,道の駅むなかた 宗像や,2027-01-01,休み,,https://www.michinoekimunakata.co.jp/pages/15/,2026-12-26,施設の公式
+149,osm-w427344589,道の駅むなかた 宗像や,2027-01-02,休み,,https://www.michinoekimunakata.co.jp/pages/15/,2026-12-26,施設の公式
+149,osm-w427344589,道の駅むなかた 宗像や,2027-01-03,休み,,https://www.michinoekimunakata.co.jp/pages/15/,2026-12-26,施設の公式
+149,osm-w427344589,道の駅むなかた 宗像や,2027-01-04,休み,,https://www.michinoekimunakata.co.jp/pages/15/,2026-12-26,施設の公式
+149,osm-w427344589,道の駅むなかた 宗像や,2027-01-05,休み,,https://www.michinoekimunakata.co.jp/pages/15/,2026-12-26,施設の公式
+150,osm-w427344589,道の駅むなかた 物産直売所,2026-12-31,休み,,https://www.michinoekimunakata.co.jp/pages/15/,2026-12-26,施設の公式
+150,osm-w427344589,道の駅むなかた 物産直売所,2027-01-01,休み,,https://www.michinoekimunakata.co.jp/pages/15/,2026-12-26,施設の公式
+150,osm-w427344589,道の駅むなかた 物産直売所,2027-01-02,休み,,https://www.michinoekimunakata.co.jp/pages/15/,2026-12-26,施設の公式
+150,osm-w427344589,道の駅むなかた 物産直売所,2027-01-03,休み,,https://www.michinoekimunakata.co.jp/pages/15/,2026-12-26,施設の公式
+150,osm-w427344589,道の駅むなかた 物産直売所,2027-01-04,休み,,https://www.michinoekimunakata.co.jp/pages/15/,2026-12-26,施設の公式
+150,osm-w427344589,道の駅むなかた 物産直売所,2027-01-05,休み,,https://www.michinoekimunakata.co.jp/pages/15/,2026-12-26,施設の公式
+150,osm-w427344589,道の駅むなかた 物産直売所,2027-01-06,営業,9:00–17:00,https://www.city.munakata.lg.jp/kiji0039161/index.html,2026-12-26,観光・自治体（参考）
+151,osm-n4496371860,回転寿司 根室花まる,2026-12-29,営業,11:00–22:00,https://www.sushi-hanamaru.com/info/files/078f8b79dcc61ea8c3be2192dbc0dbd52337e798.pdf,2026-12-26,店の公式
+151,osm-n4496371860,回転寿司 根室花まる,2026-12-30,営業,11:00–22:00,https://www.sushi-hanamaru.com/info/files/078f8b79dcc61ea8c3be2192dbc0dbd52337e798.pdf,2026-12-26,店の公式
+151,osm-n4496371860,回転寿司 根室花まる,2026-12-31,営業,11:00–17:00（年越し寿司の受渡のみ）,https://www.sushi-hanamaru.com/info/files/078f8b79dcc61ea8c3be2192dbc0dbd52337e798.pdf,2026-12-26,店の公式
+151,osm-n4496371860,回転寿司 根室花まる,2027-01-01,休み,,https://www.sushi-hanamaru.com/info/files/078f8b79dcc61ea8c3be2192dbc0dbd52337e798.pdf,2026-12-26,店の公式
+151,osm-n4496371860,回転寿司 根室花まる,2027-01-02,営業,11:00–22:00,https://www.sushi-hanamaru.com/info/files/078f8b79dcc61ea8c3be2192dbc0dbd52337e798.pdf,2026-12-26,店の公式
+151,osm-n4496371860,回転寿司 根室花まる,2027-01-03,営業,11:00–22:00,https://www.sushi-hanamaru.com/info/files/078f8b79dcc61ea8c3be2192dbc0dbd52337e798.pdf,2026-12-26,店の公式
+152,osm-n4496371860,網焼き十勝豚丼いっぴん,2026-12-30,館の予定・店は未確認,,https://www.jr-tower.jp/topics/20261218_02.html#shopother,2026-12-26,施設の公式
+152,osm-n4496371860,網焼き十勝豚丼いっぴん,2026-12-31,休み,,https://www.jr-tower.jp/topics/20261218_02.html#shopother,2026-12-26,施設の公式
+152,osm-n4496371860,網焼き十勝豚丼いっぴん,2027-01-01,休み,,https://www.jr-tower.jp/topics/20261218_02.html#shopother,2026-12-26,施設の公式
+152,osm-n4496371860,網焼き十勝豚丼いっぴん,2027-01-02,館の予定・店は未確認,,https://www.jr-tower.jp/topics/20261218_02.html#shopother,2026-12-26,施設の公式
+152,osm-n4496371860,網焼き十勝豚丼いっぴん,2027-01-03,館の予定・店は未確認,,https://www.jr-tower.jp/topics/20261218_02.html#shopother,2026-12-26,施設の公式
+153,osm-n4496371860,スープカレーとカレーの店 天馬,2026-12-30,館の予定・店は未確認,,https://www.jr-tower.jp/topics/20261218_02.html#shopother,2026-12-26,店の公式
+153,osm-n4496371860,スープカレーとカレーの店 天馬,2026-12-31,休み,,https://www.n-rs.co.jp/brand/newyear/,2026-12-26,店の公式
+153,osm-n4496371860,スープカレーとカレーの店 天馬,2027-01-01,休み,,https://www.n-rs.co.jp/brand/newyear/,2026-12-26,店の公式
+153,osm-n4496371860,スープカレーとカレーの店 天馬,2027-01-02,営業,通常営業（時刻未確認）,https://www.n-rs.co.jp/brand/newyear/,2026-12-26,店の公式
+153,osm-n4496371860,スープカレーとカレーの店 天馬,2027-01-03,営業,通常営業（時刻未確認）,https://www.n-rs.co.jp/brand/newyear/,2026-12-26,店の公式
+154,osm-n4496371860,一夜干しと海鮮丼 できたて屋,2026-12-29,営業,11:00–22:00,https://www.sushi-hanamaru.com/info/files/078f8b79dcc61ea8c3be2192dbc0dbd52337e798.pdf,2026-12-26,店の公式
+154,osm-n4496371860,一夜干しと海鮮丼 できたて屋,2026-12-30,営業,11:00–22:00,https://www.sushi-hanamaru.com/info/files/078f8b79dcc61ea8c3be2192dbc0dbd52337e798.pdf,2026-12-26,店の公式
+154,osm-n4496371860,一夜干しと海鮮丼 できたて屋,2026-12-31,休み,,https://www.sushi-hanamaru.com/info/files/078f8b79dcc61ea8c3be2192dbc0dbd52337e798.pdf,2026-12-26,店の公式
+154,osm-n4496371860,一夜干しと海鮮丼 できたて屋,2027-01-01,休み,,https://www.sushi-hanamaru.com/info/files/078f8b79dcc61ea8c3be2192dbc0dbd52337e798.pdf,2026-12-26,店の公式
+154,osm-n4496371860,一夜干しと海鮮丼 できたて屋,2027-01-02,営業,11:00–22:00,https://www.sushi-hanamaru.com/info/files/078f8b79dcc61ea8c3be2192dbc0dbd52337e798.pdf,2026-12-26,店の公式
+154,osm-n4496371860,一夜干しと海鮮丼 できたて屋,2027-01-03,営業,11:00–22:00,https://www.sushi-hanamaru.com/info/files/078f8b79dcc61ea8c3be2192dbc0dbd52337e798.pdf,2026-12-26,店の公式
+155,osm-n4496371860,天ぷらとそば 八雲,2026-12-30,館の予定・店は未確認,,https://www.jr-tower.jp/topics/20261218_02.html#shopother,2026-12-26,施設の公式
+155,osm-n4496371860,天ぷらとそば 八雲,2026-12-31,休み,,https://www.jr-tower.jp/topics/20261218_02.html#shopother,2026-12-26,施設の公式
+155,osm-n4496371860,天ぷらとそば 八雲,2027-01-01,休み,,https://www.jr-tower.jp/topics/20261218_02.html#shopother,2026-12-26,施設の公式
+155,osm-n4496371860,天ぷらとそば 八雲,2027-01-02,館の予定・店は未確認,,https://www.jr-tower.jp/topics/20261218_02.html#shopother,2026-12-26,施設の公式
+155,osm-n4496371860,天ぷらとそば 八雲,2027-01-03,館の予定・店は未確認,,https://www.jr-tower.jp/topics/20261218_02.html#shopother,2026-12-26,施設の公式
+166,osm-w61904156,塩竈 すし哲,2026-12-29,営業,11:00–15:00／16:30–22:00,https://www.s-pal.jp/sendai/,2026-12-26,施設の公式
+166,osm-w61904156,塩竈 すし哲,2026-12-30,営業,11:00–15:00／16:30–22:00,https://www.s-pal.jp/sendai/,2026-12-26,施設の公式
+166,osm-w61904156,塩竈 すし哲,2026-12-31,館の予定・店は未確認,,https://www.s-pal.jp/sendai/service/?doing_wp_cron=1798220369.3207929134368896484375,2026-12-26,施設の公式
+166,osm-w61904156,塩竈 すし哲,2027-01-01,休み,,https://www.s-pal.jp/sendai/service/?doing_wp_cron=1798220369.3207929134368896484375,2026-12-26,施設の公式
+166,osm-w61904156,塩竈 すし哲,2027-01-02,館の予定・店は未確認,,https://www.s-pal.jp/sendai/service/?doing_wp_cron=1798220369.3207929134368896484375,2026-12-26,施設の公式
+166,osm-w61904156,塩竈 すし哲,2027-01-03,館の予定・店は未確認,,https://www.s-pal.jp/sendai/service/?doing_wp_cron=1798220369.3207929134368896484375,2026-12-26,施設の公式
+166,osm-w61904156,塩竈 すし哲,2027-01-04,営業,11:00–15:00／16:30–22:00,https://www.s-pal.jp/sendai/,2026-12-26,施設の公式
+166,osm-w61904156,塩竈 すし哲,2027-01-05,営業,11:00–15:00／16:30–22:00,https://www.s-pal.jp/sendai/,2026-12-26,施設の公式
+166,osm-w61904156,塩竈 すし哲,2027-01-06,営業,11:00–15:00／16:30–22:00,https://www.s-pal.jp/sendai/,2026-12-26,施設の公式
+166,osm-w61904156,塩竈 すし哲,2027-01-07,営業,11:00–15:00／16:30–22:00,https://www.s-pal.jp/sendai/,2026-12-26,施設の公式
+167,osm-w61904156,そば処 寿松庵,2026-12-31,館の予定・店は未確認,,https://www.s-pal.jp/sendai/service/?doing_wp_cron=1798220369.3207929134368896484375,2026-12-26,施設の公式
+167,osm-w61904156,そば処 寿松庵,2027-01-01,休み,,https://www.s-pal.jp/sendai/service/?doing_wp_cron=1798220369.3207929134368896484375,2026-12-26,施設の公式
+167,osm-w61904156,そば処 寿松庵,2027-01-02,館の予定・店は未確認,,https://www.s-pal.jp/sendai/service/?doing_wp_cron=1798220369.3207929134368896484375,2026-12-26,施設の公式
+167,osm-w61904156,そば処 寿松庵,2027-01-03,館の予定・店は未確認,,https://www.s-pal.jp/sendai/service/?doing_wp_cron=1798220369.3207929134368896484375,2026-12-26,施設の公式
+168,osm-w61904156,伊達の牛たん本舗,2026-12-31,館の予定・店は未確認,,https://www.s-pal.jp/sendai/service/?doing_wp_cron=1798220369.3207929134368896484375,2026-12-26,施設の公式
+168,osm-w61904156,伊達の牛たん本舗,2027-01-01,休み,,https://www.s-pal.jp/sendai/service/?doing_wp_cron=1798220369.3207929134368896484375,2026-12-26,施設の公式
+168,osm-w61904156,伊達の牛たん本舗,2027-01-02,館の予定・店は未確認,,https://www.s-pal.jp/sendai/service/?doing_wp_cron=1798220369.3207929134368896484375,2026-12-26,施設の公式
+168,osm-w61904156,伊達の牛たん本舗,2027-01-03,館の予定・店は未確認,,https://www.s-pal.jp/sendai/service/?doing_wp_cron=1798220369.3207929134368896484375,2026-12-26,施設の公式
+169,osm-w61904156,みのりカフェ,2026-12-31,営業,7:30–18:00,https://www.s-pal.jp/sendai/service/?doing_wp_cron=1798220369.3207929134368896484375,2026-12-26,施設の公式
+169,osm-w61904156,みのりカフェ,2027-01-01,休み,,https://www.s-pal.jp/sendai/service/?doing_wp_cron=1798220369.3207929134368896484375,2026-12-26,施設の公式
+169,osm-w61904156,みのりカフェ,2027-01-02,営業,8:00–19:30,https://www.s-pal.jp/sendai/service/?doing_wp_cron=1798220369.3207929134368896484375,2026-12-26,施設の公式
+169,osm-w61904156,みのりカフェ,2027-01-03,営業,7:00–19:30,https://www.s-pal.jp/sendai/service/?doing_wp_cron=1798220369.3207929134368896484375,2026-12-26,施設の公式
+170,osm-w61904156,イタガキ フルーツラウンジ,2026-12-31,営業,10:00–18:00,https://www.s-pal.jp/sendai/service/?doing_wp_cron=1798220369.3207929134368896484375,2026-12-26,施設の公式
+170,osm-w61904156,イタガキ フルーツラウンジ,2027-01-01,休み,,https://www.s-pal.jp/sendai/service/?doing_wp_cron=1798220369.3207929134368896484375,2026-12-26,施設の公式
+170,osm-w61904156,イタガキ フルーツラウンジ,2027-01-02,営業,9:00–20:00,https://www.s-pal.jp/sendai/service/?doing_wp_cron=1798220369.3207929134368896484375,2026-12-26,施設の公式
+170,osm-w61904156,イタガキ フルーツラウンジ,2027-01-03,営業,10:00–19:00,https://www.s-pal.jp/sendai/service/?doing_wp_cron=1798220369.3207929134368896484375,2026-12-26,施設の公式
+171,osm-w868673629,スカイグリルブッフェレストラン空桜-SORA-,2026-12-29,営業,ブッフェ実施、時刻未確認,https://www.anacpakita.jp/offers/restaurant-newyear2627/,2026-12-26,施設の公式
+171,osm-w868673629,スカイグリルブッフェレストラン空桜-SORA-,2026-12-30,営業,ブッフェ実施、時刻未確認,https://www.anacpakita.jp/offers/restaurant-newyear2627/,2026-12-26,施設の公式
+171,osm-w868673629,スカイグリルブッフェレストラン空桜-SORA-,2026-12-31,営業,ブッフェ実施、時刻未確認,https://www.anacpakita.jp/offers/restaurant-newyear2627/,2026-12-26,施設の公式
+171,osm-w868673629,スカイグリルブッフェレストラン空桜-SORA-,2027-01-01,営業,ブッフェ実施、時刻未確認,https://www.anacpakita.jp/offers/restaurant-newyear2627/,2026-12-26,施設の公式
+171,osm-w868673629,スカイグリルブッフェレストラン空桜-SORA-,2027-01-02,営業,ブッフェ実施、時刻未確認,https://www.anacpakita.jp/offers/restaurant-newyear2627/,2026-12-26,施設の公式
+171,osm-w868673629,スカイグリルブッフェレストラン空桜-SORA-,2027-01-03,営業,ブッフェ実施、時刻未確認,https://www.anacpakita.jp/offers/restaurant-newyear2627/,2026-12-26,施設の公式
+172,osm-w868673629,鉄板焼き空桜-SORA-,2026-12-29,営業,12:00–15:00／17:30–21:30（コース注文19:30まで）,https://www.anacpakita.jp/offers/restaurant-newyear2627/,2026-12-26,施設の公式
+172,osm-w868673629,鉄板焼き空桜-SORA-,2026-12-30,営業,12:00–15:00／17:30–21:30（コース注文19:30まで）,https://www.anacpakita.jp/offers/restaurant-newyear2627/,2026-12-26,施設の公式
+172,osm-w868673629,鉄板焼き空桜-SORA-,2026-12-31,営業,12:00–15:00／17:30–21:30（コース注文19:30まで）,https://www.anacpakita.jp/offers/restaurant-newyear2627/,2026-12-26,施設の公式
+172,osm-w868673629,鉄板焼き空桜-SORA-,2027-01-01,営業,11:30–15:00／17:30–21:30（コース注文19:30まで）,https://www.anacpakita.jp/offers/restaurant-newyear2627/,2026-12-26,施設の公式
+172,osm-w868673629,鉄板焼き空桜-SORA-,2027-01-02,営業,11:30–15:00／17:30–21:30（コース注文19:30まで）,https://www.anacpakita.jp/offers/restaurant-newyear2627/,2026-12-26,施設の公式
+172,osm-w868673629,鉄板焼き空桜-SORA-,2027-01-03,営業,11:30–15:00／17:30–21:30（コース注文19:30まで）,https://www.anacpakita.jp/offers/restaurant-newyear2627/,2026-12-26,施設の公式
+173,osm-w868673629,中国料理 花梨,2026-12-29,営業,11:30–15:00／17:30–21:30（コース注文19:30まで）,https://www.anacpakita.jp/offers/restaurant-newyear2627/,2026-12-26,施設の公式
+173,osm-w868673629,中国料理 花梨,2026-12-30,営業,11:30–15:00／17:30–21:30（コース注文19:30まで）,https://www.anacpakita.jp/offers/restaurant-newyear2627/,2026-12-26,施設の公式
+173,osm-w868673629,中国料理 花梨,2026-12-31,営業,11:30–15:00／17:30–21:30（コース注文19:30まで）,https://www.anacpakita.jp/offers/restaurant-newyear2627/,2026-12-26,施設の公式
+173,osm-w868673629,中国料理 花梨,2027-01-01,営業,11:30–15:00／17:30–21:30（コース注文19:30まで）,https://www.anacpakita.jp/offers/restaurant-newyear2627/,2026-12-26,施設の公式
+173,osm-w868673629,中国料理 花梨,2027-01-02,営業,11:30–15:00／17:30–21:30（コース注文19:30まで）,https://www.anacpakita.jp/offers/restaurant-newyear2627/,2026-12-26,施設の公式
+173,osm-w868673629,中国料理 花梨,2027-01-03,営業,11:30–15:00／17:30–20:30（コース注文18:30まで）,https://www.anacpakita.jp/offers/restaurant-newyear2627/,2026-12-26,施設の公式
+174,osm-w868673629,ザ・ラウンジ,2026-12-29,営業,10:00–22:00（注文21:30まで）,https://www.anacpakita.jp/offers/restaurant-newyear2627/,2026-12-26,施設の公式
+174,osm-w868673629,ザ・ラウンジ,2026-12-30,営業,10:00–22:00（注文21:30まで）,https://www.anacpakita.jp/offers/restaurant-newyear2627/,2026-12-26,施設の公式
+174,osm-w868673629,ザ・ラウンジ,2026-12-31,営業,10:00–22:00（注文21:30まで）,https://www.anacpakita.jp/offers/restaurant-newyear2627/,2026-12-26,施設の公式
+174,osm-w868673629,ザ・ラウンジ,2027-01-01,営業,10:00–22:00（注文21:30まで）,https://www.anacpakita.jp/offers/restaurant-newyear2627/,2026-12-26,施設の公式
+174,osm-w868673629,ザ・ラウンジ,2027-01-02,営業,10:00–22:00（注文21:30まで）,https://www.anacpakita.jp/offers/restaurant-newyear2627/,2026-12-26,施設の公式
+174,osm-w868673629,ザ・ラウンジ,2027-01-03,営業,10:00–22:00（注文21:30まで）,https://www.anacpakita.jp/offers/restaurant-newyear2627/,2026-12-26,施設の公式
+176,osm-n5033317823,そば処 三津屋,2026-12-31,営業,11:00–18:00（注文17:30まで）,https://www.s-pal.jp/yamagata/service/?doing_wp_cron=1798220833.5639710426330566406250,2026-12-26,施設の公式
+176,osm-n5033317823,そば処 三津屋,2027-01-01,休み,,https://www.s-pal.jp/yamagata/service/?doing_wp_cron=1798220833.5639710426330566406250,2026-12-26,施設の公式
+176,osm-n5033317823,そば処 三津屋,2027-01-02,営業,11:00–19:00（注文18:30まで）,https://www.s-pal.jp/yamagata/service/?doing_wp_cron=1798220833.5639710426330566406250,2026-12-26,施設の公式
+176,osm-n5033317823,そば処 三津屋,2027-01-03,営業,通常営業（時刻未確認）,https://www.s-pal.jp/yamagata/service/?doing_wp_cron=1798220833.5639710426330566406250,2026-12-26,施設の公式
+177,osm-n5033317823,ハタケスタイル,2026-12-31,館の予定・店は未確認,,https://www.s-pal.jp/yamagata/service/?doing_wp_cron=1798220833.5639710426330566406250,2026-12-26,施設の公式
+177,osm-n5033317823,ハタケスタイル,2027-01-01,休み,,https://www.s-pal.jp/yamagata/service/?doing_wp_cron=1798220833.5639710426330566406250,2026-12-26,施設の公式
+177,osm-n5033317823,ハタケスタイル,2027-01-02,館の予定・店は未確認,,https://www.s-pal.jp/yamagata/service/?doing_wp_cron=1798220833.5639710426330566406250,2026-12-26,施設の公式
+177,osm-n5033317823,ハタケスタイル,2027-01-03,館の予定・店は未確認,,https://www.s-pal.jp/yamagata/service/?doing_wp_cron=1798220833.5639710426330566406250,2026-12-26,施設の公式
+178,osm-n5033317823,ヴィ･ド･フランス,2026-12-31,営業,7:30–18:00,https://www.s-pal.jp/yamagata/service/?doing_wp_cron=1798220833.5639710426330566406250,2026-12-26,施設の公式
+178,osm-n5033317823,ヴィ･ド･フランス,2027-01-01,休み,,https://www.s-pal.jp/yamagata/service/?doing_wp_cron=1798220833.5639710426330566406250,2026-12-26,施設の公式
+178,osm-n5033317823,ヴィ･ド･フランス,2027-01-03,館の予定・店は未確認,,https://www.s-pal.jp/yamagata/service/?doing_wp_cron=1798220833.5639710426330566406250,2026-12-26,施設の公式
+179,osm-n5033317823,カプリチョーザ,2026-12-31,営業,11:00–17:00（注文16時まで）,https://www.s-pal.jp/yamagata/service/?doing_wp_cron=1798220833.5639710426330566406250,2026-12-26,施設の公式
+179,osm-n5033317823,カプリチョーザ,2027-01-01,休み,,https://www.s-pal.jp/yamagata/service/?doing_wp_cron=1798220833.5639710426330566406250,2026-12-26,施設の公式
+179,osm-n5033317823,カプリチョーザ,2027-01-02,営業,11:00–19:00（注文18時まで）,https://www.s-pal.jp/yamagata/service/?doing_wp_cron=1798220833.5639710426330566406250,2026-12-26,施設の公式
+179,osm-n5033317823,カプリチョーザ,2027-01-03,営業,通常営業（時刻未確認）,https://www.s-pal.jp/yamagata/service/?doing_wp_cron=1798220833.5639710426330566406250,2026-12-26,施設の公式
+180,osm-n5033317823,タリーズコーヒー&ティー,2026-12-31,営業,10:00–17:00,https://www.s-pal.jp/yamagata/service/?doing_wp_cron=1798220833.5639710426330566406250,2026-12-26,施設の公式
+180,osm-n5033317823,タリーズコーヒー&ティー,2027-01-01,休み,,https://www.s-pal.jp/yamagata/service/?doing_wp_cron=1798220833.5639710426330566406250,2026-12-26,施設の公式
+180,osm-n5033317823,タリーズコーヒー&ティー,2027-01-02,営業,9:00–19:00,https://www.s-pal.jp/yamagata/service/?doing_wp_cron=1798220833.5639710426330566406250,2026-12-26,施設の公式
+180,osm-n5033317823,タリーズコーヒー&ティー,2027-01-03,営業,通常営業（時刻未確認）,https://www.s-pal.jp/yamagata/service/?doing_wp_cron=1798220833.5639710426330566406250,2026-12-26,施設の公式
+181,osm-w304524072,蔵小町,2026-12-31,営業,11:00–18:00,https://www.s-pal.jp/koriyama/service/?doing_wp_cron=1798220833.3895070552825927734375,2026-12-26,施設の公式
+181,osm-w304524072,蔵小町,2027-01-01,営業,11:00–18:00,https://www.s-pal.jp/koriyama/service/?doing_wp_cron=1798220833.3895070552825927734375,2026-12-26,施設の公式
+181,osm-w304524072,蔵小町,2027-01-02,営業,11:00–20:00,https://www.s-pal.jp/koriyama/service/?doing_wp_cron=1798220833.3895070552825927734375,2026-12-26,施設の公式
+181,osm-w304524072,蔵小町,2027-01-03,営業,11:00–20:00,https://www.s-pal.jp/koriyama/service/?doing_wp_cron=1798220833.3895070552825927734375,2026-12-26,施設の公式
+181,osm-w304524072,蔵小町,2027-01-04,営業,11:00–20:00,https://www.s-pal.jp/koriyama/service/?doing_wp_cron=1798220833.3895070552825927734375,2026-12-26,施設の公式
+182,osm-w304524072,湖穂里,2026-12-31,営業,11:00–16:00,https://www.s-pal.jp/koriyama/service/?doing_wp_cron=1798220833.3895070552825927734375,2026-12-26,施設の公式
+182,osm-w304524072,湖穂里,2027-01-01,営業,11:00–16:00,https://www.s-pal.jp/koriyama/service/?doing_wp_cron=1798220833.3895070552825927734375,2026-12-26,施設の公式
+182,osm-w304524072,湖穂里,2027-01-02,営業,11:00–21:00,https://www.s-pal.jp/koriyama/service/?doing_wp_cron=1798220833.3895070552825927734375,2026-12-26,施設の公式
+182,osm-w304524072,湖穂里,2027-01-03,営業,11:00–21:00,https://www.s-pal.jp/koriyama/service/?doing_wp_cron=1798220833.3895070552825927734375,2026-12-26,施設の公式
+182,osm-w304524072,湖穂里,2027-01-04,営業,11:00–21:00,https://www.s-pal.jp/koriyama/service/?doing_wp_cron=1798220833.3895070552825927734375,2026-12-26,施設の公式
+183,osm-w304524072,もりっしゅ,2026-12-31,営業,11:00–15:00,https://www.s-pal.jp/koriyama/service/?doing_wp_cron=1798220833.3895070552825927734375,2026-12-26,施設の公式
+183,osm-w304524072,もりっしゅ,2027-01-01,営業,11:00–15:00,https://www.s-pal.jp/koriyama/service/?doing_wp_cron=1798220833.3895070552825927734375,2026-12-26,施設の公式
+183,osm-w304524072,もりっしゅ,2027-01-02,営業,11:00–20:30,https://www.s-pal.jp/koriyama/service/?doing_wp_cron=1798220833.3895070552825927734375,2026-12-26,施設の公式
+183,osm-w304524072,もりっしゅ,2027-01-03,営業,11:00–20:30,https://www.s-pal.jp/koriyama/service/?doing_wp_cron=1798220833.3895070552825927734375,2026-12-26,施設の公式
+183,osm-w304524072,もりっしゅ,2027-01-04,営業,11:00–20:30,https://www.s-pal.jp/koriyama/service/?doing_wp_cron=1798220833.3895070552825927734375,2026-12-26,施設の公式
+184,osm-w304524072,デザート王国,2026-12-31,営業,11:00–18:00,https://www.s-pal.jp/koriyama/service/?doing_wp_cron=1798220833.3895070552825927734375,2026-12-26,施設の公式
+184,osm-w304524072,デザート王国,2027-01-01,営業,11:00–18:00,https://www.s-pal.jp/koriyama/service/?doing_wp_cron=1798220833.3895070552825927734375,2026-12-26,施設の公式
+184,osm-w304524072,デザート王国,2027-01-02,営業,8:30–20:00,https://www.s-pal.jp/koriyama/service/?doing_wp_cron=1798220833.3895070552825927734375,2026-12-26,施設の公式
+184,osm-w304524072,デザート王国,2027-01-03,営業,8:30–20:00,https://www.s-pal.jp/koriyama/service/?doing_wp_cron=1798220833.3895070552825927734375,2026-12-26,施設の公式
+184,osm-w304524072,デザート王国,2027-01-04,営業,8:30–20:00,https://www.s-pal.jp/koriyama/service/?doing_wp_cron=1798220833.3895070552825927734375,2026-12-26,施設の公式
+185,osm-w304524072,とんかつ和幸,2026-12-31,営業,11:00–17:00,https://www.s-pal.jp/koriyama/service/?doing_wp_cron=1798220833.3895070552825927734375,2026-12-26,施設の公式
+185,osm-w304524072,とんかつ和幸,2027-01-01,営業,11:00–17:00,https://www.s-pal.jp/koriyama/service/?doing_wp_cron=1798220833.3895070552825927734375,2026-12-26,施設の公式
+185,osm-w304524072,とんかつ和幸,2027-01-02,営業,11:00–20:00,https://www.s-pal.jp/koriyama/service/?doing_wp_cron=1798220833.3895070552825927734375,2026-12-26,施設の公式
+185,osm-w304524072,とんかつ和幸,2027-01-03,営業,11:00–20:00,https://www.s-pal.jp/koriyama/service/?doing_wp_cron=1798220833.3895070552825927734375,2026-12-26,施設の公式
+185,osm-w304524072,とんかつ和幸,2027-01-04,営業,11:00–21:30,https://www.s-pal.jp/koriyama/service/?doing_wp_cron=1798220833.3895070552825927734375,2026-12-26,施設の公式
+186,osm-n3020077377,蕎麦処 まち庵,2026-12-31,館の予定・店は未確認,,https://www.excel-mito.com/photo/50159-800.jpg,2026-12-26,施設の公式
+186,osm-n3020077377,蕎麦処 まち庵,2027-01-01,休み,,https://www.excel-mito.com/photo/50159-800.jpg,2026-12-26,施設の公式
+186,osm-n3020077377,蕎麦処 まち庵,2027-01-02,館の予定・店は未確認,,https://www.excel-mito.com/photo/50159-800.jpg,2026-12-26,施設の公式
+186,osm-n3020077377,蕎麦処 まち庵,2027-01-03,館の予定・店は未確認,,https://www.excel-mito.com/photo/50159-800.jpg,2026-12-26,施設の公式
+187,osm-n3020077377,回転寿司みさき,2026-12-31,館の予定・店は未確認,,https://www.excel-mito.com/photo/50159-800.jpg,2026-12-26,施設の公式
+187,osm-n3020077377,回転寿司みさき,2027-01-01,休み,,https://www.excel-mito.com/photo/50159-800.jpg,2026-12-26,施設の公式
+187,osm-n3020077377,回転寿司みさき,2027-01-02,館の予定・店は未確認,,https://www.excel-mito.com/photo/50159-800.jpg,2026-12-26,施設の公式
+187,osm-n3020077377,回転寿司みさき,2027-01-03,館の予定・店は未確認,,https://www.excel-mito.com/photo/50159-800.jpg,2026-12-26,施設の公式
+188,osm-n3020077377,大香港厨房,2026-12-31,館の予定・店は未確認,,https://www.excel-mito.com/photo/50159-800.jpg,2026-12-26,施設の公式
+188,osm-n3020077377,大香港厨房,2027-01-01,休み,,https://www.excel-mito.com/photo/50159-800.jpg,2026-12-26,施設の公式
+188,osm-n3020077377,大香港厨房,2027-01-02,館の予定・店は未確認,,https://www.excel-mito.com/photo/50159-800.jpg,2026-12-26,施設の公式
+188,osm-n3020077377,大香港厨房,2027-01-03,館の予定・店は未確認,,https://www.excel-mito.com/photo/50159-800.jpg,2026-12-26,施設の公式
+189,osm-n3020077377,新潟十日町 魚沼食堂,2026-12-31,館の予定・店は未確認,,https://www.excel-mito.com/photo/50159-800.jpg,2026-12-26,施設の公式
+189,osm-n3020077377,新潟十日町 魚沼食堂,2027-01-01,休み,,https://www.excel-mito.com/photo/50159-800.jpg,2026-12-26,施設の公式
+189,osm-n3020077377,新潟十日町 魚沼食堂,2027-01-02,館の予定・店は未確認,,https://www.excel-mito.com/photo/50159-800.jpg,2026-12-26,施設の公式
+189,osm-n3020077377,新潟十日町 魚沼食堂,2027-01-03,館の予定・店は未確認,,https://www.excel-mito.com/photo/50159-800.jpg,2026-12-26,施設の公式
+190,osm-n3020077377,鎌倉パスタ,2026-12-31,館の予定・店は未確認,,https://www.excel-mito.com/photo/50159-800.jpg,2026-12-26,施設の公式
+190,osm-n3020077377,鎌倉パスタ,2027-01-01,休み,,https://www.excel-mito.com/photo/50159-800.jpg,2026-12-26,施設の公式
+190,osm-n3020077377,鎌倉パスタ,2027-01-02,館の予定・店は未確認,,https://www.excel-mito.com/photo/50159-800.jpg,2026-12-26,施設の公式
+190,osm-n3020077377,鎌倉パスタ,2027-01-03,館の予定・店は未確認,,https://www.excel-mito.com/photo/50159-800.jpg,2026-12-26,施設の公式
+191,osm-w303929291,ウドンのな,2026-12-31,館の予定・店は未確認,,https://www.opa-club.com/takasaki/news-event/contents/243149,2026-12-26,施設の公式
+191,osm-w303929291,ウドンのな,2027-01-01,館の予定・店は未確認,,https://www.opa-club.com/takasaki/news-event/contents/243149,2026-12-26,施設の公式
+192,osm-w303929291,カフェ 高崎じまん,2026-12-31,館の予定・店は未確認,,https://www.opa-club.com/takasaki/news-event/contents/243149,2026-12-26,施設の公式
+192,osm-w303929291,カフェ 高崎じまん,2027-01-01,館の予定・店は未確認,,https://www.opa-club.com/takasaki/news-event/contents/243149,2026-12-26,施設の公式
+193,osm-w303929291,サブリナ パスタ＆クラムチャウダー,2026-12-31,館の予定・店は未確認,,https://www.opa-club.com/takasaki/news-event/contents/243149,2026-12-26,施設の公式
+193,osm-w303929291,サブリナ パスタ＆クラムチャウダー,2027-01-01,館の予定・店は未確認,,https://www.opa-club.com/takasaki/news-event/contents/243149,2026-12-26,施設の公式
+194,osm-w303929291,なかじゅう亭,2026-12-31,館の予定・店は未確認,,https://www.opa-club.com/takasaki/news-event/contents/243149,2026-12-26,施設の公式
+194,osm-w303929291,なかじゅう亭,2027-01-01,館の予定・店は未確認,,https://www.opa-club.com/takasaki/news-event/contents/243149,2026-12-26,施設の公式
+195,osm-w303929291,フラゴラ,2026-12-31,館の予定・店は未確認,,https://www.opa-club.com/takasaki/news-event/contents/243149,2026-12-26,施設の公式
+195,osm-w303929291,フラゴラ,2027-01-01,館の予定・店は未確認,,https://www.opa-club.com/takasaki/news-event/contents/243149,2026-12-26,施設の公式
+196,osm-w415461527,ジラフクレープ,2026-12-29,営業,10:00–19:00,https://www.bandai-bp.com/storage/800/bp_img/event/7LquQjlYwJ0dXuo3XOZzVqnDSRyWvWhpBO7QbMZd.jpg,2026-12-26,施設の公式
+196,osm-w415461527,ジラフクレープ,2026-12-30,営業,10:00–19:00,https://www.bandai-bp.com/storage/800/bp_img/event/7LquQjlYwJ0dXuo3XOZzVqnDSRyWvWhpBO7QbMZd.jpg,2026-12-26,施設の公式
+196,osm-w415461527,ジラフクレープ,2026-12-31,営業,10:00–17:00（注文16:45まで）,https://www.bandai-bp.com/storage/800/bp_img/event/7LquQjlYwJ0dXuo3XOZzVqnDSRyWvWhpBO7QbMZd.jpg,2026-12-26,施設の公式
+196,osm-w415461527,ジラフクレープ,2027-01-01,休み,,https://www.bandai-bp.com/storage/800/bp_img/event/7LquQjlYwJ0dXuo3XOZzVqnDSRyWvWhpBO7QbMZd.jpg,2026-12-26,施設の公式
+196,osm-w415461527,ジラフクレープ,2027-01-02,営業,10:00–19:00,https://www.bandai-bp.com/storage/800/bp_img/event/7LquQjlYwJ0dXuo3XOZzVqnDSRyWvWhpBO7QbMZd.jpg,2026-12-26,施設の公式
+196,osm-w415461527,ジラフクレープ,2027-01-03,営業,10:00–19:00,https://www.bandai-bp.com/storage/800/bp_img/event/7LquQjlYwJ0dXuo3XOZzVqnDSRyWvWhpBO7QbMZd.jpg,2026-12-26,施設の公式
+196,osm-w415461527,ジラフクレープ,2027-01-04,営業,11:00–19:00,https://www.bandai-bp.com/storage/800/bp_img/event/7LquQjlYwJ0dXuo3XOZzVqnDSRyWvWhpBO7QbMZd.jpg,2026-12-26,施設の公式
+197,osm-w415461527,エクセルシオール カフェ,2026-12-29,館の予定・店は未確認,,https://www.bandai-bp.com/storage/800/bp_img/event/7LquQjlYwJ0dXuo3XOZzVqnDSRyWvWhpBO7QbMZd.jpg,2026-12-26,施設の公式
+197,osm-w415461527,エクセルシオール カフェ,2026-12-30,館の予定・店は未確認,,https://www.bandai-bp.com/storage/800/bp_img/event/7LquQjlYwJ0dXuo3XOZzVqnDSRyWvWhpBO7QbMZd.jpg,2026-12-26,施設の公式
+197,osm-w415461527,エクセルシオール カフェ,2026-12-31,館の予定・店は未確認,,https://www.bandai-bp.com/storage/800/bp_img/event/7LquQjlYwJ0dXuo3XOZzVqnDSRyWvWhpBO7QbMZd.jpg,2026-12-26,施設の公式
+197,osm-w415461527,エクセルシオール カフェ,2027-01-01,休み,,https://www.bandai-bp.com/storage/800/bp_img/event/7LquQjlYwJ0dXuo3XOZzVqnDSRyWvWhpBO7QbMZd.jpg,2026-12-26,施設の公式
+197,osm-w415461527,エクセルシオール カフェ,2027-01-02,館の予定・店は未確認,,https://www.bandai-bp.com/storage/800/bp_img/event/7LquQjlYwJ0dXuo3XOZzVqnDSRyWvWhpBO7QbMZd.jpg,2026-12-26,施設の公式
+197,osm-w415461527,エクセルシオール カフェ,2027-01-03,館の予定・店は未確認,,https://www.bandai-bp.com/storage/800/bp_img/event/7LquQjlYwJ0dXuo3XOZzVqnDSRyWvWhpBO7QbMZd.jpg,2026-12-26,施設の公式
+197,osm-w415461527,エクセルシオール カフェ,2027-01-04,館の予定・店は未確認,,https://www.bandai-bp.com/storage/800/bp_img/event/7LquQjlYwJ0dXuo3XOZzVqnDSRyWvWhpBO7QbMZd.jpg,2026-12-26,施設の公式
+198,osm-w415461527,フレッシュネスバーガー,2026-12-29,営業,10:00–20:00,https://www.bandai-bp.com/storage/800/bp_img/event/7LquQjlYwJ0dXuo3XOZzVqnDSRyWvWhpBO7QbMZd.jpg,2026-12-26,施設の公式
+198,osm-w415461527,フレッシュネスバーガー,2026-12-30,営業,10:00–20:00,https://www.bandai-bp.com/storage/800/bp_img/event/7LquQjlYwJ0dXuo3XOZzVqnDSRyWvWhpBO7QbMZd.jpg,2026-12-26,施設の公式
+198,osm-w415461527,フレッシュネスバーガー,2026-12-31,営業,10:00–18:00（注文17:30まで）,https://www.bandai-bp.com/storage/800/bp_img/event/7LquQjlYwJ0dXuo3XOZzVqnDSRyWvWhpBO7QbMZd.jpg,2026-12-26,施設の公式
+198,osm-w415461527,フレッシュネスバーガー,2027-01-01,休み,,https://www.bandai-bp.com/storage/800/bp_img/event/7LquQjlYwJ0dXuo3XOZzVqnDSRyWvWhpBO7QbMZd.jpg,2026-12-26,施設の公式
+198,osm-w415461527,フレッシュネスバーガー,2027-01-02,営業,10:00–20:00,https://www.bandai-bp.com/storage/800/bp_img/event/7LquQjlYwJ0dXuo3XOZzVqnDSRyWvWhpBO7QbMZd.jpg,2026-12-26,施設の公式
+198,osm-w415461527,フレッシュネスバーガー,2027-01-03,営業,10:00–20:00,https://www.bandai-bp.com/storage/800/bp_img/event/7LquQjlYwJ0dXuo3XOZzVqnDSRyWvWhpBO7QbMZd.jpg,2026-12-26,施設の公式
+198,osm-w415461527,フレッシュネスバーガー,2027-01-04,営業,10:00–20:00,https://www.bandai-bp.com/storage/800/bp_img/event/7LquQjlYwJ0dXuo3XOZzVqnDSRyWvWhpBO7QbMZd.jpg,2026-12-26,施設の公式
+199,osm-w415461527,カプリチョーザ,2026-12-29,営業,11:00–21:00（注文20:30まで）,https://www.bandai-bp.com/storage/800/bp_img/event/7LquQjlYwJ0dXuo3XOZzVqnDSRyWvWhpBO7QbMZd.jpg,2026-12-26,施設の公式
+199,osm-w415461527,カプリチョーザ,2026-12-30,営業,11:00–21:00（注文20:30まで）,https://www.bandai-bp.com/storage/800/bp_img/event/7LquQjlYwJ0dXuo3XOZzVqnDSRyWvWhpBO7QbMZd.jpg,2026-12-26,施設の公式
+199,osm-w415461527,カプリチョーザ,2026-12-31,営業,11:00–15:00（注文14:30まで）,https://www.bandai-bp.com/storage/800/bp_img/event/7LquQjlYwJ0dXuo3XOZzVqnDSRyWvWhpBO7QbMZd.jpg,2026-12-26,施設の公式
+199,osm-w415461527,カプリチョーザ,2027-01-01,休み,,https://www.bandai-bp.com/storage/800/bp_img/event/7LquQjlYwJ0dXuo3XOZzVqnDSRyWvWhpBO7QbMZd.jpg,2026-12-26,施設の公式
+199,osm-w415461527,カプリチョーザ,2027-01-02,営業,11:00–21:00（注文20:30まで）,https://www.bandai-bp.com/storage/800/bp_img/event/7LquQjlYwJ0dXuo3XOZzVqnDSRyWvWhpBO7QbMZd.jpg,2026-12-26,施設の公式
+199,osm-w415461527,カプリチョーザ,2027-01-03,営業,11:00–21:00（注文20:30まで）,https://www.bandai-bp.com/storage/800/bp_img/event/7LquQjlYwJ0dXuo3XOZzVqnDSRyWvWhpBO7QbMZd.jpg,2026-12-26,施設の公式
+199,osm-w415461527,カプリチョーザ,2027-01-04,営業,11:00–21:00（注文20:30まで）,https://www.bandai-bp.com/storage/800/bp_img/event/7LquQjlYwJ0dXuo3XOZzVqnDSRyWvWhpBO7QbMZd.jpg,2026-12-26,施設の公式
+200,osm-w415461527,FARM TABLE SUZU,2026-12-29,営業,11:00–21:00（注文20時まで）,https://www.bandai-bp.com/storage/800/bp_img/event/7LquQjlYwJ0dXuo3XOZzVqnDSRyWvWhpBO7QbMZd.jpg,2026-12-26,施設の公式
+200,osm-w415461527,FARM TABLE SUZU,2026-12-30,営業,11:00–21:00（注文20時まで）,https://www.bandai-bp.com/storage/800/bp_img/event/7LquQjlYwJ0dXuo3XOZzVqnDSRyWvWhpBO7QbMZd.jpg,2026-12-26,施設の公式
+200,osm-w415461527,FARM TABLE SUZU,2026-12-31,営業,11:00–15:00（注文14時まで、オードブル受渡17時まで）,https://www.bandai-bp.com/storage/800/bp_img/event/7LquQjlYwJ0dXuo3XOZzVqnDSRyWvWhpBO7QbMZd.jpg,2026-12-26,施設の公式
+200,osm-w415461527,FARM TABLE SUZU,2027-01-01,休み,,https://www.bandai-bp.com/storage/800/bp_img/event/7LquQjlYwJ0dXuo3XOZzVqnDSRyWvWhpBO7QbMZd.jpg,2026-12-26,施設の公式
+200,osm-w415461527,FARM TABLE SUZU,2027-01-02,営業,11:00–21:00（注文20時まで）,https://www.bandai-bp.com/storage/800/bp_img/event/7LquQjlYwJ0dXuo3XOZzVqnDSRyWvWhpBO7QbMZd.jpg,2026-12-26,施設の公式
+200,osm-w415461527,FARM TABLE SUZU,2027-01-03,営業,11:00–21:00（注文20時まで）,https://www.bandai-bp.com/storage/800/bp_img/event/7LquQjlYwJ0dXuo3XOZzVqnDSRyWvWhpBO7QbMZd.jpg,2026-12-26,施設の公式
+200,osm-w415461527,FARM TABLE SUZU,2027-01-04,営業,11:00–21:00（注文20時まで）,https://www.bandai-bp.com/storage/800/bp_img/event/7LquQjlYwJ0dXuo3XOZzVqnDSRyWvWhpBO7QbMZd.jpg,2026-12-26,施設の公式
+201,osm-r2925730,新湊 浪花鮨,2027-01-01,休み,,https://www.daiwa-dp.co.jp/toyama/2026/12/post-2804.php,2026-12-26,施設の公式
+202,osm-r2925730,麺房 そばの里,2027-01-01,休み,,https://www.daiwa-dp.co.jp/toyama/2026/12/post-2804.php,2026-12-26,施設の公式
+203,osm-r2925730,天ぷら 新宿つな八,2027-01-01,休み,,https://www.daiwa-dp.co.jp/toyama/2026/12/post-2804.php,2026-12-26,施設の公式
+204,osm-r2925730,とんかつ らんたん,2027-01-01,休み,,https://www.daiwa-dp.co.jp/toyama/2026/12/post-2804.php,2026-12-26,施設の公式
+205,osm-r2925730,DAIJUTEI,2027-01-01,休み,,https://www.daiwa-dp.co.jp/toyama/2026/12/post-2804.php,2026-12-26,施設の公式
+206,osm-w219779627,あみだそば福の井,2026-12-29,営業,10:30–20:30,https://www.happiring.com/assets_c/2026/12/295800f79683d494622c823cf128fc237462636f-thumb-842x1191-2002.jpg,2026-12-26,施設の公式
+206,osm-w219779627,あみだそば福の井,2026-12-30,営業,10:30–20:30,https://www.happiring.com/assets_c/2026/12/295800f79683d494622c823cf128fc237462636f-thumb-842x1191-2002.jpg,2026-12-26,施設の公式
+206,osm-w219779627,あみだそば福の井,2026-12-31,営業,10:30–20:30,https://www.happiring.com/assets_c/2026/12/295800f79683d494622c823cf128fc237462636f-thumb-842x1191-2002.jpg,2026-12-26,施設の公式
+206,osm-w219779627,あみだそば福の井,2027-01-01,営業,11:00–18:00（注文17:30まで）,https://www.happiring.com/assets_c/2026/12/295800f79683d494622c823cf128fc237462636f-thumb-842x1191-2002.jpg,2026-12-26,施設の公式
+206,osm-w219779627,あみだそば福の井,2027-01-02,営業,11:00–18:00（注文17:30まで）,https://www.happiring.com/assets_c/2026/12/295800f79683d494622c823cf128fc237462636f-thumb-842x1191-2002.jpg,2026-12-26,施設の公式
+206,osm-w219779627,あみだそば福の井,2027-01-03,営業,11:00–18:00（注文17:30まで）,https://www.happiring.com/assets_c/2026/12/295800f79683d494622c823cf128fc237462636f-thumb-842x1191-2002.jpg,2026-12-26,施設の公式
+206,osm-w219779627,あみだそば福の井,2027-01-04,営業,10:30–20:30,https://www.happiring.com/assets_c/2026/12/295800f79683d494622c823cf128fc237462636f-thumb-842x1191-2002.jpg,2026-12-26,施設の公式
+207,osm-w219779627,越前がに・旬のお料理 らでん,2026-12-29,営業,11:00–14:00／17:00–21:30,https://www.happiring.com/assets_c/2026/12/295800f79683d494622c823cf128fc237462636f-thumb-842x1191-2002.jpg,2026-12-26,施設の公式
+207,osm-w219779627,越前がに・旬のお料理 らでん,2026-12-30,営業,11:00–14:00／17:00–21:30,https://www.happiring.com/assets_c/2026/12/295800f79683d494622c823cf128fc237462636f-thumb-842x1191-2002.jpg,2026-12-26,施設の公式
+207,osm-w219779627,越前がに・旬のお料理 らでん,2026-12-31,営業,11:00–14:00,https://www.happiring.com/assets_c/2026/12/295800f79683d494622c823cf128fc237462636f-thumb-842x1191-2002.jpg,2026-12-26,施設の公式
+207,osm-w219779627,越前がに・旬のお料理 らでん,2027-01-01,営業,昼は通常／夜17:00–20:00,https://www.happiring.com/assets_c/2026/12/295800f79683d494622c823cf128fc237462636f-thumb-842x1191-2002.jpg,2026-12-26,施設の公式
+207,osm-w219779627,越前がに・旬のお料理 らでん,2027-01-02,営業,昼は通常／夜17:00–20:00,https://www.happiring.com/assets_c/2026/12/295800f79683d494622c823cf128fc237462636f-thumb-842x1191-2002.jpg,2026-12-26,施設の公式
+207,osm-w219779627,越前がに・旬のお料理 らでん,2027-01-03,営業,昼は通常／夜17:00–20:00,https://www.happiring.com/assets_c/2026/12/295800f79683d494622c823cf128fc237462636f-thumb-842x1191-2002.jpg,2026-12-26,施設の公式
+207,osm-w219779627,越前がに・旬のお料理 らでん,2027-01-04,営業,11:00–14:00／17:00–21:30,https://www.happiring.com/assets_c/2026/12/295800f79683d494622c823cf128fc237462636f-thumb-842x1191-2002.jpg,2026-12-26,施設の公式
+208,osm-w219779627,熟成とんかつ天膳,2026-12-29,営業,10:30–21:30（注文21時まで）,https://www.happiring.com/assets_c/2026/12/295800f79683d494622c823cf128fc237462636f-thumb-842x1191-2002.jpg,2026-12-26,施設の公式
+208,osm-w219779627,熟成とんかつ天膳,2026-12-30,営業,10:30–21:30（注文21時まで）,https://www.happiring.com/assets_c/2026/12/295800f79683d494622c823cf128fc237462636f-thumb-842x1191-2002.jpg,2026-12-26,施設の公式
+208,osm-w219779627,熟成とんかつ天膳,2026-12-31,営業,10:30–15:00,https://www.happiring.com/assets_c/2026/12/295800f79683d494622c823cf128fc237462636f-thumb-842x1191-2002.jpg,2026-12-26,施設の公式
+208,osm-w219779627,熟成とんかつ天膳,2027-01-01,休み,,https://www.happiring.com/assets_c/2026/12/295800f79683d494622c823cf128fc237462636f-thumb-842x1191-2002.jpg,2026-12-26,施設の公式
+208,osm-w219779627,熟成とんかつ天膳,2027-01-02,営業,11:00–21:00,https://www.happiring.com/assets_c/2026/12/295800f79683d494622c823cf128fc237462636f-thumb-842x1191-2002.jpg,2026-12-26,施設の公式
+208,osm-w219779627,熟成とんかつ天膳,2027-01-03,営業,10:30–21:30（注文21時まで）,https://www.happiring.com/assets_c/2026/12/295800f79683d494622c823cf128fc237462636f-thumb-842x1191-2002.jpg,2026-12-26,施設の公式
+208,osm-w219779627,熟成とんかつ天膳,2027-01-04,営業,10:30–21:30（注文21時まで）,https://www.happiring.com/assets_c/2026/12/295800f79683d494622c823cf128fc237462636f-thumb-842x1191-2002.jpg,2026-12-26,施設の公式
+209,osm-w219779627,ふくい駅前いちろくらーめん,2026-12-29,営業,10:30–21:40,https://www.happiring.com/assets_c/2026/12/295800f79683d494622c823cf128fc237462636f-thumb-842x1191-2002.jpg,2026-12-26,施設の公式
+209,osm-w219779627,ふくい駅前いちろくらーめん,2026-12-30,営業,10:30–21:40,https://www.happiring.com/assets_c/2026/12/295800f79683d494622c823cf128fc237462636f-thumb-842x1191-2002.jpg,2026-12-26,施設の公式
+209,osm-w219779627,ふくい駅前いちろくらーめん,2026-12-31,営業,11:00–16:30,https://www.happiring.com/assets_c/2026/12/295800f79683d494622c823cf128fc237462636f-thumb-842x1191-2002.jpg,2026-12-26,施設の公式
+209,osm-w219779627,ふくい駅前いちろくらーめん,2027-01-01,営業,11:00–20:00,https://www.happiring.com/assets_c/2026/12/295800f79683d494622c823cf128fc237462636f-thumb-842x1191-2002.jpg,2026-12-26,施設の公式
+209,osm-w219779627,ふくい駅前いちろくらーめん,2027-01-02,営業,11:00–21:00,https://www.happiring.com/assets_c/2026/12/295800f79683d494622c823cf128fc237462636f-thumb-842x1191-2002.jpg,2026-12-26,施設の公式
+209,osm-w219779627,ふくい駅前いちろくらーめん,2027-01-03,営業,11:00–21:00,https://www.happiring.com/assets_c/2026/12/295800f79683d494622c823cf128fc237462636f-thumb-842x1191-2002.jpg,2026-12-26,施設の公式
+209,osm-w219779627,ふくい駅前いちろくらーめん,2027-01-04,営業,10:30–21:40,https://www.happiring.com/assets_c/2026/12/295800f79683d494622c823cf128fc237462636f-thumb-842x1191-2002.jpg,2026-12-26,施設の公式
+210,osm-w219779627,くずし割烹ぼんた,2026-12-29,営業,11:00–23:00,https://www.happiring.com/assets_c/2026/12/295800f79683d494622c823cf128fc237462636f-thumb-842x1191-2002.jpg,2026-12-26,施設の公式
+210,osm-w219779627,くずし割烹ぼんた,2026-12-30,営業,11:00–23:00,https://www.happiring.com/assets_c/2026/12/295800f79683d494622c823cf128fc237462636f-thumb-842x1191-2002.jpg,2026-12-26,施設の公式
+210,osm-w219779627,くずし割烹ぼんた,2026-12-31,営業,11:00–22:00,https://www.happiring.com/assets_c/2026/12/295800f79683d494622c823cf128fc237462636f-thumb-842x1191-2002.jpg,2026-12-26,施設の公式
+210,osm-w219779627,くずし割烹ぼんた,2027-01-01,営業,11:00–22:00,https://www.happiring.com/assets_c/2026/12/295800f79683d494622c823cf128fc237462636f-thumb-842x1191-2002.jpg,2026-12-26,施設の公式
+210,osm-w219779627,くずし割烹ぼんた,2027-01-02,営業,11:00–23:00,https://www.happiring.com/assets_c/2026/12/295800f79683d494622c823cf128fc237462636f-thumb-842x1191-2002.jpg,2026-12-26,施設の公式
+210,osm-w219779627,くずし割烹ぼんた,2027-01-03,営業,11:00–23:00,https://www.happiring.com/assets_c/2026/12/295800f79683d494622c823cf128fc237462636f-thumb-842x1191-2002.jpg,2026-12-26,施設の公式
+210,osm-w219779627,くずし割烹ぼんた,2027-01-04,営業,11:00–23:00,https://www.happiring.com/assets_c/2026/12/295800f79683d494622c823cf128fc237462636f-thumb-842x1191-2002.jpg,2026-12-26,施設の公式
+211,osm-w226841830,郷土料理 信玄,2026-12-30,館の予定・店は未確認,,https://www.jrccd.co.jp/storage/pdf/news/tnp1261216162914.pdf,2026-12-26,施設の公式
+211,osm-w226841830,郷土料理 信玄,2026-12-31,館の予定・店は未確認,,https://www.jrccd.co.jp/storage/pdf/news/tnp1261216162914.pdf,2026-12-26,施設の公式
+211,osm-w226841830,郷土料理 信玄,2027-01-01,休み,,https://www.jrccd.co.jp/storage/pdf/news/tnp1261216162914.pdf,2026-12-26,施設の公式
+211,osm-w226841830,郷土料理 信玄,2027-01-02,館の予定・店は未確認,,https://www.jrccd.co.jp/storage/pdf/news/tnp1261216162914.pdf,2026-12-26,施設の公式
+211,osm-w226841830,郷土料理 信玄,2027-01-03,館の予定・店は未確認,,https://www.jrccd.co.jp/storage/pdf/news/tnp1261216162914.pdf,2026-12-26,施設の公式
+211,osm-w226841830,郷土料理 信玄,2027-01-04,館の予定・店は未確認,,https://www.jrccd.co.jp/storage/pdf/news/tnp1261216162914.pdf,2026-12-26,施設の公式
+211,osm-w226841830,郷土料理 信玄,2027-01-05,館の予定・店は未確認,,https://www.jrccd.co.jp/storage/pdf/news/tnp1261216162914.pdf,2026-12-26,施設の公式
+211,osm-w226841830,郷土料理 信玄,2027-01-06,館の予定・店は未確認,,https://www.jrccd.co.jp/storage/pdf/news/tnp1261216162914.pdf,2026-12-26,施設の公式
+211,osm-w226841830,郷土料理 信玄,2027-01-07,館の予定・店は未確認,,https://www.jrccd.co.jp/storage/pdf/news/tnp1261216162914.pdf,2026-12-26,施設の公式
+212,osm-w226841830,麺’ズ 冨士山,2026-12-30,館の予定・店は未確認,,https://www.jrccd.co.jp/storage/pdf/news/tnp1261216162914.pdf,2026-12-26,施設の公式
+212,osm-w226841830,麺’ズ 冨士山,2026-12-31,館の予定・店は未確認,,https://www.jrccd.co.jp/storage/pdf/news/tnp1261216162914.pdf,2026-12-26,施設の公式
+212,osm-w226841830,麺’ズ 冨士山,2027-01-01,休み,,https://www.jrccd.co.jp/storage/pdf/news/tnp1261216162914.pdf,2026-12-26,施設の公式
+212,osm-w226841830,麺’ズ 冨士山,2027-01-02,館の予定・店は未確認,,https://www.jrccd.co.jp/storage/pdf/news/tnp1261216162914.pdf,2026-12-26,施設の公式
+212,osm-w226841830,麺’ズ 冨士山,2027-01-03,館の予定・店は未確認,,https://www.jrccd.co.jp/storage/pdf/news/tnp1261216162914.pdf,2026-12-26,施設の公式
+212,osm-w226841830,麺’ズ 冨士山,2027-01-04,館の予定・店は未確認,,https://www.jrccd.co.jp/storage/pdf/news/tnp1261216162914.pdf,2026-12-26,施設の公式
+212,osm-w226841830,麺’ズ 冨士山,2027-01-05,館の予定・店は未確認,,https://www.jrccd.co.jp/storage/pdf/news/tnp1261216162914.pdf,2026-12-26,施設の公式
+212,osm-w226841830,麺’ズ 冨士山,2027-01-06,館の予定・店は未確認,,https://www.jrccd.co.jp/storage/pdf/news/tnp1261216162914.pdf,2026-12-26,施設の公式
+212,osm-w226841830,麺’ズ 冨士山,2027-01-07,館の予定・店は未確認,,https://www.jrccd.co.jp/storage/pdf/news/tnp1261216162914.pdf,2026-12-26,施設の公式
+213,osm-w226841830,仙場Jr,2026-12-30,館の予定・店は未確認,,https://www.jrccd.co.jp/storage/pdf/news/tnp1261216162914.pdf,2026-12-26,施設の公式
+213,osm-w226841830,仙場Jr,2026-12-31,館の予定・店は未確認,,https://www.jrccd.co.jp/storage/pdf/news/tnp1261216162914.pdf,2026-12-26,施設の公式
+213,osm-w226841830,仙場Jr,2027-01-01,休み,,https://www.jrccd.co.jp/storage/pdf/news/tnp1261216162914.pdf,2026-12-26,施設の公式
+213,osm-w226841830,仙場Jr,2027-01-02,館の予定・店は未確認,,https://www.jrccd.co.jp/storage/pdf/news/tnp1261216162914.pdf,2026-12-26,施設の公式
+213,osm-w226841830,仙場Jr,2027-01-03,館の予定・店は未確認,,https://www.jrccd.co.jp/storage/pdf/news/tnp1261216162914.pdf,2026-12-26,施設の公式
+213,osm-w226841830,仙場Jr,2027-01-04,館の予定・店は未確認,,https://www.jrccd.co.jp/storage/pdf/news/tnp1261216162914.pdf,2026-12-26,施設の公式
+213,osm-w226841830,仙場Jr,2027-01-05,館の予定・店は未確認,,https://www.jrccd.co.jp/storage/pdf/news/tnp1261216162914.pdf,2026-12-26,施設の公式
+213,osm-w226841830,仙場Jr,2027-01-06,館の予定・店は未確認,,https://www.jrccd.co.jp/storage/pdf/news/tnp1261216162914.pdf,2026-12-26,施設の公式
+213,osm-w226841830,仙場Jr,2027-01-07,館の予定・店は未確認,,https://www.jrccd.co.jp/storage/pdf/news/tnp1261216162914.pdf,2026-12-26,施設の公式
+214,osm-w226841830,とんかつ新宿さぼてん,2026-12-30,館の予定・店は未確認,,https://www.jrccd.co.jp/storage/pdf/news/tnp1261216162914.pdf,2026-12-26,施設の公式
+214,osm-w226841830,とんかつ新宿さぼてん,2026-12-31,館の予定・店は未確認,,https://www.jrccd.co.jp/storage/pdf/news/tnp1261216162914.pdf,2026-12-26,施設の公式
+214,osm-w226841830,とんかつ新宿さぼてん,2027-01-01,休み,,https://www.jrccd.co.jp/storage/pdf/news/tnp1261216162914.pdf,2026-12-26,施設の公式
+214,osm-w226841830,とんかつ新宿さぼてん,2027-01-02,館の予定・店は未確認,,https://www.jrccd.co.jp/storage/pdf/news/tnp1261216162914.pdf,2026-12-26,施設の公式
+214,osm-w226841830,とんかつ新宿さぼてん,2027-01-03,館の予定・店は未確認,,https://www.jrccd.co.jp/storage/pdf/news/tnp1261216162914.pdf,2026-12-26,施設の公式
+214,osm-w226841830,とんかつ新宿さぼてん,2027-01-04,館の予定・店は未確認,,https://www.jrccd.co.jp/storage/pdf/news/tnp1261216162914.pdf,2026-12-26,施設の公式
+214,osm-w226841830,とんかつ新宿さぼてん,2027-01-05,館の予定・店は未確認,,https://www.jrccd.co.jp/storage/pdf/news/tnp1261216162914.pdf,2026-12-26,施設の公式
+214,osm-w226841830,とんかつ新宿さぼてん,2027-01-06,館の予定・店は未確認,,https://www.jrccd.co.jp/storage/pdf/news/tnp1261216162914.pdf,2026-12-26,施設の公式
+214,osm-w226841830,とんかつ新宿さぼてん,2027-01-07,館の予定・店は未確認,,https://www.jrccd.co.jp/storage/pdf/news/tnp1261216162914.pdf,2026-12-26,施設の公式
+215,osm-w226841830,サイゼリヤ,2026-12-30,館の予定・店は未確認,,https://www.jrccd.co.jp/storage/pdf/news/tnp1261216162914.pdf,2026-12-26,施設の公式
+215,osm-w226841830,サイゼリヤ,2026-12-31,館の予定・店は未確認,,https://www.jrccd.co.jp/storage/pdf/news/tnp1261216162914.pdf,2026-12-26,施設の公式
+215,osm-w226841830,サイゼリヤ,2027-01-01,休み,,https://www.jrccd.co.jp/storage/pdf/news/tnp1261216162914.pdf,2026-12-26,施設の公式
+215,osm-w226841830,サイゼリヤ,2027-01-02,館の予定・店は未確認,,https://www.jrccd.co.jp/storage/pdf/news/tnp1261216162914.pdf,2026-12-26,施設の公式
+215,osm-w226841830,サイゼリヤ,2027-01-03,館の予定・店は未確認,,https://www.jrccd.co.jp/storage/pdf/news/tnp1261216162914.pdf,2026-12-26,施設の公式
+215,osm-w226841830,サイゼリヤ,2027-01-04,館の予定・店は未確認,,https://www.jrccd.co.jp/storage/pdf/news/tnp1261216162914.pdf,2026-12-26,施設の公式
+215,osm-w226841830,サイゼリヤ,2027-01-05,館の予定・店は未確認,,https://www.jrccd.co.jp/storage/pdf/news/tnp1261216162914.pdf,2026-12-26,施設の公式
+215,osm-w226841830,サイゼリヤ,2027-01-06,館の予定・店は未確認,,https://www.jrccd.co.jp/storage/pdf/news/tnp1261216162914.pdf,2026-12-26,施設の公式
+215,osm-w226841830,サイゼリヤ,2027-01-07,館の予定・店は未確認,,https://www.jrccd.co.jp/storage/pdf/news/tnp1261216162914.pdf,2026-12-26,施設の公式
+221,osm-w238042932,姫路玉子焼き,2026-12-29,館の予定・店は未確認,,https://www.jrw-urban.co.jp/storage/piole-himeji/notice/pdf/f38cf4dfd00e5d8f69766e59602eee18.pdf,2026-12-26,施設の公式
+221,osm-w238042932,姫路玉子焼き,2026-12-30,館の予定・店は未確認,,https://www.jrw-urban.co.jp/storage/piole-himeji/notice/pdf/f38cf4dfd00e5d8f69766e59602eee18.pdf,2026-12-26,施設の公式
+221,osm-w238042932,姫路玉子焼き,2026-12-31,館の予定・店は未確認,,https://www.jrw-urban.co.jp/storage/piole-himeji/notice/pdf/f38cf4dfd00e5d8f69766e59602eee18.pdf,2026-12-26,施設の公式
+221,osm-w238042932,姫路玉子焼き,2027-01-01,休み,,https://www.jrw-urban.co.jp/storage/piole-himeji/notice/pdf/f38cf4dfd00e5d8f69766e59602eee18.pdf,2026-12-26,施設の公式
+221,osm-w238042932,姫路玉子焼き,2027-01-02,館の予定・店は未確認,,https://www.jrw-urban.co.jp/storage/piole-himeji/notice/pdf/f38cf4dfd00e5d8f69766e59602eee18.pdf,2026-12-26,施設の公式
+221,osm-w238042932,姫路玉子焼き,2027-01-03,館の予定・店は未確認,,https://www.jrw-urban.co.jp/storage/piole-himeji/notice/pdf/f38cf4dfd00e5d8f69766e59602eee18.pdf,2026-12-26,施設の公式
+221,osm-w238042932,姫路玉子焼き,2027-01-04,館の予定・店は未確認,,https://www.jrw-urban.co.jp/storage/piole-himeji/notice/pdf/f38cf4dfd00e5d8f69766e59602eee18.pdf,2026-12-26,施設の公式
+221,osm-w238042932,姫路玉子焼き,2027-01-05,館の予定・店は未確認,,https://www.jrw-urban.co.jp/storage/piole-himeji/notice/pdf/f38cf4dfd00e5d8f69766e59602eee18.pdf,2026-12-26,施設の公式
+221,osm-w238042932,姫路玉子焼き,2027-01-06,館の予定・店は未確認,,https://www.jrw-urban.co.jp/storage/piole-himeji/notice/pdf/f38cf4dfd00e5d8f69766e59602eee18.pdf,2026-12-26,施設の公式
+221,osm-w238042932,姫路玉子焼き,2027-01-07,館の予定・店は未確認,,https://www.jrw-urban.co.jp/storage/piole-himeji/notice/pdf/f38cf4dfd00e5d8f69766e59602eee18.pdf,2026-12-26,施設の公式
+222,osm-w238042932,姫路の地酒と姫路おでん本舗,2026-12-29,館の予定・店は未確認,,https://www.jrw-urban.co.jp/storage/piole-himeji/notice/pdf/f38cf4dfd00e5d8f69766e59602eee18.pdf,2026-12-26,施設の公式
+222,osm-w238042932,姫路の地酒と姫路おでん本舗,2026-12-30,館の予定・店は未確認,,https://www.jrw-urban.co.jp/storage/piole-himeji/notice/pdf/f38cf4dfd00e5d8f69766e59602eee18.pdf,2026-12-26,施設の公式
+222,osm-w238042932,姫路の地酒と姫路おでん本舗,2026-12-31,館の予定・店は未確認,,https://www.jrw-urban.co.jp/storage/piole-himeji/notice/pdf/f38cf4dfd00e5d8f69766e59602eee18.pdf,2026-12-26,施設の公式
+222,osm-w238042932,姫路の地酒と姫路おでん本舗,2027-01-01,休み,,https://www.jrw-urban.co.jp/storage/piole-himeji/notice/pdf/f38cf4dfd00e5d8f69766e59602eee18.pdf,2026-12-26,施設の公式
+222,osm-w238042932,姫路の地酒と姫路おでん本舗,2027-01-02,館の予定・店は未確認,,https://www.jrw-urban.co.jp/storage/piole-himeji/notice/pdf/f38cf4dfd00e5d8f69766e59602eee18.pdf,2026-12-26,施設の公式
+222,osm-w238042932,姫路の地酒と姫路おでん本舗,2027-01-03,館の予定・店は未確認,,https://www.jrw-urban.co.jp/storage/piole-himeji/notice/pdf/f38cf4dfd00e5d8f69766e59602eee18.pdf,2026-12-26,施設の公式
+222,osm-w238042932,姫路の地酒と姫路おでん本舗,2027-01-04,館の予定・店は未確認,,https://www.jrw-urban.co.jp/storage/piole-himeji/notice/pdf/f38cf4dfd00e5d8f69766e59602eee18.pdf,2026-12-26,施設の公式
+222,osm-w238042932,姫路の地酒と姫路おでん本舗,2027-01-05,館の予定・店は未確認,,https://www.jrw-urban.co.jp/storage/piole-himeji/notice/pdf/f38cf4dfd00e5d8f69766e59602eee18.pdf,2026-12-26,施設の公式
+222,osm-w238042932,姫路の地酒と姫路おでん本舗,2027-01-06,館の予定・店は未確認,,https://www.jrw-urban.co.jp/storage/piole-himeji/notice/pdf/f38cf4dfd00e5d8f69766e59602eee18.pdf,2026-12-26,施設の公式
+222,osm-w238042932,姫路の地酒と姫路おでん本舗,2027-01-07,館の予定・店は未確認,,https://www.jrw-urban.co.jp/storage/piole-himeji/notice/pdf/f38cf4dfd00e5d8f69766e59602eee18.pdf,2026-12-26,施設の公式
+223,osm-w238042932,姫路名物・まねきのえきそば,2026-12-29,館の予定・店は未確認,,https://www.jrw-urban.co.jp/storage/piole-himeji/notice/pdf/f38cf4dfd00e5d8f69766e59602eee18.pdf,2026-12-26,施設の公式
+223,osm-w238042932,姫路名物・まねきのえきそば,2026-12-30,館の予定・店は未確認,,https://www.jrw-urban.co.jp/storage/piole-himeji/notice/pdf/f38cf4dfd00e5d8f69766e59602eee18.pdf,2026-12-26,施設の公式
+223,osm-w238042932,姫路名物・まねきのえきそば,2026-12-31,館の予定・店は未確認,,https://www.jrw-urban.co.jp/storage/piole-himeji/notice/pdf/f38cf4dfd00e5d8f69766e59602eee18.pdf,2026-12-26,施設の公式
+223,osm-w238042932,姫路名物・まねきのえきそば,2027-01-01,休み,,https://www.jrw-urban.co.jp/storage/piole-himeji/notice/pdf/f38cf4dfd00e5d8f69766e59602eee18.pdf,2026-12-26,施設の公式
+223,osm-w238042932,姫路名物・まねきのえきそば,2027-01-02,館の予定・店は未確認,,https://www.jrw-urban.co.jp/storage/piole-himeji/notice/pdf/f38cf4dfd00e5d8f69766e59602eee18.pdf,2026-12-26,施設の公式
+223,osm-w238042932,姫路名物・まねきのえきそば,2027-01-03,館の予定・店は未確認,,https://www.jrw-urban.co.jp/storage/piole-himeji/notice/pdf/f38cf4dfd00e5d8f69766e59602eee18.pdf,2026-12-26,施設の公式
+223,osm-w238042932,姫路名物・まねきのえきそば,2027-01-04,館の予定・店は未確認,,https://www.jrw-urban.co.jp/storage/piole-himeji/notice/pdf/f38cf4dfd00e5d8f69766e59602eee18.pdf,2026-12-26,施設の公式
+223,osm-w238042932,姫路名物・まねきのえきそば,2027-01-05,館の予定・店は未確認,,https://www.jrw-urban.co.jp/storage/piole-himeji/notice/pdf/f38cf4dfd00e5d8f69766e59602eee18.pdf,2026-12-26,施設の公式
+223,osm-w238042932,姫路名物・まねきのえきそば,2027-01-06,館の予定・店は未確認,,https://www.jrw-urban.co.jp/storage/piole-himeji/notice/pdf/f38cf4dfd00e5d8f69766e59602eee18.pdf,2026-12-26,施設の公式
+223,osm-w238042932,姫路名物・まねきのえきそば,2027-01-07,館の予定・店は未確認,,https://www.jrw-urban.co.jp/storage/piole-himeji/notice/pdf/f38cf4dfd00e5d8f69766e59602eee18.pdf,2026-12-26,施設の公式
+224,osm-w238042932,加古川かつめし亭,2026-12-29,館の予定・店は未確認,,https://www.jrw-urban.co.jp/storage/piole-himeji/notice/pdf/f38cf4dfd00e5d8f69766e59602eee18.pdf,2026-12-26,施設の公式
+224,osm-w238042932,加古川かつめし亭,2026-12-30,館の予定・店は未確認,,https://www.jrw-urban.co.jp/storage/piole-himeji/notice/pdf/f38cf4dfd00e5d8f69766e59602eee18.pdf,2026-12-26,施設の公式
+224,osm-w238042932,加古川かつめし亭,2026-12-31,館の予定・店は未確認,,https://www.jrw-urban.co.jp/storage/piole-himeji/notice/pdf/f38cf4dfd00e5d8f69766e59602eee18.pdf,2026-12-26,施設の公式
+224,osm-w238042932,加古川かつめし亭,2027-01-01,休み,,https://www.jrw-urban.co.jp/storage/piole-himeji/notice/pdf/f38cf4dfd00e5d8f69766e59602eee18.pdf,2026-12-26,施設の公式
+224,osm-w238042932,加古川かつめし亭,2027-01-02,館の予定・店は未確認,,https://www.jrw-urban.co.jp/storage/piole-himeji/notice/pdf/f38cf4dfd00e5d8f69766e59602eee18.pdf,2026-12-26,施設の公式
+224,osm-w238042932,加古川かつめし亭,2027-01-03,館の予定・店は未確認,,https://www.jrw-urban.co.jp/storage/piole-himeji/notice/pdf/f38cf4dfd00e5d8f69766e59602eee18.pdf,2026-12-26,施設の公式
+224,osm-w238042932,加古川かつめし亭,2027-01-04,館の予定・店は未確認,,https://www.jrw-urban.co.jp/storage/piole-himeji/notice/pdf/f38cf4dfd00e5d8f69766e59602eee18.pdf,2026-12-26,施設の公式
+224,osm-w238042932,加古川かつめし亭,2027-01-05,館の予定・店は未確認,,https://www.jrw-urban.co.jp/storage/piole-himeji/notice/pdf/f38cf4dfd00e5d8f69766e59602eee18.pdf,2026-12-26,施設の公式
+224,osm-w238042932,加古川かつめし亭,2027-01-06,館の予定・店は未確認,,https://www.jrw-urban.co.jp/storage/piole-himeji/notice/pdf/f38cf4dfd00e5d8f69766e59602eee18.pdf,2026-12-26,施設の公式
+224,osm-w238042932,加古川かつめし亭,2027-01-07,館の予定・店は未確認,,https://www.jrw-urban.co.jp/storage/piole-himeji/notice/pdf/f38cf4dfd00e5d8f69766e59602eee18.pdf,2026-12-26,施設の公式
+225,osm-w238042932,海鮮どんぶり本舗 力丸,2026-12-29,館の予定・店は未確認,,https://www.jrw-urban.co.jp/storage/piole-himeji/notice/pdf/f38cf4dfd00e5d8f69766e59602eee18.pdf,2026-12-26,施設の公式
+225,osm-w238042932,海鮮どんぶり本舗 力丸,2026-12-30,館の予定・店は未確認,,https://www.jrw-urban.co.jp/storage/piole-himeji/notice/pdf/f38cf4dfd00e5d8f69766e59602eee18.pdf,2026-12-26,施設の公式
+225,osm-w238042932,海鮮どんぶり本舗 力丸,2026-12-31,館の予定・店は未確認,,https://www.jrw-urban.co.jp/storage/piole-himeji/notice/pdf/f38cf4dfd00e5d8f69766e59602eee18.pdf,2026-12-26,施設の公式
+225,osm-w238042932,海鮮どんぶり本舗 力丸,2027-01-01,休み,,https://www.jrw-urban.co.jp/storage/piole-himeji/notice/pdf/f38cf4dfd00e5d8f69766e59602eee18.pdf,2026-12-26,施設の公式
+225,osm-w238042932,海鮮どんぶり本舗 力丸,2027-01-02,館の予定・店は未確認,,https://www.jrw-urban.co.jp/storage/piole-himeji/notice/pdf/f38cf4dfd00e5d8f69766e59602eee18.pdf,2026-12-26,施設の公式
+225,osm-w238042932,海鮮どんぶり本舗 力丸,2027-01-03,館の予定・店は未確認,,https://www.jrw-urban.co.jp/storage/piole-himeji/notice/pdf/f38cf4dfd00e5d8f69766e59602eee18.pdf,2026-12-26,施設の公式
+225,osm-w238042932,海鮮どんぶり本舗 力丸,2027-01-04,館の予定・店は未確認,,https://www.jrw-urban.co.jp/storage/piole-himeji/notice/pdf/f38cf4dfd00e5d8f69766e59602eee18.pdf,2026-12-26,施設の公式
+225,osm-w238042932,海鮮どんぶり本舗 力丸,2027-01-05,館の予定・店は未確認,,https://www.jrw-urban.co.jp/storage/piole-himeji/notice/pdf/f38cf4dfd00e5d8f69766e59602eee18.pdf,2026-12-26,施設の公式
+225,osm-w238042932,海鮮どんぶり本舗 力丸,2027-01-06,館の予定・店は未確認,,https://www.jrw-urban.co.jp/storage/piole-himeji/notice/pdf/f38cf4dfd00e5d8f69766e59602eee18.pdf,2026-12-26,施設の公式
+225,osm-w238042932,海鮮どんぶり本舗 力丸,2027-01-07,館の予定・店は未確認,,https://www.jrw-urban.co.jp/storage/piole-himeji/notice/pdf/f38cf4dfd00e5d8f69766e59602eee18.pdf,2026-12-26,施設の公式
+231,osm-w753617932,ファミリーレストラン,2027-01-01,休み,,https://www.tenmaya.co.jp/okayama/,2026-12-26,施設の公式
+232,osm-w753617932,カフェ モロゾフ,2027-01-01,休み,,https://www.tenmaya.co.jp/okayama/,2026-12-26,施設の公式
+235,osm-w753617932,奥出雲そば処 一福 別庵,2027-01-01,休み,,https://www.tenmaya.co.jp/okayama/,2026-12-26,施設の公式
+246,osm-w1367635161,郷土和食 銀次郎,2027-01-01,休み,,https://www.iyotetsu-takashimaya.co.jp/,2026-12-26,施設の公式
+247,osm-w1367635161,伊予の本格うどん 名代つるちゃん,2027-01-01,休み,,https://www.iyotetsu-takashimaya.co.jp/,2026-12-26,施設の公式
+248,osm-w1367635161,名代 そば吉,2027-01-01,休み,,https://www.iyotetsu-takashimaya.co.jp/,2026-12-26,施設の公式
+249,osm-w1367635161,すし処 魚伊,2027-01-01,休み,,https://www.iyotetsu-takashimaya.co.jp/,2026-12-26,施設の公式
+250,osm-w1367635161,フレッシュジュース ロシータ,2027-01-01,休み,,https://www.iyotetsu-takashimaya.co.jp/,2026-12-26,施設の公式
+251,osm-w550754073,鰹処ぼっちり,2026-12-29,営業,火曜の特別営業（時刻未確認）,https://hirome.co.jp/notice.php,2026-12-26,施設の公式
+251,osm-w550754073,鰹処ぼっちり,2027-01-01,休み,,https://hirome.co.jp/notice.php,2026-12-26,施設の公式
+252,osm-w550754073,鯛めしの森光,2027-01-01,休み,,https://hirome.co.jp/notice.php,2026-12-26,施設の公式
+253,osm-w550754073,ひろめの奥 鰻祭,2027-01-01,休み,,https://hirome.co.jp/notice.php,2026-12-26,施設の公式
+254,osm-w550754073,須崎鍋焼きラーメン寺田家,2027-01-01,休み,,https://hirome.co.jp/notice.php,2026-12-26,施設の公式
+255,osm-w550754073,インド家庭料理GAUTAMA,2027-01-01,休み,,https://hirome.co.jp/notice.php,2026-12-26,施設の公式
+261,osm-w496831903,寿司 若竹丸,2026-12-30,営業,店内11:00–20:00／持ち帰り10:00–20:00,https://amu-n.pictona.jp/scc-admin/asset/amunagasaki/000002/000002/2deb2fc5.pdf,2026-12-26,施設の公式
+261,osm-w496831903,寿司 若竹丸,2026-12-31,営業,店内11:00–18:00／持ち帰り10:00–18:00,https://amu-n.pictona.jp/scc-admin/asset/amunagasaki/000002/000002/2deb2fc5.pdf,2026-12-26,施設の公式
+261,osm-w496831903,寿司 若竹丸,2027-01-01,休み,,https://amu-n.pictona.jp/scc-admin/asset/amunagasaki/000002/000002/2deb2fc5.pdf,2026-12-26,施設の公式
+261,osm-w496831903,寿司 若竹丸,2027-01-02,営業,店内11:00–20:00／持ち帰り10:00–20:00,https://amu-n.pictona.jp/scc-admin/asset/amunagasaki/000002/000002/2deb2fc5.pdf,2026-12-26,施設の公式
+261,osm-w496831903,寿司 若竹丸,2027-01-03,営業,店内11:00–20:00／持ち帰り10:00–20:00,https://amu-n.pictona.jp/scc-admin/asset/amunagasaki/000002/000002/2deb2fc5.pdf,2026-12-26,施設の公式
+261,osm-w496831903,寿司 若竹丸,2027-01-04,営業,店内11:00–20:00／持ち帰り10:00–20:00,https://amu-n.pictona.jp/scc-admin/asset/amunagasaki/000002/000002/2deb2fc5.pdf,2026-12-26,施設の公式
+261,osm-w496831903,寿司 若竹丸,2027-01-05,営業,店内11:00–20:00／持ち帰り10:00–20:00,https://amu-n.pictona.jp/scc-admin/asset/amunagasaki/000002/000002/2deb2fc5.pdf,2026-12-26,施設の公式
+262,osm-w496831903,長崎かんぼこ 喜味冨,2026-12-30,館の予定・店は未確認,,https://amu-n.pictona.jp/scc-admin/asset/amunagasaki/000002/000002/2deb2fc5.pdf,2026-12-26,施設の公式
+262,osm-w496831903,長崎かんぼこ 喜味冨,2026-12-31,館の予定・店は未確認,,https://amu-n.pictona.jp/scc-admin/asset/amunagasaki/000002/000002/2deb2fc5.pdf,2026-12-26,施設の公式
+262,osm-w496831903,長崎かんぼこ 喜味冨,2027-01-02,館の予定・店は未確認,,https://amu-n.pictona.jp/scc-admin/asset/amunagasaki/000002/000002/2deb2fc5.pdf,2026-12-26,施設の公式
+262,osm-w496831903,長崎かんぼこ 喜味冨,2027-01-03,館の予定・店は未確認,,https://amu-n.pictona.jp/scc-admin/asset/amunagasaki/000002/000002/2deb2fc5.pdf,2026-12-26,施設の公式
+262,osm-w496831903,長崎かんぼこ 喜味冨,2027-01-04,館の予定・店は未確認,,https://amu-n.pictona.jp/scc-admin/asset/amunagasaki/000002/000002/2deb2fc5.pdf,2026-12-26,施設の公式
+262,osm-w496831903,長崎かんぼこ 喜味冨,2027-01-05,館の予定・店は未確認,,https://amu-n.pictona.jp/scc-admin/asset/amunagasaki/000002/000002/2deb2fc5.pdf,2026-12-26,施設の公式
+263,osm-w496831903,～長崎和牛が美味しい店～ 大阪屋,2026-12-30,館の予定・店は未確認,,https://amu-n.pictona.jp/scc-admin/asset/amunagasaki/000002/000002/2deb2fc5.pdf,2026-12-26,施設の公式
+263,osm-w496831903,～長崎和牛が美味しい店～ 大阪屋,2026-12-31,館の予定・店は未確認,,https://amu-n.pictona.jp/scc-admin/asset/amunagasaki/000002/000002/2deb2fc5.pdf,2026-12-26,施設の公式
+263,osm-w496831903,～長崎和牛が美味しい店～ 大阪屋,2027-01-01,休み,,https://amu-n.pictona.jp/scc-admin/asset/amunagasaki/000002/000002/2deb2fc5.pdf,2026-12-26,施設の公式
+263,osm-w496831903,～長崎和牛が美味しい店～ 大阪屋,2027-01-02,館の予定・店は未確認,,https://amu-n.pictona.jp/scc-admin/asset/amunagasaki/000002/000002/2deb2fc5.pdf,2026-12-26,施設の公式
+263,osm-w496831903,～長崎和牛が美味しい店～ 大阪屋,2027-01-03,館の予定・店は未確認,,https://amu-n.pictona.jp/scc-admin/asset/amunagasaki/000002/000002/2deb2fc5.pdf,2026-12-26,施設の公式
+263,osm-w496831903,～長崎和牛が美味しい店～ 大阪屋,2027-01-04,館の予定・店は未確認,,https://amu-n.pictona.jp/scc-admin/asset/amunagasaki/000002/000002/2deb2fc5.pdf,2026-12-26,施設の公式
+263,osm-w496831903,～長崎和牛が美味しい店～ 大阪屋,2027-01-05,館の予定・店は未確認,,https://amu-n.pictona.jp/scc-admin/asset/amunagasaki/000002/000002/2deb2fc5.pdf,2026-12-26,施設の公式
+264,osm-w496831903,九州味噌物語 マルニ味噌らーめん,2026-12-30,館の予定・店は未確認,,https://amu-n.pictona.jp/scc-admin/asset/amunagasaki/000002/000002/2deb2fc5.pdf,2026-12-26,施設の公式
+264,osm-w496831903,九州味噌物語 マルニ味噌らーめん,2026-12-31,館の予定・店は未確認,,https://amu-n.pictona.jp/scc-admin/asset/amunagasaki/000002/000002/2deb2fc5.pdf,2026-12-26,施設の公式
+264,osm-w496831903,九州味噌物語 マルニ味噌らーめん,2027-01-01,休み,,https://amu-n.pictona.jp/scc-admin/asset/amunagasaki/000002/000002/2deb2fc5.pdf,2026-12-26,施設の公式
+264,osm-w496831903,九州味噌物語 マルニ味噌らーめん,2027-01-02,館の予定・店は未確認,,https://amu-n.pictona.jp/scc-admin/asset/amunagasaki/000002/000002/2deb2fc5.pdf,2026-12-26,施設の公式
+264,osm-w496831903,九州味噌物語 マルニ味噌らーめん,2027-01-03,館の予定・店は未確認,,https://amu-n.pictona.jp/scc-admin/asset/amunagasaki/000002/000002/2deb2fc5.pdf,2026-12-26,施設の公式
+264,osm-w496831903,九州味噌物語 マルニ味噌らーめん,2027-01-04,館の予定・店は未確認,,https://amu-n.pictona.jp/scc-admin/asset/amunagasaki/000002/000002/2deb2fc5.pdf,2026-12-26,施設の公式
+264,osm-w496831903,九州味噌物語 マルニ味噌らーめん,2027-01-05,館の予定・店は未確認,,https://amu-n.pictona.jp/scc-admin/asset/amunagasaki/000002/000002/2deb2fc5.pdf,2026-12-26,施設の公式
+265,osm-w496831903,和カフェ ツムギ,2026-12-30,館の予定・店は未確認,,https://amu-n.pictona.jp/scc-admin/asset/amunagasaki/000002/000002/2deb2fc5.pdf,2026-12-26,施設の公式
+265,osm-w496831903,和カフェ ツムギ,2026-12-31,館の予定・店は未確認,,https://amu-n.pictona.jp/scc-admin/asset/amunagasaki/000002/000002/2deb2fc5.pdf,2026-12-26,施設の公式
+265,osm-w496831903,和カフェ ツムギ,2027-01-01,休み,,https://amu-n.pictona.jp/scc-admin/asset/amunagasaki/000002/000002/2deb2fc5.pdf,2026-12-26,施設の公式
+265,osm-w496831903,和カフェ ツムギ,2027-01-02,館の予定・店は未確認,,https://amu-n.pictona.jp/scc-admin/asset/amunagasaki/000002/000002/2deb2fc5.pdf,2026-12-26,施設の公式
+265,osm-w496831903,和カフェ ツムギ,2027-01-03,館の予定・店は未確認,,https://amu-n.pictona.jp/scc-admin/asset/amunagasaki/000002/000002/2deb2fc5.pdf,2026-12-26,施設の公式
+265,osm-w496831903,和カフェ ツムギ,2027-01-04,館の予定・店は未確認,,https://amu-n.pictona.jp/scc-admin/asset/amunagasaki/000002/000002/2deb2fc5.pdf,2026-12-26,施設の公式
+265,osm-w496831903,和カフェ ツムギ,2027-01-05,館の予定・店は未確認,,https://amu-n.pictona.jp/scc-admin/asset/amunagasaki/000002/000002/2deb2fc5.pdf,2026-12-26,施設の公式
+266,osm-n2753126214,阿蘇はなびし,2026-12-31,館の予定・店は未確認,,https://www.jrkumamotocity.com/newsevent/detail/?cd=000700,2026-12-26,施設の公式
+266,osm-n2753126214,阿蘇はなびし,2027-01-01,休み,,https://www.jrkumamotocity.com/newsevent/detail/?cd=000700,2026-12-26,施設の公式
+266,osm-n2753126214,阿蘇はなびし,2027-01-02,館の予定・店は未確認,,https://www.jrkumamotocity.com/newsevent/detail/?cd=000700,2026-12-26,施設の公式
+267,osm-n2753126214,海鮮家 福伸,2026-12-31,館の予定・店は未確認,,https://www.jrkumamotocity.com/newsevent/detail/?cd=000700,2026-12-26,施設の公式
+267,osm-n2753126214,海鮮家 福伸,2027-01-01,休み,,https://www.jrkumamotocity.com/newsevent/detail/?cd=000700,2026-12-26,施設の公式
+267,osm-n2753126214,海鮮家 福伸,2027-01-02,館の予定・店は未確認,,https://www.jrkumamotocity.com/newsevent/detail/?cd=000700,2026-12-26,施設の公式
+268,osm-n2753126214,天草ヒーロー鮨 牛深丸,2026-12-31,館の予定・店は未確認,,https://www.jrkumamotocity.com/newsevent/detail/?cd=000700,2026-12-26,施設の公式
+268,osm-n2753126214,天草ヒーロー鮨 牛深丸,2027-01-01,館の予定・店は未確認,,https://www.jrkumamotocity.com/newsevent/detail/?cd=000700,2026-12-26,施設の公式
+268,osm-n2753126214,天草ヒーロー鮨 牛深丸,2027-01-02,館の予定・店は未確認,,https://www.jrkumamotocity.com/newsevent/detail/?cd=000700,2026-12-26,施設の公式
+269,osm-n2753126214,豚肉料理ぼたん,2026-12-31,館の予定・店は未確認,,https://www.jrkumamotocity.com/newsevent/detail/?cd=000700,2026-12-26,施設の公式
+269,osm-n2753126214,豚肉料理ぼたん,2027-01-01,休み,,https://www.jrkumamotocity.com/newsevent/detail/?cd=000700,2026-12-26,施設の公式
+269,osm-n2753126214,豚肉料理ぼたん,2027-01-02,館の予定・店は未確認,,https://www.jrkumamotocity.com/newsevent/detail/?cd=000700,2026-12-26,施設の公式
+270,osm-n2753126214,三笠うどん,2026-12-31,館の予定・店は未確認,,https://www.jrkumamotocity.com/newsevent/detail/?cd=000700,2026-12-26,施設の公式
+270,osm-n2753126214,三笠うどん,2027-01-01,休み,,https://www.jrkumamotocity.com/newsevent/detail/?cd=000700,2026-12-26,施設の公式
+270,osm-n2753126214,三笠うどん,2027-01-02,館の予定・店は未確認,,https://www.jrkumamotocity.com/newsevent/detail/?cd=000700,2026-12-26,施設の公式
+271,osm-w751348218,おおいた酒飯屋 仁太,2026-12-31,営業,11:00–21:00,https://jroitacity.pictona.jp/scc-admin/asset/jroitacity/000002/000002/45a0b0c1.pdf,2026-12-26,施設の公式
+271,osm-w751348218,おおいた酒飯屋 仁太,2027-01-01,休み,,https://jroitacity.pictona.jp/scc-admin/asset/jroitacity/000002/000002/45a0b0c1.pdf,2026-12-26,施設の公式
+272,osm-w751348218,豊後酒場,2026-12-31,営業,11:00–21:00,https://jroitacity.pictona.jp/scc-admin/asset/jroitacity/000002/000002/45a0b0c1.pdf,2026-12-26,施設の公式
+272,osm-w751348218,豊後酒場,2027-01-01,休み,,https://jroitacity.pictona.jp/scc-admin/asset/jroitacity/000002/000002/45a0b0c1.pdf,2026-12-26,施設の公式
+276,osm-n9611934970,三角茶屋 豊吉うどん,2026-12-29,営業,7:00–21:00,https://amu-miyazaki.pictona.jp/scc-admin/asset/amumiyazaki/000002/000002/567f0083.pdf,2026-12-26,施設の公式
+276,osm-n9611934970,三角茶屋 豊吉うどん,2026-12-30,営業,7:00–21:00,https://amu-miyazaki.pictona.jp/scc-admin/asset/amumiyazaki/000002/000002/567f0083.pdf,2026-12-26,施設の公式
+276,osm-n9611934970,三角茶屋 豊吉うどん,2026-12-31,営業,7:00–18:00,https://amu-miyazaki.pictona.jp/scc-admin/asset/amumiyazaki/000002/000002/567f0083.pdf,2026-12-26,施設の公式
+276,osm-n9611934970,三角茶屋 豊吉うどん,2027-01-01,休み,,https://amu-miyazaki.pictona.jp/scc-admin/asset/amumiyazaki/000002/000002/567f0083.pdf,2026-12-26,施設の公式
+276,osm-n9611934970,三角茶屋 豊吉うどん,2027-01-02,営業,7:00–21:00,https://amu-miyazaki.pictona.jp/scc-admin/asset/amumiyazaki/000002/000002/567f0083.pdf,2026-12-26,施設の公式
+276,osm-n9611934970,三角茶屋 豊吉うどん,2027-01-03,営業,7:00–21:00,https://amu-miyazaki.pictona.jp/scc-admin/asset/amumiyazaki/000002/000002/567f0083.pdf,2026-12-26,施設の公式
+277,osm-n9611934970,お箸処 北諸,2026-12-29,営業,11:00–21:00（注文20:30まで）,https://amu-miyazaki.pictona.jp/scc-admin/asset/amumiyazaki/000002/000002/567f0083.pdf,2026-12-26,施設の公式
+277,osm-n9611934970,お箸処 北諸,2026-12-30,営業,11:00–21:00（注文20:30まで）,https://amu-miyazaki.pictona.jp/scc-admin/asset/amumiyazaki/000002/000002/567f0083.pdf,2026-12-26,施設の公式
+277,osm-n9611934970,お箸処 北諸,2026-12-31,営業,11:00–18:00（注文17:30まで）,https://amu-miyazaki.pictona.jp/scc-admin/asset/amumiyazaki/000002/000002/567f0083.pdf,2026-12-26,施設の公式
+277,osm-n9611934970,お箸処 北諸,2027-01-01,休み,,https://amu-miyazaki.pictona.jp/scc-admin/asset/amumiyazaki/000002/000002/567f0083.pdf,2026-12-26,施設の公式
+277,osm-n9611934970,お箸処 北諸,2027-01-02,営業,11:00–21:00（注文20:30まで）,https://amu-miyazaki.pictona.jp/scc-admin/asset/amumiyazaki/000002/000002/567f0083.pdf,2026-12-26,施設の公式
+277,osm-n9611934970,お箸処 北諸,2027-01-03,営業,11:00–21:00（注文20:30まで）,https://amu-miyazaki.pictona.jp/scc-admin/asset/amumiyazaki/000002/000002/567f0083.pdf,2026-12-26,施設の公式
+278,osm-n9611934970,The Snooup,2026-12-29,営業,11:00–21:00（注文20:30まで）,https://amu-miyazaki.pictona.jp/scc-admin/asset/amumiyazaki/000002/000002/567f0083.pdf,2026-12-26,施設の公式
+278,osm-n9611934970,The Snooup,2026-12-30,営業,11:00–21:00（注文20:30まで）,https://amu-miyazaki.pictona.jp/scc-admin/asset/amumiyazaki/000002/000002/567f0083.pdf,2026-12-26,施設の公式
+278,osm-n9611934970,The Snooup,2026-12-31,営業,11:00–16:00（注文15:30まで）,https://amu-miyazaki.pictona.jp/scc-admin/asset/amumiyazaki/000002/000002/567f0083.pdf,2026-12-26,施設の公式
+278,osm-n9611934970,The Snooup,2027-01-01,休み,,https://amu-miyazaki.pictona.jp/scc-admin/asset/amumiyazaki/000002/000002/567f0083.pdf,2026-12-26,施設の公式
+278,osm-n9611934970,The Snooup,2027-01-02,営業,11:00–21:00（注文20:30まで）,https://amu-miyazaki.pictona.jp/scc-admin/asset/amumiyazaki/000002/000002/567f0083.pdf,2026-12-26,施設の公式
+278,osm-n9611934970,The Snooup,2027-01-03,営業,11:00–21:00（注文20:30まで）,https://amu-miyazaki.pictona.jp/scc-admin/asset/amumiyazaki/000002/000002/567f0083.pdf,2026-12-26,施設の公式
+279,osm-n9611934970,本まぐろ鷹島宮崎店,2026-12-29,営業,11:00–21:00（注文20:30まで）,https://amu-miyazaki.pictona.jp/scc-admin/asset/amumiyazaki/000002/000002/567f0083.pdf,2026-12-26,施設の公式
+279,osm-n9611934970,本まぐろ鷹島宮崎店,2026-12-30,営業,11:00–21:00（注文20:30まで）,https://amu-miyazaki.pictona.jp/scc-admin/asset/amumiyazaki/000002/000002/567f0083.pdf,2026-12-26,施設の公式
+279,osm-n9611934970,本まぐろ鷹島宮崎店,2026-12-31,営業,11:00–18:00（注文17:00まで）,https://amu-miyazaki.pictona.jp/scc-admin/asset/amumiyazaki/000002/000002/567f0083.pdf,2026-12-26,施設の公式
+279,osm-n9611934970,本まぐろ鷹島宮崎店,2027-01-01,休み,,https://amu-miyazaki.pictona.jp/scc-admin/asset/amumiyazaki/000002/000002/567f0083.pdf,2026-12-26,施設の公式
+279,osm-n9611934970,本まぐろ鷹島宮崎店,2027-01-02,営業,11:00–21:00（注文20:30まで）,https://amu-miyazaki.pictona.jp/scc-admin/asset/amumiyazaki/000002/000002/567f0083.pdf,2026-12-26,施設の公式
+279,osm-n9611934970,本まぐろ鷹島宮崎店,2027-01-03,営業,11:00–21:00（注文20:30まで）,https://amu-miyazaki.pictona.jp/scc-admin/asset/amumiyazaki/000002/000002/567f0083.pdf,2026-12-26,施設の公式
+280,osm-n9611934970,九州味噌物語 マル㊁味噌らーめん,2026-12-29,営業,11:00–21:00（注文20:30まで）,https://amu-miyazaki.pictona.jp/scc-admin/asset/amumiyazaki/000002/000002/567f0083.pdf,2026-12-26,施設の公式
+280,osm-n9611934970,九州味噌物語 マル㊁味噌らーめん,2026-12-30,営業,11:00–21:00（注文20:30まで）,https://amu-miyazaki.pictona.jp/scc-admin/asset/amumiyazaki/000002/000002/567f0083.pdf,2026-12-26,施設の公式
+280,osm-n9611934970,九州味噌物語 マル㊁味噌らーめん,2026-12-31,営業,11:00–21:00（注文20:30まで）,https://amu-miyazaki.pictona.jp/scc-admin/asset/amumiyazaki/000002/000002/567f0083.pdf,2026-12-26,施設の公式
+280,osm-n9611934970,九州味噌物語 マル㊁味噌らーめん,2027-01-01,営業,11:00–18:00（注文17:30まで）,https://amu-miyazaki.pictona.jp/scc-admin/asset/amumiyazaki/000002/000002/567f0083.pdf,2026-12-26,施設の公式
+280,osm-n9611934970,九州味噌物語 マル㊁味噌らーめん,2027-01-02,営業,11:00–21:00（注文20:30まで）,https://amu-miyazaki.pictona.jp/scc-admin/asset/amumiyazaki/000002/000002/567f0083.pdf,2026-12-26,施設の公式
+280,osm-n9611934970,九州味噌物語 マル㊁味噌らーめん,2027-01-03,営業,11:00–21:00（注文20:30まで）,https://amu-miyazaki.pictona.jp/scc-admin/asset/amumiyazaki/000002/000002/567f0083.pdf,2026-12-26,施設の公式
+281,osm-w1412930611,桜島灰干し家 せいせん,2026-12-29,営業,通常営業（時刻未確認）,https://jrkagoshimacity.pictona.jp/scc-admin/asset/jrkagoshimacity/000002/000002/3091e464.pdf,2026-12-26,施設の公式
+281,osm-w1412930611,桜島灰干し家 せいせん,2026-12-30,営業,通常営業（時刻未確認）,https://jrkagoshimacity.pictona.jp/scc-admin/asset/jrkagoshimacity/000002/000002/3091e464.pdf,2026-12-26,施設の公式
+281,osm-w1412930611,桜島灰干し家 せいせん,2026-12-31,営業,11:00–18:00,https://jrkagoshimacity.pictona.jp/scc-admin/asset/jrkagoshimacity/000002/000002/3091e464.pdf,2026-12-26,施設の公式
+281,osm-w1412930611,桜島灰干し家 せいせん,2027-01-01,休み,,https://jrkagoshimacity.pictona.jp/scc-admin/asset/jrkagoshimacity/000002/000002/3091e464.pdf,2026-12-26,施設の公式
+281,osm-w1412930611,桜島灰干し家 せいせん,2027-01-02,営業,通常営業（時刻未確認）,https://jrkagoshimacity.pictona.jp/scc-admin/asset/jrkagoshimacity/000002/000002/3091e464.pdf,2026-12-26,施設の公式
+281,osm-w1412930611,桜島灰干し家 せいせん,2027-01-03,営業,通常営業（時刻未確認）,https://jrkagoshimacity.pictona.jp/scc-admin/asset/jrkagoshimacity/000002/000002/3091e464.pdf,2026-12-26,施設の公式
+282,osm-w1412930611,鹿児島黒豚とんかつ・しゃぶしゃぶ 大山,2026-12-29,営業,10:00–21:00,https://jrkagoshimacity.pictona.jp/scc-admin/asset/jrkagoshimacity/000002/000002/3091e464.pdf,2026-12-26,施設の公式
+282,osm-w1412930611,鹿児島黒豚とんかつ・しゃぶしゃぶ 大山,2026-12-30,営業,10:00–21:00,https://jrkagoshimacity.pictona.jp/scc-admin/asset/jrkagoshimacity/000002/000002/3091e464.pdf,2026-12-26,施設の公式
+282,osm-w1412930611,鹿児島黒豚とんかつ・しゃぶしゃぶ 大山,2026-12-31,営業,10:00–18:00,https://jrkagoshimacity.pictona.jp/scc-admin/asset/jrkagoshimacity/000002/000002/3091e464.pdf,2026-12-26,施設の公式
+282,osm-w1412930611,鹿児島黒豚とんかつ・しゃぶしゃぶ 大山,2027-01-01,休み,,https://jrkagoshimacity.pictona.jp/scc-admin/asset/jrkagoshimacity/000002/000002/3091e464.pdf,2026-12-26,施設の公式
+282,osm-w1412930611,鹿児島黒豚とんかつ・しゃぶしゃぶ 大山,2027-01-02,営業,10:00–21:00,https://jrkagoshimacity.pictona.jp/scc-admin/asset/jrkagoshimacity/000002/000002/3091e464.pdf,2026-12-26,施設の公式
+282,osm-w1412930611,鹿児島黒豚とんかつ・しゃぶしゃぶ 大山,2027-01-03,営業,10:00–21:00,https://jrkagoshimacity.pictona.jp/scc-admin/asset/jrkagoshimacity/000002/000002/3091e464.pdf,2026-12-26,施設の公式
+283,osm-w1412930611,遊食豚彩 いちにいさん,2026-12-29,館の予定・店は未確認,,https://jrkagoshimacity.pictona.jp/scc-admin/asset/jrkagoshimacity/000002/000002/3091e464.pdf,2026-12-26,施設の公式
+283,osm-w1412930611,遊食豚彩 いちにいさん,2026-12-30,館の予定・店は未確認,,https://jrkagoshimacity.pictona.jp/scc-admin/asset/jrkagoshimacity/000002/000002/3091e464.pdf,2026-12-26,施設の公式
+283,osm-w1412930611,遊食豚彩 いちにいさん,2026-12-31,館の予定・店は未確認,,https://jrkagoshimacity.pictona.jp/scc-admin/asset/jrkagoshimacity/000002/000002/3091e464.pdf,2026-12-26,施設の公式
+283,osm-w1412930611,遊食豚彩 いちにいさん,2027-01-01,休み,,https://jrkagoshimacity.pictona.jp/scc-admin/asset/jrkagoshimacity/000002/000002/3091e464.pdf,2026-12-26,施設の公式
+283,osm-w1412930611,遊食豚彩 いちにいさん,2027-01-02,館の予定・店は未確認,,https://jrkagoshimacity.pictona.jp/scc-admin/asset/jrkagoshimacity/000002/000002/3091e464.pdf,2026-12-26,施設の公式
+283,osm-w1412930611,遊食豚彩 いちにいさん,2027-01-03,館の予定・店は未確認,,https://jrkagoshimacity.pictona.jp/scc-admin/asset/jrkagoshimacity/000002/000002/3091e464.pdf,2026-12-26,施設の公式
+284,osm-w1412930611,そば茶屋 吹上庵,2026-12-29,館の予定・店は未確認,,https://jrkagoshimacity.pictona.jp/scc-admin/asset/jrkagoshimacity/000002/000002/3091e464.pdf,2026-12-26,施設の公式
+284,osm-w1412930611,そば茶屋 吹上庵,2026-12-30,館の予定・店は未確認,,https://jrkagoshimacity.pictona.jp/scc-admin/asset/jrkagoshimacity/000002/000002/3091e464.pdf,2026-12-26,施設の公式
+284,osm-w1412930611,そば茶屋 吹上庵,2026-12-31,館の予定・店は未確認,,https://jrkagoshimacity.pictona.jp/scc-admin/asset/jrkagoshimacity/000002/000002/3091e464.pdf,2026-12-26,施設の公式
+284,osm-w1412930611,そば茶屋 吹上庵,2027-01-01,休み,,https://jrkagoshimacity.pictona.jp/scc-admin/asset/jrkagoshimacity/000002/000002/3091e464.pdf,2026-12-26,施設の公式
+284,osm-w1412930611,そば茶屋 吹上庵,2027-01-02,館の予定・店は未確認,,https://jrkagoshimacity.pictona.jp/scc-admin/asset/jrkagoshimacity/000002/000002/3091e464.pdf,2026-12-26,施設の公式
+284,osm-w1412930611,そば茶屋 吹上庵,2027-01-03,館の予定・店は未確認,,https://jrkagoshimacity.pictona.jp/scc-admin/asset/jrkagoshimacity/000002/000002/3091e464.pdf,2026-12-26,施設の公式
+285,osm-w1412930611,魚菜や 朝次郎,2026-12-29,館の予定・店は未確認,,https://jrkagoshimacity.pictona.jp/scc-admin/asset/jrkagoshimacity/000002/000002/3091e464.pdf,2026-12-26,施設の公式
+285,osm-w1412930611,魚菜や 朝次郎,2026-12-30,館の予定・店は未確認,,https://jrkagoshimacity.pictona.jp/scc-admin/asset/jrkagoshimacity/000002/000002/3091e464.pdf,2026-12-26,施設の公式
+285,osm-w1412930611,魚菜や 朝次郎,2026-12-31,館の予定・店は未確認,,https://jrkagoshimacity.pictona.jp/scc-admin/asset/jrkagoshimacity/000002/000002/3091e464.pdf,2026-12-26,施設の公式
+285,osm-w1412930611,魚菜や 朝次郎,2027-01-01,休み,,https://jrkagoshimacity.pictona.jp/scc-admin/asset/jrkagoshimacity/000002/000002/3091e464.pdf,2026-12-26,施設の公式
+285,osm-w1412930611,魚菜や 朝次郎,2027-01-02,館の予定・店は未確認,,https://jrkagoshimacity.pictona.jp/scc-admin/asset/jrkagoshimacity/000002/000002/3091e464.pdf,2026-12-26,施設の公式
+285,osm-w1412930611,魚菜や 朝次郎,2027-01-03,館の予定・店は未確認,,https://jrkagoshimacity.pictona.jp/scc-admin/asset/jrkagoshimacity/000002/000002/3091e464.pdf,2026-12-26,施設の公式
+291,osm-w619901207,カフェレストラン ル・タン,2027-01-01,営業,朝6:30～11時（10時からセット）、昼11:30・13:30、夜17時・19:30開始。,https://jrwest-hotels.jp/granvia-kyoto/datas/files/2026/09/17/79e79893e1ad74a1e5fa639bb50a390768f04a07.pdf,2026-12-26,施設の公式
+291,osm-w619901207,カフェレストラン ル・タン,2027-01-02,営業,朝6:30～11時（10時からセット）、昼11:30・13:30、夜17時・19:30開始。,https://jrwest-hotels.jp/granvia-kyoto/datas/files/2026/09/17/79e79893e1ad74a1e5fa639bb50a390768f04a07.pdf,2026-12-26,施設の公式
+291,osm-w619901207,カフェレストラン ル・タン,2027-01-03,営業,朝6:30～11時（10時からセット）、昼11:30・13:30、夜17時・19:30開始。,https://jrwest-hotels.jp/granvia-kyoto/datas/files/2026/09/17/79e79893e1ad74a1e5fa639bb50a390768f04a07.pdf,2026-12-26,施設の公式
+292,osm-w619901207,鉄板焼 五山望,2027-01-01,営業,昼11時・13:30、夜17時・19:30開始の二部制。,https://jrwest-hotels.jp/granvia-kyoto/datas/files/2026/09/17/79e79893e1ad74a1e5fa639bb50a390768f04a07.pdf,2026-12-26,施設の公式
+292,osm-w619901207,鉄板焼 五山望,2027-01-02,営業,昼11時・13:30、夜17時・19:30開始の二部制。,https://jrwest-hotels.jp/granvia-kyoto/datas/files/2026/09/17/79e79893e1ad74a1e5fa639bb50a390768f04a07.pdf,2026-12-26,施設の公式
+292,osm-w619901207,鉄板焼 五山望,2027-01-03,営業,昼11時・13:30、夜17時・19:30開始の二部制。,https://jrwest-hotels.jp/granvia-kyoto/datas/files/2026/09/17/79e79893e1ad74a1e5fa639bb50a390768f04a07.pdf,2026-12-26,施設の公式
+293,osm-w619901207,京懐石 美濃吉 竹茂楼,2027-01-01,営業,昼11:30～15時、夜17～22時。年始は一品料理なし。,https://jrwest-hotels.jp/granvia-kyoto/datas/files/2026/09/17/79e79893e1ad74a1e5fa639bb50a390768f04a07.pdf,2026-12-26,施設の公式
+293,osm-w619901207,京懐石 美濃吉 竹茂楼,2027-01-02,営業,昼11:30～15時、夜17～22時。年始は一品料理なし。,https://jrwest-hotels.jp/granvia-kyoto/datas/files/2026/09/17/79e79893e1ad74a1e5fa639bb50a390768f04a07.pdf,2026-12-26,施設の公式
+293,osm-w619901207,京懐石 美濃吉 竹茂楼,2027-01-03,営業,昼11:30～15時、夜17～22時。年始は一品料理なし。,https://jrwest-hotels.jp/granvia-kyoto/datas/files/2026/09/17/79e79893e1ad74a1e5fa639bb50a390768f04a07.pdf,2026-12-26,施設の公式
+294,osm-w619901207,天婦羅処 京林泉,2027-01-01,営業,昼11:30・13:30、夜17時・19:30開始。昼のコースは要予約。,https://jrwest-hotels.jp/granvia-kyoto/datas/files/2026/09/17/79e79893e1ad74a1e5fa639bb50a390768f04a07.pdf,2026-12-26,施設の公式
+294,osm-w619901207,天婦羅処 京林泉,2027-01-02,営業,昼11:30・13:30、夜17時・19:30開始。昼のコースは要予約。,https://jrwest-hotels.jp/granvia-kyoto/datas/files/2026/09/17/79e79893e1ad74a1e5fa639bb50a390768f04a07.pdf,2026-12-26,施設の公式
+294,osm-w619901207,天婦羅処 京林泉,2027-01-03,営業,昼11:30・13:30、夜17時・19:30開始。昼のコースは要予約。,https://jrwest-hotels.jp/granvia-kyoto/datas/files/2026/09/17/79e79893e1ad74a1e5fa639bb50a390768f04a07.pdf,2026-12-26,施設の公式
+295,osm-w619901207,ロビーラウンジ グランジュール,2027-01-01,営業,9～20時、LO19:30。予約不可。,https://jrwest-hotels.jp/granvia-kyoto/datas/files/2026/09/17/79e79893e1ad74a1e5fa639bb50a390768f04a07.pdf,2026-12-26,施設の公式
+295,osm-w619901207,ロビーラウンジ グランジュール,2027-01-02,営業,9～20時、LO19:30。予約不可。,https://jrwest-hotels.jp/granvia-kyoto/datas/files/2026/09/17/79e79893e1ad74a1e5fa639bb50a390768f04a07.pdf,2026-12-26,施設の公式
+295,osm-w619901207,ロビーラウンジ グランジュール,2027-01-03,営業,9～20時、LO19:30。予約不可。,https://jrwest-hotels.jp/granvia-kyoto/datas/files/2026/09/17/79e79893e1ad74a1e5fa639bb50a390768f04a07.pdf,2026-12-26,施設の公式
+296,osm-w1134500300,新ゐざさ 橿原神宮前駅店,2026-12-30,営業,9:30–18:00,https://kintetsu-rs.com/wp-content/uploads/a7b7df861c9466b477f3679ab04a4890.pdf,2026-12-26,施設の公式
+296,osm-w1134500300,新ゐざさ 橿原神宮前駅店,2026-12-31,営業,9:30–18:00,https://kintetsu-rs.com/wp-content/uploads/a7b7df861c9466b477f3679ab04a4890.pdf,2026-12-26,施設の公式
+296,osm-w1134500300,新ゐざさ 橿原神宮前駅店,2027-01-01,営業,9:30–18:00,https://kintetsu-rs.com/wp-content/uploads/a7b7df861c9466b477f3679ab04a4890.pdf,2026-12-26,施設の公式
+296,osm-w1134500300,新ゐざさ 橿原神宮前駅店,2027-01-02,営業,9:30–18:00,https://kintetsu-rs.com/wp-content/uploads/a7b7df861c9466b477f3679ab04a4890.pdf,2026-12-26,施設の公式
+296,osm-w1134500300,新ゐざさ 橿原神宮前駅店,2027-01-03,営業,9:30–18:00,https://kintetsu-rs.com/wp-content/uploads/a7b7df861c9466b477f3679ab04a4890.pdf,2026-12-26,施設の公式
+296,osm-w1134500300,新ゐざさ 橿原神宮前駅店,2027-01-04,営業,9:00–18:00,https://kintetsu-rs.com/wp-content/uploads/a7b7df861c9466b477f3679ab04a4890.pdf,2026-12-26,施設の公式
+297,osm-w1134500300,粉もん屋八 橿原神宮前駅店,2026-12-30,営業,11:00–23:00,https://kintetsu-rs.com/wp-content/uploads/a7b7df861c9466b477f3679ab04a4890.pdf,2026-12-26,施設の公式
+297,osm-w1134500300,粉もん屋八 橿原神宮前駅店,2026-12-31,営業,11:00–23:00,https://kintetsu-rs.com/wp-content/uploads/a7b7df861c9466b477f3679ab04a4890.pdf,2026-12-26,施設の公式
+297,osm-w1134500300,粉もん屋八 橿原神宮前駅店,2027-01-01,営業,11:00–17:00,https://kintetsu-rs.com/wp-content/uploads/a7b7df861c9466b477f3679ab04a4890.pdf,2026-12-26,施設の公式
+297,osm-w1134500300,粉もん屋八 橿原神宮前駅店,2027-01-02,営業,11:00–17:00,https://kintetsu-rs.com/wp-content/uploads/a7b7df861c9466b477f3679ab04a4890.pdf,2026-12-26,施設の公式
+297,osm-w1134500300,粉もん屋八 橿原神宮前駅店,2027-01-03,営業,11:00–17:00,https://kintetsu-rs.com/wp-content/uploads/a7b7df861c9466b477f3679ab04a4890.pdf,2026-12-26,施設の公式
+297,osm-w1134500300,粉もん屋八 橿原神宮前駅店,2027-01-04,営業,11:00–23:00,https://kintetsu-rs.com/wp-content/uploads/a7b7df861c9466b477f3679ab04a4890.pdf,2026-12-26,施設の公式
+298,osm-w1134500300,リトルマーメイド橿原神宮前駅店,2026-12-30,営業,8:00–20:00,https://kintetsu-rs.com/wp-content/uploads/a7b7df861c9466b477f3679ab04a4890.pdf,2026-12-26,施設の公式
+298,osm-w1134500300,リトルマーメイド橿原神宮前駅店,2026-12-31,営業,8:00–20:00,https://kintetsu-rs.com/wp-content/uploads/a7b7df861c9466b477f3679ab04a4890.pdf,2026-12-26,施設の公式
+298,osm-w1134500300,リトルマーメイド橿原神宮前駅店,2027-01-01,営業,8:00–18:00,https://kintetsu-rs.com/wp-content/uploads/a7b7df861c9466b477f3679ab04a4890.pdf,2026-12-26,施設の公式
+298,osm-w1134500300,リトルマーメイド橿原神宮前駅店,2027-01-02,営業,8:00–18:00,https://kintetsu-rs.com/wp-content/uploads/a7b7df861c9466b477f3679ab04a4890.pdf,2026-12-26,施設の公式
+298,osm-w1134500300,リトルマーメイド橿原神宮前駅店,2027-01-03,営業,8:00–18:00,https://kintetsu-rs.com/wp-content/uploads/a7b7df861c9466b477f3679ab04a4890.pdf,2026-12-26,施設の公式
+298,osm-w1134500300,リトルマーメイド橿原神宮前駅店,2027-01-04,営業,8:00–20:00,https://kintetsu-rs.com/wp-content/uploads/a7b7df861c9466b477f3679ab04a4890.pdf,2026-12-26,施設の公式
+299,osm-w1134500300,ドトール橿原神宮前駅店,2026-12-30,営業,7:00–18:00,https://kintetsu-rs.com/wp-content/uploads/a7b7df861c9466b477f3679ab04a4890.pdf,2026-12-26,施設の公式
+299,osm-w1134500300,ドトール橿原神宮前駅店,2026-12-31,営業,9:00–18:00,https://kintetsu-rs.com/wp-content/uploads/a7b7df861c9466b477f3679ab04a4890.pdf,2026-12-26,施設の公式
+299,osm-w1134500300,ドトール橿原神宮前駅店,2027-01-01,営業,7:00–19:00,https://kintetsu-rs.com/wp-content/uploads/a7b7df861c9466b477f3679ab04a4890.pdf,2026-12-26,施設の公式
+299,osm-w1134500300,ドトール橿原神宮前駅店,2027-01-02,営業,7:00–20:00,https://kintetsu-rs.com/wp-content/uploads/a7b7df861c9466b477f3679ab04a4890.pdf,2026-12-26,施設の公式
+299,osm-w1134500300,ドトール橿原神宮前駅店,2027-01-03,営業,7:00–19:00,https://kintetsu-rs.com/wp-content/uploads/a7b7df861c9466b477f3679ab04a4890.pdf,2026-12-26,施設の公式
+299,osm-w1134500300,ドトール橿原神宮前駅店,2027-01-04,営業,7:00–20:00,https://kintetsu-rs.com/wp-content/uploads/a7b7df861c9466b477f3679ab04a4890.pdf,2026-12-26,施設の公式
+300,osm-w1134500300,うめもり 橿原神宮前駅店,2026-12-30,営業,8:00–19:00,https://kintetsu-rs.com/wp-content/uploads/a7b7df861c9466b477f3679ab04a4890.pdf,2026-12-26,施設の公式
+300,osm-w1134500300,うめもり 橿原神宮前駅店,2026-12-31,営業,8:00–19:00,https://kintetsu-rs.com/wp-content/uploads/a7b7df861c9466b477f3679ab04a4890.pdf,2026-12-26,施設の公式
+300,osm-w1134500300,うめもり 橿原神宮前駅店,2027-01-01,営業,9:00–18:00,https://kintetsu-rs.com/wp-content/uploads/a7b7df861c9466b477f3679ab04a4890.pdf,2026-12-26,施設の公式
+300,osm-w1134500300,うめもり 橿原神宮前駅店,2027-01-02,営業,8:00–18:00,https://kintetsu-rs.com/wp-content/uploads/a7b7df861c9466b477f3679ab04a4890.pdf,2026-12-26,施設の公式
+300,osm-w1134500300,うめもり 橿原神宮前駅店,2027-01-03,営業,8:00–18:00,https://kintetsu-rs.com/wp-content/uploads/a7b7df861c9466b477f3679ab04a4890.pdf,2026-12-26,施設の公式
+300,osm-w1134500300,うめもり 橿原神宮前駅店,2027-01-04,営業,8:00–19:00,https://kintetsu-rs.com/wp-content/uploads/a7b7df861c9466b477f3679ab04a4890.pdf,2026-12-26,施設の公式
+305,osm-n4496371860,カフェdeごはん,2026-12-29,休み,,https://www.hokudai.ac.jp/pr/shops/elm.html,2026-12-26,施設の公式
+305,osm-n4496371860,カフェdeごはん,2026-12-30,休み,,https://www.hokudai.ac.jp/pr/shops/elm.html,2026-12-26,施設の公式
+305,osm-n4496371860,カフェdeごはん,2026-12-31,休み,,https://www.hokudai.ac.jp/pr/shops/elm.html,2026-12-26,施設の公式
+305,osm-n4496371860,カフェdeごはん,2027-01-01,休み,,https://www.hokudai.ac.jp/pr/shops/elm.html,2026-12-26,施設の公式
+305,osm-n4496371860,カフェdeごはん,2027-01-02,休み,,https://www.hokudai.ac.jp/pr/shops/elm.html,2026-12-26,施設の公式
+305,osm-n4496371860,カフェdeごはん,2027-01-03,休み,,https://www.hokudai.ac.jp/pr/shops/elm.html,2026-12-26,施設の公式
+306,osm-n4496371860,北海道大学オリジナルショップ,2026-12-29,休み,,https://www.hokudai.ac.jp/pr/shops/elm.html,2026-12-26,施設の公式
+306,osm-n4496371860,北海道大学オリジナルショップ,2026-12-30,休み,,https://www.hokudai.ac.jp/pr/shops/elm.html,2026-12-26,施設の公式
+306,osm-n4496371860,北海道大学オリジナルショップ,2026-12-31,休み,,https://www.hokudai.ac.jp/pr/shops/elm.html,2026-12-26,施設の公式
+306,osm-n4496371860,北海道大学オリジナルショップ,2027-01-01,休み,,https://www.hokudai.ac.jp/pr/shops/elm.html,2026-12-26,施設の公式
+306,osm-n4496371860,北海道大学オリジナルショップ,2027-01-02,休み,,https://www.hokudai.ac.jp/pr/shops/elm.html,2026-12-26,施設の公式
+306,osm-n4496371860,北海道大学オリジナルショップ,2027-01-03,休み,,https://www.hokudai.ac.jp/pr/shops/elm.html,2026-12-26,施設の公式
+307,osm-n4496371860,ミュージアムカフェ ぽらす,2026-12-29,休み,,https://www.museum.hokudai.ac.jp/topics/22538/,2026-12-26,施設の公式
+307,osm-n4496371860,ミュージアムカフェ ぽらす,2026-12-30,休み,,https://www.museum.hokudai.ac.jp/topics/22538/,2026-12-26,施設の公式
+307,osm-n4496371860,ミュージアムカフェ ぽらす,2026-12-31,休み,,https://www.museum.hokudai.ac.jp/topics/22538/,2026-12-26,施設の公式
+307,osm-n4496371860,ミュージアムカフェ ぽらす,2027-01-01,休み,,https://www.museum.hokudai.ac.jp/topics/22538/,2026-12-26,施設の公式
+307,osm-n4496371860,ミュージアムカフェ ぽらす,2027-01-02,休み,,https://www.museum.hokudai.ac.jp/topics/22538/,2026-12-26,施設の公式
+307,osm-n4496371860,ミュージアムカフェ ぽらす,2027-01-03,休み,,https://www.museum.hokudai.ac.jp/topics/22538/,2026-12-26,施設の公式
+307,osm-n4496371860,ミュージアムカフェ ぽらす,2027-01-04,休み,,https://www.museum.hokudai.ac.jp/topics/22538/,2026-12-26,施設の公式
+308,osm-w464456065,福田パン 中ノ橋店,2026-12-29,営業,8:00–16:00,https://morioka-buscenter.jp/news/%e5%b9%b4%e6%9c%ab%e5%b9%b4%e5%a7%8b%e5%96%b6%e6%a5%ad%e3%81%ae%e3%81%94%e6%a1%88%e5%86%85/,2026-12-26,施設の公式
+308,osm-w464456065,福田パン 中ノ橋店,2026-12-30,営業,8:00–16:00,https://morioka-buscenter.jp/news/%e5%b9%b4%e6%9c%ab%e5%b9%b4%e5%a7%8b%e5%96%b6%e6%a5%ad%e3%81%ae%e3%81%94%e6%a1%88%e5%86%85/,2026-12-26,施設の公式
+308,osm-w464456065,福田パン 中ノ橋店,2026-12-31,休み,,https://morioka-buscenter.jp/news/%e5%b9%b4%e6%9c%ab%e5%b9%b4%e5%a7%8b%e5%96%b6%e6%a5%ad%e3%81%ae%e3%81%94%e6%a1%88%e5%86%85/,2026-12-26,施設の公式
+308,osm-w464456065,福田パン 中ノ橋店,2027-01-01,休み,,https://morioka-buscenter.jp/news/%e5%b9%b4%e6%9c%ab%e5%b9%b4%e5%a7%8b%e5%96%b6%e6%a5%ad%e3%81%ae%e3%81%94%e6%a1%88%e5%86%85/,2026-12-26,施設の公式
+308,osm-w464456065,福田パン 中ノ橋店,2027-01-02,休み,,https://morioka-buscenter.jp/news/%e5%b9%b4%e6%9c%ab%e5%b9%b4%e5%a7%8b%e5%96%b6%e6%a5%ad%e3%81%ae%e3%81%94%e6%a1%88%e5%86%85/,2026-12-26,施設の公式
+308,osm-w464456065,福田パン 中ノ橋店,2027-01-03,休み,,https://morioka-buscenter.jp/news/%e5%b9%b4%e6%9c%ab%e5%b9%b4%e5%a7%8b%e5%96%b6%e6%a5%ad%e3%81%ae%e3%81%94%e6%a1%88%e5%86%85/,2026-12-26,施設の公式
+308,osm-w464456065,福田パン 中ノ橋店,2027-01-04,営業,8:00–16:00,https://morioka-buscenter.jp/news/%e5%b9%b4%e6%9c%ab%e5%b9%b4%e5%a7%8b%e5%96%b6%e6%a5%ad%e3%81%ae%e3%81%94%e6%a1%88%e5%86%85/,2026-12-26,施設の公式
+309,osm-w464456065,そば処南部 バスセンター店,2026-12-29,営業,10:30–17:00,https://morioka-buscenter.jp/news/%e5%b9%b4%e6%9c%ab%e5%b9%b4%e5%a7%8b%e5%96%b6%e6%a5%ad%e3%81%ae%e3%81%94%e6%a1%88%e5%86%85/,2026-12-26,施設の公式
+309,osm-w464456065,そば処南部 バスセンター店,2026-12-30,営業,10:30–17:00,https://morioka-buscenter.jp/news/%e5%b9%b4%e6%9c%ab%e5%b9%b4%e5%a7%8b%e5%96%b6%e6%a5%ad%e3%81%ae%e3%81%94%e6%a1%88%e5%86%85/,2026-12-26,施設の公式
+309,osm-w464456065,そば処南部 バスセンター店,2026-12-31,営業,11:00–15:00,https://morioka-buscenter.jp/news/%e5%b9%b4%e6%9c%ab%e5%b9%b4%e5%a7%8b%e5%96%b6%e6%a5%ad%e3%81%ae%e3%81%94%e6%a1%88%e5%86%85/,2026-12-26,施設の公式
+309,osm-w464456065,そば処南部 バスセンター店,2027-01-01,営業,11:00–15:00,https://morioka-buscenter.jp/news/%e5%b9%b4%e6%9c%ab%e5%b9%b4%e5%a7%8b%e5%96%b6%e6%a5%ad%e3%81%ae%e3%81%94%e6%a1%88%e5%86%85/,2026-12-26,施設の公式
+309,osm-w464456065,そば処南部 バスセンター店,2027-01-02,営業,11:00–15:00,https://morioka-buscenter.jp/news/%e5%b9%b4%e6%9c%ab%e5%b9%b4%e5%a7%8b%e5%96%b6%e6%a5%ad%e3%81%ae%e3%81%94%e6%a1%88%e5%86%85/,2026-12-26,施設の公式
+309,osm-w464456065,そば処南部 バスセンター店,2027-01-03,営業,11:00–15:00,https://morioka-buscenter.jp/news/%e5%b9%b4%e6%9c%ab%e5%b9%b4%e5%a7%8b%e5%96%b6%e6%a5%ad%e3%81%ae%e3%81%94%e6%a1%88%e5%86%85/,2026-12-26,施設の公式
+309,osm-w464456065,そば処南部 バスセンター店,2027-01-04,営業,10:30–17:00,https://morioka-buscenter.jp/news/%e5%b9%b4%e6%9c%ab%e5%b9%b4%e5%a7%8b%e5%96%b6%e6%a5%ad%e3%81%ae%e3%81%94%e6%a1%88%e5%86%85/,2026-12-26,施設の公式
+310,osm-w464456065,BURGER MARU,2026-12-29,営業,9:00–18:00,https://morioka-buscenter.jp/news/%e5%b9%b4%e6%9c%ab%e5%b9%b4%e5%a7%8b%e5%96%b6%e6%a5%ad%e3%81%ae%e3%81%94%e6%a1%88%e5%86%85/,2026-12-26,施設の公式
+310,osm-w464456065,BURGER MARU,2026-12-30,休み,,https://morioka-buscenter.jp/news/%e5%b9%b4%e6%9c%ab%e5%b9%b4%e5%a7%8b%e5%96%b6%e6%a5%ad%e3%81%ae%e3%81%94%e6%a1%88%e5%86%85/,2026-12-26,施設の公式
+310,osm-w464456065,BURGER MARU,2026-12-31,休み,,https://morioka-buscenter.jp/news/%e5%b9%b4%e6%9c%ab%e5%b9%b4%e5%a7%8b%e5%96%b6%e6%a5%ad%e3%81%ae%e3%81%94%e6%a1%88%e5%86%85/,2026-12-26,施設の公式
+310,osm-w464456065,BURGER MARU,2027-01-01,休み,,https://morioka-buscenter.jp/news/%e5%b9%b4%e6%9c%ab%e5%b9%b4%e5%a7%8b%e5%96%b6%e6%a5%ad%e3%81%ae%e3%81%94%e6%a1%88%e5%86%85/,2026-12-26,施設の公式
+310,osm-w464456065,BURGER MARU,2027-01-02,休み,,https://morioka-buscenter.jp/news/%e5%b9%b4%e6%9c%ab%e5%b9%b4%e5%a7%8b%e5%96%b6%e6%a5%ad%e3%81%ae%e3%81%94%e6%a1%88%e5%86%85/,2026-12-26,施設の公式
+310,osm-w464456065,BURGER MARU,2027-01-03,休み,,https://morioka-buscenter.jp/news/%e5%b9%b4%e6%9c%ab%e5%b9%b4%e5%a7%8b%e5%96%b6%e6%a5%ad%e3%81%ae%e3%81%94%e6%a1%88%e5%86%85/,2026-12-26,施設の公式
+310,osm-w464456065,BURGER MARU,2027-01-04,営業,11:00–17:00,https://morioka-buscenter.jp/news/%e5%b9%b4%e6%9c%ab%e5%b9%b4%e5%a7%8b%e5%96%b6%e6%a5%ad%e3%81%ae%e3%81%94%e6%a1%88%e5%86%85/,2026-12-26,施設の公式
+311,osm-w61904156,サンパステル,2026-12-29,営業,朝食のみ7:00–9:30,https://www.sendai-sunplaza.com/restaurant/,2026-12-26,店の公式
+311,osm-w61904156,サンパステル,2026-12-30,営業,朝食のみ7:00–9:30,https://www.sendai-sunplaza.com/restaurant/,2026-12-26,店の公式
+311,osm-w61904156,サンパステル,2026-12-31,営業,朝食のみ7:00–9:30,https://www.sendai-sunplaza.com/restaurant/,2026-12-26,店の公式
+311,osm-w61904156,サンパステル,2027-01-01,営業,7:00–9:30／11:30–14:30（昼注文14時まで）,https://www.sendai-sunplaza.com/restaurant/,2026-12-26,店の公式
+311,osm-w61904156,サンパステル,2027-01-02,営業,7:00–9:30／11:30–14:30（昼注文14時まで）,https://www.sendai-sunplaza.com/restaurant/,2026-12-26,店の公式
+311,osm-w61904156,サンパステル,2027-01-03,営業,7:00–9:30／11:30–14:30（昼注文14時まで）,https://www.sendai-sunplaza.com/restaurant/,2026-12-26,店の公式
+311,osm-w61904156,サンパステル,2027-01-04,営業,通常営業（時刻未確認）,https://www.sendai-sunplaza.com/restaurant/,2026-12-26,店の公式
+312,osm-w61904156,フルーツ島のジュース屋さん,2026-12-29,館の予定・店は未確認,,https://www.sendai-anpanman.jp/news/article/geo4serxsvimvghe.html,2026-12-26,施設の公式
+312,osm-w61904156,フルーツ島のジュース屋さん,2026-12-30,館の予定・店は未確認,,https://www.sendai-anpanman.jp/news/article/geo4serxsvimvghe.html,2026-12-26,施設の公式
+312,osm-w61904156,フルーツ島のジュース屋さん,2026-12-31,休み,,https://www.sendai-anpanman.jp/news/article/geo4serxsvimvghe.html,2026-12-26,施設の公式
+312,osm-w61904156,フルーツ島のジュース屋さん,2027-01-01,休み,,https://www.sendai-anpanman.jp/news/article/geo4serxsvimvghe.html,2026-12-26,施設の公式
+312,osm-w61904156,フルーツ島のジュース屋さん,2027-01-02,休み,,https://www.sendai-anpanman.jp/news/article/geo4serxsvimvghe.html,2026-12-26,施設の公式
+312,osm-w61904156,フルーツ島のジュース屋さん,2027-01-03,館の予定・店は未確認,,https://www.sendai-anpanman.jp/news/article/geo4serxsvimvghe.html,2026-12-26,施設の公式
+312,osm-w61904156,フルーツ島のジュース屋さん,2027-01-04,館の予定・店は未確認,,https://www.sendai-anpanman.jp/news/article/geo4serxsvimvghe.html,2026-12-26,施設の公式
+312,osm-w61904156,フルーツ島のジュース屋さん,2027-01-05,館の予定・店は未確認,,https://www.sendai-anpanman.jp/news/article/geo4serxsvimvghe.html,2026-12-26,施設の公式
+312,osm-w61904156,フルーツ島のジュース屋さん,2027-01-06,館の予定・店は未確認,,https://www.sendai-anpanman.jp/news/article/geo4serxsvimvghe.html,2026-12-26,施設の公式
+312,osm-w61904156,フルーツ島のジュース屋さん,2027-01-07,館の予定・店は未確認,,https://www.sendai-anpanman.jp/news/article/geo4serxsvimvghe.html,2026-12-26,施設の公式
+313,osm-w61904156,アンパンマン＆ペコズキッチン,2026-12-29,館の予定・店は未確認,,https://www.sendai-anpanman.jp/news/article/geo4serxsvimvghe.html,2026-12-26,施設の公式
+313,osm-w61904156,アンパンマン＆ペコズキッチン,2026-12-30,館の予定・店は未確認,,https://www.sendai-anpanman.jp/news/article/geo4serxsvimvghe.html,2026-12-26,施設の公式
+313,osm-w61904156,アンパンマン＆ペコズキッチン,2026-12-31,休み,,https://www.sendai-anpanman.jp/news/article/geo4serxsvimvghe.html,2026-12-26,施設の公式
+313,osm-w61904156,アンパンマン＆ペコズキッチン,2027-01-01,休み,,https://www.sendai-anpanman.jp/news/article/geo4serxsvimvghe.html,2026-12-26,施設の公式
+313,osm-w61904156,アンパンマン＆ペコズキッチン,2027-01-02,休み,,https://www.sendai-anpanman.jp/news/article/geo4serxsvimvghe.html,2026-12-26,施設の公式
+313,osm-w61904156,アンパンマン＆ペコズキッチン,2027-01-03,館の予定・店は未確認,,https://www.sendai-anpanman.jp/news/article/geo4serxsvimvghe.html,2026-12-26,施設の公式
+313,osm-w61904156,アンパンマン＆ペコズキッチン,2027-01-04,館の予定・店は未確認,,https://www.sendai-anpanman.jp/news/article/geo4serxsvimvghe.html,2026-12-26,施設の公式
+313,osm-w61904156,アンパンマン＆ペコズキッチン,2027-01-05,館の予定・店は未確認,,https://www.sendai-anpanman.jp/news/article/geo4serxsvimvghe.html,2026-12-26,施設の公式
+313,osm-w61904156,アンパンマン＆ペコズキッチン,2027-01-06,館の予定・店は未確認,,https://www.sendai-anpanman.jp/news/article/geo4serxsvimvghe.html,2026-12-26,施設の公式
+313,osm-w61904156,アンパンマン＆ペコズキッチン,2027-01-07,館の予定・店は未確認,,https://www.sendai-anpanman.jp/news/article/geo4serxsvimvghe.html,2026-12-26,施設の公式
+314,osm-n5033317823,そば処 庄司屋 御殿堰七日町店,2027-01-01,休み,,https://www.shojiya.jp/,2026-12-26,店の公式
+314,osm-n5033317823,そば処 庄司屋 御殿堰七日町店,2027-01-06,休み,,https://www.shojiya.jp/,2026-12-26,店の公式
+314,osm-n5033317823,そば処 庄司屋 御殿堰七日町店,2027-01-07,休み,,https://www.shojiya.jp/,2026-12-26,店の公式
+317,osm-w415461527,ワッフル＆コーヒーRico,2026-12-29,休み,,https://www.ryutopia.or.jp/wp-content/uploads/2026/11/202612-400x566.png,2026-12-26,施設の公式
+317,osm-w415461527,ワッフル＆コーヒーRico,2026-12-30,休み,,https://www.ryutopia.or.jp/wp-content/uploads/2026/11/202612-400x566.png,2026-12-26,施設の公式
+317,osm-w415461527,ワッフル＆コーヒーRico,2026-12-31,休み,,https://www.ryutopia.or.jp/wp-content/uploads/2026/11/202612-400x566.png,2026-12-26,施設の公式
+317,osm-w415461527,ワッフル＆コーヒーRico,2027-01-01,休み,,https://www.ryutopia.or.jp/wp-content/uploads/2026/11/202612-400x566.png,2026-12-26,施設の公式
+317,osm-w415461527,ワッフル＆コーヒーRico,2027-01-02,休み,,https://www.ryutopia.or.jp/wp-content/uploads/2026/11/202612-400x566.png,2026-12-26,施設の公式
+317,osm-w415461527,ワッフル＆コーヒーRico,2027-01-03,休み,,https://www.ryutopia.or.jp/wp-content/uploads/2026/11/202612-400x566.png,2026-12-26,施設の公式
+317,osm-w415461527,ワッフル＆コーヒーRico,2027-01-04,休み,,https://www.ryutopia.or.jp/wp-content/uploads/2026/11/202612-400x566.png,2026-12-26,施設の公式
+317,osm-w415461527,ワッフル＆コーヒーRico,2027-01-05,休み,,https://www.ryutopia.or.jp/wp-content/uploads/2026/11/202612-400x566.png,2026-12-26,施設の公式
+317,osm-w415461527,ワッフル＆コーヒーRico,2027-01-06,休み,,https://www.ryutopia.or.jp/wp-content/uploads/2026/11/202612-400x566.png,2026-12-26,施設の公式
+317,osm-w415461527,ワッフル＆コーヒーRico,2027-01-07,休み,,https://www.ryutopia.or.jp/wp-content/uploads/2026/11/202612-400x566.png,2026-12-26,施設の公式
+318,osm-w415461527,わたしの珈琲店,2026-12-29,休み,,https://www.ryutopia.or.jp/wp-content/uploads/2026/11/202612-400x566.png,2026-12-26,施設の公式
+318,osm-w415461527,わたしの珈琲店,2026-12-30,休み,,https://www.ryutopia.or.jp/wp-content/uploads/2026/11/202612-400x566.png,2026-12-26,施設の公式
+318,osm-w415461527,わたしの珈琲店,2026-12-31,休み,,https://www.ryutopia.or.jp/wp-content/uploads/2026/11/202612-400x566.png,2026-12-26,施設の公式
+319,osm-w415461527,公園カフェSasaki,2026-12-29,休み,,https://www.niigata-kenminkaikan.jp/news/14083/,2026-12-26,施設の公式
+319,osm-w415461527,公園カフェSasaki,2026-12-30,休み,,https://www.niigata-kenminkaikan.jp/news/14083/,2026-12-26,施設の公式
+319,osm-w415461527,公園カフェSasaki,2026-12-31,休み,,https://www.niigata-kenminkaikan.jp/news/14083/,2026-12-26,施設の公式
+319,osm-w415461527,公園カフェSasaki,2027-01-01,休み,,https://www.niigata-kenminkaikan.jp/news/14083/,2026-12-26,施設の公式
+319,osm-w415461527,公園カフェSasaki,2027-01-02,休み,,https://www.niigata-kenminkaikan.jp/news/14083/,2026-12-26,施設の公式
+319,osm-w415461527,公園カフェSasaki,2027-01-03,休み,,https://www.niigata-kenminkaikan.jp/news/14083/,2026-12-26,施設の公式
+319,osm-w415461527,公園カフェSasaki,2027-01-04,休み,,https://www.niigata-kenminkaikan.jp/news/14083/,2026-12-26,施設の公式
+325,osm-w529897801,村岡屋 本店,2026-12-31,営業,9:30–18:30,https://www.muraokaya.co.jp/news/important/20261221.html,2026-12-26,店の公式
+325,osm-w529897801,村岡屋 本店,2027-01-01,休み,,https://www.muraokaya.co.jp/news/important/20261221.html,2026-12-26,店の公式
+325,osm-w529897801,村岡屋 本店,2027-01-02,営業,9:30–18:30,https://www.muraokaya.co.jp/news/important/20261221.html,2026-12-26,店の公式
+325,osm-w529897801,村岡屋 本店,2027-01-03,営業,9:30–18:30,https://www.muraokaya.co.jp/news/important/20261221.html,2026-12-26,店の公式
+327,osm-w751348218,郷土料理処 こつこつ庵,2026-12-31,休み,,https://k2k2an.com/,2026-12-26,店の公式
+327,osm-w751348218,郷土料理処 こつこつ庵,2027-01-01,休み,,https://k2k2an.com/,2026-12-26,店の公式
+327,osm-w751348218,郷土料理処 こつこつ庵,2027-01-02,休み,,https://k2k2an.com/,2026-12-26,店の公式
+327,osm-w751348218,郷土料理処 こつこつ庵,2027-01-03,休み,,https://k2k2an.com/,2026-12-26,店の公式
+327,osm-w751348218,郷土料理処 こつこつ庵,2027-01-04,休み,,https://k2k2an.com/,2026-12-26,店の公式
+330,osm-n9611934970,ぴあアート,2026-12-29,休み,,https://www.miyazaki-archive.jp/bijutsu/,2026-12-26,施設の公式
+330,osm-n9611934970,ぴあアート,2026-12-30,休み,,https://www.miyazaki-archive.jp/bijutsu/,2026-12-26,施設の公式
+330,osm-n9611934970,ぴあアート,2026-12-31,休み,,https://www.miyazaki-archive.jp/bijutsu/,2026-12-26,施設の公式
+330,osm-n9611934970,ぴあアート,2027-01-01,休み,,https://www.miyazaki-archive.jp/bijutsu/,2026-12-26,施設の公式
+330,osm-n9611934970,ぴあアート,2027-01-02,休み,,https://www.miyazaki-archive.jp/bijutsu/,2026-12-26,施設の公式
+330,osm-n9611934970,ぴあアート,2027-01-03,休み,,https://www.miyazaki-archive.jp/bijutsu/,2026-12-26,施設の公式
+330,osm-n9611934970,ぴあアート,2027-01-04,休み,,https://www.miyazaki-archive.jp/bijutsu/,2026-12-26,施設の公式
+331,osm-n9611934970,THE SANTEL,2026-12-29,休み,,https://miyazaki-ac.jp/2026/40478/,2026-12-26,施設の公式
+331,osm-n9611934970,THE SANTEL,2026-12-30,休み,,https://miyazaki-ac.jp/2026/40478/,2026-12-26,施設の公式
+331,osm-n9611934970,THE SANTEL,2026-12-31,休み,,https://miyazaki-ac.jp/2026/40478/,2026-12-26,施設の公式
+331,osm-n9611934970,THE SANTEL,2027-01-01,休み,,https://miyazaki-ac.jp/2026/40478/,2026-12-26,施設の公式
+331,osm-n9611934970,THE SANTEL,2027-01-02,休み,,https://miyazaki-ac.jp/2026/40478/,2026-12-26,施設の公式
+331,osm-n9611934970,THE SANTEL,2027-01-03,休み,,https://miyazaki-ac.jp/2026/40478/,2026-12-26,施設の公式
+331,osm-n9611934970,THE SANTEL,2027-01-04,休み,,https://miyazaki-ac.jp/2026/40478/,2026-12-26,施設の公式
+332,osm-w1412930611,ふるさとレストラン山形屋食堂,2026-12-29,営業,10:00–19:00（注文30分前まで）,https://www.yamakataya.co.jp/pages/restaurant-cafe,2026-12-26,店の公式
+332,osm-w1412930611,ふるさとレストラン山形屋食堂,2026-12-30,営業,10:00–19:00（注文30分前まで）,https://www.yamakataya.co.jp/pages/restaurant-cafe,2026-12-26,店の公式
+332,osm-w1412930611,ふるさとレストラン山形屋食堂,2026-12-31,営業,10:00–18:00（注文30分前まで）,https://www.yamakataya.co.jp/pages/restaurant-cafe,2026-12-26,店の公式
+332,osm-w1412930611,ふるさとレストラン山形屋食堂,2027-01-01,休み,,https://www.yamakataya.co.jp/pages/restaurant-cafe,2026-12-26,店の公式
+332,osm-w1412930611,ふるさとレストラン山形屋食堂,2027-01-02,営業,10:00–18:30（注文30分前まで）,https://www.yamakataya.co.jp/pages/restaurant-cafe,2026-12-26,店の公式
+332,osm-w1412930611,ふるさとレストラン山形屋食堂,2027-01-03,営業,10:00–19:00（注文30分前まで）,https://www.yamakataya.co.jp/pages/restaurant-cafe,2026-12-26,店の公式
+333,osm-w1412930611,天ぷら左膳 山形屋店,2026-12-29,営業,10:00–18:30（注文1時間前まで）,https://www.yamakataya.co.jp/pages/restaurant-cafe,2026-12-26,店の公式
+333,osm-w1412930611,天ぷら左膳 山形屋店,2026-12-30,営業,10:00–18:30（注文1時間前まで）,https://www.yamakataya.co.jp/pages/restaurant-cafe,2026-12-26,店の公式
+333,osm-w1412930611,天ぷら左膳 山形屋店,2026-12-31,営業,10:30–17:00（注文1時間前まで）,https://www.yamakataya.co.jp/pages/restaurant-cafe,2026-12-26,店の公式
+333,osm-w1412930611,天ぷら左膳 山形屋店,2027-01-01,休み,,https://www.yamakataya.co.jp/pages/restaurant-cafe,2026-12-26,店の公式
+333,osm-w1412930611,天ぷら左膳 山形屋店,2027-01-02,営業,11:00–18:00（注文1時間前まで）,https://www.yamakataya.co.jp/pages/restaurant-cafe,2026-12-26,店の公式
+333,osm-w1412930611,天ぷら左膳 山形屋店,2027-01-03,営業,11:00–18:30（注文1時間前まで）,https://www.yamakataya.co.jp/pages/restaurant-cafe,2026-12-26,店の公式
+334,osm-w1412930611,ジューススタンド エンゼル,2026-12-29,営業,10:00–18:30（注文30分前まで）,https://www.yamakataya.co.jp/pages/restaurant-cafe,2026-12-26,店の公式
+334,osm-w1412930611,ジューススタンド エンゼル,2026-12-30,営業,10:00–18:30（注文30分前まで）,https://www.yamakataya.co.jp/pages/restaurant-cafe,2026-12-26,店の公式
+334,osm-w1412930611,ジューススタンド エンゼル,2026-12-31,営業,10:00–18:00（注文30分前まで）,https://www.yamakataya.co.jp/pages/restaurant-cafe,2026-12-26,店の公式
+334,osm-w1412930611,ジューススタンド エンゼル,2027-01-01,休み,,https://www.yamakataya.co.jp/pages/restaurant-cafe,2026-12-26,店の公式
+334,osm-w1412930611,ジューススタンド エンゼル,2027-01-02,営業,10:00–18:00（注文30分前まで）,https://www.yamakataya.co.jp/pages/restaurant-cafe,2026-12-26,店の公式
+334,osm-w1412930611,ジューススタンド エンゼル,2027-01-03,営業,10:00–18:30（注文30分前まで）,https://www.yamakataya.co.jp/pages/restaurant-cafe,2026-12-26,店の公式
+343,osm-w509411458,日本料理「水簾」,2026-12-29,営業,11:30–15:00／17:30–22:00,https://www.tokyuhotels.co.jp/capitol-h/information/157483/index.html,2026-12-26,施設の公式
+343,osm-w509411458,日本料理「水簾」,2026-12-30,営業,11:30–15:00／17:30–22:00,https://www.tokyuhotels.co.jp/capitol-h/information/157483/index.html,2026-12-26,施設の公式
+343,osm-w509411458,日本料理「水簾」,2026-12-31,営業,11:30–15:00／17:00–19:00・19:30–21:30,https://www.tokyuhotels.co.jp/capitol-h/information/157483/index.html,2026-12-26,施設の公式
+343,osm-w509411458,日本料理「水簾」,2027-01-01,営業,7:00–10:00（宿泊者・同伴者限定）／11:30–15:00／17:00–19:00・19:30–21:30,https://www.tokyuhotels.co.jp/capitol-h/information/157483/index.html,2026-12-26,施設の公式
+343,osm-w509411458,日本料理「水簾」,2027-01-02,営業,7:00–10:00／11:30–15:00／17:00–19:00・19:30–21:30,https://www.tokyuhotels.co.jp/capitol-h/information/157483/index.html,2026-12-26,施設の公式
+343,osm-w509411458,日本料理「水簾」,2027-01-03,営業,7:00–10:00／11:30–15:00／17:00–19:00・19:30–21:30,https://www.tokyuhotels.co.jp/capitol-h/information/157483/index.html,2026-12-26,施設の公式
+344,osm-w509411458,中国料理「星ヶ岡」,2026-12-29,営業,11:30–15:00／17:30–22:00,https://www.tokyuhotels.co.jp/capitol-h/information/157483/index.html,2026-12-26,施設の公式
+344,osm-w509411458,中国料理「星ヶ岡」,2026-12-30,営業,11:30–15:00／17:30–22:00,https://www.tokyuhotels.co.jp/capitol-h/information/157483/index.html,2026-12-26,施設の公式
+344,osm-w509411458,中国料理「星ヶ岡」,2026-12-31,営業,11:30–15:00／17:00–19:00・19:30–21:30,https://www.tokyuhotels.co.jp/capitol-h/information/157483/index.html,2026-12-26,施設の公式
+344,osm-w509411458,中国料理「星ヶ岡」,2027-01-01,営業,11:30–15:00／17:00–19:00・19:30–21:30,https://www.tokyuhotels.co.jp/capitol-h/information/157483/index.html,2026-12-26,施設の公式
+344,osm-w509411458,中国料理「星ヶ岡」,2027-01-02,営業,11:30–15:00／17:00–19:00・19:30–21:30,https://www.tokyuhotels.co.jp/capitol-h/information/157483/index.html,2026-12-26,施設の公式
+344,osm-w509411458,中国料理「星ヶ岡」,2027-01-03,営業,11:30–15:00／17:00–19:00・19:30–21:30,https://www.tokyuhotels.co.jp/capitol-h/information/157483/index.html,2026-12-26,施設の公式
+345,osm-w509411458,オールデイダイニング「ORIGAMI」,2026-12-29,営業,11:30–15:00／17:00–22:00,https://www.tokyuhotels.co.jp/capitol-h/information/157483/index.html,2026-12-26,施設の公式
+345,osm-w509411458,オールデイダイニング「ORIGAMI」,2026-12-30,営業,11:30–15:00／17:00–22:00,https://www.tokyuhotels.co.jp/capitol-h/information/157483/index.html,2026-12-26,施設の公式
+345,osm-w509411458,オールデイダイニング「ORIGAMI」,2026-12-31,営業,11:30–15:00／17:00–22:00,https://www.tokyuhotels.co.jp/capitol-h/information/157483/index.html,2026-12-26,施設の公式
+345,osm-w509411458,オールデイダイニング「ORIGAMI」,2027-01-01,営業,7:00–10:30（注文締切）／11:30–15:00／17:00–22:00,https://www.tokyuhotels.co.jp/capitol-h/information/157483/index.html,2026-12-26,施設の公式
+345,osm-w509411458,オールデイダイニング「ORIGAMI」,2027-01-02,営業,7:00–10:30（注文締切）／11:30–15:00／17:00–22:00,https://www.tokyuhotels.co.jp/capitol-h/information/157483/index.html,2026-12-26,施設の公式
+345,osm-w509411458,オールデイダイニング「ORIGAMI」,2027-01-03,営業,7:00–10:30（注文締切）／11:30–15:00／17:00–22:00,https://www.tokyuhotels.co.jp/capitol-h/information/157483/index.html,2026-12-26,施設の公式
+346,osm-w509411458,ラウンジ「ORIGAMI」,2026-12-29,営業,10:00–22:00（食事11時から）,https://www.tokyuhotels.co.jp/capitol-h/information/157483/index.html,2026-12-26,施設の公式
+346,osm-w509411458,ラウンジ「ORIGAMI」,2026-12-30,営業,10:00–22:00（食事11時から）,https://www.tokyuhotels.co.jp/capitol-h/information/157483/index.html,2026-12-26,施設の公式
+346,osm-w509411458,ラウンジ「ORIGAMI」,2026-12-31,営業,10:00–23:00（食事11時から）,https://www.tokyuhotels.co.jp/capitol-h/information/157483/index.html,2026-12-26,施設の公式
+346,osm-w509411458,ラウンジ「ORIGAMI」,2027-01-01,営業,10:00–22:00（食事11時から）,https://www.tokyuhotels.co.jp/capitol-h/information/157483/index.html,2026-12-26,施設の公式
+346,osm-w509411458,ラウンジ「ORIGAMI」,2027-01-02,営業,10:00–22:00（食事11時から）,https://www.tokyuhotels.co.jp/capitol-h/information/157483/index.html,2026-12-26,施設の公式
+346,osm-w509411458,ラウンジ「ORIGAMI」,2027-01-03,営業,10:00–22:00（食事11時から）,https://www.tokyuhotels.co.jp/capitol-h/information/157483/index.html,2026-12-26,施設の公式
+347,osm-w509411458,ペストリーブティック「ORIGAMI」,2026-12-29,営業,11:00–21:00（ラウンジ内販売）,https://www.tokyuhotels.co.jp/capitol-h/information/157483/index.html,2026-12-26,施設の公式
+347,osm-w509411458,ペストリーブティック「ORIGAMI」,2026-12-30,営業,11:00–21:00（ラウンジ内販売）,https://www.tokyuhotels.co.jp/capitol-h/information/157483/index.html,2026-12-26,施設の公式
+347,osm-w509411458,ペストリーブティック「ORIGAMI」,2026-12-31,営業,11:00–21:00（ラウンジ内販売）,https://www.tokyuhotels.co.jp/capitol-h/information/157483/index.html,2026-12-26,施設の公式
+347,osm-w509411458,ペストリーブティック「ORIGAMI」,2027-01-01,営業,11:00–21:00（ラウンジ内販売）,https://www.tokyuhotels.co.jp/capitol-h/information/157483/index.html,2026-12-26,施設の公式
+347,osm-w509411458,ペストリーブティック「ORIGAMI」,2027-01-02,営業,11:00–21:00（ラウンジ内販売）,https://www.tokyuhotels.co.jp/capitol-h/information/157483/index.html,2026-12-26,施設の公式
+347,osm-w509411458,ペストリーブティック「ORIGAMI」,2027-01-03,営業,11:00–21:00（ラウンジ内販売）,https://www.tokyuhotels.co.jp/capitol-h/information/157483/index.html,2026-12-26,施設の公式
+348,osm-w145127482,VIEW & DINING THE SKY,2026-12-31,営業,昼11:30・12:00・12:30・13:00・13:45／夜17:00・17:30・18:00・18:30・19:00開始（各2時間）,https://www.newotani.co.jp/tokyo/restaurant/sky/newyear/,2026-12-26,店の公式
+348,osm-w145127482,VIEW & DINING THE SKY,2027-01-01,営業,昼11:30・12:00・12:30・13:00・13:45／夜17:00・17:30・18:00・18:30・19:00開始（各2時間）,https://www.newotani.co.jp/tokyo/restaurant/sky/newyear/,2026-12-26,店の公式
+348,osm-w145127482,VIEW & DINING THE SKY,2027-01-02,営業,昼11:30・12:00・12:30・13:00・13:45／夜17:00・17:30・18:00・18:30・19:00開始（各2時間）,https://www.newotani.co.jp/tokyo/restaurant/sky/newyear/,2026-12-26,店の公式
+348,osm-w145127482,VIEW & DINING THE SKY,2027-01-03,営業,昼11:30・12:00・12:30・13:00・13:45／夜17:30・18:00・18:30・19:00開始（各2時間）,https://www.newotani.co.jp/tokyo/restaurant/sky/newyear/,2026-12-26,店の公式
+349,osm-w145127482,大観苑,2026-12-30,営業,年末年始メニューあり、提供時刻未確認,https://www.newotani.co.jp/tokyo/restaurant/taikanen/,2026-12-26,店の公式
+349,osm-w145127482,大観苑,2026-12-31,営業,年末年始メニューあり、提供時刻未確認,https://www.newotani.co.jp/tokyo/restaurant/taikanen/,2026-12-26,店の公式
+349,osm-w145127482,大観苑,2027-01-01,営業,年末年始メニューあり、提供時刻未確認,https://www.newotani.co.jp/tokyo/restaurant/taikanen/,2026-12-26,店の公式
+349,osm-w145127482,大観苑,2027-01-02,営業,年末年始メニューあり、提供時刻未確認,https://www.newotani.co.jp/tokyo/restaurant/taikanen/,2026-12-26,店の公式
+349,osm-w145127482,大観苑,2027-01-03,営業,年末年始メニューあり、提供時刻未確認,https://www.newotani.co.jp/tokyo/restaurant/taikanen/,2026-12-26,店の公式
+349,osm-w145127482,大観苑,2027-01-04,営業,年末年始メニューあり、提供時刻未確認,https://www.newotani.co.jp/tokyo/restaurant/taikanen/,2026-12-26,店の公式
+349,osm-w145127482,大観苑,2027-01-05,営業,年末年始メニューあり、提供時刻未確認,https://www.newotani.co.jp/tokyo/restaurant/taikanen/,2026-12-26,店の公式
+353,osm-w98402891,日本料理 源氏香,2026-12-31,営業,11:30–15:00／17:00–21:30（注文各30分前まで）／年越しそば21:30–23:30,https://www.rph.co.jp/information/i0986bpo7/,2026-12-26,施設の公式
+353,osm-w98402891,日本料理 源氏香,2027-01-01,営業,11:30–15:00／17:00–21:30（注文各30分前まで）,https://www.rph.co.jp/information/i0986bpo7/,2026-12-26,施設の公式
+353,osm-w98402891,日本料理 源氏香,2027-01-02,営業,11:30–15:00／17:00–21:30（注文各30分前まで）,https://www.rph.co.jp/information/i0986bpo7/,2026-12-26,施設の公式
+353,osm-w98402891,日本料理 源氏香,2027-01-03,営業,11:30–15:00／17:00–21:30（注文各30分前まで）,https://www.rph.co.jp/information/i0986bpo7/,2026-12-26,施設の公式
+354,osm-w98402891,鉄板焼 すみだ,2026-12-31,営業,11:30–15:00／17:00–21:30（注文各30分前まで）,https://www.rph.co.jp/information/i0986bpo7/,2026-12-26,施設の公式
+354,osm-w98402891,鉄板焼 すみだ,2027-01-01,営業,11:30–15:00／17:00–21:30（注文各30分前まで）,https://www.rph.co.jp/information/i0986bpo7/,2026-12-26,施設の公式
+354,osm-w98402891,鉄板焼 すみだ,2027-01-02,営業,11:30–15:00／17:00–21:30（注文各30分前まで）,https://www.rph.co.jp/information/i0986bpo7/,2026-12-26,施設の公式
+354,osm-w98402891,鉄板焼 すみだ,2027-01-03,営業,11:30–15:00／17:00–21:30（注文各30分前まで）,https://www.rph.co.jp/information/i0986bpo7/,2026-12-26,施設の公式
+355,osm-w98402891,中国料理 桂花苑,2026-12-31,営業,11:30–15:00／17:00–21:30（注文各30分前まで）,https://www.rph.co.jp/information/i0986bpo7/,2026-12-26,施設の公式
+355,osm-w98402891,中国料理 桂花苑,2027-01-01,営業,11:30–15:00／17:00–21:30（注文各30分前まで）,https://www.rph.co.jp/information/i0986bpo7/,2026-12-26,施設の公式
+355,osm-w98402891,中国料理 桂花苑,2027-01-02,営業,11:30–15:00／17:00–21:30（注文各30分前まで）,https://www.rph.co.jp/information/i0986bpo7/,2026-12-26,施設の公式
+355,osm-w98402891,中国料理 桂花苑,2027-01-03,営業,11:30–15:00／17:00–21:30（注文各30分前まで）,https://www.rph.co.jp/information/i0986bpo7/,2026-12-26,施設の公式
+356,osm-w98402891,ロビーラウンジ フォンテーヌ,2026-12-31,営業,通常営業（時刻未確認）,https://www.rph.co.jp/information/i0986bpo7/,2026-12-26,施設の公式
+356,osm-w98402891,ロビーラウンジ フォンテーヌ,2027-01-01,営業,通常営業（時刻未確認）,https://www.rph.co.jp/information/i0986bpo7/,2026-12-26,施設の公式
+356,osm-w98402891,ロビーラウンジ フォンテーヌ,2027-01-02,営業,通常営業（時刻未確認）,https://www.rph.co.jp/information/i0986bpo7/,2026-12-26,施設の公式
+356,osm-w98402891,ロビーラウンジ フォンテーヌ,2027-01-03,営業,通常営業（時刻未確認）,https://www.rph.co.jp/information/i0986bpo7/,2026-12-26,施設の公式
+357,osm-w98402891,スイーツ＆ベーカリー 粋,2026-12-31,営業,通常営業（時刻未確認）,https://www.rph.co.jp/information/i0986bpo7/,2026-12-26,施設の公式
+357,osm-w98402891,スイーツ＆ベーカリー 粋,2027-01-01,営業,通常営業（時刻未確認）,https://www.rph.co.jp/information/i0986bpo7/,2026-12-26,施設の公式
+357,osm-w98402891,スイーツ＆ベーカリー 粋,2027-01-02,営業,通常営業（時刻未確認）,https://www.rph.co.jp/information/i0986bpo7/,2026-12-26,施設の公式
+357,osm-w98402891,スイーツ＆ベーカリー 粋,2027-01-03,営業,通常営業（時刻未確認）,https://www.rph.co.jp/information/i0986bpo7/,2026-12-26,施設の公式
+358,osm-w481152677,創作うどんとおでん居酒屋 あんぷく,2026-12-29,営業,11:00–15:00／17:00–23:00,https://www.toranomonhills.com/assets/files/topics/openinghours_2026.pdf,2026-12-26,施設の公式
+358,osm-w481152677,創作うどんとおでん居酒屋 あんぷく,2026-12-30,営業,11:00–15:00／17:00–21:00,https://www.toranomonhills.com/assets/files/topics/openinghours_2026.pdf,2026-12-26,施設の公式
+358,osm-w481152677,創作うどんとおでん居酒屋 あんぷく,2026-12-31,休み,,https://www.toranomonhills.com/assets/files/topics/openinghours_2026.pdf,2026-12-26,施設の公式
+358,osm-w481152677,創作うどんとおでん居酒屋 あんぷく,2027-01-01,休み,,https://www.toranomonhills.com/assets/files/topics/openinghours_2026.pdf,2026-12-26,施設の公式
+358,osm-w481152677,創作うどんとおでん居酒屋 あんぷく,2027-01-02,休み,,https://www.toranomonhills.com/assets/files/topics/openinghours_2026.pdf,2026-12-26,施設の公式
+358,osm-w481152677,創作うどんとおでん居酒屋 あんぷく,2027-01-03,休み,,https://www.toranomonhills.com/assets/files/topics/openinghours_2026.pdf,2026-12-26,施設の公式
+359,osm-w481152677,信州そばきり みよ田,2026-12-29,営業,11:00–15:00／17:00–23:00,https://www.toranomonhills.com/assets/files/topics/openinghours_2026.pdf,2026-12-26,施設の公式
+359,osm-w481152677,信州そばきり みよ田,2026-12-30,営業,11:00–15:00／17:00–22:00,https://www.toranomonhills.com/assets/files/topics/openinghours_2026.pdf,2026-12-26,施設の公式
+359,osm-w481152677,信州そばきり みよ田,2026-12-31,営業,11:00–15:00／17:00–22:00,https://www.toranomonhills.com/assets/files/topics/openinghours_2026.pdf,2026-12-26,施設の公式
+359,osm-w481152677,信州そばきり みよ田,2027-01-01,休み,,https://www.toranomonhills.com/assets/files/topics/openinghours_2026.pdf,2026-12-26,施設の公式
+359,osm-w481152677,信州そばきり みよ田,2027-01-02,休み,,https://www.toranomonhills.com/assets/files/topics/openinghours_2026.pdf,2026-12-26,施設の公式
+359,osm-w481152677,信州そばきり みよ田,2027-01-03,休み,,https://www.toranomonhills.com/assets/files/topics/openinghours_2026.pdf,2026-12-26,施設の公式
+360,osm-w481152677,うなぎの中庄,2026-12-29,営業,11:00–15:00／17:00–23:00,https://www.toranomonhills.com/assets/files/topics/openinghours_2026.pdf,2026-12-26,施設の公式
+360,osm-w481152677,うなぎの中庄,2026-12-30,営業,11:00–15:00／17:00–21:00,https://www.toranomonhills.com/assets/files/topics/openinghours_2026.pdf,2026-12-26,施設の公式
+360,osm-w481152677,うなぎの中庄,2026-12-31,休み,,https://www.toranomonhills.com/assets/files/topics/openinghours_2026.pdf,2026-12-26,施設の公式
+360,osm-w481152677,うなぎの中庄,2027-01-01,休み,,https://www.toranomonhills.com/assets/files/topics/openinghours_2026.pdf,2026-12-26,施設の公式
+360,osm-w481152677,うなぎの中庄,2027-01-02,休み,,https://www.toranomonhills.com/assets/files/topics/openinghours_2026.pdf,2026-12-26,施設の公式
+360,osm-w481152677,うなぎの中庄,2027-01-03,営業,11:00–15:00／17:00–21:00,https://www.toranomonhills.com/assets/files/topics/openinghours_2026.pdf,2026-12-26,施設の公式
+361,osm-w481152677,餃子マニア,2026-12-29,営業,11:00–14:30／17:00–23:00,https://www.toranomonhills.com/assets/files/topics/openinghours_2026.pdf,2026-12-26,施設の公式
+361,osm-w481152677,餃子マニア,2026-12-30,営業,11:00–14:30／17:00–22:00,https://www.toranomonhills.com/assets/files/topics/openinghours_2026.pdf,2026-12-26,施設の公式
+361,osm-w481152677,餃子マニア,2026-12-31,休み,,https://www.toranomonhills.com/assets/files/topics/openinghours_2026.pdf,2026-12-26,施設の公式
+361,osm-w481152677,餃子マニア,2027-01-01,休み,,https://www.toranomonhills.com/assets/files/topics/openinghours_2026.pdf,2026-12-26,施設の公式
+361,osm-w481152677,餃子マニア,2027-01-02,休み,,https://www.toranomonhills.com/assets/files/topics/openinghours_2026.pdf,2026-12-26,施設の公式
+361,osm-w481152677,餃子マニア,2027-01-03,休み,,https://www.toranomonhills.com/assets/files/topics/openinghours_2026.pdf,2026-12-26,施設の公式
+362,osm-w481152677,中華バル サワダ,2026-12-29,営業,11:00–15:00／17:00–23:00,https://www.toranomonhills.com/assets/files/topics/openinghours_2026.pdf,2026-12-26,施設の公式
+362,osm-w481152677,中華バル サワダ,2026-12-30,営業,11:30–15:00／17:00–21:30,https://www.toranomonhills.com/assets/files/topics/openinghours_2026.pdf,2026-12-26,施設の公式
+362,osm-w481152677,中華バル サワダ,2026-12-31,休み,,https://www.toranomonhills.com/assets/files/topics/openinghours_2026.pdf,2026-12-26,施設の公式
+362,osm-w481152677,中華バル サワダ,2027-01-01,休み,,https://www.toranomonhills.com/assets/files/topics/openinghours_2026.pdf,2026-12-26,施設の公式
+362,osm-w481152677,中華バル サワダ,2027-01-02,休み,,https://www.toranomonhills.com/assets/files/topics/openinghours_2026.pdf,2026-12-26,施設の公式
+362,osm-w481152677,中華バル サワダ,2027-01-03,休み,,https://www.toranomonhills.com/assets/files/topics/openinghours_2026.pdf,2026-12-26,施設の公式
+363,osm-w144430257,日本料理「平川」,2026-12-29,営業,11:30–14:30／17:30–21:30（注文各30分前まで）,https://edmont.metropolitan.jp/info/yearendnewyear.html,2026-12-26,施設の公式
+363,osm-w144430257,日本料理「平川」,2026-12-30,休み,,https://edmont.metropolitan.jp/info/yearendnewyear.html,2026-12-26,施設の公式
+363,osm-w144430257,日本料理「平川」,2026-12-31,営業,11:30–14:30／17:30–21:30（注文各30分前まで）,https://edmont.metropolitan.jp/info/yearendnewyear.html,2026-12-26,施設の公式
+363,osm-w144430257,日本料理「平川」,2027-01-01,営業,7:00–10:00／11:30–14:30／17:30–21:30（注文各30分前まで）,https://edmont.metropolitan.jp/info/yearendnewyear.html,2026-12-26,施設の公式
+363,osm-w144430257,日本料理「平川」,2027-01-02,営業,11:30–14:30／17:30–21:30（注文各30分前まで）,https://edmont.metropolitan.jp/info/yearendnewyear.html,2026-12-26,施設の公式
+363,osm-w144430257,日本料理「平川」,2027-01-03,営業,11:30–14:30／17:30–21:30（注文各30分前まで）,https://edmont.metropolitan.jp/info/yearendnewyear.html,2026-12-26,施設の公式
+363,osm-w144430257,日本料理「平川」,2027-01-04,営業,11:30–14:30／17:30–21:30（注文各30分前まで）,https://edmont.metropolitan.jp/info/yearendnewyear.html,2026-12-26,施設の公式
+364,osm-w144430257,鉄板焼「山彦」,2026-12-29,営業,11:30–14:30／17:30–21:30（注文各30分前まで）,https://edmont.metropolitan.jp/info/yearendnewyear.html,2026-12-26,施設の公式
+364,osm-w144430257,鉄板焼「山彦」,2026-12-30,休み,,https://edmont.metropolitan.jp/info/yearendnewyear.html,2026-12-26,施設の公式
+364,osm-w144430257,鉄板焼「山彦」,2026-12-31,営業,11:30–14:30／17:30–21:30（注文各30分前まで）,https://edmont.metropolitan.jp/info/yearendnewyear.html,2026-12-26,施設の公式
+364,osm-w144430257,鉄板焼「山彦」,2027-01-01,営業,11:30–14:30／17:30–21:30（注文各30分前まで）,https://edmont.metropolitan.jp/info/yearendnewyear.html,2026-12-26,施設の公式
+364,osm-w144430257,鉄板焼「山彦」,2027-01-02,営業,11:30–14:30／17:30–21:30（注文各30分前まで）,https://edmont.metropolitan.jp/info/yearendnewyear.html,2026-12-26,施設の公式
+364,osm-w144430257,鉄板焼「山彦」,2027-01-03,営業,11:30–14:30／17:30–21:30（注文各30分前まで）,https://edmont.metropolitan.jp/info/yearendnewyear.html,2026-12-26,施設の公式
+364,osm-w144430257,鉄板焼「山彦」,2027-01-04,営業,11:30–14:30／17:30–21:30（注文各30分前まで）,https://edmont.metropolitan.jp/info/yearendnewyear.html,2026-12-26,施設の公式
+365,osm-w144430257,鮨「海彦」,2026-12-29,営業,11:30–14:30／17:30–21:30（注文各30分前まで）,https://edmont.metropolitan.jp/info/yearendnewyear.html,2026-12-26,施設の公式
+365,osm-w144430257,鮨「海彦」,2026-12-30,休み,,https://edmont.metropolitan.jp/info/yearendnewyear.html,2026-12-26,施設の公式
+365,osm-w144430257,鮨「海彦」,2026-12-31,営業,11:30–14:30／17:30–21:30（注文各30分前まで）,https://edmont.metropolitan.jp/info/yearendnewyear.html,2026-12-26,施設の公式
+365,osm-w144430257,鮨「海彦」,2027-01-01,営業,11:30–14:30／17:30–21:30（注文各30分前まで）,https://edmont.metropolitan.jp/info/yearendnewyear.html,2026-12-26,施設の公式
+365,osm-w144430257,鮨「海彦」,2027-01-02,営業,11:30–14:30／17:30–21:30（注文各30分前まで）,https://edmont.metropolitan.jp/info/yearendnewyear.html,2026-12-26,施設の公式
+365,osm-w144430257,鮨「海彦」,2027-01-03,営業,11:30–14:30／17:30–21:30（注文各30分前まで）,https://edmont.metropolitan.jp/info/yearendnewyear.html,2026-12-26,施設の公式
+365,osm-w144430257,鮨「海彦」,2027-01-04,営業,11:30–14:30／17:30–21:30（注文各30分前まで）,https://edmont.metropolitan.jp/info/yearendnewyear.html,2026-12-26,施設の公式
+366,osm-w144430257,ダイニング・カフェ「ベルテンポ」,2026-12-29,営業,6:30–21:00（注文20:30まで）,https://edmont.metropolitan.jp/info/yearendnewyear.html,2026-12-26,施設の公式
+366,osm-w144430257,ダイニング・カフェ「ベルテンポ」,2026-12-30,営業,6:30–21:00（注文20:30まで）,https://edmont.metropolitan.jp/info/yearendnewyear.html,2026-12-26,施設の公式
+366,osm-w144430257,ダイニング・カフェ「ベルテンポ」,2026-12-31,営業,6:30–21:00（注文20:30まで）,https://edmont.metropolitan.jp/info/yearendnewyear.html,2026-12-26,施設の公式
+366,osm-w144430257,ダイニング・カフェ「ベルテンポ」,2027-01-01,営業,6:30–21:00（注文20:30まで）,https://edmont.metropolitan.jp/info/yearendnewyear.html,2026-12-26,施設の公式
+366,osm-w144430257,ダイニング・カフェ「ベルテンポ」,2027-01-02,営業,6:30–21:00（注文20:30まで）,https://edmont.metropolitan.jp/info/yearendnewyear.html,2026-12-26,施設の公式
+366,osm-w144430257,ダイニング・カフェ「ベルテンポ」,2027-01-03,営業,6:30–21:00（注文20:30まで）,https://edmont.metropolitan.jp/info/yearendnewyear.html,2026-12-26,施設の公式
+366,osm-w144430257,ダイニング・カフェ「ベルテンポ」,2027-01-04,営業,6:30–21:00（注文20:30まで）,https://edmont.metropolitan.jp/info/yearendnewyear.html,2026-12-26,施設の公式
+367,osm-w144430257,パティスリー エドモント,2026-12-29,営業,8:00–19:00（ケーキ10時から）,https://edmont.metropolitan.jp/info/yearendnewyear.html,2026-12-26,施設の公式
+367,osm-w144430257,パティスリー エドモント,2026-12-30,営業,8:00–19:00（ケーキ10時から）,https://edmont.metropolitan.jp/info/yearendnewyear.html,2026-12-26,施設の公式
+367,osm-w144430257,パティスリー エドモント,2026-12-31,営業,8:00–19:00（ケーキ10時から）,https://edmont.metropolitan.jp/info/yearendnewyear.html,2026-12-26,施設の公式
+367,osm-w144430257,パティスリー エドモント,2027-01-01,営業,8:00–19:00（ケーキ10時から）,https://edmont.metropolitan.jp/info/yearendnewyear.html,2026-12-26,施設の公式
+367,osm-w144430257,パティスリー エドモント,2027-01-02,営業,8:00–19:00（ケーキ10時から）,https://edmont.metropolitan.jp/info/yearendnewyear.html,2026-12-26,施設の公式
+367,osm-w144430257,パティスリー エドモント,2027-01-03,営業,8:00–19:00（ケーキ10時から）,https://edmont.metropolitan.jp/info/yearendnewyear.html,2026-12-26,施設の公式
+367,osm-w144430257,パティスリー エドモント,2027-01-04,営業,8:00–19:00（ケーキ10時から）,https://edmont.metropolitan.jp/info/yearendnewyear.html,2026-12-26,施設の公式
+368,osm-w89431876,梅蘭,2026-12-29,営業,通常営業（時刻未確認）,https://www.waterras-mall.com/shop/pdfimage.jsp?id=19,2026-12-26,施設の公式
+368,osm-w89431876,梅蘭,2026-12-30,営業,通常営業（時刻未確認）,https://www.waterras-mall.com/shop/pdfimage.jsp?id=19,2026-12-26,施設の公式
+368,osm-w89431876,梅蘭,2026-12-31,営業,11:30–15:00,https://www.waterras-mall.com/shop/pdfimage.jsp?id=19,2026-12-26,施設の公式
+368,osm-w89431876,梅蘭,2027-01-01,休み,,https://www.waterras-mall.com/shop/pdfimage.jsp?id=19,2026-12-26,施設の公式
+368,osm-w89431876,梅蘭,2027-01-02,営業,11:30–15:00／17:00–21:00,https://www.waterras-mall.com/shop/pdfimage.jsp?id=19,2026-12-26,施設の公式
+368,osm-w89431876,梅蘭,2027-01-03,営業,11:30–15:00／17:00–21:00,https://www.waterras-mall.com/shop/pdfimage.jsp?id=19,2026-12-26,施設の公式
+368,osm-w89431876,梅蘭,2027-01-04,営業,通常営業（時刻未確認）,https://www.waterras-mall.com/shop/pdfimage.jsp?id=19,2026-12-26,施設の公式
+369,osm-w89431876,オッティモ キッチン,2026-12-29,営業,11:30–15:00,https://www.waterras-mall.com/shop/pdfimage.jsp?id=19,2026-12-26,施設の公式
+369,osm-w89431876,オッティモ キッチン,2026-12-30,休み,,https://www.waterras-mall.com/shop/pdfimage.jsp?id=19,2026-12-26,施設の公式
+369,osm-w89431876,オッティモ キッチン,2026-12-31,休み,,https://www.waterras-mall.com/shop/pdfimage.jsp?id=19,2026-12-26,施設の公式
+369,osm-w89431876,オッティモ キッチン,2027-01-01,休み,,https://www.waterras-mall.com/shop/pdfimage.jsp?id=19,2026-12-26,施設の公式
+369,osm-w89431876,オッティモ キッチン,2027-01-02,休み,,https://www.waterras-mall.com/shop/pdfimage.jsp?id=19,2026-12-26,施設の公式
+369,osm-w89431876,オッティモ キッチン,2027-01-03,営業,11:30–15:00／17:00–20:00,https://www.waterras-mall.com/shop/pdfimage.jsp?id=19,2026-12-26,施設の公式
+369,osm-w89431876,オッティモ キッチン,2027-01-04,営業,通常営業（時刻未確認）,https://www.waterras-mall.com/shop/pdfimage.jsp?id=19,2026-12-26,施設の公式
+370,osm-w89431876,虎子担々,2026-12-29,営業,11:00–15:00,https://www.waterras-mall.com/shop/pdfimage.jsp?id=19,2026-12-26,施設の公式
+370,osm-w89431876,虎子担々,2026-12-30,休み,,https://www.waterras-mall.com/shop/pdfimage.jsp?id=19,2026-12-26,施設の公式
+370,osm-w89431876,虎子担々,2026-12-31,休み,,https://www.waterras-mall.com/shop/pdfimage.jsp?id=19,2026-12-26,施設の公式
+370,osm-w89431876,虎子担々,2027-01-01,休み,,https://www.waterras-mall.com/shop/pdfimage.jsp?id=19,2026-12-26,施設の公式
+370,osm-w89431876,虎子担々,2027-01-02,休み,,https://www.waterras-mall.com/shop/pdfimage.jsp?id=19,2026-12-26,施設の公式
+370,osm-w89431876,虎子担々,2027-01-03,休み,,https://www.waterras-mall.com/shop/pdfimage.jsp?id=19,2026-12-26,施設の公式
+370,osm-w89431876,虎子担々,2027-01-04,営業,通常営業（時刻未確認）,https://www.waterras-mall.com/shop/pdfimage.jsp?id=19,2026-12-26,施設の公式
+371,osm-w89431876,Single O Kanda Awaji,2026-12-29,休み,,https://www.waterras-mall.com/shop/pdfimage.jsp?id=19,2026-12-26,施設の公式
+371,osm-w89431876,Single O Kanda Awaji,2026-12-30,休み,,https://www.waterras-mall.com/shop/pdfimage.jsp?id=19,2026-12-26,施設の公式
+371,osm-w89431876,Single O Kanda Awaji,2026-12-31,休み,,https://www.waterras-mall.com/shop/pdfimage.jsp?id=19,2026-12-26,施設の公式
+371,osm-w89431876,Single O Kanda Awaji,2027-01-01,休み,,https://www.waterras-mall.com/shop/pdfimage.jsp?id=19,2026-12-26,施設の公式
+371,osm-w89431876,Single O Kanda Awaji,2027-01-02,休み,,https://www.waterras-mall.com/shop/pdfimage.jsp?id=19,2026-12-26,施設の公式
+371,osm-w89431876,Single O Kanda Awaji,2027-01-03,営業,9:00–17:00,https://www.waterras-mall.com/shop/pdfimage.jsp?id=19,2026-12-26,施設の公式
+371,osm-w89431876,Single O Kanda Awaji,2027-01-04,営業,通常営業（時刻未確認）,https://www.waterras-mall.com/shop/pdfimage.jsp?id=19,2026-12-26,施設の公式
+372,osm-w89431876,炭火焼干物食堂 越後屋三十郎,2026-12-29,休み,,https://www.waterras-mall.com/shop/pdfimage.jsp?id=19,2026-12-26,施設の公式
+372,osm-w89431876,炭火焼干物食堂 越後屋三十郎,2026-12-30,休み,,https://www.waterras-mall.com/shop/pdfimage.jsp?id=19,2026-12-26,施設の公式
+372,osm-w89431876,炭火焼干物食堂 越後屋三十郎,2026-12-31,休み,,https://www.waterras-mall.com/shop/pdfimage.jsp?id=19,2026-12-26,施設の公式
+372,osm-w89431876,炭火焼干物食堂 越後屋三十郎,2027-01-01,休み,,https://www.waterras-mall.com/shop/pdfimage.jsp?id=19,2026-12-26,施設の公式
+372,osm-w89431876,炭火焼干物食堂 越後屋三十郎,2027-01-02,休み,,https://www.waterras-mall.com/shop/pdfimage.jsp?id=19,2026-12-26,施設の公式
+372,osm-w89431876,炭火焼干物食堂 越後屋三十郎,2027-01-03,休み,,https://www.waterras-mall.com/shop/pdfimage.jsp?id=19,2026-12-26,施設の公式
+372,osm-w89431876,炭火焼干物食堂 越後屋三十郎,2027-01-04,営業,通常営業（時刻未確認）,https://www.waterras-mall.com/shop/pdfimage.jsp?id=19,2026-12-26,施設の公式
+373,osm-w172007556,くら寿司,2026-12-31,館の予定・店は未確認,,https://mitten-foris.jp/shop/caimage/photoeventnews?id=1699&inc=0&m=640&r=100,2026-12-26,施設の公式
+373,osm-w172007556,くら寿司,2027-01-01,館の予定・店は未確認,,https://mitten-foris.jp/shop/caimage/photoeventnews?id=1699&inc=0&m=640&r=100,2026-12-26,施設の公式
+373,osm-w172007556,くら寿司,2027-01-02,館の予定・店は未確認,,https://mitten-foris.jp/shop/caimage/photoeventnews?id=1699&inc=0&m=640&r=100,2026-12-26,施設の公式
+374,osm-w172007556,生麺専門 鎌倉パスタ,2026-12-31,館の予定・店は未確認,,https://mitten-foris.jp/shop/caimage/photoeventnews?id=1699&inc=0&m=640&r=100,2026-12-26,施設の公式
+374,osm-w172007556,生麺専門 鎌倉パスタ,2027-01-01,館の予定・店は未確認,,https://mitten-foris.jp/shop/caimage/photoeventnews?id=1699&inc=0&m=640&r=100,2026-12-26,施設の公式
+374,osm-w172007556,生麺専門 鎌倉パスタ,2027-01-02,館の予定・店は未確認,,https://mitten-foris.jp/shop/caimage/photoeventnews?id=1699&inc=0&m=640&r=100,2026-12-26,施設の公式
+375,osm-w172007556,牛カツ 京都勝牛,2026-12-31,館の予定・店は未確認,,https://mitten-foris.jp/shop/caimage/photoeventnews?id=1699&inc=0&m=640&r=100,2026-12-26,施設の公式
+375,osm-w172007556,牛カツ 京都勝牛,2027-01-01,館の予定・店は未確認,,https://mitten-foris.jp/shop/caimage/photoeventnews?id=1699&inc=0&m=640&r=100,2026-12-26,施設の公式
+375,osm-w172007556,牛カツ 京都勝牛,2027-01-02,館の予定・店は未確認,,https://mitten-foris.jp/shop/caimage/photoeventnews?id=1699&inc=0&m=640&r=100,2026-12-26,施設の公式
+376,osm-w172007556,餃子の王様 龍吟,2026-12-31,館の予定・店は未確認,,https://mitten-foris.jp/shop/caimage/photoeventnews?id=1699&inc=0&m=640&r=100,2026-12-26,施設の公式
+376,osm-w172007556,餃子の王様 龍吟,2027-01-01,館の予定・店は未確認,,https://mitten-foris.jp/shop/caimage/photoeventnews?id=1699&inc=0&m=640&r=100,2026-12-26,施設の公式
+376,osm-w172007556,餃子の王様 龍吟,2027-01-02,館の予定・店は未確認,,https://mitten-foris.jp/shop/caimage/photoeventnews?id=1699&inc=0&m=640&r=100,2026-12-26,施設の公式
+377,osm-w172007556,叙々苑,2026-12-31,館の予定・店は未確認,,https://mitten-foris.jp/shop/caimage/photoeventnews?id=1699&inc=0&m=640&r=100,2026-12-26,施設の公式
+377,osm-w172007556,叙々苑,2027-01-01,館の予定・店は未確認,,https://mitten-foris.jp/shop/caimage/photoeventnews?id=1699&inc=0&m=640&r=100,2026-12-26,施設の公式
+377,osm-w172007556,叙々苑,2027-01-02,館の予定・店は未確認,,https://mitten-foris.jp/shop/caimage/photoeventnews?id=1699&inc=0&m=640&r=100,2026-12-26,施設の公式
+383,osm-w516751953,お好みダイニング カトレヤ,2026-12-31,営業,11:00–18:00（注文17:30まで）,https://www.matsuzakaya.co.jp/ueno/news/15175.html,2026-12-26,施設の公式
+383,osm-w516751953,お好みダイニング カトレヤ,2027-01-01,休み,,https://www.matsuzakaya.co.jp/ueno/news/15175.html,2026-12-26,施設の公式
+383,osm-w516751953,お好みダイニング カトレヤ,2027-01-02,休み,,https://www.matsuzakaya.co.jp/ueno/news/15175.html,2026-12-26,施設の公式
+383,osm-w516751953,お好みダイニング カトレヤ,2027-01-03,館の予定・店は未確認,,https://www.matsuzakaya.co.jp/ueno/news/15175.html,2026-12-26,施設の公式
+384,osm-w516751953,洋食 銀サロン,2026-12-31,営業,11:00–18:00（注文17:30まで）,https://www.matsuzakaya.co.jp/ueno/news/15175.html,2026-12-26,施設の公式
+384,osm-w516751953,洋食 銀サロン,2027-01-01,休み,,https://www.matsuzakaya.co.jp/ueno/news/15175.html,2026-12-26,施設の公式
+384,osm-w516751953,洋食 銀サロン,2027-01-02,休み,,https://www.matsuzakaya.co.jp/ueno/news/15175.html,2026-12-26,施設の公式
+384,osm-w516751953,洋食 銀サロン,2027-01-03,館の予定・店は未確認,,https://www.matsuzakaya.co.jp/ueno/news/15175.html,2026-12-26,施設の公式
+385,osm-w516751953,銀座 天一（イートイン）,2026-12-31,館の予定・店は未確認,,https://www.matsuzakaya.co.jp/ueno/news/15175.html,2026-12-26,施設の公式
+385,osm-w516751953,銀座 天一（イートイン）,2027-01-01,休み,,https://www.matsuzakaya.co.jp/ueno/news/15175.html,2026-12-26,施設の公式
+385,osm-w516751953,銀座 天一（イートイン）,2027-01-02,休み,,https://www.matsuzakaya.co.jp/ueno/news/15175.html,2026-12-26,施設の公式
+385,osm-w516751953,銀座 天一（イートイン）,2027-01-03,館の予定・店は未確認,,https://www.matsuzakaya.co.jp/ueno/news/15175.html,2026-12-26,施設の公式
+386,osm-w516751953,カフェコムサ,2026-12-31,館の予定・店は未確認,,https://www.matsuzakaya.co.jp/ueno/news/15175.html,2026-12-26,施設の公式
+386,osm-w516751953,カフェコムサ,2027-01-01,休み,,https://www.matsuzakaya.co.jp/ueno/news/15175.html,2026-12-26,施設の公式
+386,osm-w516751953,カフェコムサ,2027-01-02,休み,,https://www.matsuzakaya.co.jp/ueno/news/15175.html,2026-12-26,施設の公式
+386,osm-w516751953,カフェコムサ,2027-01-03,館の予定・店は未確認,,https://www.matsuzakaya.co.jp/ueno/news/15175.html,2026-12-26,施設の公式
+387,osm-w516751953,上野公園前 あんみつ みはし,2026-12-31,館の予定・店は未確認,,https://www.matsuzakaya.co.jp/ueno/news/15175.html,2026-12-26,施設の公式
+387,osm-w516751953,上野公園前 あんみつ みはし,2027-01-01,休み,,https://www.matsuzakaya.co.jp/ueno/news/15175.html,2026-12-26,施設の公式
+387,osm-w516751953,上野公園前 あんみつ みはし,2027-01-02,休み,,https://www.matsuzakaya.co.jp/ueno/news/15175.html,2026-12-26,施設の公式
+387,osm-w516751953,上野公園前 あんみつ みはし,2027-01-03,館の予定・店は未確認,,https://www.matsuzakaya.co.jp/ueno/news/15175.html,2026-12-26,施設の公式
+388,osm-w207744651,旬彩グリル香林,2027-01-01,休み,,https://www.daiwa-dp.co.jp/kohrinbo/2026/12/post-1907.php,2026-12-26,施設の公式
+389,osm-w207744651,銀座天一,2027-01-01,休み,,https://www.daiwa-dp.co.jp/kohrinbo/2026/12/post-1907.php,2026-12-26,施設の公式
+390,osm-w207744651,カフェ モロゾフ パスタ＆デザート,2027-01-01,休み,,https://www.daiwa-dp.co.jp/kohrinbo/2026/12/post-1907.php,2026-12-26,施設の公式
+391,osm-w207744651,ブッフェレストラン ザ ダイニング,2027-01-01,休み,,https://www.daiwa-dp.co.jp/kohrinbo/2026/12/post-1907.php,2026-12-26,施設の公式
+392,osm-w207744651,原宿南国酒家香林坊店,2027-01-01,休み,,https://www.daiwa-dp.co.jp/kohrinbo/2026/12/post-1907.php,2026-12-26,施設の公式
+400,osm-w470070680,京料理 入舟,2026-12-31,営業,昼通常／夜17:30–20:00（注文締切）,https://www.hotel.kyoto/okura/restaurant/irifune/recommend-iri/527239/,2026-12-26,店の公式
+400,osm-w470070680,京料理 入舟,2027-01-01,営業,昼11:30・13:30／夜17:00・19:30開始,https://www.hotel.kyoto/okura/restaurant/irifune/recommend-iri/527239/,2026-12-26,店の公式
+400,osm-w470070680,京料理 入舟,2027-01-02,営業,昼11:30–14:30（注文締切）／夜17:00・19:30開始,https://www.hotel.kyoto/okura/restaurant/irifune/recommend-iri/527239/,2026-12-26,店の公式
+400,osm-w470070680,京料理 入舟,2027-01-03,営業,11:30–14:30／17:30–20:00（各注文締切）,https://www.hotel.kyoto/okura/restaurant/irifune/recommend-iri/527239/,2026-12-26,店の公式
+401,osm-w470070680,中国料理 桃李,2026-12-31,営業,11:30–13:00・13:30–15:00／17:00–18:45・19:15–21:00,https://www.hotel.kyoto/okura/restaurant/tohlee/recommend-toh/534947/,2026-12-26,店の公式
+401,osm-w470070680,中国料理 桃李,2027-01-01,営業,11:30–13:00・13:30–15:00／17:00–18:45・19:15–21:00（17時はコースのみ）,https://www.hotel.kyoto/okura/restaurant/tohlee/recommend-toh/534947/,2026-12-26,店の公式
+401,osm-w470070680,中国料理 桃李,2027-01-02,営業,11:30–13:00・13:30–15:00／17:00–18:45・19:15–21:00（17時はコースのみ）,https://www.hotel.kyoto/okura/restaurant/tohlee/recommend-toh/534947/,2026-12-26,店の公式
+401,osm-w470070680,中国料理 桃李,2027-01-03,営業,11:30–13:00・13:30–15:00／17:00–18:45・19:15–21:00,https://www.hotel.kyoto/okura/restaurant/tohlee/recommend-toh/534947/,2026-12-26,店の公式
+408,osm-w1093296634,大阪城本陣,2026-12-29,営業,9:00–17:30,https://miraiza.jp/news,2026-12-26,施設の公式
+408,osm-w1093296634,大阪城本陣,2026-12-30,営業,9:00–17:30,https://miraiza.jp/news,2026-12-26,施設の公式
+408,osm-w1093296634,大阪城本陣,2026-12-31,営業,9:00–17:30,https://miraiza.jp/news,2026-12-26,施設の公式
+408,osm-w1093296634,大阪城本陣,2027-01-01,営業,9:00–17:30,https://miraiza.jp/news,2026-12-26,施設の公式
+408,osm-w1093296634,大阪城本陣,2027-01-02,営業,9:00–17:30,https://miraiza.jp/news,2026-12-26,施設の公式
+408,osm-w1093296634,大阪城本陣,2027-01-03,営業,9:00–17:30,https://miraiza.jp/news,2026-12-26,施設の公式
+409,osm-w1093296634,ザ コナモンバル 利休,2026-12-29,営業,9:00–18:00,https://miraiza.jp/news,2026-12-26,施設の公式
+409,osm-w1093296634,ザ コナモンバル 利休,2026-12-30,営業,9:00–18:00,https://miraiza.jp/news,2026-12-26,施設の公式
+409,osm-w1093296634,ザ コナモンバル 利休,2026-12-31,営業,9:00–18:00,https://miraiza.jp/news,2026-12-26,施設の公式
+409,osm-w1093296634,ザ コナモンバル 利休,2027-01-01,営業,9:00–18:00,https://miraiza.jp/news,2026-12-26,施設の公式
+409,osm-w1093296634,ザ コナモンバル 利休,2027-01-02,営業,9:00–18:00,https://miraiza.jp/news,2026-12-26,施設の公式
+409,osm-w1093296634,ザ コナモンバル 利休,2027-01-03,営業,9:00–18:00,https://miraiza.jp/news,2026-12-26,施設の公式
+410,osm-w1093296634,タリーズコーヒー 大阪城天守閣前店,2026-12-29,営業,9:00–18:00,https://miraiza.jp/news,2026-12-26,施設の公式
+410,osm-w1093296634,タリーズコーヒー 大阪城天守閣前店,2026-12-30,営業,9:00–18:00,https://miraiza.jp/news,2026-12-26,施設の公式
+410,osm-w1093296634,タリーズコーヒー 大阪城天守閣前店,2026-12-31,営業,9:00–18:00,https://miraiza.jp/news,2026-12-26,施設の公式
+410,osm-w1093296634,タリーズコーヒー 大阪城天守閣前店,2027-01-01,営業,9:00–18:00,https://miraiza.jp/news,2026-12-26,施設の公式
+410,osm-w1093296634,タリーズコーヒー 大阪城天守閣前店,2027-01-02,営業,9:00–18:00,https://miraiza.jp/news,2026-12-26,施設の公式
+410,osm-w1093296634,タリーズコーヒー 大阪城天守閣前店,2027-01-03,営業,9:00–18:00,https://miraiza.jp/news,2026-12-26,施設の公式
+411,osm-w1093296634,クロスフィールド ウィズ テラスラウンジ,2026-12-29,営業,11:00–17:00,https://miraiza.jp/news,2026-12-26,施設の公式
+411,osm-w1093296634,クロスフィールド ウィズ テラスラウンジ,2026-12-30,営業,11:00–17:00,https://miraiza.jp/news,2026-12-26,施設の公式
+411,osm-w1093296634,クロスフィールド ウィズ テラスラウンジ,2026-12-31,休み,,https://miraiza.jp/news,2026-12-26,施設の公式
+411,osm-w1093296634,クロスフィールド ウィズ テラスラウンジ,2027-01-01,休み,,https://miraiza.jp/news,2026-12-26,施設の公式
+411,osm-w1093296634,クロスフィールド ウィズ テラスラウンジ,2027-01-02,営業,11:00–17:00,https://miraiza.jp/news,2026-12-26,施設の公式
+411,osm-w1093296634,クロスフィールド ウィズ テラスラウンジ,2027-01-03,営業,11:00–17:00,https://miraiza.jp/news,2026-12-26,施設の公式
+411,osm-w1093296634,クロスフィールド ウィズ テラスラウンジ,2027-01-04,営業,11:00から（閉店未確認）,https://miraiza.jp/news,2026-12-26,施設の公式
+411,osm-w1093296634,クロスフィールド ウィズ テラスラウンジ,2027-01-05,営業,11:00から（閉店未確認）,https://miraiza.jp/news,2026-12-26,施設の公式
+411,osm-w1093296634,クロスフィールド ウィズ テラスラウンジ,2027-01-06,営業,11:00から（閉店未確認）,https://miraiza.jp/news,2026-12-26,施設の公式
+411,osm-w1093296634,クロスフィールド ウィズ テラスラウンジ,2027-01-07,営業,11:00から（閉店未確認）,https://miraiza.jp/news,2026-12-26,施設の公式
+412,osm-w1093296634,ラズベリー ウィズ ムーンバー,2026-12-31,休み,,https://miraiza.jp/news,2026-12-26,施設の公式
+412,osm-w1093296634,ラズベリー ウィズ ムーンバー,2027-01-01,休み,,https://miraiza.jp/news,2026-12-26,施設の公式
+412,osm-w1093296634,ラズベリー ウィズ ムーンバー,2027-01-02,営業,11:00–17:00,https://miraiza.jp/news,2026-12-26,施設の公式
+412,osm-w1093296634,ラズベリー ウィズ ムーンバー,2027-01-03,営業,11:00–17:00,https://miraiza.jp/news,2026-12-26,施設の公式
+412,osm-w1093296634,ラズベリー ウィズ ムーンバー,2027-01-04,営業,11:00–17:00,https://miraiza.jp/news,2026-12-26,施設の公式
+412,osm-w1093296634,ラズベリー ウィズ ムーンバー,2027-01-05,営業,11:00–17:00,https://miraiza.jp/news,2026-12-26,施設の公式
+412,osm-w1093296634,ラズベリー ウィズ ムーンバー,2027-01-06,営業,11:00–17:00,https://miraiza.jp/news,2026-12-26,施設の公式
+412,osm-w1093296634,ラズベリー ウィズ ムーンバー,2027-01-07,営業,11:00–17:00,https://miraiza.jp/news,2026-12-26,施設の公式
+423,osm-r14742022,手作り家庭料理の店 咲菜,2026-12-30,営業,10:00–20:00,https://www.jrw-urban.co.jp/storage/plico-kobe/notice/pdf/2e738d693a0299b364fc060316c8f1c9.pdf,2026-12-26,施設の公式
+423,osm-r14742022,手作り家庭料理の店 咲菜,2026-12-31,営業,10:00–18:00,https://www.jrw-urban.co.jp/storage/plico-kobe/notice/pdf/2e738d693a0299b364fc060316c8f1c9.pdf,2026-12-26,施設の公式
+423,osm-r14742022,手作り家庭料理の店 咲菜,2027-01-01,休み,,https://www.jrw-urban.co.jp/storage/plico-kobe/notice/pdf/2e738d693a0299b364fc060316c8f1c9.pdf,2026-12-26,施設の公式
+423,osm-r14742022,手作り家庭料理の店 咲菜,2027-01-02,営業,10:00–18:00,https://www.jrw-urban.co.jp/storage/plico-kobe/notice/pdf/2e738d693a0299b364fc060316c8f1c9.pdf,2026-12-26,施設の公式
+423,osm-r14742022,手作り家庭料理の店 咲菜,2027-01-03,営業,10:00–19:00,https://www.jrw-urban.co.jp/storage/plico-kobe/notice/pdf/2e738d693a0299b364fc060316c8f1c9.pdf,2026-12-26,施設の公式
+423,osm-r14742022,手作り家庭料理の店 咲菜,2027-01-04,営業,10:00–21:00,https://www.jrw-urban.co.jp/storage/plico-kobe/notice/pdf/2e738d693a0299b364fc060316c8f1c9.pdf,2026-12-26,施設の公式
+424,osm-r14742022,菓匠 千鳥屋宗家,2026-12-30,館の予定・店は未確認,,https://www.jrw-urban.co.jp/storage/plico-kobe/notice/pdf/2e738d693a0299b364fc060316c8f1c9.pdf,2026-12-26,施設の公式
+424,osm-r14742022,菓匠 千鳥屋宗家,2026-12-31,館の予定・店は未確認,,https://www.jrw-urban.co.jp/storage/plico-kobe/notice/pdf/2e738d693a0299b364fc060316c8f1c9.pdf,2026-12-26,施設の公式
+424,osm-r14742022,菓匠 千鳥屋宗家,2027-01-01,休み,,https://www.jrw-urban.co.jp/storage/plico-kobe/notice/pdf/2e738d693a0299b364fc060316c8f1c9.pdf,2026-12-26,施設の公式
+424,osm-r14742022,菓匠 千鳥屋宗家,2027-01-02,館の予定・店は未確認,,https://www.jrw-urban.co.jp/storage/plico-kobe/notice/pdf/2e738d693a0299b364fc060316c8f1c9.pdf,2026-12-26,施設の公式
+424,osm-r14742022,菓匠 千鳥屋宗家,2027-01-03,館の予定・店は未確認,,https://www.jrw-urban.co.jp/storage/plico-kobe/notice/pdf/2e738d693a0299b364fc060316c8f1c9.pdf,2026-12-26,施設の公式
+424,osm-r14742022,菓匠 千鳥屋宗家,2027-01-04,館の予定・店は未確認,,https://www.jrw-urban.co.jp/storage/plico-kobe/notice/pdf/2e738d693a0299b364fc060316c8f1c9.pdf,2026-12-26,施設の公式
+425,osm-r14742022,ゴンチャロフ,2026-12-30,館の予定・店は未確認,,https://www.jrw-urban.co.jp/storage/plico-kobe/notice/pdf/2e738d693a0299b364fc060316c8f1c9.pdf,2026-12-26,施設の公式
+425,osm-r14742022,ゴンチャロフ,2026-12-31,館の予定・店は未確認,,https://www.jrw-urban.co.jp/storage/plico-kobe/notice/pdf/2e738d693a0299b364fc060316c8f1c9.pdf,2026-12-26,施設の公式
+425,osm-r14742022,ゴンチャロフ,2027-01-01,休み,,https://www.jrw-urban.co.jp/storage/plico-kobe/notice/pdf/2e738d693a0299b364fc060316c8f1c9.pdf,2026-12-26,施設の公式
+425,osm-r14742022,ゴンチャロフ,2027-01-02,館の予定・店は未確認,,https://www.jrw-urban.co.jp/storage/plico-kobe/notice/pdf/2e738d693a0299b364fc060316c8f1c9.pdf,2026-12-26,施設の公式
+425,osm-r14742022,ゴンチャロフ,2027-01-03,館の予定・店は未確認,,https://www.jrw-urban.co.jp/storage/plico-kobe/notice/pdf/2e738d693a0299b364fc060316c8f1c9.pdf,2026-12-26,施設の公式
+425,osm-r14742022,ゴンチャロフ,2027-01-04,館の予定・店は未確認,,https://www.jrw-urban.co.jp/storage/plico-kobe/notice/pdf/2e738d693a0299b364fc060316c8f1c9.pdf,2026-12-26,施設の公式
+426,osm-r14742022,スターバックスコーヒー,2026-12-30,営業,7:00–22:00,https://www.jrw-urban.co.jp/storage/plico-kobe/notice/pdf/2e738d693a0299b364fc060316c8f1c9.pdf,2026-12-26,施設の公式
+426,osm-r14742022,スターバックスコーヒー,2026-12-31,営業,7:00–22:00,https://www.jrw-urban.co.jp/storage/plico-kobe/notice/pdf/2e738d693a0299b364fc060316c8f1c9.pdf,2026-12-26,施設の公式
+426,osm-r14742022,スターバックスコーヒー,2027-01-01,休み,,https://www.jrw-urban.co.jp/storage/plico-kobe/notice/pdf/2e738d693a0299b364fc060316c8f1c9.pdf,2026-12-26,施設の公式
+426,osm-r14742022,スターバックスコーヒー,2027-01-02,営業,8:00–22:00,https://www.jrw-urban.co.jp/storage/plico-kobe/notice/pdf/2e738d693a0299b364fc060316c8f1c9.pdf,2026-12-26,施設の公式
+426,osm-r14742022,スターバックスコーヒー,2027-01-03,営業,8:00–22:00,https://www.jrw-urban.co.jp/storage/plico-kobe/notice/pdf/2e738d693a0299b364fc060316c8f1c9.pdf,2026-12-26,施設の公式
+426,osm-r14742022,スターバックスコーヒー,2027-01-04,営業,7:00–22:00,https://www.jrw-urban.co.jp/storage/plico-kobe/notice/pdf/2e738d693a0299b364fc060316c8f1c9.pdf,2026-12-26,施設の公式
+427,osm-r14742022,ヴィ・ド・フランス レーヴ・ド・パリ,2026-12-30,営業,7:00–20:00,https://www.jrw-urban.co.jp/storage/plico-kobe/notice/pdf/2e738d693a0299b364fc060316c8f1c9.pdf,2026-12-26,施設の公式
+427,osm-r14742022,ヴィ・ド・フランス レーヴ・ド・パリ,2026-12-31,営業,8:00–18:00,https://www.jrw-urban.co.jp/storage/plico-kobe/notice/pdf/2e738d693a0299b364fc060316c8f1c9.pdf,2026-12-26,施設の公式
+427,osm-r14742022,ヴィ・ド・フランス レーヴ・ド・パリ,2027-01-01,休み,,https://www.jrw-urban.co.jp/storage/plico-kobe/notice/pdf/2e738d693a0299b364fc060316c8f1c9.pdf,2026-12-26,施設の公式
+427,osm-r14742022,ヴィ・ド・フランス レーヴ・ド・パリ,2027-01-02,営業,8:00–20:00,https://www.jrw-urban.co.jp/storage/plico-kobe/notice/pdf/2e738d693a0299b364fc060316c8f1c9.pdf,2026-12-26,施設の公式
+427,osm-r14742022,ヴィ・ド・フランス レーヴ・ド・パリ,2027-01-03,営業,8:00–20:00,https://www.jrw-urban.co.jp/storage/plico-kobe/notice/pdf/2e738d693a0299b364fc060316c8f1c9.pdf,2026-12-26,施設の公式
+427,osm-r14742022,ヴィ・ド・フランス レーヴ・ド・パリ,2027-01-04,営業,7:00–22:00,https://www.jrw-urban.co.jp/storage/plico-kobe/notice/pdf/2e738d693a0299b364fc060316c8f1c9.pdf,2026-12-26,施設の公式
+428,osm-w581912257,煮干しらーめん 玉五郎,2026-12-31,営業,11:00–18:00,https://www.ebista.com/banner/docs/65b53f2c79bc47e2d5f4b5933adefa431c50ae3a.pdf,2026-12-26,施設の公式
+428,osm-w581912257,煮干しらーめん 玉五郎,2027-01-01,休み,,https://www.ebista.com/banner/docs/65b53f2c79bc47e2d5f4b5933adefa431c50ae3a.pdf,2026-12-26,施設の公式
+428,osm-w581912257,煮干しらーめん 玉五郎,2027-01-02,営業,通常営業（時刻未確認）,https://www.ebista.com/banner/docs/65b53f2c79bc47e2d5f4b5933adefa431c50ae3a.pdf,2026-12-26,施設の公式
+428,osm-w581912257,煮干しらーめん 玉五郎,2027-01-03,営業,通常営業（時刻未確認）,https://www.ebista.com/banner/docs/65b53f2c79bc47e2d5f4b5933adefa431c50ae3a.pdf,2026-12-26,施設の公式
+428,osm-w581912257,煮干しらーめん 玉五郎,2027-01-04,営業,通常営業（時刻未確認）,https://www.ebista.com/banner/docs/65b53f2c79bc47e2d5f4b5933adefa431c50ae3a.pdf,2026-12-26,施設の公式
+428,osm-w581912257,煮干しらーめん 玉五郎,2027-01-05,営業,通常営業（時刻未確認）,https://www.ebista.com/banner/docs/65b53f2c79bc47e2d5f4b5933adefa431c50ae3a.pdf,2026-12-26,施設の公式
+428,osm-w581912257,煮干しらーめん 玉五郎,2027-01-06,営業,通常営業（時刻未確認）,https://www.ebista.com/banner/docs/65b53f2c79bc47e2d5f4b5933adefa431c50ae3a.pdf,2026-12-26,施設の公式
+428,osm-w581912257,煮干しらーめん 玉五郎,2027-01-07,営業,通常営業（時刻未確認）,https://www.ebista.com/banner/docs/65b53f2c79bc47e2d5f4b5933adefa431c50ae3a.pdf,2026-12-26,施設の公式
+429,osm-w581912257,good siphon coffee,2026-12-31,営業,10:00–18:00,https://www.ebista.com/banner/docs/65b53f2c79bc47e2d5f4b5933adefa431c50ae3a.pdf,2026-12-26,施設の公式
+429,osm-w581912257,good siphon coffee,2027-01-01,休み,,https://www.ebista.com/banner/docs/65b53f2c79bc47e2d5f4b5933adefa431c50ae3a.pdf,2026-12-26,施設の公式
+429,osm-w581912257,good siphon coffee,2027-01-02,営業,通常営業（時刻未確認）,https://www.ebista.com/banner/docs/65b53f2c79bc47e2d5f4b5933adefa431c50ae3a.pdf,2026-12-26,施設の公式
+429,osm-w581912257,good siphon coffee,2027-01-03,営業,通常営業（時刻未確認）,https://www.ebista.com/banner/docs/65b53f2c79bc47e2d5f4b5933adefa431c50ae3a.pdf,2026-12-26,施設の公式
+429,osm-w581912257,good siphon coffee,2027-01-04,営業,通常営業（時刻未確認）,https://www.ebista.com/banner/docs/65b53f2c79bc47e2d5f4b5933adefa431c50ae3a.pdf,2026-12-26,施設の公式
+429,osm-w581912257,good siphon coffee,2027-01-05,営業,通常営業（時刻未確認）,https://www.ebista.com/banner/docs/65b53f2c79bc47e2d5f4b5933adefa431c50ae3a.pdf,2026-12-26,施設の公式
+429,osm-w581912257,good siphon coffee,2027-01-06,営業,通常営業（時刻未確認）,https://www.ebista.com/banner/docs/65b53f2c79bc47e2d5f4b5933adefa431c50ae3a.pdf,2026-12-26,施設の公式
+429,osm-w581912257,good siphon coffee,2027-01-07,営業,通常営業（時刻未確認）,https://www.ebista.com/banner/docs/65b53f2c79bc47e2d5f4b5933adefa431c50ae3a.pdf,2026-12-26,施設の公式
+430,osm-w581912257,R-Baker,2026-12-31,営業,8:00–18:00,https://www.ebista.com/banner/docs/65b53f2c79bc47e2d5f4b5933adefa431c50ae3a.pdf,2026-12-26,施設の公式
+430,osm-w581912257,R-Baker,2027-01-01,休み,,https://www.ebista.com/banner/docs/65b53f2c79bc47e2d5f4b5933adefa431c50ae3a.pdf,2026-12-26,施設の公式
+430,osm-w581912257,R-Baker,2027-01-02,営業,11:00–22:00,https://www.ebista.com/banner/docs/65b53f2c79bc47e2d5f4b5933adefa431c50ae3a.pdf,2026-12-26,施設の公式
+430,osm-w581912257,R-Baker,2027-01-03,営業,11:00–22:00,https://www.ebista.com/banner/docs/65b53f2c79bc47e2d5f4b5933adefa431c50ae3a.pdf,2026-12-26,施設の公式
+430,osm-w581912257,R-Baker,2027-01-04,営業,通常営業（時刻未確認）,https://www.ebista.com/banner/docs/65b53f2c79bc47e2d5f4b5933adefa431c50ae3a.pdf,2026-12-26,施設の公式
+430,osm-w581912257,R-Baker,2027-01-05,営業,通常営業（時刻未確認）,https://www.ebista.com/banner/docs/65b53f2c79bc47e2d5f4b5933adefa431c50ae3a.pdf,2026-12-26,施設の公式
+430,osm-w581912257,R-Baker,2027-01-06,営業,通常営業（時刻未確認）,https://www.ebista.com/banner/docs/65b53f2c79bc47e2d5f4b5933adefa431c50ae3a.pdf,2026-12-26,施設の公式
+430,osm-w581912257,R-Baker,2027-01-07,営業,通常営業（時刻未確認）,https://www.ebista.com/banner/docs/65b53f2c79bc47e2d5f4b5933adefa431c50ae3a.pdf,2026-12-26,施設の公式
+431,osm-w581912257,梅の花の定食や うめまめ,2026-12-31,営業,11:00–18:00,https://www.ebista.com/banner/docs/65b53f2c79bc47e2d5f4b5933adefa431c50ae3a.pdf,2026-12-26,施設の公式
+431,osm-w581912257,梅の花の定食や うめまめ,2027-01-01,休み,,https://www.ebista.com/banner/docs/65b53f2c79bc47e2d5f4b5933adefa431c50ae3a.pdf,2026-12-26,施設の公式
+431,osm-w581912257,梅の花の定食や うめまめ,2027-01-02,営業,通常営業（時刻未確認）,https://www.ebista.com/banner/docs/65b53f2c79bc47e2d5f4b5933adefa431c50ae3a.pdf,2026-12-26,施設の公式
+431,osm-w581912257,梅の花の定食や うめまめ,2027-01-03,営業,通常営業（時刻未確認）,https://www.ebista.com/banner/docs/65b53f2c79bc47e2d5f4b5933adefa431c50ae3a.pdf,2026-12-26,施設の公式
+431,osm-w581912257,梅の花の定食や うめまめ,2027-01-04,営業,通常営業（時刻未確認）,https://www.ebista.com/banner/docs/65b53f2c79bc47e2d5f4b5933adefa431c50ae3a.pdf,2026-12-26,施設の公式
+431,osm-w581912257,梅の花の定食や うめまめ,2027-01-05,営業,通常営業（時刻未確認）,https://www.ebista.com/banner/docs/65b53f2c79bc47e2d5f4b5933adefa431c50ae3a.pdf,2026-12-26,施設の公式
+431,osm-w581912257,梅の花の定食や うめまめ,2027-01-06,営業,通常営業（時刻未確認）,https://www.ebista.com/banner/docs/65b53f2c79bc47e2d5f4b5933adefa431c50ae3a.pdf,2026-12-26,施設の公式
+431,osm-w581912257,梅の花の定食や うめまめ,2027-01-07,営業,通常営業（時刻未確認）,https://www.ebista.com/banner/docs/65b53f2c79bc47e2d5f4b5933adefa431c50ae3a.pdf,2026-12-26,施設の公式
+432,osm-w581912257,大起水産 まぐろダイニング,2026-12-31,営業,11:00–18:00,https://www.ebista.com/banner/docs/65b53f2c79bc47e2d5f4b5933adefa431c50ae3a.pdf,2026-12-26,施設の公式
+432,osm-w581912257,大起水産 まぐろダイニング,2027-01-01,休み,,https://www.ebista.com/banner/docs/65b53f2c79bc47e2d5f4b5933adefa431c50ae3a.pdf,2026-12-26,施設の公式
+432,osm-w581912257,大起水産 まぐろダイニング,2027-01-02,営業,通常営業（時刻未確認）,https://www.ebista.com/banner/docs/65b53f2c79bc47e2d5f4b5933adefa431c50ae3a.pdf,2026-12-26,施設の公式
+432,osm-w581912257,大起水産 まぐろダイニング,2027-01-03,営業,通常営業（時刻未確認）,https://www.ebista.com/banner/docs/65b53f2c79bc47e2d5f4b5933adefa431c50ae3a.pdf,2026-12-26,施設の公式
+432,osm-w581912257,大起水産 まぐろダイニング,2027-01-04,営業,通常営業（時刻未確認）,https://www.ebista.com/banner/docs/65b53f2c79bc47e2d5f4b5933adefa431c50ae3a.pdf,2026-12-26,施設の公式
+432,osm-w581912257,大起水産 まぐろダイニング,2027-01-05,営業,通常営業（時刻未確認）,https://www.ebista.com/banner/docs/65b53f2c79bc47e2d5f4b5933adefa431c50ae3a.pdf,2026-12-26,施設の公式
+432,osm-w581912257,大起水産 まぐろダイニング,2027-01-06,営業,通常営業（時刻未確認）,https://www.ebista.com/banner/docs/65b53f2c79bc47e2d5f4b5933adefa431c50ae3a.pdf,2026-12-26,施設の公式
+432,osm-w581912257,大起水産 まぐろダイニング,2027-01-07,営業,通常営業（時刻未確認）,https://www.ebista.com/banner/docs/65b53f2c79bc47e2d5f4b5933adefa431c50ae3a.pdf,2026-12-26,施設の公式
+433,osm-w45779975,能古うどん製造所,2026-12-31,館の予定・店は未確認,,https://canalcity.co.jp/information/detail/66,2026-12-26,施設の公式
+433,osm-w45779975,能古うどん製造所,2027-01-01,館の予定・店は未確認,,https://canalcity.co.jp/information/detail/66,2026-12-26,施設の公式
+433,osm-w45779975,能古うどん製造所,2027-01-02,館の予定・店は未確認,,https://canalcity.co.jp/information/detail/66,2026-12-26,施設の公式
+433,osm-w45779975,能古うどん製造所,2027-01-03,館の予定・店は未確認,,https://canalcity.co.jp/information/detail/66,2026-12-26,施設の公式
+433,osm-w45779975,能古うどん製造所,2027-01-04,館の予定・店は未確認,,https://canalcity.co.jp/information/detail/66,2026-12-26,施設の公式
+433,osm-w45779975,能古うどん製造所,2027-01-05,館の予定・店は未確認,,https://canalcity.co.jp/information/detail/66,2026-12-26,施設の公式
+433,osm-w45779975,能古うどん製造所,2027-01-06,館の予定・店は未確認,,https://canalcity.co.jp/information/detail/66,2026-12-26,施設の公式
+433,osm-w45779975,能古うどん製造所,2027-01-07,館の予定・店は未確認,,https://canalcity.co.jp/information/detail/66,2026-12-26,施設の公式
+434,osm-w45779975,海鮮屋 はじめの一歩,2026-12-31,館の予定・店は未確認,,https://canalcity.co.jp/information/detail/66,2026-12-26,施設の公式
+434,osm-w45779975,海鮮屋 はじめの一歩,2027-01-01,館の予定・店は未確認,,https://canalcity.co.jp/information/detail/66,2026-12-26,施設の公式
+434,osm-w45779975,海鮮屋 はじめの一歩,2027-01-02,館の予定・店は未確認,,https://canalcity.co.jp/information/detail/66,2026-12-26,施設の公式
+434,osm-w45779975,海鮮屋 はじめの一歩,2027-01-03,館の予定・店は未確認,,https://canalcity.co.jp/information/detail/66,2026-12-26,施設の公式
+434,osm-w45779975,海鮮屋 はじめの一歩,2027-01-04,休み,,https://canalcity.co.jp/shop/detail/10600203?tenant_cd=10600203,2026-12-26,施設の公式
+434,osm-w45779975,海鮮屋 はじめの一歩,2027-01-05,館の予定・店は未確認,,https://canalcity.co.jp/information/detail/66,2026-12-26,施設の公式
+434,osm-w45779975,海鮮屋 はじめの一歩,2027-01-06,館の予定・店は未確認,,https://canalcity.co.jp/information/detail/66,2026-12-26,施設の公式
+434,osm-w45779975,海鮮屋 はじめの一歩,2027-01-07,館の予定・店は未確認,,https://canalcity.co.jp/information/detail/66,2026-12-26,施設の公式
+435,osm-w45779975,博多もつ鍋 一慶,2026-12-31,館の予定・店は未確認,,https://canalcity.co.jp/information/detail/66,2026-12-26,施設の公式
+435,osm-w45779975,博多もつ鍋 一慶,2027-01-01,営業,11:00–22:00（注文21:30まで）,https://canalcity.co.jp/shop/detail/10601301?tenant_cd=10601301,2026-12-26,施設の公式
+435,osm-w45779975,博多もつ鍋 一慶,2027-01-02,館の予定・店は未確認,,https://canalcity.co.jp/information/detail/66,2026-12-26,施設の公式
+435,osm-w45779975,博多もつ鍋 一慶,2027-01-03,館の予定・店は未確認,,https://canalcity.co.jp/information/detail/66,2026-12-26,施設の公式
+435,osm-w45779975,博多もつ鍋 一慶,2027-01-04,館の予定・店は未確認,,https://canalcity.co.jp/information/detail/66,2026-12-26,施設の公式
+435,osm-w45779975,博多もつ鍋 一慶,2027-01-05,館の予定・店は未確認,,https://canalcity.co.jp/information/detail/66,2026-12-26,施設の公式
+435,osm-w45779975,博多もつ鍋 一慶,2027-01-06,館の予定・店は未確認,,https://canalcity.co.jp/information/detail/66,2026-12-26,施設の公式
+435,osm-w45779975,博多もつ鍋 一慶,2027-01-07,館の予定・店は未確認,,https://canalcity.co.jp/information/detail/66,2026-12-26,施設の公式
+436,osm-w45779975,あまおう苺加工販売所 伊都きんぐ,2026-12-31,館の予定・店は未確認,,https://canalcity.co.jp/information/detail/66,2026-12-26,施設の公式
+436,osm-w45779975,あまおう苺加工販売所 伊都きんぐ,2027-01-01,館の予定・店は未確認,,https://canalcity.co.jp/information/detail/66,2026-12-26,施設の公式
+436,osm-w45779975,あまおう苺加工販売所 伊都きんぐ,2027-01-02,館の予定・店は未確認,,https://canalcity.co.jp/information/detail/66,2026-12-26,施設の公式
+436,osm-w45779975,あまおう苺加工販売所 伊都きんぐ,2027-01-03,館の予定・店は未確認,,https://canalcity.co.jp/information/detail/66,2026-12-26,施設の公式
+436,osm-w45779975,あまおう苺加工販売所 伊都きんぐ,2027-01-04,館の予定・店は未確認,,https://canalcity.co.jp/information/detail/66,2026-12-26,施設の公式
+436,osm-w45779975,あまおう苺加工販売所 伊都きんぐ,2027-01-05,館の予定・店は未確認,,https://canalcity.co.jp/information/detail/66,2026-12-26,施設の公式
+436,osm-w45779975,あまおう苺加工販売所 伊都きんぐ,2027-01-06,館の予定・店は未確認,,https://canalcity.co.jp/information/detail/66,2026-12-26,施設の公式
+436,osm-w45779975,あまおう苺加工販売所 伊都きんぐ,2027-01-07,館の予定・店は未確認,,https://canalcity.co.jp/information/detail/66,2026-12-26,施設の公式
+437,osm-w45779975,博多の味やまや(明太フランス専門店)/FLA-LAB,2026-12-31,館の予定・店は未確認,,https://canalcity.co.jp/information/detail/66,2026-12-26,施設の公式
+437,osm-w45779975,博多の味やまや(明太フランス専門店)/FLA-LAB,2027-01-01,館の予定・店は未確認,,https://canalcity.co.jp/information/detail/66,2026-12-26,施設の公式
+437,osm-w45779975,博多の味やまや(明太フランス専門店)/FLA-LAB,2027-01-02,館の予定・店は未確認,,https://canalcity.co.jp/information/detail/66,2026-12-26,施設の公式
+437,osm-w45779975,博多の味やまや(明太フランス専門店)/FLA-LAB,2027-01-03,館の予定・店は未確認,,https://canalcity.co.jp/information/detail/66,2026-12-26,施設の公式
+437,osm-w45779975,博多の味やまや(明太フランス専門店)/FLA-LAB,2027-01-04,館の予定・店は未確認,,https://canalcity.co.jp/information/detail/66,2026-12-26,施設の公式
+437,osm-w45779975,博多の味やまや(明太フランス専門店)/FLA-LAB,2027-01-05,館の予定・店は未確認,,https://canalcity.co.jp/information/detail/66,2026-12-26,施設の公式
+437,osm-w45779975,博多の味やまや(明太フランス専門店)/FLA-LAB,2027-01-06,館の予定・店は未確認,,https://canalcity.co.jp/information/detail/66,2026-12-26,施設の公式
+437,osm-w45779975,博多の味やまや(明太フランス専門店)/FLA-LAB,2027-01-07,館の予定・店は未確認,,https://canalcity.co.jp/information/detail/66,2026-12-26,施設の公式

@@ -25,6 +25,8 @@ const arg = (k, d) => { const i = process.argv.indexOf(k); return i > 0 ? proces
 const LANG = arg('--lang', 'en');
 const OUT = arg('--out', LANG);
 const PREVIEW = OUT !== LANG;
+// There is no live Simplified Chinese edition to link to yet.
+const LIVE_LANG = PREVIEW && LANG === 'zh-cn' ? 'zh' : LANG;
 // トップの最初の画面の案(2026-11-28 グルメを前に出す):--hero a(実写:神社と名物のセット)/ b(旅行者が名物を持つ絵)
 const ED = JSON.parse(fs.readFileSync(r('data/editions/' + LANG + '.json'), 'utf8'));
 const T = ED.t;
@@ -145,7 +147,7 @@ ${PREVIEW ? '<meta name="robots" content="noindex,nofollow">' : `<link rel="cano
 <link rel="stylesheet" href="${R}assets/css/edition.css">
 ${extra || ''}</head>
 <body class="en en-page ed ed-${LANG}">
-${PREVIEW ? `<p class="ed-preview">${esc(T.preview)} · <a href="${R}${LANG}/">${esc(T.current)}</a></p>` : ''}
+${PREVIEW ? `<p class="ed-preview">${esc(T.preview)} · <a href="${R}${LIVE_LANG}/">${LIVE_LANG !== LANG ? '繁體中文網站' : esc(T.current)}</a></p>` : ''}
 <header class="ed-bar">
   <a class="ed-brand" href="${R}${OUT}/"><img src="${R}assets/img/flower-of-life-icon.svg" width="34" height="34" alt=""><span><b>${LANG === 'en' ? 'Japan Power <i>Spot</i> Journey' : esc(ED.siteName)}</b><small>${esc(T.byline)}</small></span></a>
   <nav class="ed-nav"><a href="${R}${OUT}/cities/">${esc(T.navCities)}</a><a href="${R}en/spots/">${esc(T.navAll)}</a><a href="${R}${OUT}/guide/">${esc(T.navGuide)}</a><a href="${R}${OUT}/my-list/">${esc(T.navList)} <span class="en-count" data-mylist-count></span></a></nav>
@@ -161,7 +163,7 @@ function foot(depth, scripts) {
 </footer>
 ${scripts || `<script src="${R}en/mylist.js"></script>
 <script src="${R}assets/js/photos.js"></script>`}
-<script src="${R}assets/js/edition/ui.js"></script>
+${depth===1?'<script defer src="../site-click.js"></script>\n':''}<script src="${R}assets/js/edition/ui.js"></script>
 <script src="${R}assets/js/pwa.js" defer></script>
 </body>
 </html>
@@ -317,7 +319,7 @@ function foodSection(c, depth) {
     <h2 class="ed-h2">${esc(fill(T.foodH, { pref: prefName }))}</h2>
     <p class="ed-sub">${esc(T.foodSub)}</p>
     <ul class="ed-foods">${items}</ul>
-    <p class="ed-more ed-more-d"><a href="${up(depth)}${LANG}/ranking.html">${esc(T.foodMore)}</a></p>
+    <p class="ed-more ed-more-d"><a href="${up(depth)}${LIVE_LANG}/ranking.html">${esc(T.foodMore)}</a></p>
     ${credits.length ? `<p class="ed-credits">${({ ko: '사진', zh: '照片', 'zh-cn': '照片', es: 'Fotos' })[LANG] || 'Photos'} (Wikimedia Commons): ${credits.join(' · ')}</p>` : ''}
   </section>`;
 }
@@ -325,7 +327,7 @@ function miniCards(depth, base) {
   return `<section class="ed-sec ed-row3">
     <a class="ed-mini" href="${base}guide/">${ICON.torii}<span>${T.miniGuide}</span></a>
     <a class="ed-mini" href="${base}plan/">${ICON.cal}<span>${T.miniPlan}</span></a>
-    <a class="ed-mini" href="${up(depth)}${LANG}/gourmet.html">${ICON.bowl}<span>${T.miniFood}</span></a>
+    <a class="ed-mini" href="${up(depth)}${LIVE_LANG}/gourmet.html">${ICON.bowl}<span>${T.miniFood}</span></a>
   </section>`;
 }
 
@@ -363,7 +365,10 @@ function fixLinks(html) {
 }
 function appScripts(depth) {
   const R = up(depth);
-  const tail = TOP.slice(TOP.indexOf('<script src="https://unpkg.com/leaflet'), TOP.indexOf('<script src="../assets/js/pwa.js"'));
+  let tail = TOP.slice(TOP.indexOf('<script src="https://unpkg.com/leaflet'), TOP.indexOf('<script src="../assets/js/pwa.js"'));
+  if (PREVIEW && LANG === 'en') {
+    tail = tail.replace(/src="(i18n-en|pool-en|mylist)\.js/g, 'src="../en/$1.js');
+  }
   return tail.replace(/src="(?!https?:)([^"]+)"/g, 'src="../$1"')
     .replace(/src="\.\.\/i18n\.js/, 'src="' + R + LANG + '/i18n.js')   // 言語ごとの訳(ko/i18n.js など)。確認用の ko-next/ からも読めるように
     .replace(/src="[^"]*app-en\.js(\?v=[^"]*)?"/, 'src="' + R + 'assets/js/edition/app.js"');
@@ -375,6 +380,7 @@ function toolPage({ rel, title, desc, crumb, ids }) {
   return head({ title: title + ' | ' + ED.siteName, desc, canon: OUT + '/' + rel + '/', depth, extra: LEAFLET_CSS }) + `
 <main class="en-main ed-main ed-tool">
   <nav class="ed-crumbs ed-crumbs-d"><a href="../">${esc(T.home)}</a> › ${esc(crumb)}</nav>
+  <h1 class="sr-only">${esc(crumb)}</h1>
 ${body}
 </main>
 ` + foot(depth, appScripts(depth));
@@ -389,7 +395,8 @@ function guidePage() {
   return head({ title: T.guideTitle + ' | ' + ED.siteName, desc: T.guideDesc, canon: OUT + '/guide/', depth }) + `
 <main class="en-main ed-main ed-tool">
   <nav class="ed-crumbs ed-crumbs-d"><a href="../">${esc(T.home)}</a> › ${esc(T.guideCrumb)}</nav>
-  <section class="panel" id="manners"><h1>${esc(T.guideH1)}</h1>${body}</section>
+  <section class="panel" id="manners"><h1>${esc(T.guideH1)}</h1>
+  <h2 class="sr-only">${esc(T.guideCrumb)}</h2>${body}</section>
 </main>
 ` + foot(depth);
 }
@@ -418,7 +425,7 @@ function biteCardList(items, depth) {
     const sp = SPOTS.find((s) => s.wikidata === m.q[0]);
     const ph = bitePhotoSrc(m, depth);
     const tx = biteTx(m);
-    return `<li><a class="ed-bitecard" href="${biteHrefD(m.q[0], depth)}">${ph ? `<span class="ed-bitecard-img" style="background-image:url('${esc(ph.src)}')">${ph.ai ? `<i class="ed-ai-badge">${esc(BT('biteAi', 'AI illustration'))}</i>` : ''}</span>` : `<span class="ed-bitecard-img ed-bitecard-noimg" lang="ja">${esc(m.ja)}</span>`}
+    return `<li><a class="ed-bitecard" href="${biteHrefD(m.q[0], depth)}">${ph ? `<span class="ed-bitecard-img"><img alt="" loading="lazy" decoding="async" style="display:block;width:100%;height:100%;object-fit:cover" src="${esc(ph.src)}">${ph.ai ? `<i class="ed-ai-badge">${esc(BT('biteAi', 'AI illustration'))}</i>` : ''}</span>` : `<span class="ed-bitecard-img ed-bitecard-noimg" lang="ja">${esc(m.ja)}</span>`}
       <span class="ed-bitecard-t"><small data-label="${sp.wikidata}">${esc(sp.en)}</small><b>${esc(tx.name)}</b><small>${esc(tx.shop)}${m.since ? ' · ' + esc(fill(BT('biteSince', 'since {y}'), { y: m.since })) : ''}</small></span></a></li>`;
   }).join('\n');
 }
@@ -510,7 +517,7 @@ ${hero || `<header class="ed-hero">
     <p class="ed-more"><a href="cities/">${esc(fill(T.allCities, { n: cityCfg.length }))}</a></p>
   </section>
   ${miniCards(depth, '')}
-  <section class="ed-akki" aria-labelledby="h-guide">
+${LANG === 'en' ? fs.readFileSync(r('data/editions/official-guides-en.html'), 'utf8') : ''}  <section class="ed-akki" aria-labelledby="h-guide">
     <img src="../en/img/akki-240.jpg" srcset="../en/img/akki-240.jpg 1x, ../en/img/akki-480.jpg 2x" width="96" height="96" alt="${esc(T.akkiAlt)}" loading="lazy" decoding="async">
     <div>
       <h2 id="h-guide">${esc(T.akkiH)}</h2>
@@ -518,7 +525,7 @@ ${hero || `<header class="ed-hero">
       <p>${T.akkiLinks}</p>
     </div>
   </section>
-  ${heroCredits || cardCredits ? heroCredits + cardCredits + '\n  ' : ''}<p class="ed-credits" data-credits hidden></p>
+  ${LANG === 'en' ? '<link rel="stylesheet" href="../assets/css/store-tile.css">\n  <script src="../assets/js/store-tile.js" defer></script>\n  ' : ''}${heroCredits || cardCredits ? heroCredits + cardCredits + '\n  ' : ''}<p class="ed-credits" data-credits hidden></p>
 </main>
 ` + foot(depth);
 }

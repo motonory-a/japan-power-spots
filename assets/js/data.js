@@ -150,7 +150,7 @@
   }
 
   /* ---------- 追加データ（後から読み込む） ---------- */
-  var listeners = [], loadedParts = 0, extraPromise = null;
+  var listeners = [], completed = new Set(), loadedParts = 0, extraPromise = null;
 
   // 追加データのファイルから呼ばれる。ALL_SPOTS に同じ配列のまま追加する
   function addRows(rows) {
@@ -170,17 +170,48 @@
   function onExtraProgress(fn) { listeners.push(fn); }
 
   // 追加データを順番に読み込む。すべて終わると解決する Promise を返す
+  // Replace the preview in place. Search, links and diagnosis share one request.
   function loadExtras() {
+    if (!root.HOME_PREVIEW || root.HOME_PREVIEW.expanded) return loadParts();
+    if (!root.HOME_PREVIEW.request) {
+      root.HOME_PREVIEW.request = new Promise(function (resolve) {
+        var script = document.createElement('script');
+        script.src = 'data/spots-osm.js?v=3.23.0';
+        script.onerror = function () {
+          root.HOME_PREVIEW.request = null;
+          listeners.forEach(function (f) { f(0, 1, true); });
+          resolve({ loaded: 0, total: 1 });
+        };
+        script.onload = function () {
+          if (root.SPOTS_OSM.length !== root.SPOTS_OSM_META.count) return script.onerror();
+          root.HOME_PREVIEW.expanded = true;
+          root.ALL_SPOTS.length = 0;
+          build().forEach(function (s) { root.ALL_SPOTS.push(s); });
+          loadParts().then(resolve);
+        };
+        document.body.appendChild(script);
+      });
+    }
+    return root.HOME_PREVIEW.request;
+  }
+
+  function loadParts() {
     if (extraPromise) return extraPromise;
     var parts = ((root.SPOTS_OSM_META || {}).extraParts) || [];
     extraPromise = new Promise(function (resolve) {
       var i = 0;
       function next() {
-        if (i >= parts.length) { resolve({ loaded: loadedParts, total: parts.length }); return; }
+        while (i < parts.length && completed.has(parts[i])) i++;
+        if (i >= parts.length) {
+          if (loadedParts < parts.length && root.HOME_PREVIEW) {
+            root.HOME_PREVIEW.request = extraPromise = null;
+            listeners.forEach(function (f) { f(loadedParts, parts.length, true); });
+          }
+          resolve({ loaded: loadedParts, total: parts.length }); return; }
         var sc = document.createElement('script');
         sc.src = parts[i++];
         sc.async = true;
-        sc.onload = function () { loadedParts++; listeners.forEach(function (f) { f(loadedParts, parts.length); }); next(); };
+        sc.onload = function () { completed.add(parts[i-1]); loadedParts++; listeners.forEach(function (f) { f(loadedParts, parts.length); }); next(); };
         sc.onerror = function () { listeners.forEach(function (f) { f(loadedParts, parts.length, true); }); next(); };
         document.body.appendChild(sc);
       }
