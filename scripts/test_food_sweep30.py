@@ -15,6 +15,21 @@ for num, name, message in csv.reader((src/'visit.csv').open()):
         assert 'visit' not in shops[int(num)] and shops[int(num)]['review']
         continue
     assert shops[int(num)]['name'] == name and shops[int(num)]['visit'] == message
+changes = {}
+for patch in ['lang74','clarify92']:
+    for line in (src/'reviews'/(patch+'.jsonl')).read_text().splitlines():
+        row = json.loads(line)
+        if patch == 'lang74':
+            _,lang,key = row['path'].split('.')
+        else:
+            lang,key = row['lang'],row['field']
+        k = row['no'],lang,key
+        start,previous = changes.get(k,(row['before'],row['before']))
+        assert previous == row['before'], k
+        changes[k] = start,row['after']
+for (n,lang,key),(_,after) in changes.items():
+    dest = shops[n] if lang=='ja' else shops[n]['world'][lang]
+    assert dest[key] == after,(n,lang,key)
 for path in (src/'world').glob('*.jsonl'):
     for line in path.read_text().splitlines():
         row = json.loads(line)
@@ -32,7 +47,8 @@ for path in (src/'world').glob('*.jsonl'):
                 if (n in (94,126,127,412) and key=='note') or (n==126 and key=='description'):
                     assert key not in dest and 'regularNote' not in dest
                     continue
-                assert row['fields'][key] == dest.get(key, dest.get('regularNote')), (n, path, key)
+                start,expected = changes.get((n,row['lang'].replace('zh-Hant','zh'),key), (row['fields'][key],row['fields'][key]))
+                assert row['fields'][key] == start and expected == dest.get(key, dest.get('regularNote')), (n,path,key)
 
 def check(n, words):
     for lang, need in zip(('ja','en','zh','ko','fr','es'), words, strict=True):

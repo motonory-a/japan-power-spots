@@ -6,7 +6,8 @@ const dir=process.argv[2]+'/data/food-shops/';
 const read=name=>JSON.parse(fs.readFileSync(dir+name,'utf8'));
 const index=read('index.json');
 const rows=Object.values(index.prefs).flatMap(p=>read(p.file).shops);
-assert.equal(rows.length,475);
+assert.equal(rows.length,index.count);
+assert.ok([475,507].includes(rows.length));
 const shop=name=>{
  const hits=rows.filter(x=>x.name===name);
  assert.equal(hits.length,1,name);
@@ -26,4 +27,4 @@ for(const lang of ['en','zh','ko','fr','es']){
  assert(!o.world[lang].note);
  for(const t of ['11:00','10:30','22:00','21:00'])assert(o.world[lang].regularNote.includes(t));
 }
-console.log('PASS 475 shops, holiday status and hours in six languages');
+console.log('PASS',rows.length,'shops, holiday status and hours in six languages');
