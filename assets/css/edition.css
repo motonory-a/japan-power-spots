@@ -225,7 +225,7 @@
 .ed-near-pics:has(figure:only-child){grid-template-columns:1fr}
 .ed-near-pic{margin:0;position:relative}
 .ed-near-pic img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:10px;display:block}
-.ed-near-pic figcaption{font-size:11px;color:#8a7a66;line-height:1.35;margin-top:3px}
+.ed-near-pic figcaption{font-size:11px;color:#746350;line-height:1.35;margin-top:3px}
 .ed-near-pic figcaption a{color:inherit}
 .ed-near-pic .ed-ai-badge{top:6px;bottom:auto}
 .ed-near-spot{margin:18px 0 8px;font-size:17px}.ed-near-spot a{color:inherit}
@@ -250,3 +250,7 @@
 .ed-en .en-leg label,.ed-en .en-plan-top label{max-width:100%;min-width:0}
 .ed-en .ed-spot,.ed-en .ed-chip{min-width:0;overflow-wrap:anywhere}
 .ed-en .ed-akki>div{min-width:0;overflow-wrap:anywhere}
+@media(max-width:390px){
+  .ed-es .ed-brand span{min-width:0;overflow-wrap:anywhere}
+  .ed-es .ed-brand b,.ed-es .ed-brand small{white-space:normal}
+}

@@ -153,7 +153,7 @@ await check('A 期間中の全店×前後を含む12日×6言語:日別表に無
         if (want ? !x.title.startsWith(want) : /^今日は/.test(x.title)) bad.push(day + ' 昼の一覧の見出し ' + s.name + ' ' + x.title);
       }
       const held = ['三峯神社 興雲閣（昼会席）','休暇村能登千里浜 レストラン日本海'];
-      assert.equal(new Set(rows.map(r => r.key)).size + held.length,422);
+      assert.equal(new Set(rows.map(r => r.key)).size + held.length,509);
       for (const name of held) assert(!rows.some(r => r.name === name), name);
       assert.equal(rows.length,shops.length,day + ' 全店を開けていない');
       for (const r of rows) {
@@ -356,4 +356,3 @@ await browser.close();
 server.close();
 console.log(runs + '件合格',failed.length + '件不合格',failed.join(' / '));
 process.exit(failed.length ? 1 : 0);
-

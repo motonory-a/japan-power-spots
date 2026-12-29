@@ -8,6 +8,44 @@
   var cfg = APP_CONFIG, D = Diagnosis;
   var SPOTS_ALL = window.ALL_SPOTS || SPOTS;
   var PAGE = 20;
+  var fetching, mapPromise, lastMap, ranking;
+  function requestAll() {
+    if (extrasReady || fetching) return fetching || Promise.resolve();
+    $('load-status').textContent = '（追加データを読み込み中…）';
+    fetching = SpotData.loadExtras().then(function (result) {
+      fetching = null;
+      extrasReady = result.loaded === result.total;
+      if (extrasReady) $('load-status').textContent = '';
+      $('spot-total').textContent = SPOTS_ALL.length.toLocaleString();
+      search();
+    });
+    return fetching;
+  }
+  if (window.HOME_PREVIEW) HOME_PREVIEW.expand = requestAll;
+  function ensureMap() {
+    if (!window.loadHomeMap) return Promise.resolve();
+    if (!mapPromise) mapPromise = loadHomeMap().then(function (ok) {
+      if (!ok) {
+        mapPromise = null;
+        $('show-map').textContent = '地図を読み込めませんでした。通信環境を確認して再読み込みしてください。';
+        return;
+      }
+      $('show-map').remove();
+      SpotMap.init('map');
+      window.addEventListener('resize', SpotMap.invalidate);
+      if (lastMap) SpotMap.showSpots.apply(null, lastMap);
+      if (ranking) SpotMap.showRanking.apply(null, ranking);
+    });
+    return mapPromise;
+  }
+  window.whenNearHome = function (node, fn) {
+    if (!window.HOME_PREVIEW || !window.IntersectionObserver) return fn();
+    var io = new IntersectionObserver(function (entries) {
+      if (!node.isConnected) return io.disconnect();
+      if (entries.some(function (e) { return e.isIntersecting; })) { io.disconnect(); fn(); }
+    }, {rootMargin: '320px'});
+    io.observe(node);
+  };
   var $ = function (id) { return document.getElementById(id); };
 
   function el(tag, cls, text) {
@@ -58,7 +96,7 @@
 
   function goMap(s) {
     $('map-panel').scrollIntoView({ behavior: 'smooth', block: 'start' });
-    setTimeout(function () { SpotMap.focus(s); }, 350);
+    ensureMap().then(function () { SpotMap.focus(s); });
   }
 
   function actions(s, modeKey, origin) {
@@ -89,7 +127,7 @@
     var objTags = s.wishes.filter(function (w) { return !s.wishesInferred || s.wishesInferred.indexOf(w) === -1; });
     if (objTags.length) card.append(el('p', 'small', '特徴：' + objTags.join('・')));
     if (s.wishesInferred && s.wishesInferred.length) card.append(el('p', 'small', 'ご利益：' + s.wishesInferred.join('・')));
-    if (window.Nearby) { var stl = el('p', 'small station-line'); card.append(stl); Nearby.station(stl, s, 'ja'); }
+    if (window.Nearby) { var stl = el('p', 'small station-line'); card.append(stl); window.whenNearHome(stl, function () { Nearby.station(stl, s, 'ja'); }); }
     var meib = window.Food ? Food.meibutsu(s.prefecture) : [];
     if (meib.length) card.append(el('p', 'small food-line', 'せっかくなら味わいたい' + s.prefecture.replace(/[都府県]$/, '') + 'の名物：' + meib.join('・')));
     if (window.Collection) card.append(Collection.buttons(s));
@@ -286,7 +324,7 @@
     });
 
     // 検索の種類はデータから自動生成
-    Array.from(new Set(SPOTS_ALL.map(function (s) { return s.category; }))).forEach(function (c) {
+    (window.HOME_PREVIEW ? HOME_PREVIEW.categories : Array.from(new Set(SPOTS_ALL.map(function (s) { return s.category; })))).forEach(function (c) {
       var o = el('option', null, c); o.value = c; $('category').append(o);
     });
 
@@ -459,8 +497,15 @@
       var label = Array.from(btn.childNodes).map(function (n) { return n.cloneNode(true); });
       btn.textContent = '全国のデータを読み込み中…';
       var done = false;
-      var go = function () { if (done) return; done = true; btn.disabled = false; btn.replaceChildren.apply(btn, label); runDiagnose(); };
-      SpotData.loadExtras().then(go);
+      var go = function () {
+        if (done) return;
+        done = true;
+        btn.disabled = false;
+        btn.replaceChildren.apply(btn, label);
+        if (window.HOME_PREVIEW && !HOME_PREVIEW.expanded) return showError(['（一部のデータを読み込めませんでした）']);
+        runDiagnose();
+      };
+      requestAll().then(go);
       setTimeout(go, 15000); // 読み込みが遅いときは、読めた分で診断する
       return;
     }
@@ -789,7 +834,8 @@
     renderOuting(shown[0] && shown[0].fortune && shown[0].fortune.tier === 0 ? null : shown[0], { foodSpot: shown[0], tripDate: tripDate, mode: mode, modeKey: modeKey, origin: origin, stars: [person].concat(members.map(function (m) { return m.stars; })) });
     $('diagnosis').hidden = false;
     if (window.SpotPhotos) SpotPhotos.attach(photoCards);
-    SpotMap.showRanking(shown, origin);
+    ranking = [shown, origin];
+    ensureMap().then(function () { SpotMap.showRanking(shown, origin); });
     $('diagnosis').scrollIntoView({ behavior: 'smooth', block: 'start' });
     if (window.track) track('result_view', { count: shown.length });
   }
@@ -808,7 +854,7 @@
       nearOrigin = { lat: pos.coords.latitude, lon: pos.coords.longitude, r: Number($('near-radius').value) };
       $('near-stop').hidden = false;
       search();
-      msg.textContent = '現在地から' + nearOrigin.r + 'km以内のスポット：' + searchResult.length.toLocaleString() + '件';
+      msg.textContent = '現在地から' + nearOrigin.r + 'km以内のスポット：' + visibleCount().toLocaleString() + '件';
       $('h-results').scrollIntoView({ behavior: 'smooth', block: 'start' });
     }, function (err) {
       $('near-start').disabled = false;
@@ -835,12 +881,22 @@
     });
     if (window.SpotPhotos && searchTouched) SpotPhotos.attach(photoCards);
     shownCount = Math.min(searchResult.length, shownCount + PAGE);
-    if (shownCount < searchResult.length) {
-      var b = el('button', 'btn-sub more', 'さらに表示（残り' + (searchResult.length - shownCount) + '件）');
+    var total = visibleCount();
+    if (shownCount < total) {
+      var b = el('button', 'btn-sub more', 'さらに表示（残り' + (total - shownCount) + '件）');
       b.type = 'button'; b.id = 'more-results';
-      b.addEventListener('click', renderMore);
+      b.addEventListener('click', function () {
+        if (extrasReady) return renderMore();
+        b.disabled = true;
+        requestAll().then(renderMore);
+      });
       out.append(b);
     }
+  }
+  function visibleCount() {
+    return window.HOME_PREVIEW && !extrasReady && !nearOrigin && !$('keyword').value.trim() &&
+      !$('pref').value && !$('category').value && !$('search-wish').value && !$('only-verified').checked
+      ? HOME_PREVIEW.total : searchResult.length;
   }
   function search() {
     var q = $('keyword').value.trim().toLowerCase();
@@ -862,7 +918,7 @@
       var text = s._text || (s._text = [s.name, s.prefecture, s.municipality, s.description, s.wishes.join(' ')].join(' ').toLowerCase());
       return text.indexOf(q) !== -1;
     }).sort(nearOrigin ? function (a, b) { return a._near - b._near; } : function (a, b) { return ((b.featured ? 1000 : 0) + (b.fame || 0)) - ((a.featured ? 1000 : 0) + (a.fame || 0)); });
-    $('count').textContent = '（' + searchResult.length.toLocaleString() + '件）';
+    $('count').textContent = '（' + visibleCount().toLocaleString() + '件）';
     var out = $('results');
     out.replaceChildren();
     shownCount = 0;
@@ -874,6 +930,10 @@
     if (onMap.length > 20000) onMap = onMap.slice(0, 20000);
     $('map-note').textContent = filtered ? (onMap.length < searchResult.length ? '地図には知名度の高い順に' + onMap.length.toLocaleString() + '件を表示しています。' : '')
       : '地図には知名度の高い' + onMap.length.toLocaleString() + '件を表示しています。種類や地域で絞り込むと、すべてのスポットを表示します。';
+    lastMap = [onMap, filtered];
+    if (window.HOME_PREVIEW && !filtered && !extrasReady)
+      $('map-note').textContent = $('map-note').textContent.replace(onMap.length.toLocaleString(), HOME_PREVIEW.main.toLocaleString());
+    if (filtered) ensureMap();
     SpotMap.showSpots(onMap, filtered);
   }
   var searchTimer = null, searchTouched = false;
@@ -884,7 +944,7 @@
     $('version').textContent = 'v' + cfg.version;
     if (cfg.reportForms && cfg.reportForms.add) $('report-add').href = cfg.reportForms.add; else $('report-panel').hidden = true;
     $('spot-total').textContent = SPOTS_ALL.length.toLocaleString();
-    var mapOk = SpotMap.init('map');
+    var mapOk = !window.loadHomeMap && SpotMap.init('map');
     setupForm();
     OriginPicker.init({ config: cfg, prefLookup: function () { return prefByName($('home').value); } });
     $('home').addEventListener('change', OriginPicker.prefChanged);
@@ -914,19 +974,21 @@
     search();
     if (mapOk) window.addEventListener('resize', SpotMap.invalidate);
     if (window.SpotData && SpotData.loadExtras && (window.SPOTS_OSM_META || {}).extraParts && SPOTS_OSM_META.extraParts.length) {
-      var total = SPOTS_OSM_META.total || SPOTS_ALL.length;
-      $('spot-total').textContent = '約' + (Math.round(total / 1000) * 1000).toLocaleString();
-      $('load-status').textContent = '（追加データを読み込み中…）';
+      if (window.HOME_PREVIEW) {
+        $('spot-total').textContent = HOME_PREVIEW.total.toLocaleString();
+        var panel = $('keyword').closest('section');
+        ['focusin','click','input','change'].forEach(function (event) {
+          panel.addEventListener(event, requestAll);
+        });
+        $('show-map').addEventListener('click', function () { ensureMap(); requestAll(); });
+        if (/^#spot=/.test(location.hash)) requestAll();
+        window.addEventListener('hashchange', function () {
+          if (/^#spot=/.test(location.hash)) requestAll();
+        });
+      } else setTimeout(requestAll, 300);
       SpotData.onExtraProgress(function (n, all, err) {
         $('load-status').textContent = err ? '（一部のデータを読み込めませんでした）' : (n < all ? '（追加データを読み込み中… ' + n + '/' + all + '）' : '');
       });
-      setTimeout(function () {
-        SpotData.loadExtras().then(function () {
-          extrasReady = true;
-          $('spot-total').textContent = SPOTS_ALL.length.toLocaleString();
-          search();
-        });
-      }, 300);
     } else {
       extrasReady = true;
     }

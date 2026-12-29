@@ -34,3 +34,23 @@ test('FOOD-LANG-92 店と翻訳を取り違えず、正月の折りたたみで�
       assert(records.some(r=>r.no===n && r.lang===k && r.field==='note' && r.after!==r.before));
   }
 });
+
+test('統合版では日別の撤回と注文締切の保留を優先する', () => {
+  const one = name => {
+    const found = shops.filter(s => s.name === name);
+    assert.equal(found.length, 1, name);
+    return found[0];
+  };
+  const tuna = one('本まぐろ鷹島宮崎店');
+  assert.equal(tuna.hours, '11:00～21:00');
+  for (const d of ['2026-12-29','2026-12-30','2027-01-02','2027-01-03'])
+    assert.deepEqual(tuna.days[d], [1,'11:00–21:00']);
+  for (const lang of ['en','zh','ko','fr','es']) {
+    assert.doesNotMatch(tuna.world[lang].note, /20:00|20:30/);
+    assert.equal(tuna.world[lang].hours89, undefined);
+  }
+  const moon = one('ラズベリー ウィズ ムーンバー');
+  for (const d of ['02','03']) assert.equal(moon.days['2027-01-'+d], undefined);
+  for (const d of ['04','05','06','07']) assert.deepEqual(moon.days['2027-01-'+d], [2]);
+  assert.deepEqual(one('天ぷら 新宿つな八').days['2027-01-01'],[0]);
+});

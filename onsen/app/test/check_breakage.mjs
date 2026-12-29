@@ -30,7 +30,7 @@ const CASES = [
   ["データ:公式の一覧に無い場所を出典にすると不合格", "check_data.mjs", (d) => data(d, (j) => { fac(j, "fuji-yurari").source = "https://www.example-onsen-guide.com/yurari"; }), 1, /^NG  .*(sources\(公式の一覧\)に登録されていない)/m],
   ["データ:写真の項目を足すと不合格", "check_data.mjs", (d) => data(d, (j) => { fac(j, "kinosaki-ichinoyu").photo = "https://example.com/a.jpg"; }), 1, /^NG  .*(決まりに無い項目|画像)/m],
   ["データ:決まりに無い扱い(maybe)を入れると不合格", "check_data.mjs", (d) => data(d, (j) => { fac(j, "beppu-takegawara").tattoo = "maybe"; }), 1, /^NG  .*(タトゥーの扱いが不正)/m],
-  ["データ:未確認なのに「Tattoos are welcome」と書くと不合格", "check_data.mjs", (d) => data(d, (j) => { fac(j, "beppu-takegawara").note_en = "Tattoos are welcome."; }), 1, /^NG  .*(未確認なのに)/m],
+  ["データ:未確認なのに「Tattoos are welcome」と書くと不合格", "check_data.mjs", (d) => data(d, (j) => { fac(j, "beppu-takegawara").tattoo = "unverified"; fac(j, "beppu-takegawara").note_en = "Tattoos are welcome."; }), 1, /^NG  .*(未確認なのに)/m],
   ["データ:公式ページを丸写しのような長文にすると不合格", "check_data.mjs", (d) => data(d, (j) => { fac(j, "tokyo-koganeyu").note_en = "x".repeat(300); }), 1, /^NG  .*(長すぎる)/m],
   ["表示:「未確認」を OK として見せる改造をすると不合格", "check_status.mjs", (d) => edit(A(d, "src/status.js"), (s) => s.replace('unverified: { key: "statusUnverified", color: "#616161", icon: "?" }', 'unverified: { key: "statusOk", color: "#2E7D32", icon: "✓" }')), 1, /^NG  .*(「未確認」は OK の表示にならない)/m],
   ["表示:知らない値を OK 扱いにすると不合格", "check_status.mjs", (d) => edit(A(d, "src/status.js"), (s) => s.replace(": STATUS.unverified);", ": STATUS.ok);")), 1, /^NG  .*(知らない値)/m],
