@@ -82,6 +82,7 @@ def render(lang, num, articles, ui):
         for i, (n, row) in enumerate(articles.items(), 1):
             sections.append(f'<li><a href="2027-{n}.html"><span>{i:02}</span>{escape(row[0])}</a></li>')
         sections.append('</ol>')
+        sections.append(f'<aside><b>{ui["setsubun"]}</b>{ui["rites"]}</aside>')
     title, intro = escape(title), escape(intro)
     home = root + FOLDERS[lang]
     nav = f'<a href="{home}">{ui["site"]}</a><a href="./">{ui["back"]}</a>'

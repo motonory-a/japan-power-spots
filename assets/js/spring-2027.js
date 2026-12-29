@@ -34,8 +34,8 @@
     [30,"和歌山・紀三井寺","節分・大豆まき","2027-02-03","2027-02-03","https://www.wakayama-kanko.or.jp/events/detail_3121.html"],
     [31,"大阪・堂島薬師堂","節分お水汲み祭り","2027-02-03","2027-02-03","https://www.kita-shinchi.org/omizukumi.html"],
     [32,"東京・目黒 大圓寺","星祭節分会（要予約、1月末締切）","2027-02-03","2027-02-03","https://meguro-daienji.com/schedule/%E7%AF%80%E5%88%86%E4%BC%9A/"],
-    [33,"奈良・帯解寺","節分星祭","2027-02-03","2027-02-03","https://obitokedera.or.jp/gyouji/id270/"],
-    [34,"広島・観現寺","節分開運星祭法要","2027-02-03","2027-02-03","https://kangenji.com/kangenji-setsubun2027/"],
+    // 33 帯解寺の節分星祭は僧侶のみ。参加一覧の番号は詰めない。
+    [34,"広島・観現寺","節分開運星祭法要（堂内での法要。屋外の節分護摩は中止）","2027-02-03","2027-02-03","https://kangenji.com/kangenji-setsubun2027/"],
     [35,"山口・防府天満宮","梅まつり","2027-02-21","2027-03-07","https://yamaguchi-tourism.jp/event/detail_17459.html"],
     [36,"福岡・綱敷天満宮","しいだ梅祭り（天神市は2/20・21）","2027-02-10","2027-03-10","https://www.crossroadfukuoka.jp/event/13571"],
     [37,"京都・北野天満宮","梅花祭","2027-02-25","2027-02-25","https://ja.kyoto.travel/event/single.php?event_id=2595"],
