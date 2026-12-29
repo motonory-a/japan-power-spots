@@ -166,3 +166,7 @@
 @media (max-width:350px){.pf-top{gap:10px}.pf-art{width:88px;height:84px}.pf-art img{width:84px}.pf .pf-pill{padding:0 10px}}
 @media (forced-colors:active){.pf .pf-seg button[aria-pressed=true],.pf .pf-tile[aria-pressed=true]{outline:3px solid Highlight}}
 @media print{.pf-head,.pf-tools,.pf-save{display:none!important}}
+
+.pf .pf-world{overflow-wrap:anywhere;line-height:1.6}
+.pf .pf-world .pf-shop,.pf .pf-food-info,.pf .pf-food-note{margin:6px 0 0}
+.pf .pf-food-note{font-weight:600}

@@ -247,7 +247,11 @@
     card.append(ui.actions(s, 'transit', null));
     body.append(card);
     body.append(el('p', 'note', '日付で選んだ日替わりのおすすめです。あなたの生年月日や出発地から見た吉方位とは関係ありません。参拝時間や立ち入りは、公式情報でご確認ください。'));
-    if (root.SpotPhotos) SpotPhotos.attach([{ el: card, spot: s }]);
+    if (root.SpotPhotos) {
+      var photo = function () { SpotPhotos.attach([{ el: card, spot: s }]); };
+      if (root.whenNearHome) root.whenNearHome(card, photo);
+      else photo();
+    }
 
     if (root.Share) {
       body.append(Share.box({ heading: '今日の聖地を紹介する', text: '今日の運命の聖地は「' + s.name + '」（' + s.prefecture + '）。毎日ちがう聖地に出会える『開運パワースポット巡り』' }));

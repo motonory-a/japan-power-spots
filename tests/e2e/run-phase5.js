@@ -64,6 +64,8 @@ async function route(page) {
     const shareHref = await page.getAttribute('#spot-detail .share-line', 'href');
     check('この聖地を紹介：#spot= 付きのリンク', decodeURIComponent(shareHref).includes('#spot='));
     await page.click('#spot-detail .detail-close');
+    // URLの #spot= は dialog の close イベント(少しあと)で消えるので、消えるまで待つ(CIで1回落ちた・12/27)
+    await page.waitForFunction(() => !document.getElementById('spot-detail').open && !location.hash, null, { timeout: 5000 }).catch(() => {});
     check('閉じると画面とURLの #spot= が消える', !(await page.$eval('#spot-detail', (d) => d.open)) && !(await page.evaluate(() => location.hash)));
 
     // カードの「くわしく見る」（公式情報のないスポット）
