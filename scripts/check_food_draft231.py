@@ -23,7 +23,7 @@ assert drafts[1]['name']=='赤福 宇治山田駅売店'
 assert all(len(s['source'])>=2 and s['tip'] for s in drafts[:2])
 drafts+=selected
 assert len({s['research_no'] for s in drafts}-{932,942,963})==len(drafts)==55
-original={key(r):r for f in Path(build.OUT).glob('??.json') for r in json.loads(f.read_text())['shops']}
+original={key(r):r for r in build.build(include_selected=False)[1]}
 names={norm(r['name']) for r in original.values()}
 for d in drafts:
     assert norm(d['name']) not in names and d['status']=='candidate'
@@ -34,7 +34,7 @@ with tempfile.TemporaryDirectory() as tmp:
     shutil.copytree(src,copy)
     build.SRC=str(copy)
     (copy/'simulated.jsonl').write_text(''.join(json.dumps(dict(r,status='ok'))+'\n' for r in drafts))
-    _,rows,_=build.build()
+    _,rows,_=build.build(include_selected=False)
     preview={key(r):r for r in rows}
     assert len(preview)==len(original)+55==475
     assert all(r==preview[k] for k,r in original.items())

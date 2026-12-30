@@ -1,4 +1,4 @@
-"""Check 50 non-published Japanese drafts against #77 without writing distribution files."""
+"""Check 50 selected Japanese drafts against the #77 baseline without writing distribution files."""
 import json, tempfile, shutil, sys, unicodedata, re
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -12,7 +12,7 @@ def norm(v):
 
 def main():
     source = Path(build.SRC)
-    current = {key(s): s for path in Path(build.OUT).glob('??.json') for s in json.loads(path.read_text())['shops']}
+    current = {key(r):r for r in build.build(include_selected=False)[1]}
     drafts = []
     for part in ['01-25','26-50']:
         data = [json.loads(line) for line in (source/'drafts'/'a186'/(part+'.jsonl')).read_text().splitlines()]
@@ -27,13 +27,13 @@ def main():
         assert not {'price','hours','closed','walk_min','days'} & s.keys()
         assert all('|' not in u and u.startswith('https://') for u in s['source'])
         names.add(norm(s['name']))
-    # Only in the disposable input tree. The production catalogue stays at 420.
+    # Only in the disposable input tree. Simulate the original batch separately.
     with tempfile.TemporaryDirectory() as tmp:
         copy = Path(tmp)/'food_shops'
         shutil.copytree(source,copy)
         build.SRC = str(copy)
         (copy/'A186.jsonl').write_text(''.join(json.dumps(dict(s,status='ok'),ensure_ascii=False)+'\n' for s in drafts))
-        _, rows, _ = build.build()
+        _, rows, _ = build.build(include_selected=False)
         preview = {key(s):s for s in rows}
         assert len(rows)==len(preview)==470
         assert all(preview[k]==r for k,r in current.items())

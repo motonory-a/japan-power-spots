@@ -425,7 +425,7 @@ function biteCardList(items, depth) {
     const sp = SPOTS.find((s) => s.wikidata === m.q[0]);
     const ph = bitePhotoSrc(m, depth);
     const tx = biteTx(m);
-    return `<li><a class="ed-bitecard" href="${biteHrefD(m.q[0], depth)}">${ph ? `<span class="ed-bitecard-img" style="background-image:url('${esc(ph.src)}')">${ph.ai ? `<i class="ed-ai-badge">${esc(BT('biteAi', 'AI illustration'))}</i>` : ''}</span>` : `<span class="ed-bitecard-img ed-bitecard-noimg" lang="ja">${esc(m.ja)}</span>`}
+    return `<li><a class="ed-bitecard" href="${biteHrefD(m.q[0], depth)}">${ph ? `<span class="ed-bitecard-img"><img alt="" loading="lazy" decoding="async" style="display:block;width:100%;height:100%;object-fit:cover" src="${esc(ph.src)}">${ph.ai ? `<i class="ed-ai-badge">${esc(BT('biteAi', 'AI illustration'))}</i>` : ''}</span>` : `<span class="ed-bitecard-img ed-bitecard-noimg" lang="ja">${esc(m.ja)}</span>`}
       <span class="ed-bitecard-t"><small data-label="${sp.wikidata}">${esc(sp.en)}</small><b>${esc(tx.name)}</b><small>${esc(tx.shop)}${m.since ? ' · ' + esc(fill(BT('biteSince', 'since {y}'), { y: m.since })) : ''}</small></span></a></li>`;
   }).join('\n');
 }
@@ -517,7 +517,7 @@ ${hero || `<header class="ed-hero">
     <p class="ed-more"><a href="cities/">${esc(fill(T.allCities, { n: cityCfg.length }))}</a></p>
   </section>
   ${miniCards(depth, '')}
-  <section class="ed-akki" aria-labelledby="h-guide">
+${LANG === 'en' ? fs.readFileSync(r('data/editions/official-guides-en.html'), 'utf8') : ''}  <section class="ed-akki" aria-labelledby="h-guide">
     <img src="../en/img/akki-240.jpg" srcset="../en/img/akki-240.jpg 1x, ../en/img/akki-480.jpg 2x" width="96" height="96" alt="${esc(T.akkiAlt)}" loading="lazy" decoding="async">
     <div>
       <h2 id="h-guide">${esc(T.akkiH)}</h2>
@@ -532,6 +532,11 @@ ${hero || `<header class="ed-hero">
 
 // ---------- 書き出し ----------
 function write(rel, html) {
+  if (rel === 'index.html' && OUT === LANG && ['en','fr','zh'].includes(LANG)) {
+    html = html.replace('<body class=', '<body data-home-flow class=');
+    // Keep a word boundary when the small-screen layout hides the forced line break.
+    if (LANG !== 'zh') html = html.replace(/(<a class="ed-door" [^\n]*?)<br>/g, '$1 <br>');
+  }
   if (OUT === LANG && ["en","zh","ko","es","fr"].includes(LANG)) {
     const fast = require("./fast-edition");
     if (rel === "index.html") html = fast.home(html);

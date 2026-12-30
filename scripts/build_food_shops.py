@@ -274,12 +274,20 @@ def is_far(r, listed):
     return r['spot_id'] + '|' + r['name'] in listed or r['name'] in RULES['far'] or '徒歩圏外' in text or str(r.get('tip') or '').startswith('足をのばして')
 
 
-def build(extra_locales=None):
+def build(*, include_selected=True):
+    extra_locales = {}
     today = (datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=9)).date().isoformat()
     errors, shops = [], {}
     listed, walk, gone, use = set(kept('far.json', [])), kept('walk.json', {}), kept('gone.json', {}), kept('use.json', {})
-    for path in sorted(glob.glob(os.path.join(SRC, '*.jsonl'))):
-        for n, r in lines(path):
+    sources = [(path, lines(path)) for path in sorted(glob.glob(os.path.join(SRC, '*.jsonl')))]
+    if include_selected:
+        from food_shops.approved450 import selected
+        accepted, extra_locales = selected(SRC)
+        from food_shops.selected727 import append_727
+        append_727(SRC, accepted, extra_locales)
+        sources.append(('approved450', enumerate((dict(r,status='ok') for r in accepted), 1)))
+    for path, records in sources:
+        for n, r in records:
             at = f'{os.path.basename(path)}:{n} {r.get("name")}'
             if r.get('status') != 'ok':
                 continue
@@ -350,6 +358,11 @@ def build(extra_locales=None):
     from food_shops.world_pack import apply
     apply(shops)
     for ident, translation in (extra_locales or {}).items():
+        if 'days' in translation:
+            # Retain other verified dates and their sources alongside the four closures.
+            base = shops[ident]
+            translation = {**translation, 'days': {**base.get('days', {}), **translation['days']},
+                           'days_source': list(dict.fromkeys(base.get('days_source', []) + translation['days_source']))}
         shops[ident].update(translation)
     rows = sorted(shops.values(), key=lambda r: (PREFS.index(r['pref']), r['spot_id'], r['name']))
     asked = sorted({r['spot_id'] for r in rows})

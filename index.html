@@ -119,12 +119,13 @@
  ]
 }
 </script>
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+<link id="leaflet-link" rel="stylesheet" data-href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@600;700&display=swap">
-<link rel="preload" as="image" media="(max-width:400px)" type="image/webp" href="assets/img/hero-800.webp">
-<link rel="preload" as="image" media="(min-width:401px)" type="image/webp" href="assets/img/hero-800.webp" imagesrcset="assets/img/hero-800.webp 800w, assets/img/hero-1200.webp 1200w, assets/img/hero-1672.webp 1672w" imagesizes="(max-width: 1240px) 100vw, 1240px">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@700&display=swap">
+<link rel="preload" as="image" fetchpriority="high" media="(max-width:400px)" type="image/webp" href="assets/img/hero-800.webp">
+<link rel="preload" as="image" fetchpriority="high" media="(min-width:401px)" type="image/webp" href="assets/img/hero-800.webp" imagesrcset="assets/img/hero-800.webp 800w, assets/img/hero-1200.webp 1200w, assets/img/hero-1672.webp 1672w" imagesizes="(max-width: 1240px) 100vw, 1240px">
+<link rel="preload" as="image" href="assets/img/flower-of-life-soft.svg">
 <link rel="stylesheet" href="assets/css/style.css?v=3.23.0">
 <link rel="manifest" href="manifest.webmanifest">
 <script type="application/ld+json">{
@@ -168,6 +169,14 @@
 #faq p{font-size:1em;margin:.2em 0 1em;line-height:1.8}
 #faq .faq-links{display:flex;flex-wrap:wrap;gap:.3rem 1.1rem;margin-top:1rem}
 #faq a{color:inherit;text-decoration:underline;text-underline-offset:.2em;padding:.35em 0}
+</style>
+<style>
+#spring-2027[hidden]{display:none}
+#spring-2027 summary{padding:14px 2px;font-weight:bold;cursor:pointer}
+#spring-2027 details{border-top:1px solid #88729755}
+#spring-2027 article{margin:0;padding:8px 0;overflow-wrap:anywhere}
+#spring-2027 article a{display:flex;align-items:center;min-height:44px;text-decoration:underline}
+#spring-2027 strong{font-size:.9em}
 </style>
 </head>
 <body>
@@ -283,7 +292,7 @@
           </details>
           <div id="origin-msg" class="origin-msg" role="status" hidden></div>
           <div id="origin-status" class="origin-status"></div>
-          <p class="note">「住所から探す」を押したときだけ、入力した住所の文字を国土地理院の住所検索へ送って位置を調べます。地図での指定と現在地は外部へ送りません。</p>
+          <p class="note">「住所から探す」または住所欄のEnterキーで検索すると、入力した住所を国土地理院に送ります。地図の読み込み先には表示範囲が伝わります。</p>
         </div>
       </fieldset>
 
@@ -316,7 +325,7 @@
         <button type="button" id="profile-clear-all" class="btn-text" hidden>保存した内容をすべて消す</button>
       </div>
       <div class="go-bar"><button type="submit" id="diagnose" class="btn-main btn-go"><span class="go-spark" aria-hidden="true">✦</span>おすすめスポットを診断する<span class="go-spark" aria-hidden="true">✦</span></button></div>
-      <p class="note">入力内容はこのページの中だけで計算に使い、サーバーへは送りません。「この端末に保存する」にチェックがあるときは、生年月日・出発地などをこの端末のブラウザの中にだけ保存します（この端末を共用する人には見えることがあります）。共用のパソコンではチェックを外してください。</p>
+      <p class="note">診断は端末内で計算します。住所検索を実行した場合は、検索する住所を国土地理院に送ります。「この端末に保存する」にチェックがあるときは、生年月日・出発地などをこの端末のブラウザの中にだけ保存します（この端末を共用する人には見えることがあります）。共用のパソコンではチェックを外してください。</p>
     </form>
   </section>
 
@@ -356,11 +365,18 @@
 
   <section class="panel"><h2><a href="season/">季節の神社とお寺を歩く 2027年</a></h2><p>初詣や花の見ごろ、祭りの行き方と混み合う時間を紹介します。</p></section>
 
+  <section class="panel" id="spring-2027" aria-labelledby="spring-title" hidden>
+    <h2 id="spring-title">この春の行事</h2>
+    <p class="note">2027年の行事を最終日まで掲載します。会場名を押すと公式案内が開きます。開催時刻や予約の要否、当日の変更はお出かけ前にご確認ください。花の見頃は天候で変わります。</p>
+    <div class="spring-events"></div>
+  </section>
+  <script defer src="assets/js/spring-2027.js"></script>
+
   <!-- 03-5b ご当地グルメ図鑑への入口 -->
   <section class="panel panel-gourmet" aria-label="ご当地グルメ図鑑">
-    <a class="gourmet-promo" href="gourmet.html" data-track="gourmet_open"><span class="gp-photos"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/0b/Kaisendon.jpg/250px-Kaisendon.jpg" alt="" loading="lazy" decoding="async"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/cd/Hitsumabushi1.jpg/250px-Hitsumabushi1.jpg" alt="" loading="lazy" decoding="async"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d3/Okonomiyaki_of_Hiroshima_02.jpg/250px-Okonomiyaki_of_Hiroshima_02.jpg" alt="" loading="lazy" decoding="async"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/0f/Taco_rice_-_Tokyo_area_-_November_9_2016_-_002.jpg/250px-Taco_rice_-_Tokyo_area_-_November_9_2016_-_002.jpg" alt="" loading="lazy" decoding="async"></span><span class="gp-text"><span class="gp-kicker">お参りのあとの、もうひとつの楽しみ</span><span class="gp-title">ご当地グルメ図鑑</span><span class="gp-sub">47都道府県・300品以上を写真で</span><span class="gp-cta">写真で見てみる</span></span></a>
+    <a class="gourmet-promo" href="gourmet.html" data-track="gourmet_open"><span class="gp-photos"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/0b/Kaisendon.jpg/250px-Kaisendon.jpg" alt="" loading="lazy" decoding="async"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/cd/Hitsumabushi1.jpg/250px-Hitsumabushi1.jpg" alt="" loading="lazy" decoding="async"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d3/Okonomiyaki_of_Hiroshima_02.jpg/250px-Okonomiyaki_of_Hiroshima_02.jpg" alt="" loading="lazy" decoding="async"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/0f/Taco_rice_-_Tokyo_area_-_November_9_2016_-_002.jpg/250px-Taco_rice_-_Tokyo_area_-_November_9_2016_-_002.jpg" alt="" loading="lazy" decoding="async"></span><span class="gp-text"><span class="gp-kicker">お参りのあとの、もうひとつの楽しみ</span><span class="gp-title">ご当地グルメ図鑑</span><span class="gp-sub">47都道府県の名物を写真やイメージ画像で</span><span class="gp-cta">図鑑を見る</span></span></a>
     <a class="gourmet-rank-link" href="food.html">参拝グルメを探す（聖地の近くで食べる店）→</a>
-    <a class="gourmet-rank-link" href="ranking.html" data-track="ranking_open">🏆 ご当地グルメランキング（県ごとの名物TOP5・お店ベスト3）→</a>
+    <a class="gourmet-rank-link" href="ranking.html" data-track="ranking_open">🏆 ご当地グルメランキング（都道府県別の名物と、エリア別のお店）→</a>
   </section>
 
   <!-- 03-7 モデルコース（assets/js/courses.js・data/model-courses.js） -->
@@ -399,7 +415,7 @@
         <button type="button" id="near-stop" class="btn-text" hidden>周辺検索をやめる</button>
       </div>
       <p id="near-msg" class="near-msg" role="status"></p>
-      <p class="note">ボタンを押したときだけ、この端末の位置情報を使います。位置は外部へ送らず、このページの中で距離の計算にだけ使います。</p>
+      <p class="note">ボタンを押したときだけ、この端末の位置情報を使います。距離は端末内で計算します。地図を表示すると、地図画像の配信元に表示範囲が伝わります。</p>
     </div>
     <button type="button" id="reset-search" class="btn-sub">条件をクリア</button>
   </section>
@@ -407,7 +423,7 @@
   <section id="map-panel" class="panel" aria-labelledby="h-map">
     <h2 id="h-map">スポットマップ</h2>
     <div id="legend" class="legend"><span class="legend-item"><span class="legend-dot legend-home"></span>出発地</span></div>
-    <div id="map" role="region" aria-label="スポットの地図"></div>
+    <div id="map" role="region" aria-label="スポットの地図"><button type="button" class="btn-sub" id="show-map" style="width:100%;height:100%">スポットマップ</button></div>
     <p id="map-note" class="note"></p>
     <p class="note">番号つきの印は診断結果の順位です。地図をスクロールで拡大縮小するには、地図を一度クリックするか「＋」「－」ボタンを使ってください。</p>
   </section>
@@ -460,10 +476,11 @@
     <details class="pro-details">
       <summary>個人情報とデータの扱い</summary>
       <ul class="caution">
-        <li>生年月日・出発地・一緒に行く人の生年月日は、このページの中で計算に使うだけで、サーバーへは送りません。アクセス解析や広告の計測タグも入れていません。</li>
+        <li>本人と同行者の生年月日、出発地を使った診断は端末内で計算します。住所検索を実行すると、入力した住所を国土地理院の住所検索サービスへ送ります。</li>
+        <li>利用状況の分析にGoogle アナリティクスのタグを使います。閲覧ページや操作、端末・ブラウザの情報などがGoogleに送られることがあり、Cookieなどが使われる場合があります。</li>
         <li>「この端末に保存する」をオンにしたときの入力内容、行きたい／行った／お気に入りなどのコレクション、今日の扉の記録は、お使いの端末のブラウザの中（localStorage）にだけ保存されます。消すときは、各コーナーの「すべて消す」ボタンか、ブラウザの「サイトデータの削除」をお使いください。</li>
-        <li>次の外部サービスから、地図・文字・写真などを読み込みます（読み込みのときに、閲覧している端末のIPアドレスなどが各サービスに伝わります）：OpenStreetMap（地図）、unpkg（地図の部品）、Google Fonts（見出しの文字）、Wikimedia Commons・Wikidata（スポットと食べ物の写真）。「LINEでアッキーに相談する」「情報の誤りを報告」から送った内容は、LINEの仕組みでアカウント運営者（アッキー）に届きます。「住所から探す」を押したときだけ、入力した住所の文字を国土地理院の住所検索へ送ります。</li>
-        <li>現在地は、「現在地を使う」「現在地の周辺を探す」を押して許可したときだけ使い、外部へは送りません。</li>
+        <li>次の外部サービスから、地図・文字・写真などを読み込みます（読み込みのときに、閲覧している端末のIPアドレスなどが各サービスに伝わります）：OpenStreetMap（地図）、unpkg（地図の部品）、Google Fonts（見出しの文字）、Wikimedia Commons・Wikidata（スポットと食べ物の写真）。「LINEでアッキーに相談する」「情報の誤りを報告」から送った内容は、LINEの仕組みでアカウント運営者（アッキー）に届きます。</li>
+        <li>現在地は、「現在地を使う」「現在地の周辺を探す」を押して許可したときだけ使います。地図を開いたり動かしたりすると、取得する画像の番号から地図の表示範囲や縮尺が配信元に伝わります。</li>
         <li>九星気学・数秘・おみくじなどは文化的・占術的な読みもので、ご利益や効果を約束するものではありません。</li>
       </ul>
     </details>
@@ -517,40 +534,41 @@
 
 <dialog id="spot-detail" class="spot-detail" aria-labelledby="detail-title"></dialog>
 
-<footer><p class="foot-copy" id="foot-copy"></p><p class="foot-line"><a href="https://lin.ee/wHX3skr3" target="_blank" rel="noopener noreferrer">公式LINE：アッキーの『ニギハヤヒと俺日記』公式</a></p><p class="foot-title">開運パワースポット巡り　運営：アッキー　<span id="version"></span></p><p>スポットデータ：© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a> contributors（ODbL）・<a href="https://www.wikidata.org/" target="_blank" rel="noopener noreferrer">Wikidata</a>（CC0）<br>巨樹：環境省生物多様性センター「自然環境保全基礎調査 巨樹・巨木林調査」（<a href="https://www.biodic.go.jp/" target="_blank" rel="noopener noreferrer">生物多様性センター</a>）を加工して作成<br>駅：<a href="https://github.com/Seo-4d696b75/station_database" target="_blank" rel="noopener noreferrer">station_database</a>（CC BY 4.0）・食べ物の写真：Wikimedia Commons（各写真の撮影者とライセンスは写真の下に記載）・<a href="gourmet.html">ご当地グルメ図鑑</a></p></footer>
+<footer><a class="onsen-guide" href="onsen/">参拝のあとに温泉へ行く方へ｜入浴条件と入り方</a><p class="foot-copy" id="foot-copy"></p><p class="foot-line"><a href="https://lin.ee/wHX3skr3" target="_blank" rel="noopener noreferrer">公式LINE：アッキーの『ニギハヤヒと俺日記』公式</a></p><p class="foot-title">開運パワースポット巡り　運営：アッキー　<span id="version"></span></p><p>スポットデータ：© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a> contributors（ODbL）・<a href="https://www.wikidata.org/" target="_blank" rel="noopener noreferrer">Wikidata</a>（CC0）<br>巨樹：環境省生物多様性センター「自然環境保全基礎調査 巨樹・巨木林調査」（<a href="https://www.biodic.go.jp/" target="_blank" rel="noopener noreferrer">生物多様性センター</a>）を加工して作成<br>駅：<a href="https://github.com/Seo-4d696b75/station_database" target="_blank" rel="noopener noreferrer">station_database</a>（CC BY 4.0）・食べ物の写真：Wikimedia Commons（各写真の撮影者とライセンスは写真の下に記載）・<a href="gourmet.html">ご当地グルメ図鑑</a></p></footer>
 
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
-<script src="assets/js/config.js?v=3.23.0"></script>
+<script id="leaflet-script" data-src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script defer fetchpriority="low" src="assets/js/home-map.js?v=185"></script>
+<script defer fetchpriority="low" src="assets/js/config.js?v=3.23.0"></script>
 <script defer src="site-click.js"></script>
-<script src="assets/js/analytics.js?v=3.23.0"></script>
-<script src="assets/js/jst-date.js?v=3.23.0"></script>
-<script src="data/solar-terms.js?v=3.23.0"></script>
-<script src="assets/js/kyusei.js?v=3.23.0"></script>
-<script src="assets/js/kigaku-board.js?v=3.23.0"></script>
-<script src="data/spots-demo.js?v=3.23.0"></script>
-<script src="data/spots-osm.js?v=3.23.0"></script>
-<script src="data/curated-info.js?v=3.23.3"></script>
-<script src="data/known-benefits.js?v=3.23.0"></script>
-<script src="data/exclude.js?v=3.23.0"></script>
-<script src="data/food.js?v=3.23.0"></script>
-<script src="data/food-photos.js?v=3.23.0"></script>
-<script src="data/gourmet.js?v=3.23.0"></script>
-<script src="assets/js/nearby.js?v=3.23.0"></script>
-<script src="assets/js/data.js?v=3.23.0"></script>
-<script src="assets/js/diagnosis.js?v=3.23.0"></script>
-<script src="assets/js/map.js?v=3.23.0"></script>
-<script src="assets/js/origin.js?v=3.23.0"></script>
-<script src="assets/js/companions.js?v=3.23.0"></script>
-<script src="assets/js/profiles.js?v=3.23.0"></script>
-<script src="assets/js/photos.js?v=3.23.0"></script>
-<script src="data/daily-content.js?v=3.23.0"></script>
-<script src="assets/js/collection.js?v=3.23.0"></script>
-<script src="assets/js/share.js?v=3.23.0"></script>
-<script src="data/model-courses.js?v=3.23.0"></script>
-<script src="assets/js/courses.js?v=3.23.0"></script>
-<script src="assets/js/detail.js?v=3.23.0"></script>
-<script src="assets/js/daily.js?v=3.23.0"></script>
-<script src="assets/js/app.js?v=3.23.0"></script>
+<script defer fetchpriority="low" src="assets/js/analytics.js?v=3.23.0"></script>
+<script defer fetchpriority="low" src="assets/js/jst-date.js?v=3.23.0"></script>
+<script defer fetchpriority="low" src="data/solar-terms.js?v=3.23.0"></script>
+<script defer fetchpriority="low" src="assets/js/kyusei.js?v=3.23.0"></script>
+<script defer fetchpriority="low" src="assets/js/kigaku-board.js?v=3.23.0"></script>
+<script defer fetchpriority="low" src="data/spots-demo.js?v=3.23.0"></script>
+<script defer fetchpriority="low" src="assets/js/home-preview.js?v=432"></script>
+<script defer fetchpriority="low" src="data/curated-info.js?v=432"></script>
+<script defer fetchpriority="low" src="data/known-benefits.js?v=3.23.0"></script>
+<script defer fetchpriority="low" src="data/exclude.js?v=3.23.0"></script>
+<script defer fetchpriority="low" src="data/food.js?v=3.23.0"></script>
+<script defer fetchpriority="low" src="data/food-photos.js?v=3.23.0"></script>
+<script defer fetchpriority="low" src="data/gourmet.js?v=3.23.0"></script>
+<script defer fetchpriority="low" src="assets/js/nearby.js?v=3.23.0"></script>
+<script defer fetchpriority="low" src="assets/js/data.js?v=185"></script>
+<script defer fetchpriority="low" src="assets/js/diagnosis.js?v=3.23.0"></script>
+<script defer fetchpriority="low" src="assets/js/map.js?v=3.23.0"></script>
+<script defer fetchpriority="low" src="assets/js/origin.js?v=185"></script>
+<script defer fetchpriority="low" src="assets/js/companions.js?v=3.23.0"></script>
+<script defer fetchpriority="low" src="assets/js/profiles.js?v=3.23.0"></script>
+<script defer fetchpriority="low" src="assets/js/photos.js?v=3.23.0"></script>
+<script defer fetchpriority="low" src="data/daily-content.js?v=3.23.0"></script>
+<script defer fetchpriority="low" src="assets/js/collection.js?v=3.23.0"></script>
+<script defer fetchpriority="low" src="assets/js/share.js?v=3.23.0"></script>
+<script defer fetchpriority="low" src="data/model-courses.js?v=3.23.0"></script>
+<script defer fetchpriority="low" src="assets/js/courses.js?v=3.23.0"></script>
+<script defer fetchpriority="low" src="assets/js/detail.js?v=508"></script>
+<script defer fetchpriority="low" src="assets/js/daily.js?v=185"></script>
+<script defer fetchpriority="low" src="assets/js/app.js?v=186"></script>
 <script src="assets/js/pwa.js" defer></script>
 </body>
 </html>

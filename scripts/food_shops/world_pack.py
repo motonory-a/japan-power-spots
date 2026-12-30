@@ -70,6 +70,13 @@ def apply(shops):
             require(shop['name'] == name and notice and 'visit' not in shop, num)
             shop['visit'] = notice
     add_reviews(shops, keys)
+    apply_visit_translations(shops, keys)
+    apply_clarifications(shops, keys)
+    for line in (ROOT / 'regular89.psv').read_text(encoding='utf-8').splitlines():
+        no, *labels = line.split('|')
+        require(len(labels) == 5 and all(labels), no)
+        for code, label in zip(('en','zh','ko','fr','es'), labels):
+            shops[keys[int(no)]]['world'][code]['hours89'] = label
     for n in HELD:
         del shops[keys[n]]
 
@@ -105,13 +112,18 @@ def add_reviews(shops, keys):
                     not re.search(r'(?:^|\.)(?:gnavi\.co\.jp|gorp\.jp|tabelog\.com|hotpepper\.jp)$',p.hostname), n)
         # Reuse the same source list for all six locales.
         shop['review'] = {'facts':review['facts'], 'refs':list(dict.fromkeys(refs))}
-        if n in (94, 203, 318, 412):
+        # 203は富山大和の2026年末の全館休業表と、つな八富山店の元日欄が一致。
+        # 曜日がずれた店舗PDFから開店・閉店時刻は補わない。
+        if n in (94, 318, 412):
             if n in (94,318):
                 shop.pop('days', None)
                 shop.pop('days_source', None)
             else:
-                for day in (['2027-01-01'] if n == 203 else ['2027-01-02','2027-01-03']):
+                for day in ('2027-01-02','2027-01-03'):
                     shop.get('days', {}).pop(day, None)
+        if n == 279:
+            # 注文締切は店と館で異なるので共通する営業時間に限る。
+            shop['hours'] = '11:00～21:00'
         if n in (65,120,126,127,412):
             shop.pop('hours', None)
             shop.pop('reserve_url', None)
@@ -136,7 +148,7 @@ def add_reviews(shops, keys):
             shop['why'] = '豊国神社の参拝後に。年始の営業時間は店に確認。'
         if n in (364,365,413,251) and review['facts']:
             shop['closed'] = {413:'日曜・祝日',251:'火曜'}.get(n,'水曜')
-        if n in (94,120,126,127,203,207,318,411,412,65,315,47,231):
+        if n in (164,297,94,120,126,127,203,207,318,411,412,65,315,47,231):
             shop['review']['ask'] = True
         if n == 94:
             # The source picture has no year. Replace both note and description.
@@ -149,3 +161,55 @@ def add_reviews(shops, keys):
             }
             for code, local in shop['world'].items():
                 local['description'] = labels[code]
+
+
+def apply_visit_translations(shops, keys):
+    """FOOD-LANG-74 は日本語版の保留・訂正を適用した後で照合する。"""
+    import re
+    seen = set()
+    for line in (ROOT / 'reviews' / 'lang74.jsonl').read_text(encoding='utf-8').splitlines():
+        row = json.loads(line)
+        n = row['no']
+        root, lang, field = row['path'].split('.')
+        label = (n, row['path'])
+        require(label not in seen and root == 'world' and lang in ('en', 'zh', 'ko', 'fr', 'es')
+                and field in ('description', 'note'), label)
+        seen.add(label)
+        require(keys[n] == (row['spot_id'], row['name_ja']) and n not in HELD, label)
+        shop = shops[keys[n]]
+        local = shop['world'][lang]
+        before, after = row['before'], row['after']
+        require(isinstance(before, str) and isinstance(after, str) and after.strip()
+                and '://' not in after and not re.search(r'<[a-zA-Z/]', after), label)
+        current = local.get(field, '')
+        # 再実行は何もしない。新しい原稿との競合なら生成前に止める。
+        if current == after:
+            continue
+        require(current == before, (label, 'before differs'))
+        if re.search(r'\d:\d\d', after):
+            # 通常時刻のある補足だけ年末年始は詳細の折りたたみへ移す。
+            # 250、296の英語は旧案内を置換する差分なので旧文を戻さない。
+            prefix = before if after.startswith(before) else after.partition(' Regular hours')[0]
+            require(shop.get('review') and after.startswith(prefix) and prefix != after, label)
+            local['holiday' + field.title()] = prefix
+        local[field] = after
+
+
+def apply_clarifications(shops, keys):
+    """元の納品ファイルを保ち、照合済みの欄だけを最終案に替える。"""
+    seen = set()
+    for line in (ROOT / 'reviews' / 'clarify92.jsonl').read_text(encoding='utf-8').splitlines():
+        row = json.loads(line)
+        n, lang, field = row['no'], row['lang'], row['field']
+        label = (n, lang, field)
+        require(label not in seen and keys[n] == (row['spot_id'], row['name']), label)
+        seen.add(label)
+        shop = shops[keys[n]]
+        require(field == 'tip' if lang == 'ja' else field in ('note', 'description'), label)
+        dest = shop if lang == 'ja' else shop['world'][lang]
+        text = row['after']
+        require(text.strip() and '://' not in text and '<' not in text, label)
+        require(dest.get(field) in (row['before'], text), (label, 'before differs'))
+        prefix = dest.get('holiday' + field.title(), '')
+        require(text.startswith(prefix), (label, 'holiday prefix'))
+        dest[field] = text

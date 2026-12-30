@@ -46,7 +46,11 @@ const check = (name, ok, info = '') => { results.push(ok); console.log((ok ? '  
   check('どちらも「広告」と表示', cards.every((c) => /広告/.test(c.label)));
   check('販売サイトへのリンクは sponsored', cards.filter((c) => /kojigen/.test(c.href)).every((c) => /sponsored/.test(c.rel)));
   check('外部リンクはすべて新しいタブ・noopener', await page.$$eval('a[target=_blank]', (as) => as.every((a) => /noopener/.test(a.rel))));
-  check('個人情報とデータの扱いの説明', /サーバーへは送りません/.test(await page.textContent('#h-privacy ~ details')));
+  const privacy = await page.textContent('#h-privacy ~ details');
+  check('本人・同行者と出発地の診断は端末内', /本人と同行者の生年月日、出発地.*端末内で計算/.test(privacy));
+  check('住所検索時の送信先が分かる', /住所検索を実行すると、入力した住所を国土地理院.*へ送ります/.test(privacy));
+  check('アクセス解析とCookieの説明がある', /Google アナリティクス.*Googleに送られ.*Cookie/.test(privacy));
+  check('一律に送らない・計測しないとは説明しない', !/サーバーへは送りません|計測タグも入れていません/.test(privacy));
   await browser.close();
   const ng = results.filter((r) => !r).length;
   console.log('\n結果：' + (results.length - ng) + '件成功 / ' + ng + '件失敗');
