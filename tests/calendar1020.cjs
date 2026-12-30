@@ -50,7 +50,7 @@ const notes=[
     });
     assert.deepEqual(actual.sort(),events.filter(e=>e[4]>=iso).map(e=>e[0]).sort(),iso);
    }
-   const cut=midnight('2027-01-14');
+   const cut=midnight('2027-01-15'); // 14日は10:00再開の案内を残す
    await set(cut-1);
    await p.goto('https://local.invalid/onsen/index.html');
    const bath=p.locator('[data-bath="39"]');
