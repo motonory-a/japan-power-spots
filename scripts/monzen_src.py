@@ -72,7 +72,7 @@ M = [
       photo='mz-aburimochi2', src=['https://intojapanwaraku.com/travel/238570/']),
  dict(q=['Q339859'], ja='釣鐘まんじゅう', en='Tsurigane manju (bell-shaped bun)', shop_ja='總本家 釣鐘屋', shop_en='Sohonke Tsuriganeya', since=1900,
       where='About 6 min from Shitennoji-mae Yuhigaoka Station', note='A small sponge bun filled with red-bean paste, shaped after the giant temple bell once hung at Shitennoji.',
-      photo='ai-tsurigane', src=['https://www.shinkin.co.jp/osakashi/sendagi/pdf/2023/202307sweets.pdf']),
+      photo='ai-tsurigane', src=[]),
  dict(q=['Q705310'], ja='権現からめもち', en='Gongen karame-mochi', shop_ja='お休み処 権現からめもち', shop_en='Gongen Karamemochi rest house', since=None,
       where='Inside the shrine grounds, near the treasure hall', note='Soft rice cake made each morning with the shrine\'s "dragon god water", in red bean, kinako, sesame and nori. Sells out some days.',
       photo='ai-karamemochi', src=['https://www.hakonenavi.jp/spot/835', 'https://co-trip.jp/article/599831']),
