@@ -1,0 +1,32 @@
+[
+  {
+    "locale": "en-US",
+    "title": "Japan Power Spot Journey",
+    "short": "Explore Japan's shrines and temples, plan day trips, and learn how to visit.",
+    "long": "Start with a city, then pick a shrine or temple for your next day out. Browse places to visit in Tokyo, Kyoto, Osaka and other parts of Japan. Compare sample routes and check directions on Google Maps.\n\nVisiting a shrine for the first time? Learn where to bow, how to rinse your hands and how to make an offering.\n\nLeave a little time for a local specialty. Some guides also introduce nearby shops and what to try there."
+  },
+  {
+    "locale": "ko-KR",
+    "title": "일본 파워스폿 여행",
+    "short": "일본의 신사와 사찰을 도시별로 찾아보세요. 여행 코스와 참배 예절도 안내합니다.",
+    "long": "도쿄, 교토, 후쿠오카 등 여행할 도시를 고르고 가 보고 싶은 신사와 사찰을 찾아보세요. 하루 코스를 살펴보고 구글 지도에서 가는 길도 확인할 수 있습니다.\n\n신사를 처음 방문하시나요? 도리이 앞에서 인사하는 법부터 손을 씻고 봉헌함에 동전을 넣는 법까지 쉽게 설명합니다.\n\n참배를 마친 뒤에는 무엇을 먹을까요? 일부 신사와 사찰 주변에서 맛볼 수 있는 지역 명물과 가게도 소개합니다."
+  },
+  {
+    "locale": "zh-TW",
+    "title": "日本能量景點之旅",
+    "short": "按城市探索日本神社與寺院，規劃一日遊，輕鬆了解參拜禮儀。",
+    "long": "從東京、京都、福岡等城市出發，找找想去的神社和寺院。參考一日遊路線，再用 Google 地圖查看怎麼走。\n\n第一次參拜神社嗎？從在鳥居前鞠躬、洗手到投入賽錢，跟著說明一步步了解參拜禮儀。\n\n參拜後想嚐嚐在地美食嗎？部分景點的介紹也收錄了附近的特色小吃和店家。"
+  },
+  {
+    "locale": "fr-FR",
+    "title": "Lieux sacrés du Japon",
+    "short": "Sanctuaires et temples du Japon : itinéraires et conseils pour vos visites.",
+    "long": "À Tokyo, Kyoto ou Osaka, choisissez un sanctuaire ou un temple à visiter. Inspirez-vous des idées de balades à la journée et consultez le trajet sur Google Maps.\n\nPremière visite dans un sanctuaire ? Découvrez où vous incliner devant le torii, comment vous rincer les mains et comment faire une offrande.\n\nEnvie de goûter une spécialité de la région ? Certains guides indiquent aussi où la trouver près du lieu de visite."
+  },
+  {
+    "locale": "es-ES",
+    "title": "Lugares sagrados de Japón",
+    "short": "Santuarios y templos de Japón: rutas y consejos para tu visita.",
+    "long": "Elige una ciudad como Tokio, Kioto u Osaka y busca un santuario o un templo que te gustaría visitar. Consulta las propuestas para pasar el día y mira cómo llegar con Google Maps.\n\n¿Es tu primera visita a un santuario? Aprende a hacer una reverencia ante el torii, a lavarte las manos y a dejar una ofrenda.\n\n¿Te apetece probar algo típico de la zona? Algunas guías también te indican qué especialidades hay cerca y dónde encontrarlas."
+  }
+]
