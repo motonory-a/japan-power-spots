@@ -61,7 +61,7 @@ var SPOTS = [
     lat: 35.9689, lon: 140.6312, description: '武甕槌大神を祀る歴史ある神社。',
     themes: ['決断', '挑戦', '歴史'], wishes: ['神社', '森林', '御神木・巨木', '湖・湧水', '仕事・出世', '勝負運'], numbers: [1, 8, 9] },
   { id: 'demo-003', name: '伊勢神宮 内宮', category: '神社', prefecture_code: '24', prefecture: '三重県', municipality: '伊勢市',
-    lat: 34.4550, lon: 136.7258, description: '天照大御神を祀る皇大神宮。',
+    lat: 34.4550, lon: 136.7258, description: '内宮の正式な名は皇大神宮（こうたいじんぐう）。天照大御神をおまつりしています。',
     themes: ['感謝', '再出発', '伝統'], wishes: ['神社', '森林', '浄化', '開運'], numbers: [1, 3, 6] },
   { id: 'demo-004', name: '出雲大社', category: '神社', prefecture_code: '32', prefecture: '島根県', municipality: '出雲市',
     lat: 35.4020, lon: 132.6855, description: '大国主大神を祀る神社。',
