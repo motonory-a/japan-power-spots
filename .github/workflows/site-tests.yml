@@ -53,7 +53,7 @@ jobs:
       - name: 参拝グルメを画面で動かす(圏外・保存・復帰・戻る)
         run: |
           PLAYWRIGHT=$PWD/tests/e2e/node_modules/playwright node tests/psj-food/screen.mjs
-          PLAYWRIGHT=$PWD/tests/e2e/node_modules/playwright node tests/psj-food/browser.mjs
+          NODE_PATH=$PWD/tests/e2e/node_modules node tests/psj-food/browser.mjs
       - name: ページを作るプログラムで作り直しても、手で直した所が戻らない(#136・#147・#148 と同じ種類の失敗を防ぐ)
         # 作り直して差が出たら、HTMLだけを手で直していて、次の自動作り直しで元に戻るということ。元の原稿(scripts/)も直すこと。
         # 英語のスポットページ(build_en_pages.js)は日付入りの sitemap を書くので、この下の手順で別に確かめる。
