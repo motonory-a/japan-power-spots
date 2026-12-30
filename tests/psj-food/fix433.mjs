@@ -16,10 +16,11 @@ const shop=name=>{
 const y=shop('やいろ亭'),k=shop('かどや 道後駅前店'),o=shop('豊後茶屋');
 for(const day of ['2026-12-31','2027-01-01','2027-01-02','2027-01-03']){
  assert(closedOn(y,day));
- assert(!closedOn(k,day));
+ assert.equal(closedOn(k,day),day==='2027-01-01');
 }
 assert(!closedOn(y,'2027-01-04'));
-assert.match(k.visit,/対象年/);
+assert.match(k.visit,/月曜.*未確認/);
+assert.deepEqual(Object.keys(k.days),['2027-01-01']);
 assert.match(y.visit,/年末年始/);
 assert.match(o.hours,/平日11:00.*土日祝10:30.*21:00/);
 for(const lang of ['en','zh','ko','fr','es']){

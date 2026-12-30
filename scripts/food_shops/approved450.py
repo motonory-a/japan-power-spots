@@ -24,7 +24,7 @@ def selected(src):
         assert re.search(r'\d{1,2}(:\d\d|時)',p['evidence']) and row['status']=='candidate'
         assert norm(row['name']) not in names and '岡田珈琲' not in row['name']
         names.add(norm(row['name']))
-        assert len(p['translations'])==5 and p['reading'] and all(0<len(t)<=90 for t in p['translations'])
+        assert len(p['translations'])==5 and (p['reading'] or (p['no'] in (949,975) and '読みは未確認' in p['visitNotes'][0])) and all(0<len(t)<=90 for t in p['translations'])
         translations[key(row)]=dict(reading=p['reading'], world={k:{'intro':v} for k,v in zip(['en','zh','ko','fr','es'],p['translations'])})
         notes=p.get('visitNotes')
         if notes:
@@ -36,8 +36,12 @@ def selected(src):
                 extra['hours']=notes[0]
             else:
                 extra['visit']=notes[0]
-                extra['days_source']=[p['url']]
-            if 'closedDates' in p:
-                assert p['no']==770
-                extra['days']={day:[0] for day in p['closedDates']}
+        if p.get('calendar651'):
+            from datetime import date
+            extra=translations[key(row)]
+            for day, v in p['calendar651'].items():
+                date.fromisoformat(day)
+                assert v==[0] or (len(v)==2 and v[0]==1 and v[1])
+            extra['days']=p['calendar651']
+            extra['days_source']=list(dict.fromkeys([p['url'],p.get('calendarSource',p['url'])]))
     return inputs,translations

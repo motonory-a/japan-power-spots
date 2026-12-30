@@ -78,7 +78,17 @@ with ZipFile(buffer) as z:
     assert by_no[664]['why'].startswith('宮城の野菜')
     assert '土日祝10:30' in by_no[890]['hours']
     assert all(by_no[770]['days'][d] == [0] for d in ('2026-12-31','2027-01-01','2027-01-02','2027-01-03'))
-    assert '要確認' in by_no[786]['visit'] and 'days' not in by_no[786]
+    assert '未確認' in by_no[786]['visit'] and by_no[786]['days']=={'2027-01-01':[0]}
+    assert sum(sum(day <= '2027-01-03' for day in by_no[i]['days']) for i in (747,752,753,754,766,770,773,778,780,782,783))==77
+    for i in (810,811): assert by_no[i]['days']['2027-01-24']==[0]
+    assert by_no[839]['days']['2027-01-12']==[0]
+    for i in (890,949,950,957,994,995): assert by_no[i]['days']['2027-01-01']==[0]
+    for i in (890,994,995): assert by_no[i]['days']['2026-12-31']==[1,'11:00–20:00' if i==890 else '11:00–15:00']
+    assert by_no[995]['days']['2027-01-02']==[1,'11:00–22:00']
+    assert by_no[789]['tip']=='道後湯之町'
+    for i,start in [(668,'15:00'),(766,'15:00'),(780,'14:00'),(783,'15:00')]:
+        assert all(start in text and '17:00' in text for text in [by_no[i]['visit'],*[v['note'] for v in by_no[i]['world'].values()]])
+    assert all(v['note'] for v in by_no[754]['world'].values())
     assert all(loc.get('regularNote' if i==890 else 'note') for i in [770,786,890] for loc in by_no[i]['world'].values())
 if not args.check:
     bundle.parent.mkdir(exist_ok=True,parents=True)
