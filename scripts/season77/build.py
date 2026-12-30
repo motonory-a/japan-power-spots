@@ -77,6 +77,8 @@ def render(lang, num, articles, ui):
         badge = ui['series'] + '　/　' + str(list(articles).index(num) + 1).zfill(2)
     else:
         title, intro = ui['series'], ui['intro']
+        ld = {'@context':'https://schema.org','@type':'CollectionPage','name':title+' 2027 | '+ui['site'],'inLanguage':lang,'url':canonical}
+        schema = '<script type="application/ld+json">' + json.dumps(ld,ensure_ascii=False).replace('<',r'\u003c') + '</script>'
         badge = ui['site']
         sections = ['<ol>']
         for i, (n, row) in enumerate(articles.items(), 1):

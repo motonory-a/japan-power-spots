@@ -177,7 +177,7 @@ function head({ title, desc, url, img, extra }) {
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-CX2WH9VGQ5');</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>${esc(title)}</title>
+<title>${esc(title)}</title>${url===SITE+'en/spots/'?'\n<script type="application/ld+json">'+JSON.stringify({'@context':'https://schema.org','@type':'CollectionPage',name:title,url,inLanguage:'en'}).replace(/</g,'\\u003c')+'</script>':''}
 <meta name="description" content="${esc(desc)}">
 <link rel="canonical" href="${url}">
 <meta name="theme-color" content="#4B2D7E">
@@ -228,6 +228,22 @@ function foodHead(s) {
 }
 
 // ---------- スポットのページ ----------
+// Some distinct spot pages share the same first sentence in the source text.
+const sharedSummary = new Set([
+  "fujisan-sacred-place-and-source-of-artistic-inspiration",
+  "ise-jingu-inner-shrine-naiku",
+  "ise-jingu-outer-shrine-geku",
+  "kasuga-shrine-osaka-2",
+  "kasuga-shrine-osaka",
+  "komyo-ji-temple-kyoto-2",
+  "komyo-ji-temple-kyoto",
+  "kotai-jingu",
+  "mount-fuji",
+  "myoshin-ji-temple",
+  "niukawakami-shrine-shimosha",
+  "niukawakami-shrine",
+  "torin-in"
+]);
 function spotPage(p) {
   const { s, name, slug } = p;
   const url = SITE + 'en/spots/' + slug + '.html';
@@ -241,7 +257,9 @@ function spotPage(p) {
   const cl = /^(Buddhist|Shinto)/.test(c) ? c : c.toLowerCase();
   let intro = `${name} is ${article(cl)} ${cl} in ${where}, Japan.`;
   if (bless.length) intro += ` It is traditionally visited for ${bless.slice(0, 3).join(', ').toLowerCase()}.`;
-  const desc = (w.x ? w.x.split(/(?<=\.)\s/)[0] + ' ' : intro + ' ') + `Find your lucky days to visit with Nine Star Ki.`;
+  const desc = sharedSummary.has(slug)
+    ? p.title.split(' | ')[0] + '. View the location, nearby places and visitor information for this site in ' + where + '.'
+    : (w.x ? w.x.split(/(?<=\.)\s/)[0] + ' ' : intro + ' ') + `Find your lucky days to visit with Nine Star Ki.`;
   const title = p.title;
   const ld = {
     '@context': 'https://schema.org', '@type': 'TouristAttraction', name, alternateName: s.name, url,

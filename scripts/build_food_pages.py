@@ -28,6 +28,8 @@ def url(c):
 
 def page(code):
     lang, title, desc, site, loc, _, nojs = L[code]
+    import json
+    ld = json.dumps({'@context':'https://schema.org','@type':'WebPage','name':title+'｜'+site,'inLanguage':lang,'url':url(code)},ensure_ascii=False).replace('<',r'\u003c')
     up = '' if code == 'ja' else '../'
     alternates = '\n'.join(f'<link rel="alternate" hreflang="{L[c][0]}" href="{url(c)}">' for c in L)
     langs = ''.join(f'<a href="{up}{"" if c == "ja" else c + "/"}food.html" lang="{L[c][0]}" hreflang="{L[c][0]}">{L[c][5]}</a>' for c in L if c != code)
@@ -43,6 +45,7 @@ def page(code):
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>{e(title)}｜{e(site)}</title>
+<script type="application/ld+json">{ld}</script>
 <meta name="description" content="{e(desc)}">
 <meta name="theme-color" content="#4B2D7E">
 <link rel="canonical" href="{url(code)}">

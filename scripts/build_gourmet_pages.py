@@ -31,6 +31,9 @@ for code, (hl, title, desc, h1, lead, back, f1, f2, site, loc) in L.items():
     if code != 'en':
         s = re.sub(r'<script src="../data/gourmet\.js(\?[^"]*)?"></script>', lambda match:
                    match[0] + f'\n<script src="../data/gourmet-{code}.js{match[1] or ""}"></script>', s)
+    import json
+    data = json.dumps({'@context':'https://schema.org','@type':'WebPage','name':title,'inLanguage':hl,'url':f'https://motonory-a.github.io/japan-power-spots/{code}/gourmet.html'},ensure_ascii=False).replace('<',r'\u003c')
+    s = re.sub(r'<script type="application/ld\+json">.*?</script>',lambda _: '<script type="application/ld+json">'+data+'</script>',s,count=1)
     os.makedirs(os.path.join(root, code), exist_ok=True)
     open(os.path.join(root, code, 'gourmet.html'), 'w', encoding='utf-8').write(s)
     print(code, 'ok')
