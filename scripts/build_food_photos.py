@@ -1,15 +1,9 @@
 # data/food-photos.js を作る（写真のURLは Commons の規則で組み立てる）
-import hashlib, json, os, sys, urllib.parse
+import hashlib, json, os, sys
 sys.path.insert(0, os.path.dirname(__file__))
-from food_photos_src import P
-from gourmet_src import G, NEW
-P = {**P, **{k: v for k, v in NEW.items() if k not in P}}
-SMALL = set()  # 元画像が小さく縮小版がないもの
-def url(name, w=250):
-    n = name.replace(' ', '_'); h = hashlib.md5(n.encode('utf-8')).hexdigest(); q = urllib.parse.quote(n)
-    base = 'https://upload.wikimedia.org/wikipedia/commons/'
-    return base + f'{h[0]}/{h[:2]}/{q}' if n in SMALL else base + f'thumb/{h[0]}/{h[:2]}/{q}/{w}px-{q}'
-out = {k: [url(f), 'https://commons.wikimedia.org/wiki/File:' + urllib.parse.quote(f.replace(' ', '_')), a, l] for k, (f, a, l) in P.items()}
+from food_photo_commons import commons_photos
+from gourmet_src import G
+out = commons_photos()
 root = os.path.join(os.path.dirname(__file__), '..')
 # めし娘の料理の絵(AIで作ったイメージ)があれば、そちらを使う。5番目の値 1 = イメージ(画面に「イメージ」と出す)
 _mp = os.path.join(os.path.dirname(__file__), 'meshi_photos_map.json')
