@@ -724,7 +724,7 @@ var CURATED_INFO = {
     Q11633343: ['https://www.isejingu.or.jp/topics/wvljw9wc.html', '{visit} {D31} 05:00 → {J4} 20:00 ({night}) / {J5}–{J6} 05:00–20:00'],
     Q705949: ['https://sumiyoshitaisha.net/newyear/', '{gate} {D31} 22:00 → {J1} 20:00 ({night}) / {J2}–{J3} 06:00–19:00 / {J4}–{J5} 06:00–18:00'],
     Q714742: ['https://hakozakigu.or.jp/2026/11/24/1126/', '{visit} {J1} 00:00 → {J2} 21:00 ({night}) / {J3} 06:00–21:00'],
-    Q701927: ['http://www.futarasan.jp/info2027/', '{main} {D31} → {J1} 17:00 / {J2}–{J3} 06:00–17:00 / {J4}–{J8} 07:00–16:00 / {J9}–{J11} 08:00–15:50 / {J12}– 07:00–16:00'],
+    Q701927: ['http://www.futarasan.jp/info2027/', '{main} {D31} → {J1} 17:00 / {J2}–{J3} 06:00–17:00 / {J4}–{J8} 07:00–16:00 / {J9}–{J11} 07:00–16:00 / {J12}– 07:00–16:00'],
     Q715632: ['https://www.usajinguu.com/ja/news/7719', '{upper} {J1} 00:00–20:00 / {J2}–{J3} 06:00–20:00'],
     Q704686: ['https://miyazakijingu.or.jp/publics/index/41/detail=1/b_id=163/r_id=703/sp_ssid=7', '{gate} {J1} 00:00–18:30 / {J2}–{J3} 05:30–18:30 / {J4}–{J7} 05:30–17:30'],
     Q704622: ['https://kirishimajingu.or.jp/uncategorized/%E4%BB%A4%E5%92%8C9%E5%B9%B4%E3%80%80%E5%88%9D%E8%A9%A3%E3%81%AE%E3%81%94%E6%A1%88%E5%86%85', '{desk} {J1} 00:00–22:00 / {J2} 07:00–21:00 / {J3} 07:00–20:00 / {J4}–{J11} 08:00–17:30'],
