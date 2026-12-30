@@ -353,7 +353,9 @@
   /* ---------- あなたの気学（今の状態と吉方位） ---------- */
   // 「今日」は日本時間で決める（海外の端末設定でも日付がずれないように）
   function todayStr() { return JSTDate.today(); }
+  var currentReading, rankedOn;
   function renderKigaku(person, boards) {
+    currentReading = { person: person, boards: boards };
     var K = Kyusei, box = $('kigaku-panel');
     box.replaceChildren();
     var today = todayStr();
@@ -631,6 +633,7 @@
   var GOOD_DAYS_RANGE = 60;
   function goodDaysBox(s, ctx) {
     var wrap = el('div', 'good-days');
+    wrap.updateDay = function () { wrap.replaceWith(goodDaysBox(s, ctx)); };
     var who = ctx.stars.length > 2 ? 'みなさん' : ctx.stars.length === 2 ? 'お二人' : '';
     var list = D.pickGoodDays(D.goodDays(ctx.stars, s.bearing, s.km, cfg, todayStr(), GOOD_DAYS_RANGE), 5);
     if (ctx.tripDate) list = list.filter(function (x) { return x.date !== ctx.tripDate; });
@@ -656,6 +659,23 @@
     wrap.append(el('p', 'note', '◎は、その日の日盤でも吉の日です。日付を押すと、その日で診断し直します（スポットが変わることがあります）。'));
     return wrap;
   }
+
+  if (window.JSTDate && JSTDate.onDayChange) JSTDate.onDayChange(function () {
+    if ($('bd-y') && $('bd-y').value) { Birthday.fillDays(); Birthday.toHidden(); Birthday.hint(); }
+    if (!currentReading) return;
+    // 入力や保存情報に触れず、前回の順位と今日の暦を区別する。
+    var stamp = $('summary').querySelector('[data-ranked-on]');
+    if (!stamp && rankedOn && rankedOn !== todayStr()) {
+      stamp = el('p', 'note', 'おすすめ順と方位の判定は' + rankedOn + '時点です。最新の結果を見るには、もう一度診断してください。');
+      stamp.dataset.rankedOn = rankedOn;
+      $('summary').prepend(stamp);
+    }
+    if (stamp) stamp.hidden = rankedOn === todayStr();
+    renderKigaku(currentReading.person, currentReading.boards);
+    document.querySelectorAll('.good-days').forEach(function (box) {
+      if (box.updateDay) box.updateDay();
+    });
+  });
 
   function runDiagnose() {
     var birthday = $('birthday').value;
@@ -732,6 +752,7 @@
       shown = pickSpread(nr, cfg.resultCount, cfg.spreadKm || 5);
     }
 
+    rankedOn = todayStr();
     var sum = $('summary');
     sum.replaceChildren();
     sum.append(el('div', 'summary-main', 'あなたの数秘ナンバー：' + n + '（' + D.NUMEROLOGY_MEANINGS[n] + '）'));

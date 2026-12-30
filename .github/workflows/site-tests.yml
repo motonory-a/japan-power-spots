@@ -42,6 +42,37 @@ jobs:
           node tests/site-fact-432.cjs
           NODE_PATH=tests/e2e/node_modules node tests/season77.cjs
           NODE_PATH=tests/e2e/node_modules node tests/fact-pages432.cjs
+      - name: PRで足された試験も全部(日本時間0時・年始の案内・冬春の特集など。品質テスト係 2026-12-30 追加)
+        # tests/*.cjs・tests/*.py は、PRで足されても CI で動いていなかった(newyear900/1000・yearfix969・day907 など)。
+        # entry866.py は英語ページを作り直した後に下で動かすので、ここでは外す。
+        run: |
+          python3 -m pip install --quiet lxml playwright
+          python3 -m playwright install chromium
+          for f in tests/*.cjs; do echo "== $f"; NODE_PATH=tests/e2e/node_modules node "$f"; done
+          for f in tests/*.py; do [ "$f" = tests/entry866.py ] && continue; echo "== $f"; python3 "$f"; done
+      - name: 参拝グルメを画面で動かす(圏外・保存・復帰・戻る)
+        run: |
+          PLAYWRIGHT=$PWD/tests/e2e/node_modules/playwright node tests/psj-food/screen.mjs
+          NODE_PATH=$PWD/tests/e2e/node_modules node tests/psj-food/browser.mjs
+      - name: ページを作るプログラムで作り直しても、手で直した所が戻らない(#136・#147・#148 と同じ種類の失敗を防ぐ)
+        # 作り直して差が出たら、HTMLだけを手で直していて、次の自動作り直しで元に戻るということ。元の原稿(scripts/)も直すこと。
+        # 英語のスポットページ(build_en_pages.js)は日付入りの sitemap を書くので、この下の手順で別に確かめる。
+        run: |
+          python3 -m pip install --quiet pillow
+          python3 scripts/build_food_guides.py
+          python3 scripts/build_gourmet_pages.py
+          python3 scripts/build_food_pages.py
+          python3 scripts/build_food_photos.py
+          python3 scripts/build_gourmet_info.py
+          python3 scripts/build_manners.py
+          python3 scripts/build_monzen.py
+          python3 scripts/season77/build.py
+          python3 scripts/build_food_shops.py --check
+          python3 scripts/build_food_candidate278.py --check
+          node scripts/build_lang_pages.js
+          for l in en ko zh fr es; do node scripts/build_edition.js --lang $l; done
+          git add -N .
+          git diff --stat --exit-code
       - name: ブラウザで動かす(PC・スマホ)
         working-directory: tests/e2e
         run: npm test
