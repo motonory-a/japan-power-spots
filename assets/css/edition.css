@@ -284,3 +284,8 @@
   [data-home-flow] .ed-door{flex-direction:row;justify-content:flex-start;text-align:left;gap:10px;min-height:44px;padding-block:8px}
   [data-home-flow] .ed-door br{display:none}
 }
+
+.ed-bar{flex-wrap:wrap}
+.ed-bar,.ed-main,.ed-nav,.ed-doors{min-width:0;overflow-wrap:anywhere}
+.ed-doors a,.ed-cities a{min-width:0;white-space:normal}
+.ed-bar a:focus-visible,.ed-main a:focus-visible{outline:3px solid currentColor;outline-offset:2px}

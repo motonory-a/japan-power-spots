@@ -345,10 +345,26 @@
     // 一覧のタブ
     var tabs = el('div', 'col-tabs');
     tabs.setAttribute('role', 'tablist');
+    tabs.setAttribute('aria-label', '保存した聖地の種類');
+    tabs.addEventListener('keydown', function (e) {
+      var list = Array.from(tabs.children);
+      var i = list.indexOf(e.target);
+      if (i < 0) return;
+      if (e.key === 'Home') i = 0;
+      else if (e.key === 'End') i = list.length - 1;
+      else if (e.key === 'ArrowLeft') i = (i + list.length - 1) % list.length;
+      else if (e.key === 'ArrowRight') i = (i + 1) % list.length;
+      else return;
+      e.preventDefault();
+      list[i].click();
+    });
     Collection.KINDS.forEach(function (k) {
       var b = el('button', 'col-tab', k.label + '（' + Collection.list(k.key).length + '）');
       b.type = 'button';
       b.setAttribute('role', 'tab');
+      b.id = 'collection-tab-' + k.key;
+      b.tabIndex = tab === k.key ? 0 : -1;
+      b.setAttribute('aria-controls', 'collection-list');
       b.setAttribute('aria-selected', String(tab === k.key));
       b.dataset.kind = k.key;
       b.addEventListener('click', function () { tab = k.key; renderCollection(); var t = sec.querySelector('.col-tab[data-kind="' + k.key + '"]'); if (t) t.focus(); });
@@ -358,7 +374,11 @@
 
     var items = Collection.list(tab);
     var ul = el('ul', 'col-list');
-    ul.setAttribute('role', 'tabpanel');
+    var panel = el('div', 'col-panel');
+    panel.id = 'collection-list';
+    panel.tabIndex = 0;
+    panel.setAttribute('role', 'tabpanel');
+    panel.setAttribute('aria-labelledby', 'collection-tab-' + tab);
     if (!items.length) ul.append(el('li', 'col-empty', 'まだありません。'));
     items.forEach(function (it) {
       var li = el('li', 'col-item');
@@ -375,7 +395,8 @@
       li.append(info, acts);
       ul.append(li);
     });
-    body.append(ul);
+    panel.append(ul);
+    body.append(panel);
 
     var foot = el('div', 'col-foot');
     foot.append(el('p', 'note', '保存は、この端末のブラウザの中だけです（サーバーへは送りません）。「行った」は自己申告で、位置情報は使いません。一つずつ外すときは「ここから外す」、まとめて消すときは下のボタンを使ってください。'));

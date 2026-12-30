@@ -532,6 +532,11 @@ ${LANG === 'en' ? fs.readFileSync(r('data/editions/official-guides-en.html'), 'u
 
 // ---------- 書き出し ----------
 function write(rel, html) {
+  if (rel === 'index.html' && OUT === LANG && ['en','fr','zh','ko','es'].includes(LANG)) {
+    html = html.replace('<header class="ed-bar">','<nav class="ed-bar">')
+      .replace('<nav class="ed-nav">','<div class="ed-nav">')
+      .replace('</nav>\n</header>', '</div>\n</nav>');
+  }
   if (rel === 'index.html' && OUT === LANG && ['en','fr','zh'].includes(LANG)) {
     html = html.replace('<body class=', '<body data-home-flow class=');
     // Keep a word boundary when the small-screen layout hides the forced line break.
