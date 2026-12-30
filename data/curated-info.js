@@ -813,7 +813,7 @@ var CURATED_INFO = {
   };
   konpira.hoursOn = function (iso) {
     if (iso <= '2027-01-01') return konpira.hours;
-    if (iso <= '2027-01-03') return konpira.hours.split('、御本宮の御扉は')[0] + 'まで連続';
+    if (iso <= '2027-01-03') return konpira.hours.slice(konpira.hours.indexOf('大門は12月31日')).split('、御本宮の御扉は')[0] + 'まで連続。1月2日・3日の御本宮と授与所は、通常と時間が違うため、公式の時間表をご確認ください。';
     var regular = konpira.hours.split('2026年12月31日')[0];
     return iso < '2027-02-01' ? regular + '正月の特別時間は公式案内をご確認ください。' : regular;
   };
