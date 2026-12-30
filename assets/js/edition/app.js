@@ -256,6 +256,10 @@
     hid.parentNode.insertBefore(hint, hid);
     fillDays();
     return {
+      updateYear: function (date) {
+        var year = Number(date.slice(0,4));
+        if (maxY !== year) { maxY = year; update(); }
+      },
       sync: function () {
         var p = /^(\d{4})-(\d{2})-(\d{2})$/.exec(hid.value || '');
         yi.value = p ? p[1] : ''; ms.value = p ? String(Number(p[2])) : ''; fillDays(); ds.value = p ? String(Number(p[3])) : '';
@@ -444,15 +448,6 @@
       (s.direction && s.direction !== '—' ? SEP + (EN.palaces[s.direction] || s.direction) : '') + ')';
     body.append(meta);
 
-    var days = (ctx.stars && !ctx.tripDate && s.km >= 1) ? D.pickGoodDays(D.goodDays([ctx.stars], s.bearing, s.km, cfg, today(), 60), 4) : [];
-    if (s.fortune) {
-      var mk = s.fortune.mark, f = EN.fortune[mk] || EN.fortune['―'], txt;
-      if (s.km < 1) txt = U('tooClose');
-      else if (mk === '×') txt = U(ctx.tripDate ? 'notLuckyDay' : 'notLuckyMonth') + (days.length ? U('luckyAgain', { d: fmtDate(days[0].date) }) : '');
-      else txt = f.text + U(ctx.tripDate ? 'onThatDay' : 'forYouThisMonth');
-      body.append(el('p', 'en-fortune en-' + (s.km < 1 ? 'neutral' : f.cls), mk + ' ' + txt));
-    }
-
     var why = el('ul', 'en-why');
     if (s.hitWishes.length) why.append(el('li', null, U('matchesWish', { w: s.hitWishes.map(wishText).join(SEP) })));
     if (s.numMatch) why.append(el('li', null, U('resonates', { n: ctx.n, t: EN.numerology[ctx.n] })));
@@ -460,27 +455,49 @@
     if (blessings.length) why.append(el('li', null, U('tradFor', { w: blessings.map(wishText).join(SEP) })));
     if (s.verified) why.append(el('li', 'en-ok', U('checkedOfficial')));
     if (why.childNodes.length) body.append(why);
-    var special = s.verified && s.verified.newYear2027;
-    if (special) {
-      var notice = el('p', 'note', special.text(LANG) + ' ');
-      notice.append(link(special.url, U('officialSite'), 'en-link'));
-      body.append(notice);
-    }
-
-    if (days.length) {
-      {
-        var gd = el('div', 'en-good-days');
-        gd.append(el('span', 'en-gd-label', U('goodDays')));
-        days.forEach(function (d) {
-          var b = el('button', 'en-gd' + (d.dayGood ? ' en-gd-best' : ''), (d.dayGood ? '◎ ' : '○ ') + fmtDate(d.date));
-          b.type = 'button';
-          b.title = U('checkThisDay');
-          b.addEventListener('click', function () { $('trip-date').value = d.date; run(); });
-          gd.append(b);
-        });
-        body.append(gd);
+    // 検索条件を再送せず、同じ候補の案内とこれからの吉日だけを更新。
+    art.updateDay = function () {
+      var beforeWhy = document.createDocumentFragment(), afterWhy = document.createDocumentFragment();
+      var days = (ctx.stars && !ctx.tripDate && s.km >= 1) ? D.pickGoodDays(D.goodDays([ctx.stars], s.bearing, s.km, cfg, today(), 60), 4) : [];
+      if (s.fortune) {
+        var mk = s.fortune.mark, f = EN.fortune[mk] || EN.fortune['―'], txt;
+        if (s.km < 1) txt = U('tooClose');
+        else if (mk === '×') txt = U(ctx.tripDate ? 'notLuckyDay' : 'notLuckyMonth') + (days.length ? U('luckyAgain', { d: fmtDate(days[0].date) }) : '');
+        else txt = f.text + U(ctx.tripDate ? 'onThatDay' : 'forYouThisMonth');
+        beforeWhy.append(el('p', 'en-fortune en-' + (s.km < 1 ? 'neutral' : f.cls), mk + ' ' + txt));
       }
-    }
+
+      var special = s.verified && s.verified.newYear2027;
+      var schedule = special && special.text(LANG, today());
+      if (schedule) {
+        var notice = el('p', 'note', schedule + ' ');
+        notice.append(link(special.url, U('officialSite'), 'en-link'));
+        afterWhy.append(notice);
+      }
+
+      if (days.length) {
+        {
+          var gd = el('div', 'en-good-days');
+          gd.append(el('span', 'en-gd-label', U('goodDays')));
+          days.forEach(function (d) {
+            var b = el('button', 'en-gd' + (d.dayGood ? ' en-gd-best' : ''), (d.dayGood ? '◎ ' : '○ ') + fmtDate(d.date));
+            b.type = 'button';
+            b.title = U('checkThisDay');
+            b.addEventListener('click', function () { $('trip-date').value = d.date; run(); });
+            gd.append(b);
+          });
+          afterWhy.append(gd);
+        }
+      }
+
+      body.querySelectorAll('[data-day-part]').forEach(function (n) { n.remove(); });
+      [beforeWhy, afterWhy].forEach(function (f) {
+        Array.from(f.children).forEach(function (n) { n.dataset.dayPart = ''; });
+      });
+      meta.after(beforeWhy);
+      (why.parentElement ? why : body.querySelector('.en-fortune') || meta).after(afterWhy);
+    };
+    art.updateDay();
 
     if (window.Food) {
       var mon = parseInt(String(ctx.tripDate || today()).slice(5, 7), 10);
@@ -560,6 +577,27 @@
     box.focus({ preventScroll: true });
   }
 
+  // Preserve rankings and form edits. Do not resubmit, geolocate or fetch labels on wake.
+  function markRanking() {
+    var box = $('results');
+    if (!box || !box.dataset.rankedOn) return;
+    var stamp = box.querySelector('[data-day-stamp]');
+    if (stamp) stamp.remove();
+    var d = box.dataset.rankedOn;
+    if (d === today()) return;
+    var messages = {
+      en: 'Rankings and directions are from '+d+'. Search again to update them.',
+      zh: '排名與方位以 '+d+' 為準。請重新搜尋以更新結果。',
+      'zh-cn': '排名与方位以 '+d+' 为准。请重新搜索以更新结果。',
+      ko: '순위와 방위는 '+d+' 기준입니다. 최신 결과를 보려면 다시 검색해 주세요.',
+      fr: 'Classement et directions du '+d+'. Relancez la recherche pour les actualiser.',
+      es: 'Clasificación y direcciones del '+d+'. Vuelve a buscar para actualizarlas.'
+    };
+    stamp = el('p', 'note', messages[LANG] || messages.en);
+    stamp.dataset.dayStamp = d;
+    box.prepend(stamp);
+  }
+
   function run() {
     var bday = $('birthday').value, tripDate = $('trip-date').value || '';
     var errs = [];
@@ -617,6 +655,8 @@
     var ctx = { n: n, stars: stars, tripDate: tripDate, mode: mode, origin: origin };
 
     var res = $('results');
+    res.dataset.rankedOn = today();
+    markRanking();
     res.hidden = false;
     $('result-cards').replaceChildren(el('p', 'small', U('finding')));
     res.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -915,6 +955,15 @@
     $('finder-form').addEventListener('submit', function (e) { e.preventDefault(); run(); });
   }
   if ($('planner')) initPlanner();
+  if (($('finder-form') || $('planner')) && JSTDate.onDayChange) JSTDate.onDayChange(function (t) {
+    markRanking();
+    document.querySelectorAll('#trip-date,.en-leg-from').forEach(function (v) { v.min = t; });
+    document.querySelectorAll('#birthday,#plan-bday').forEach(function (v) { v.max = t; });
+    [BDW.birthday,BDW.plan].forEach(function (w) { if (w) w.updateYear(t); });
+    document.querySelectorAll('.en-card').forEach(function (card) {
+      if (card.updateDay) card.updateDay();
+    });
+  });
   if ($('mylist')) initList();
   if ($('courses')) {
     renderCourses();
