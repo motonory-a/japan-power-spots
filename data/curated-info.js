@@ -734,14 +734,53 @@ var CURATED_INFO = {
     Q403338: ['https://takebetaisha.jp/information/%e4%bb%a4%e5%92%8c9%e5%b9%b4%e3%80%80%e5%b9%b4%e6%9c%ab%e5%b9%b4%e5%a7%8b%e3%81%ae%e3%81%8a%e7%9f%a5%e3%82%89%e3%81%9b/', '{gate} {D31} 05:00–17:00, 23:45 → {J1} 19:00 / {J2}–{J3} 05:00–18:30'],
     Q385793: ['https://osakatemmangu.or.jp/4528', '{gate} {D31} 06:00–21:00 / {J1} 00:00–20:00 / {J2}–{J3} 06:00–19:00']
   };
+  // 日付はJST。連続する夜間・日付範囲は最終日まで一組で残す。
+  // 「6日以降」「12日以降」は年始の特集として1月末まで掲出（閉門日ではない）。
+  function remaining(id, source, iso) {
+    if (!iso || iso < '2027-01-01') return source;
+    if (iso > '2027-01-31') return '';
+    var day = Number(iso.slice(-2));
+    if (id === 'Q696362' && day === 2) {
+      // 出雲は各門に大晦日/元日と2日の別々の時刻がある。
+      source = source.replace(/(\{(?:bronze|inner|tower)\}) [^,]+, /g, '$1 ');
+    }
+    return source.split(' · ').map(function (group) {
+      var label = group.match(/^\{[a-z]\w*\} /);
+      var end = 0;
+      var slots = group.slice(label ? label[0].length : 0).split(' / ').filter(function (part) {
+        var dates = part.match(/\{[DJ]\d+\}/g);
+        if (/\{jan6on\}|\{J12\}– /.test(part)) end = 31;
+        else if (dates) {
+          var last = dates[dates.length-1];
+          end = last[1] === 'D' ? 0 : Number(last.slice(2,-1));
+        }
+        // 時刻のみ（東大寺の8時以降など）は、直前の日付を引き継ぐ。
+        return end >= day;
+      });
+      return slots.length ? (label ? label[0] : '') + slots.join(' / ') : '';
+    }).filter(Boolean).join(' · ');
+  }
   Object.keys(schedules).forEach(function (id) {
     var row = schedules[id], spot = CURATED_INFO[id];
+    // 補足のうち期限のある記述だけを切り替え、由緒と出典を残す。
+    if (id === 'Q710786' || id === 'Q704622') {
+      spot.notesOn = function (iso) {
+        if (id === 'Q710786') return iso > '2027-01-04' ? '' : spot.notes;
+        if (iso <= '2027-01-01') return spot.notes;
+        var base = spot.notes.split('2027年の正月')[0];
+        if (iso > '2027-01-11') return base;
+        var prayer = spot.notes.split('祈願：')[1].split('、');
+        return base + '2027年1月の祈願：' + prayer.slice(Math.min(3, Number(iso.slice(-2))-1)).join('、');
+      };
+    }
     spot.newYear2027 = {
       url: row[0],
-      text: function (lang) {
+      text: function (lang, iso) {
+        var visible = remaining(id, row[1], iso);
+        if (!visible) return '';
         var i = ['ja','en','zh','ko','fr','es','zh-cn'].indexOf(String(lang).toLowerCase());
         if (i < 0) i = 1;
-        return labels.title[i] + ' · ' + row[1].replace(/\{(\w+)\}/g, function (_, key) {
+        return labels.title[i] + ' · ' + visible.replace(/\{(\w+)\}/g, function (_, key) {
           if (labels[key]) return labels[key][i];
           var dec = key[0] === 'D', d = key.slice(1);
           return [(dec?'12':'1')+'月'+d+'日', (dec?'Dec ':'Jan ')+d, (dec?'12':'1')+'月'+d+'日',
@@ -752,6 +791,33 @@ var CURATED_INFO = {
   });
 })();
 
+
+// 共通表とは別に日本語の補足や通常時間に書かれた、今回限りの初詣情報。
+// 原文・出典を残し、期日を過ぎた部分だけ表示から外す。
+(function (info) {
+  var nikko = info.Q696641, heian = info.Q385141;
+  var koya = info.Q4333366, konpira = info.Q94760;
+  nikko.notesOn = function (iso) {
+    return iso <= '2027-01-01' ? nikko.notes : nikko.notes.split('2027年の元日')[0];
+  };
+  heian.notesOn = function (iso) {
+    if (iso <= '2027-01-01') return heian.notes;
+    var base = heian.notes.split('2026〜27年')[0];
+    if (iso >= '2027-02-01') return base;
+    var times = heian.notes.split('閉門は')[1].split('、');
+    var first = iso <= '2027-01-03' ? 1 : iso <= '2027-01-05' ? 2 : 3;
+    return base + '2027年1月の閉門は' + times.slice(first).join('、');
+  };
+  koya.hoursOn = function (iso) {
+    return iso <= '2027-01-01' ? koya.hours : koya.hours.split('2026年12月31日')[0];
+  };
+  konpira.hoursOn = function (iso) {
+    if (iso <= '2027-01-01') return konpira.hours;
+    if (iso <= '2027-01-03') return konpira.hours.split('、御本宮の御扉は')[0] + 'まで連続';
+    var regular = konpira.hours.split('2026年12月31日')[0];
+    return iso < '2027-02-01' ? regular + '正月の特別時間は公式案内をご確認ください。' : regular;
+  };
+})(CURATED_INFO);
 
 // Read the Japanese date when opening a card, even across midnight in a long-lived tab.
 (function (clock) {
