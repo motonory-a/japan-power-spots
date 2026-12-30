@@ -817,6 +817,21 @@ var CURATED_INFO = {
     var regular = konpira.hours.split('2026年12月31日')[0];
     return iso < '2027-02-01' ? regular + '正月の特別時間は公式案内をご確認ください。' : regular;
   };
+
+  // 日付は日本時間、最終日を含む。予定日の経過を通行再開とみなさない。
+  function through(id, last, suffix, after) {
+    var spot = info[id];
+    spot.notesOn = function (iso) {
+      return iso > last && spot.notes.endsWith(suffix)
+        ? spot.notes.slice(0, -suffix.length) + after
+        : spot.notes;
+    };
+  }
+  through('Q112152942', '2027-02-12', '（令和9年は2月12日10時から）', '。');
+  through('Q11675284', '2027-02-26', '東海自然歩道の一部区間が2026年10月19日〜2027年2月26日（予定）工事で通行止め',
+    '東海自然歩道の通行状況は、お出かけ前に公式案内をご確認ください。');
+  through('Q3511694', '2027-02-28', '2026年10月から2027年2月末まで工事のため見学は三重塔で折り返し。',
+    '現在の見学経路は、公式案内をご確認ください。');
 })(CURATED_INFO);
 
 // Read the Japanese date when opening a card, even across midnight in a long-lived tab.
