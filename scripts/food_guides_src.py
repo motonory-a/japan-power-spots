@@ -42,7 +42,7 @@ PAGES['gourmet-guide'] = {
   'es': ('Sorber los fideos está bien', 'Con soba, udon y ramen, sorber es lo normal. El aire realza el aroma y enfría un poco los fideos. Si no te sientes cómodo, comer en silencio con la cuchara también está perfectamente bien.'),
  }, ['讃岐うどん', '博多ラーメン', '信州そば']),
  ('博多ラーメン', {
-  'ja': ('ラーメン店の「食券機」', '入口に券売機があるお店では、先にボタンで料理を選んでお金を払い、出てきた券をお店の人に渡します。写真つきのボタンが多いので、ことばがわからなくても大丈夫。現金だけの機械もあるので、小銭や千円札があると安心です。'),
+  'ja': ('ラーメン店の「食券機」', '入口に券売機があるお店では、先にボタンで料理を選んでお金を払い、出てきた券をお店の人に渡します。写真があれば、食べたい料理と見比べてみましょう。迷ったら、メニューを指して「どのボタンですか」と聞いてみてください。現金だけの機械もあるので、小銭や千円札があると安心です。'),
   'en': ('Ticket machines at noodle shops', 'If there is a machine by the door, choose your dish there, pay, and hand the ticket to the staff. Many buttons have photos, so you do not need to read Japanese. Some machines take cash only, so keep coins and 1,000-yen notes handy.'),
   'zh': ('拉麵店的「餐券機」', '門口有售票機的店，要先按按鈕選餐、付錢，再把餐券交給店員。很多按鈕附有照片，看不懂日文也沒關係。有些機器只收現金，準備些零錢和千元鈔比較安心。'),
   'ko': ('라멘 가게의 "식권 자판기"', '입구에 자판기가 있는 가게에서는 먼저 버튼으로 메뉴를 고르고 돈을 낸 뒤, 나온 식권을 직원에게 건넵니다. 사진이 있는 버튼이 많아 일본어를 몰라도 괜찮아요. 현금만 되는 기계도 있으니 동전과 천 엔 지폐가 있으면 편해요.'),
@@ -50,7 +50,7 @@ PAGES['gourmet-guide'] = {
   'es': ('Máquinas de tickets en los locales de fideos', 'Si hay una máquina en la entrada, elige tu plato, paga y entrega el ticket al personal. Muchos botones tienen fotos, así que no hace falta leer japonés. Algunas solo aceptan efectivo: lleva monedas y billetes de 1.000 yenes.'),
  }, []),
  ('なめろう', {
-  'ja': ('居酒屋の「お通し」', '居酒屋では、注文する前に小さなおかずが出てくることがあります。これが「お通し」（関西では「突き出し」）。席料のようなもので、多くのお店では一人数百円ほどがお会計に入ります。気になるときは、注文の前にお店の人に聞いてみましょう。'),
+  'ja': ('居酒屋の「お通し」', '居酒屋では、注文する前に小さなおかずが出てくることがあります。これが「お通し」（関西では「突き出し」）。お通しは、注文していなくても料金がかかることがあります。目安は一人分で数百円です。気になるときは、注文の前にお店の人に聞いてみましょう。'),
   'en': ('"Otōshi" at izakaya', 'At an izakaya (Japanese pub), a small dish may arrive before you order. This is otōshi (called tsukidashi in Kansai). It works like a table charge, and at many places a few hundred yen per person is added to the bill. If you are unsure, ask before ordering.'),
   'zh': ('居酒屋的「お通し」', '在居酒屋，點菜前可能會先送上一小碟菜，這就是「お通し」（關西叫「突き出し」）。它類似座位費，很多店會在帳單上加收每人幾百日圓。如果在意，點菜前可以先問店員。'),
   'ko': ('이자카야의 "오토시"', '이자카야에서는 주문하기 전에 작은 안주가 나오기도 합니다. 이것이 "오토시"(간사이에서는 "쓰키다시")예요. 자릿세 같은 것으로, 많은 가게에서 1인당 몇백 엔 정도가 계산서에 들어갑니다. 궁금하면 주문 전에 물어보세요.'),
@@ -66,7 +66,7 @@ PAGES['gourmet-guide'] = {
   'es': ('Sin propinas', 'En Japón no se acostumbra dejar propina. Si dejas dinero, el personal incluso puede correr tras de ti pensando que lo olvidaste. Un simple «gochisōsama deshita» basta para dar las gracias.'),
  }, []),
  ('焼きまんじゅう', {
-  'ja': ('食べ歩きは「止まって」食べる', '参道や商店街の食べ歩きは楽しいものですが、混んだ道で歩きながら食べるのは控えめに。鎌倉市では、混雑した場所での歩きながらの飲食などについてマナーを守るよう求める条例があります（罰則はありません）。お店の前やベンチで止まって食べ、ゴミは買ったお店か持ち帰りで。日本は街なかのゴミ箱が少ないので、小さな袋があると便利です。'),
+  'ja': ('食べ歩きは「止まって」食べる', '参道や商店街の食べ歩きは楽しいものですが、混んだ道で歩きながら食べるのは控えめに。鎌倉市では、混雑した場所での歩きながらの飲食などについてマナーを守るよう求める条例があります（罰則はありません）。お店や通りの案内を見て、飲食できる場所で立ち止まりましょう。ごみは回収場所がなければ持ち帰ります。日本は街なかのゴミ箱が少ないので、小さな袋があると便利です。'),
   'en': ('Street food: stop, then eat', 'Snacking along shrine approaches and shopping streets is fun, but avoid eating while walking through crowds. Kamakura, for example, has a by-law asking people to avoid eating while walking in crowded places (there is no fine). Eat in front of the shop or on a bench, and return rubbish to the shop or take it with you. Public bins are rare in Japan, so a small bag helps.'),
   'zh': ('邊走邊吃，請「停下來」再吃', '在參道或商店街吃小吃很有趣，但人多的路上請避免邊走邊吃。例如鎌倉市就有條例，要求大家在擁擠的地方不要邊走邊吃（沒有罰則）。請在店門口或長椅上停下來吃，垃圾交還店家或自己帶走。日本街上垃圾桶很少，帶個小袋子很方便。'),
   'ko': ('길거리 음식은 "멈춰서" 먹기', '참배길이나 상점가에서 먹거리를 즐기는 건 즐겁지만, 붐비는 길에서 걸으며 먹는 건 삼가 주세요. 예를 들어 가마쿠라시에는 혼잡한 곳에서 걸으며 먹지 말자는 조례가 있습니다(벌칙은 없음). 가게 앞이나 벤치에서 멈춰 먹고, 쓰레기는 가게에 돌려주거나 가져가세요. 일본은 거리에 쓰레기통이 적어서 작은 봉지가 있으면 편해요.'),
@@ -74,7 +74,7 @@ PAGES['gourmet-guide'] = {
   'es': ('Comida callejera: para y luego come', 'Picar algo en las calles que llevan a los santuarios es divertido, pero evita comer caminando entre la multitud. Kamakura, por ejemplo, tiene una ordenanza que pide no comer caminando en lugares concurridos (sin multa). Come frente a la tienda o en un banco, y devuelve la basura a la tienda o llévatela. Hay pocas papeleras públicas, así que una bolsita ayuda.'),
  }, ['焼きまんじゅう', '赤福餅']),
  ('湯豆腐', {
-  'ja': ('おしぼりは手をふくもの', '席につくと出てくる温かい（夏は冷たい）おしぼりは、手をふくためのものです。顔や首までふくのは、きちんとした店ではあまり上品に見えません。こぼした物をふくのは、紙ナプキンかお店の人に頼みましょう。'),
+  'ja': ('おしぼりは手をふくもの', '席につくと出てくる温かい（夏は冷たい）おしぼりは、手をふくためのものです。おしぼりで手をふいたら、たたんで脇に置きます。こぼした物をふくのは、紙ナプキンかお店の人に頼みましょう。'),
   'en': ('The oshibori is for your hands', 'The hot (or, in summer, cold) towel you get when you sit down is for wiping your hands. Wiping your face with it can look a little casual in nicer places. For spills, use a paper napkin or ask the staff.'),
   'zh': ('濕毛巾是用來擦手的', '入座後送上的熱（夏天是冰）毛巾「おしぼり」是擦手用的。在較正式的店裡用它擦臉或脖子，看起來不太得體。打翻東西時，請用紙巾或請店員幫忙。'),
   'ko': ('물수건은 손을 닦는 것', '자리에 앉으면 나오는 따뜻한(여름엔 차가운) 물수건 "오시보리"는 손을 닦기 위한 것입니다. 격식 있는 가게에서 얼굴이나 목까지 닦으면 조금 점잖지 않아 보여요. 흘린 것은 종이 냅킨으로 닦거나 직원에게 부탁하세요.'),
@@ -82,7 +82,7 @@ PAGES['gourmet-guide'] = {
   'es': ('El oshibori es para las manos', 'La toallita caliente (fría en verano) que te dan al sentarte es para limpiarte las manos. Usarla en la cara puede parecer poco elegante en sitios formales. Para derrames, usa una servilleta de papel o pide ayuda al personal.'),
  }, []),
  ('胡麻豆腐', {
-  'ja': ('味の土台は「だし」と「うま味」', '日本の料理の多くは、昆布やかつお節からとる「だし」で味が決まります。昆布だしのおいしさの正体がグルタミン酸だと突きとめ、「うま味」と名づけたのは、1908年の池田菊苗博士。いまでは甘味・塩味・酸味・苦味と並ぶ5つめの基本の味として知られています。野菜だけに見える料理にも魚のだしが入っていることが多いので、ベジタリアンの方はお店で確かめると安心です。'),
+  'ja': ('味の土台は「だし」と「うま味」', '日本の料理の多くは、昆布やかつお節からとる「だし」で味が決まります。昆布だしのおいしさの正体がグルタミン酸だと突きとめ、「うま味」と名づけたのは、1908年の池田菊苗博士。いまでは甘味・塩味・酸味・苦味と並ぶ5つめの基本の味として知られています。野菜の料理にも魚のだしを使うことがあります。魚を避けたいときは、注文前に「だしに魚を使っていますか」と聞いてみましょう。'),
   'en': ('The base of the flavor: dashi and umami', 'Much of Japanese cooking is built on dashi, a broth made from kombu kelp and dried bonito. In 1908 the chemist Ikeda Kikunae found that the savory taste of kombu broth comes from glutamate, and named it "umami". It is now known as the fifth basic taste, next to sweet, salty, sour and bitter. Dishes that look all-vegetable often contain fish dashi, so vegetarians should ask the restaurant.'),
   'zh': ('味道的基礎：「高湯」與「鮮味」', '很多日本料理的味道，取決於用昆布和柴魚熬成的「だし（高湯）」。1908年，池田菊苗博士發現昆布高湯美味的來源是麩胺酸，並把它命名為「うま味（鮮味）」。如今它已和甜、鹹、酸、苦並列為第五種基本味。看起來只有蔬菜的料理也常含魚的高湯，素食者請向店家確認。'),
   'ko': ('맛의 바탕은 "다시"와 "감칠맛"', '일본 요리의 대부분은 다시마와 가쓰오부시로 우린 "다시"로 맛이 정해집니다. 다시마 육수 맛의 정체가 글루탐산임을 밝혀 "우마미(감칠맛)"라고 이름 붙인 사람은 1908년의 이케다 기쿠나에 박사예요. 지금은 단맛·짠맛·신맛·쓴맛에 이은 다섯 번째 기본 맛으로 알려져 있습니다. 채소만 있어 보이는 요리에도 생선 육수가 들어간 경우가 많으니, 채식하는 분은 가게에 확인하세요.'),
@@ -111,7 +111,7 @@ PAGES['gourmet-shrine'] = {
 },
 'items': [
  ('コシヒカリ', {
-  'ja': ('神さまのごはん「神饌」と、おさがりをいただく「直会」', '神社では、お米・お酒・お塩・お水、海の幸や山の幸を神さまにお供えします。これを「神饌（しんせん）」といいます。お祭りのあと、お供えしたものをみんなでいただくのが「直会（なおらい）」。神さまと同じものを食べて、力を分けていただくという考え方です。'),
+  'ja': ('神さまのごはん「神饌」と、おさがりをいただく「直会」', '神社では、お米・お酒・お塩・お水、海の幸や山の幸を神さまにお供えします。これを「神饌（しんせん）」といいます。お祭りのあと、お供えしたものをみんなでいただくのが「直会（なおらい）」。神さまにお供えした食べ物をいただくことで、神さまの力を分けていただく、という信仰があります。'),
   'en': ('Shinsen: food for the gods, and naorai: sharing it', 'At shrines, rice, sake, salt, water and food from the sea and mountains are offered to the kami (gods). These offerings are called shinsen. After a festival, people share the offerings in a meal called naorai, the idea being that eating what the gods ate brings a share of their blessing.'),
   'zh': ('獻給神明的「神饌」與分享供品的「直會」', '神社會把米、酒、鹽、水以及山珍海味獻給神明，稱為「神饌」。祭典結束後，大家一起享用供品，叫做「直會（なおらい）」。意思是吃下和神明相同的食物，分得神明的力量。'),
   'ko': ('신의 밥 "신찬"과 공물을 나누는 "나오라이"', '신사에서는 쌀·술·소금·물, 바다와 산의 먹거리를 신에게 바칩니다. 이것을 "신찬(신센)"이라고 해요. 제사가 끝나면 바친 음식을 모두 함께 먹는 것이 "나오라이". 신과 같은 것을 먹고 그 힘을 나누어 받는다는 생각이에요.'),
@@ -119,7 +119,7 @@ PAGES['gourmet-shrine'] = {
   'es': ('Shinsen, la comida de los dioses, y naorai, compartirla', 'En los santuarios se ofrecen a los kami (dioses) arroz, sake, sal, agua y alimentos del mar y la montaña: es el shinsen. Tras el festival, se comparten las ofrendas en una comida llamada naorai. La idea es que comer lo mismo que los dioses trae parte de su bendición.'),
  }, []),
  ('胡麻豆腐', {
-  'ja': ('お寺の「精進料理」', 'お寺で修行するお坊さんの料理が「精進料理」です。肉や魚を使わず、豆腐・ごま・野菜・山菜・湯葉などで、手間をかけておいしく仕上げます。高野山の胡麻豆腐や日光の湯葉、京都の湯豆腐は、精進の心が生んだ味。お寺の宿坊や門前のお店で味わえるところもあります。'),
+  'ja': ('お寺の「精進料理」', '精進料理は、お寺での修行とともに受け継がれてきた料理です。肉や魚を使わず、豆腐・ごま・野菜・山菜・湯葉などで、手間をかけておいしく仕上げます。高野山の胡麻豆腐や日光の湯葉、京都の湯豆腐は、精進の心が生んだ味。お寺の宿坊や門前のお店で味わえるところもあります。'),
   'en': ('Shōjin ryōri: Buddhist temple cuisine', 'Shōjin ryōri is the food of Buddhist monks in training. It uses no meat or fish, and turns tofu, sesame, vegetables, wild plants and yuba (tofu skin) into careful, delicious dishes. Sesame tofu from Mount Koya, yuba from Nikko and Kyoto’s yudofu all grew from this tradition. Some temple lodgings and nearby restaurants serve it.'),
   'zh': ('寺院的「精進料理」', '在寺院修行的僧侶所吃的料理叫「精進料理」。不用肉和魚，以豆腐、芝麻、蔬菜、山菜、豆皮（湯葉）等食材，花工夫做得美味。高野山的芝麻豆腐、日光的湯葉、京都的湯豆腐，都源自這種精神。有些寺院宿坊和門前的店可以品嚐。'),
   'ko': ('절의 "쇼진 요리"', '절에서 수행하는 스님들의 요리가 "쇼진 요리"입니다. 고기와 생선을 쓰지 않고, 두부·참깨·채소·산나물·유바(두부껍질) 등으로 정성껏 맛있게 만들어요. 고야산의 참깨두부, 닛코의 유바, 교토의 유도후는 쇼진의 마음이 낳은 맛입니다. 절의 숙방이나 절 앞 가게에서 맛볼 수 있는 곳도 있어요.'),
@@ -127,7 +127,7 @@ PAGES['gourmet-shrine'] = {
   'es': ('Shōjin ryōri: la cocina de los templos', 'El shōjin ryōri es la comida de los monjes budistas. Sin carne ni pescado, convierte tofu, sésamo, verduras, plantas silvestres y yuba (piel de tofu) en platos cuidados y deliciosos. El tofu de sésamo del monte Koya, el yuba de Nikko y el yudofu de Kioto nacen de esta tradición. Algunos alojamientos en templos y restaurantes cercanos lo sirven.'),
  }, ['胡麻豆腐', '日光の湯葉', '湯豆腐']),
  ('赤福餅', {
-  'ja': ('門前町の名物は、旅人へのおもてなし', '昔から、大きな神社やお寺の参道には、遠くから歩いてきた参拝者のためのお店が並びました。伊勢神宮のそばの赤福餅、伊勢うどん、出雲大社のそばの出雲そば。お参りのあとにその土地の味をいただくのも、昔からの旅の楽しみです。'),
+  'ja': ('門前町の名物は、旅人へのおもてなし', '昔から、大きな神社やお寺の参道には、遠くから歩いてきた参拝者のためのお店が並びました。伊勢神宮の門前では赤福餅や伊勢うどん、出雲大社の門前では出雲そばが親しまれています。お参りのあとにその土地の味をいただくのも、昔からの旅の楽しみです。'),
   'en': ('Temple-town treats: a welcome for travelers', 'For centuries, shops have lined the approaches to great shrines and temples to feed pilgrims who walked a long way. Akafuku mochi and Ise udon near Ise Jingu, Izumo soba near Izumo Taisha: tasting the local food after your visit is a pleasure travelers have enjoyed for generations.'),
   'zh': ('門前町的名產，是對旅人的款待', '自古以來，大神社和寺院的參道上就開滿了店，招待遠道走來的參拜者。伊勢神宮旁的赤福餅、伊勢烏龍麵，出雲大社旁的出雲蕎麥麵。參拜後品嚐當地的味道，是自古以來旅行的樂趣。'),
   'ko': ('절·신사 앞 마을의 명물은 나그네를 위한 대접', '예로부터 큰 신사와 절의 참배길에는 먼 길을 걸어온 참배객을 위한 가게가 늘어섰습니다. 이세 신궁 옆의 아카후쿠모치와 이세 우동, 이즈모 대사 옆의 이즈모 소바. 참배 후에 그 지역의 맛을 즐기는 것도 오래된 여행의 즐거움이에요.'),
@@ -135,7 +135,7 @@ PAGES['gourmet-shrine'] = {
   'es': ('Las especialidades de los pueblos de templos, un saludo al viajero', 'Desde hace siglos, las calles que llevan a los grandes santuarios y templos se llenan de tiendas para alimentar a los peregrinos que llegaban de lejos. El akafuku mochi y el udon de Ise junto a Ise Jingu, el soba de Izumo junto a Izumo Taisha: probar la comida local tras la visita es un placer muy antiguo.'),
  }, ['赤福餅', '伊勢うどん', '出雲そば']),
  ('出雲ぜんざい', {
-  'ja': ('ぜんざいは出雲生まれ？', '旧暦10月、全国の神さまが出雲に集まるといわれ、出雲ではこの月を「神在月」と呼びます。このころの神事「神在祭」で振る舞われた「神在餅（じんざいもち）」が、なまって「ぜんざい」になったという説があり、出雲は「ぜんざい発祥の地」といわれています。'),
+  'ja': ('ぜんざいは出雲生まれ？', '旧暦10月、全国の神さまが出雲に集まるといわれ、出雲ではこの月を「神在月」と呼びます。このころの神事「神在祭」で振る舞われた「神在餅（じんざいもち）」が、なまって「ぜんざい」になったという説があります。出雲で語られる、ぜんざいの由来の一つです。'),
   'en': ('Was zenzai born in Izumo?', 'In the tenth month of the old calendar, the gods of Japan are said to gather at Izumo, so locals call it Kamiari-zuki, "the month with gods". A sweet called jinzai mochi was served at the Kamiari festival, and one theory says its name slowly became "zenzai", the sweet red-bean soup. That is why Izumo calls itself the birthplace of zenzai.'),
   'zh': ('紅豆湯「ぜんざい」誕生於出雲？', '據說農曆10月全日本的神明會聚集到出雲，所以出雲把這個月叫做「神在月」。這時舉行的神事「神在祭」會分送「神在餅（じんざいもち）」，有一說認為它的讀音慢慢變成了「ぜんざい」，因此出雲被稱為紅豆湯的發源地。'),
   'ko': ('단팥죽 "젠자이"는 이즈모에서 태어났다?', '음력 10월에 일본 전국의 신들이 이즈모에 모인다고 하여, 이즈모에서는 이 달을 "가미아리즈키(신이 있는 달)"라고 부릅니다. 이때의 제사 "가미아리사이"에서 나눠 준 "진자이모치"가 발음이 바뀌어 "젠자이"가 되었다는 설이 있어, 이즈모는 "젠자이의 발상지"로 불려요.'),
@@ -143,7 +143,7 @@ PAGES['gourmet-shrine'] = {
   'es': ('¿Nació el zenzai en Izumo?', 'En el décimo mes del antiguo calendario, se dice que los dioses de Japón se reúnen en Izumo, por eso allí lo llaman Kamiari-zuki, «el mes con dioses». En el festival Kamiari se servía el jinzai mochi, y una teoría dice que su nombre se convirtió en «zenzai», la sopa dulce de judías rojas. Por eso Izumo se presenta como su cuna.'),
  }, ['出雲ぜんざい']),
  ('阿闍梨餅', {
-  'ja': ('太宰府の梅ヶ枝餅と、京都の阿闍梨餅', '太宰府天満宮の参道名物「梅ヶ枝餅」は、太宰府に移された菅原道真公に、浄妙尼というおばあさんが梅の枝にさしたお餅を差し入れたという言い伝えから生まれました。毎月25日には、よもぎ入りの緑の梅ヶ枝餅が並びます。京都の阿闍梨餅は、比叡山で修行するお坊さん（阿闍梨）の笠をかたどったといわれるお菓子です。'),
+  'ja': ('太宰府の梅ヶ枝餅と、京都の阿闍梨餅', '太宰府天満宮の参道名物「梅ヶ枝餅」は、太宰府に移された菅原道真公に、浄妙尼というおばあさんが梅の枝にさしたお餅を差し入れたという言い伝えから生まれました。毎月25日に、よもぎ入りの緑の梅ヶ枝餅を用意するお店もあります。販売予定はお店の案内でご確認ください。京都の阿闍梨餅は、比叡山で修行するお坊さん（阿闍梨）の笠をかたどったといわれるお菓子です。'),
   'en': ('Umegae mochi of Dazaifu and Ajari mochi of Kyoto', 'Umegae mochi, sold along the approach to Dazaifu Tenmangu, comes from a legend: an old nun named Jōmyōni brought the exiled scholar Sugawara no Michizane a rice cake on a plum branch. On the 25th of every month, a green version made with mugwort appears. Kyoto’s Ajari mochi is said to take the shape of the hat worn by monks (ajari) training on Mount Hiei.'),
   'zh': ('太宰府的梅枝餅與京都的阿闍梨餅', '太宰府天滿宮參道名產「梅枝餅」，源自一則傳說：一位名叫淨妙尼的老婦人，把插在梅枝上的餅送給被貶到太宰府的菅原道真公。每月25日會推出加了艾草的綠色梅枝餅。京都的阿闍梨餅，據說是模仿比叡山修行僧（阿闍梨）的斗笠形狀。'),
   'ko': ('다자이후의 우메가에모치와 교토의 아자리모치', '다자이후 덴만구 참배길의 명물 "우메가에모치"는, 다자이후로 좌천된 스가와라노 미치자네에게 조묘니라는 할머니가 매화 가지에 꽂은 떡을 건넸다는 전설에서 생겨났습니다. 매달 25일에는 쑥이 들어간 초록색 우메가에모치가 나와요. 교토의 아자리모치는 히에이산에서 수행하는 스님(아자리)의 삿갓 모양을 본떴다고 전해집니다.'),
