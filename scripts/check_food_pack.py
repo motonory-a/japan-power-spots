@@ -31,7 +31,11 @@ def catalog():
             numbers[k] = n
     shops = {}
     from food_shops.approved450 import selected
-    additions = {identity(r['spot_id'],r['name']) for r in selected(folder)[0]}
+    from food_shops.selected727 import append_727
+    accepted, locales = selected(folder)
+    append_727(folder, accepted, locales)
+    additions = {identity(r['spot_id'], r['name']) for r in accepted}
+    require(len(additions) == 55 + 32 + 7, '追加店の数・重複')
     addresses = defaultdict(list)
     names = set()
     for file in sorted((ROOT / 'data/food-shops').glob('??.json')):
@@ -40,13 +44,14 @@ def catalog():
             if ident in additions:
                 additions.remove(ident)
                 continue  # The original pack checks 422 numbered records only.
+            require(ident in numbers, '未知または重複した店')
             n = numbers[ident]
             url = urldefrag(s['url']).url.rstrip('/')
             require(n not in shops and (url, s['name']) not in names, n)
             names.add((url, s['name']))
             addresses[url].append(n)
             shops[n] = s
-    require(not additions, "追加55店の欠落")
+    require(not additions, "追加94店の欠落")
     require(set(numbers.values()) - shops.keys() == HELD, '保留2件の配布禁止')
     # 旧形式の翻訳検査でも保留行の照合は必要。配布用データには戻さない。
     for source in folder.glob('PSJ*.jsonl'):
