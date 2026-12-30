@@ -125,7 +125,7 @@ function head({ title, desc, canon, depth, extra, home }) {
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-CX2WH9VGQ5');</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>${esc(title)}</title>
+<title>${esc(title)}</title>${PREVIEW ? '' : '\n<script type="application/ld+json">'+JSON.stringify({'@context':'https://schema.org','@type':'WebPage',name:title,url:SITE+canon,inLanguage:HTML_LANG}).replace(/</g,'\\u003c')+'</script>'}
 <meta name="description" content="${esc(desc)}">
 ${PREVIEW ? '<meta name="robots" content="noindex,nofollow">' : `<link rel="canonical" href="${SITE}${canon}">`}
 <meta name="theme-color" content="#4B2D7E">
