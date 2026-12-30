@@ -90,6 +90,23 @@ console.log('20 schedules × 7 languages × Jan 1–12, Dec 31 and Feb 1');
    }
   }
   console.log('Japanese dialogs 20 × 12');
+  const other=[
+   ['Q696641',1,'陽明門','久能山'],
+   ['Q385141',1,'大晦日','創建'],['Q385141',3,'2・3日18時30分','土日祝'],
+   ['Q385141',5,'4・5日17時30分','土日祝'],
+   ['Q4333366',1,'23:40','16:45'],
+   ['Q94760',1,'元日19:00','1月3日20:00'],['Q94760',3,'1月3日20:00','授与所']
+  ];
+  for(const [id,end,expires,keep] of other){
+   await setDay(end);
+   await p.evaluate(id=>SpotDetail.open({id,name:id,verified:CURATED_INFO[id],prefecture:'',category:''}),id);
+   const read=()=>p.locator('.detail-info dl').textContent();
+   assert((await read()).includes(expires),id+' before '+end);
+   await setDay(end+1);
+   const after=await read();
+   assert(!after.includes(expires) && after.includes(keep),id+' after '+end+' '+after);
+  }
+  console.log('4 stand-alone notices, 7 boundaries PASS');
   await setDay(1);
   await p.goto('https://local.invalid/index.html');
   await p.evaluate(()=>{

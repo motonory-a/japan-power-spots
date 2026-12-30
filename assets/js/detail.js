@@ -70,7 +70,9 @@
     }
     dlg.querySelectorAll('[data-visit-field]').forEach(function (node) {
       var field = node.dataset.visitField;
-      var value = field === 'notes' && currentInfo.notesOn ? currentInfo.notesOn(dayJ) : currentInfo[field];
+      var value = currentInfo[field];
+      if (field === 'notes' && currentInfo.notesOn) value = currentInfo.notesOn(dayJ);
+      if (field === 'hours' && currentInfo.hoursOn) value = currentInfo.hoursOn(dayJ);
       if (field === 'notes') {
         node.hidden = node.previousElementSibling.hidden = !value;
         if (!value) node.textContent = '';

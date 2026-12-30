@@ -792,6 +792,33 @@ var CURATED_INFO = {
 })();
 
 
+// 共通表とは別に日本語の補足や通常時間に書かれた、今回限りの初詣情報。
+// 原文・出典を残し、期日を過ぎた部分だけ表示から外す。
+(function (info) {
+  var nikko = info.Q696641, heian = info.Q385141;
+  var koya = info.Q4333366, konpira = info.Q94760;
+  nikko.notesOn = function (iso) {
+    return iso <= '2027-01-01' ? nikko.notes : nikko.notes.split('2027年の元日')[0];
+  };
+  heian.notesOn = function (iso) {
+    if (iso <= '2027-01-01') return heian.notes;
+    var base = heian.notes.split('2026〜27年')[0];
+    if (iso >= '2027-02-01') return base;
+    var times = heian.notes.split('閉門は')[1].split('、');
+    var first = iso <= '2027-01-03' ? 1 : iso <= '2027-01-05' ? 2 : 3;
+    return base + '2027年1月の閉門は' + times.slice(first).join('、');
+  };
+  koya.hoursOn = function (iso) {
+    return iso <= '2027-01-01' ? koya.hours : koya.hours.split('2026年12月31日')[0];
+  };
+  konpira.hoursOn = function (iso) {
+    if (iso <= '2027-01-01') return konpira.hours;
+    if (iso <= '2027-01-03') return konpira.hours.split('、御本宮の御扉は')[0] + 'まで連続';
+    var regular = konpira.hours.split('2026年12月31日')[0];
+    return iso < '2027-02-01' ? regular + '正月の特別時間は公式案内をご確認ください。' : regular;
+  };
+})(CURATED_INFO);
+
 // Read the Japanese date when opening a card, even across midnight in a long-lived tab.
 (function (clock) {
   function change(id, field, from, value) {
