@@ -101,7 +101,7 @@
         if (r[2]) value.dataset.visitField = r[2];
         dl.append(el('dt', null, r[0]), value);
       });
-      if (!v.hours) dl.append(el('dt', null, '参拝時間'), el('dd', 'muted', (special ? '通常の' : '') + '参拝時間は未確認です。お出かけ前に寺社へご確認ください。'));
+      if (!v.hours) dl.append(el('dt', null, '参拝時間'), el('dd', 'muted', s.id === 'osm-w96291583' ? '参拝できる時間は、このページでは確認できていません。伏見稲荷大社の案内でお確かめください。' : (special ? '通常の' : '') + '参拝時間は未確認です。お出かけ前に寺社へご確認ください。'));
       if (v.official) { var dd = el('dd'); dd.append(link(v.official.replace(/^https?:\/\//, '').replace(/\/$/, ''), v.official)); dl.append(el('dt', null, '公式サイト'), dd); }
       box.append(dl);
       var src = el('p', 'small src');

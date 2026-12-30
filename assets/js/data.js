@@ -41,6 +41,13 @@
     return JA.test(t) ? t : n;
   }
 
+  // 名称と別名、寺号、山の名を同じ欄に並べない。確認した地点だけを補正する。
+  var worship = {
+    w173154847: {names: ['聖観音菩薩'], text: 'ご本尊は聖観音菩薩です。'},
+    w1363855538: {names: [], text: '堂ごとのご本尊は、お寺の公式案内でご確認ください。'},
+    w1306168429: {names: ['市杵島姫命', '田心姫命', '湍津姫命'], text: 'おまつりしているのは、市杵島姫命・田心姫命・湍津姫命の三柱です。'}
+  };
+
   function fromRow(r) {
     var obj = r[7] ? r[7].split('|') : [];
     var inferred = r[8] ? r[8].split('|') : [];
@@ -51,7 +58,10 @@
     var deities = r[14] ? r[14].split('|') : [];
     var heritage = r[15] || '';
     var desc = pref + (r[4] ? r[4] : '') + 'にある' + (CAT_LABEL[r[2]] || r[2]) + '。';
-    if (deities.length) desc += (r[2] === '寺院' ? '本尊・ご本尊：' : '祭神：') + deities.join('・') + '。';
+    if (worship[r[0]]) {
+      deities = worship[r[0]].names.slice();
+      desc += worship[r[0]].text;
+    } else if (deities.length) desc += (r[2] === '寺院' ? '本尊・ご本尊：' : '祭神：') + deities.join('・') + '。';
     if (r[17]) {
       var tr = r[17].split('|');
       desc = pref + (r[4] ? r[4] : '') + 'にある' + (tr[0] || '') + 'の巨木。' +
