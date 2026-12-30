@@ -76,6 +76,15 @@ jobs:
       - name: ブラウザで動かす(PC・スマホ)
         working-directory: tests/e2e
         run: npm test
+      - name: npm test に入っていない tests/e2e/run-* も全部動かす(品質テスト係 2026-12-30・入れ忘れの再発防止)
+        # 恵方ナビ(#156)の run-ehou*.cjs などが、足されてもCIで動いていなかった。新しく足した物も自動で動く。
+        working-directory: tests/e2e
+        run: |
+          for f in run-*.js run-*.cjs; do
+            [ -f "$f" ] || continue
+            grep -q "node $f" package.json && continue
+            echo "== $f"; node "$f"
+          done
       - name: 英語ページを作り直しても、同じ題名・リンク切れが出ない(PSJ-LINK-866)
         # 毎週の自動作り直し(en-pages.yml)は、手で直した題名を元に戻してしまう。作り直した結果で確かめる。
         run: |
