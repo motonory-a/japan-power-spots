@@ -91,7 +91,8 @@ async function route(page, { blockCdn = false } = {}) {
     check('未入力でエラー表示（生年月日・都道府県の欄の下）', err1.includes('生年月日') && err1.includes('都道府県'), JSON.stringify(err1));
     check('結果欄は非表示のまま', await page.$eval('#diagnosis', (e) => e.hidden));
 
-    await setBD(page, '2026-12-31');
+    // 固定の日付だと、その日が来た時に「未来」でなくなる。いつ動かしても2日後の日付を使う
+    await setBD(page, new Date(Date.now() + 2 * 864e5).toISOString().slice(0, 10));
     await page.selectOption('#home', '東京都');
     await page.click('#diagnose');
     await page.waitForTimeout(200);
