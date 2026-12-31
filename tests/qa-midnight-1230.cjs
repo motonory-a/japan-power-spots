@@ -54,7 +54,7 @@ assert.match(notes('Q696641', '2027-01-01'), /元日は0時/);
 assert.doesNotMatch(notes('Q696641', '2027-01-02'), /元日|2027/);
 assert.match(hours('Q4333366', '2027-01-01'), /23:40/);
 assert.doesNotMatch(hours('Q4333366', '2027-01-02'), /2026年12月31日|23:40/);
-assert.match(hours('Q94760', '2027-01-03'), /1月3日20:00まで連続$/);
+assert.match(hours('Q94760', '2027-01-03'), /1月3日20:00まで連続。1月2日・3日の御本宮と授与所は、.*公式の時間表をご確認ください。$/);
 assert.doesNotMatch(hours('Q94760', '2027-01-04'), /12月31日|1月3日/);
 assert.doesNotMatch(hours('Q94760', '2027-02-01'), /正月/);
 assert(notes('Q710786', '2027-01-04'));
