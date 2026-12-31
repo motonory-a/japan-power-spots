@@ -811,11 +811,15 @@ var CURATED_INFO = {
   koya.hoursOn = function (iso) {
     return iso <= '2027-01-01' ? koya.hours : koya.hours.split('2026年12月31日')[0];
   };
+  // 公式の時間表(令和9年お正月)の時刻を、その日の分だけ出す。1/11 から通常の時刻に戻る。
+  // https://www.konpira.or.jp/articles_2026/20261206_HNY/materials/TY/timetable.pdf
   konpira.hoursOn = function (iso) {
-    if (iso <= '2027-01-01') return konpira.hours;
-    if (iso <= '2027-01-03') return konpira.hours.slice(konpira.hours.indexOf('大門は12月31日')).split('、御本宮の御扉は')[0] + 'まで連続。1月2日・3日の御本宮と授与所は、通常と時間が違うため、公式の時間表をご確認ください。';
-    var regular = konpira.hours.split('2026年12月31日')[0];
-    return iso < '2027-02-01' ? regular + '正月の特別時間は公式案内をご確認ください。' : regular;
+    if (iso < '2026-12-31') return konpira.hours;
+    if (iso <= '2027-01-01') return '年末年始の特別時間：大門は12月31日6:00〜1月3日20:00まで連続。御本宮は12月31日の御扉7:00・授与所8:30・御祈祷9:00から、いずれも元日19:00まで連続。奥社は12月31日9:00〜元日19:00まで連続（奥社道は元日19:30まで）。';
+    if (iso <= '2027-01-03') return '1月2日・3日の特別時間：大門は1月3日20:00まで連続。御本宮の御扉・御祈祷・授与所6:00～18:00、奥社9:00～17:30。';
+    if (iso === '2027-01-04') return '1月4日の特別時間：大門6:00～18:00、御本宮の御扉・御祈祷・授与所7:00～17:00、奥社9:00～16:30。';
+    if (iso <= '2027-01-10') return '1月5日〜10日の特別時間：大門6:00～18:00、御本宮の御扉7:00～17:00、御祈祷・授与所8:00～17:00、奥社9:00～16:30。';
+    return konpira.hours.split('2026年12月31日')[0];
   };
 
   // 日付は日本時間、最終日を含む。予定日の経過を通行再開とみなさない。
