@@ -91,11 +91,13 @@ async function route(page, { blockCdn = false } = {}) {
     check('未入力でエラー表示（生年月日・都道府県の欄の下）', err1.includes('生年月日') && err1.includes('都道府県'), JSON.stringify(err1));
     check('結果欄は非表示のまま', await page.$eval('#diagnosis', (e) => e.hidden));
 
-    await setBD(page, '2026-12-31');
+    // 年は今年までしか入らないので、未来の日付は「今年の12月31日」。大晦日当日だけは今年に未来の日が無いので、来年を入れて止まるかを見る
+    const jst = new Date(Date.now() + 9 * 36e5).toISOString().slice(0, 10), yy = Number(jst.slice(0, 4)), eve = jst.slice(5) === '12-31';
+    await setBD(page, eve ? (yy + 1) + '-01-01' : yy + '-12-31');
     await page.selectOption('#home', '東京都');
     await page.click('#diagnose');
     await page.waitForTimeout(200);
-    check('未来日付でエラー（生年月日の欄の下）', (await page.textContent('#err-birthday')).includes('未来'));
+    check('未来日付でエラー（生年月日の欄の下）', (await page.textContent('#err-birthday')).includes(eve ? '生年月日' : '未来'));
 
     await setBD(page, '1974-04-15');
     await page.click('#diagnose');

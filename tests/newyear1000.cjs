@@ -34,6 +34,7 @@ assert.match(schedule('Q460367',1),/08:00.*08:00/);
 assert(!spots.Q704622.notesOn(jan(4)).includes('18時30分'));
 assert.match(spots.Q704622.notesOn(jan(11)),/4〜11日8時〜17時/);
 assert.match(spots.Q704622.notesOn(jan(12)),/重要文化財。$/);
+assert(!spots.Q94760.hoursOn(jan(2)).includes('8:30～17:00'),'三が日に通常の時刻を出さない');
 console.log('20 schedules × 7 languages × Jan 1–12, Dec 31 and Feb 1');
 (async()=>{
  // Check every dated exception, including unknown days. An absent row must never mean closed.
@@ -95,7 +96,7 @@ console.log('20 schedules × 7 languages × Jan 1–12, Dec 31 and Feb 1');
    ['Q385141',1,'大晦日','創建'],['Q385141',3,'2・3日18時30分','土日祝'],
    ['Q385141',5,'4・5日17時30分','土日祝'],
    ['Q4333366',1,'23:40','16:45'],
-   ['Q94760',1,'元日19:00','1月3日20:00'],['Q94760',3,'1月3日20:00','授与所']
+   ['Q94760',1,'元日19:00','1月3日20:00'],['Q94760',3,'6:00～18:00、奥社9:00～17:30','授与所'],['Q94760',4,'授与所7:00～17:00','授与所8:00～17:00'],['Q94760',10,'特別時間','授与所8:30～17:00']
   ];
   for(const [id,end,expires,keep] of other){
    await setDay(end);
