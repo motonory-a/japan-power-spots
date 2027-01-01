@@ -35,7 +35,7 @@ def catalog():
     accepted, locales = selected(folder)
     append_727(folder, accepted, locales)
     additions = {identity(r['spot_id'], r['name']) for r in accepted}
-    require(len(additions) == 55 + 32 + 7, '追加店の数・重複')
+    require(len(additions) == 55 + 32 + 7 + 25 + 61, '追加店の数・重複')
     addresses = defaultdict(list)
     names = set()
     for file in sorted((ROOT / 'data/food-shops').glob('??.json')):
@@ -51,7 +51,7 @@ def catalog():
             names.add((url, s['name']))
             addresses[url].append(n)
             shops[n] = s
-    require(not additions, "追加94店の欠落")
+    require(not additions, "追加180店の欠落")
     require(set(numbers.values()) - shops.keys() == HELD, '保留2件の配布禁止')
     # 旧形式の翻訳検査でも保留行の照合は必要。配布用データには戻さない。
     for source in folder.glob('PSJ*.jsonl'):

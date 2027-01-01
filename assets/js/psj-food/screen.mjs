@@ -80,6 +80,7 @@ export function mountScreen(root, {
   const langRoot = new URL(ja ? './' : t.code + '/', siteRoot);
   const id = Math.random().toString(36).slice(2);
   const positions = new Map();
+  let activeMap = null;
   let limit = PAGE, panel = false, detach = null, alive = true, pending = false, drawn = null, before = null;
   let pictured = false;
   let ready = mode !== 'near', saveList = null;
@@ -113,13 +114,15 @@ export function mountScreen(root, {
   const start = () => scroller ? Math.max(0,root.getBoundingClientRect().top - scroller.getBoundingClientRect().top + scroller.scrollTop - 8) : 0;
   const stamp = depth => ({...window.history.state, food:{id,depth}});
   function remember(depth) {
-    positions.set(depth,{top:top(), limit, panel, key:document.activeElement?.dataset?.key});
+    // Keep the viewport in this screen's history only, never in storage or analytics.
+    const viewport = activeMap && {center:activeMap.getCenter(),zoom:activeMap.getZoom()};
+    positions.set(depth,{top:top(), limit, panel, viewport, key:document.activeElement?.dataset?.key});
   }
   function goBackTo(depth) {
     const pos = positions.get(depth);
     if (!pos) return;
     ({limit,panel} = pos);
-    render(view());
+    render(view(),pos.viewport);
     if (pos.key) root.querySelector('[data-key="' + CSS.escape(pos.key) + '"]')?.focus({preventScroll:true});
     moveTo(pos.top);
   }
@@ -177,6 +180,7 @@ export function mountScreen(root, {
     if (closedOn(s,today)) return h('p',{class:'pf-rest'},t.restToday);
     if (pickupOn(s,today)) return h('p',{class:'pf-rest'},t.pickupToday);
     const now = s.days[today];
+    if (now?.[0] === 1 && now[1] === '火曜の特別営業') return h('p',{class:'pf-rest'},md(today) + ' ',localDay(now[1],t.code));
     if (now?.[0] === 2) return h('p',{class:'pf-rest'},t.hall);
     // 一部しか分かっていない日・予定の日は、一覧でも断りを出す。
     if (now && (now[0] === 4 || /未確認|のみ|予定|注文/.test(now[1]))) return h('p',{class:'pf-rest'},md(today) + ' ',h('span',{},localDay(now[1],t.code)));
@@ -187,16 +191,26 @@ export function mountScreen(root, {
   const dayText = v => v[0] === 1 || v[0] === 4 ? localDay(v[1],t.code) || t.openAsk : [t.resting,,t.hall,t.pickup][v[0]];
   function newYear(s) {
     const today = jstDate();
-    if (today > holiday.until) return closedOn(s,today) ? h('p',{class:'pf-rest'},t.restToday) : '';
-    const known = ahead(s,today);
+    const dates = ahead(s,today);
+    const known = dates.filter(([d]) => d >= holiday.from && d <= holiday.until);
+    const later = dates.filter(([d]) => d > holiday.until);
+    const lateNotice = later.length ? h('div',{class:'pf-later'},
+      runs(later.map(([d,v]) => [d,dayText(v)])).map(([day,text]) =>
+        h('p',{class:'pf-rest'},day + ' ' + text))) : '';
+    const credit = s.days_source.length && !view().offline ? h('p',{class:'pf-credit'},
+      s.days_source.map((u,i) => h('a',{href:u,...outside},t.srcNews + (i ? ' ' + (i + 1) : '')))) : '';
+    if (today > holiday.until) return [
+      closedOn(s,today) ? h('p',{class:'pf-rest'},t.restToday) : '',
+      lateNotice, later.length ? credit : ''
+    ];
     let missing = false;
     for (let d = today > holiday.from ? today : holiday.from; d <= holiday.until; d = next(d)) if (!s.days[d]) missing = true;
-    return h('div',{class:'pf-newyear'},h('b',{},t.fill('newYear',{a:md(holiday.from),b:md(holiday.until)})),
+    return [h('div',{class:'pf-newyear'},h('b',{},t.fill('newYear',{a:md(holiday.from),b:md(holiday.until)})),
       closedOn(s,today) ? h('p',{class:'pf-rest'},t.restToday) : '',
       known.length ? h('ul',{},runs(known.map(([d,v]) => [d,dayText(v)])).map(([d,text]) =>
         h('li',{},h('span',{},d),h('span',{},text)))) : '',
       missing ? h('p',{},known.length ? t.otherDays : t.newYearAsk) : '',
-      s.days_source.length && !view().offline ? h('p',{class:'pf-credit'},s.days_source.map((u,i) => h('a',{href:u,...outside},t.srcNews + (i ? ' ' + (i + 1) : '')))) : '');
+      credit), lateNotice];
   }
 
   // ---- 店のカード ----
@@ -502,7 +516,7 @@ export function mountScreen(root, {
   }
 
   // ---- 地図。位置を確かめた店だけ点にし、聖地は聖地として示す ----
-  function map(box,v) {
+  function map(box,v,viewport) {
     const pins = v.pins.filter(p => !v.selected || p.key === v.selected.key);
     const rows = v.selected ? [v.selected] : [...v.rows,...v.also];
     const sites = [...new Set(rows.map(s => s.spot_id))].filter(k => index.spots[k]).map(k => ({key:'',name:spotLabel(k),lat:index.spots[k].lat,lon:index.spots[k].lon}));
@@ -518,12 +532,14 @@ export function mountScreen(root, {
         for (const s of sites) L.circleMarker([s.lat,s.lon],{radius:9,color:'#fff',weight:2,fillColor:'#62409C',fillOpacity:1}).bindTooltip(h('span',{},s.name)).addTo(m);
         const off = pins.length ? showPins(L,m,pins,key => go('detail',key)) : () => {};
         const all = [...pins,...sites].map(p => [p.lat,p.lon]);
-        if (all.length) m.fitBounds(all,{maxZoom:15,padding:[30,30]});
-        detach = () => { off(); m.remove(); };
+        if (viewport) m.setView(viewport.center,viewport.zoom,{animate:false,reset:true});
+        else if (all.length) m.fitBounds(all,{maxZoom:15,padding:[30,30],animate:false});
+        if (all.length) activeMap = m;
+        detach = () => { activeMap = null; off(); m.remove(); };
       }).catch(() => canvas.remove());
     }
-    box.append(h('p',{class:'pf-note'},t.mapSpot,' · ',v.offline ? credit : h('a',{href:copyright,...outside},credit)));
-    if (rows.some(s => s.lat == null)) box.append(h('p',{class:'pf-notice'},t.mapNone));
+    box.append(h('p',{class:'pf-note'},pins.length ? t.mapBoth : t.mapSpot,' · ',v.offline ? credit : h('a',{href:copyright,...outside},credit)));
+    if (rows.some(s => s.lat == null)) box.append(h('p',{class:'pf-notice'},pins.length ? t.mapSome : t.mapNone));
     box.append(h('ul',{class:'pf-places'},rows.map(s => h('li',{},h('button',{key:'m:' + s.key, on:{click:() => go('detail',s.key)}},h('span',original,s.name),h('small',{},spotLabel(s.spot_id,s.spot)),icon('next')),
       s.lat != null ? v.offline ? h('small',{},s.lat + ', ' + s.lon) : h('a',{href:mapLink(s),...outside},t.map) : ''))));
   }
@@ -540,7 +556,7 @@ export function mountScreen(root, {
   }
 
   let day = jstDate();
-  function render(v) {
+  function render(v,viewport) {
     if (!alive) return;
     day = jstDate();
     if (!ready && !v.loading && v.catalog.length) {
@@ -562,7 +578,7 @@ export function mountScreen(root, {
     if (v.fallback) main.append(h('p',{class:'pf-status'},t.copy));
     if (v.cached === false || uncached) main.append(h('p',{class:'pf-status'},t.noCache));
     if (v.view === 'detail') detail(main,v);
-    else if (v.view === 'map') map(main,v);
+    else if (v.view === 'map') map(main,v,viewport);
     else if (v.scope === 'saved') saved(main,v);
     else if (mode === 'near') near(main,v);
     else find(main,v);

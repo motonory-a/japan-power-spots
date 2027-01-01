@@ -110,7 +110,7 @@ function readAll({spots,language,siteRoot}) {
             links:[...review.querySelectorAll('a')].map(a => a.href)
           };
         }
-        out.push({proof,key:key.slice(5),name:detail.querySelector('.pf-name').textContent,card:group,rest,days,ruled:!!detail.querySelector('.pf-newyear'),detail:copy.textContent});
+        out.push({later:detail.querySelector('.pf-later')?.textContent||'',proof,key:key.slice(5),name:detail.querySelector('.pf-name').textContent,card:group,rest,days,ruled:!!detail.querySelector('.pf-newyear'),detail:copy.textContent});
         box.querySelector('[data-key=back]').click();
         await until(() => box.querySelector('[data-key="' + CSS.escape(key) + '"]'));
       }
@@ -153,7 +153,7 @@ await check('A 期間中の全店×前後を含む12日×6言語:日別表に無
         if (want ? !x.title.startsWith(want) : /^今日は/.test(x.title)) bad.push(day + ' 昼の一覧の見出し ' + s.name + ' ' + x.title);
       }
       const held = ['三峯神社 興雲閣（昼会席）','休暇村能登千里浜 レストラン日本海'];
-      assert.equal(new Set(rows.map(r => r.key)).size + held.length,516);
+      assert.equal(new Set(rows.map(r => r.key)).size + held.length,516 + 25 + 61);
       for (const name of held) assert(!rows.some(r => r.name === name), name);
       assert.equal(rows.length,shops.length,day + ' 全店を開けていない');
       for (const r of rows) {
@@ -351,6 +351,54 @@ await check('E すし哲の平日の注記は、土日祝に出さない',async 
       assert.equal(text.includes('土日祝の営業時間'),weekday,day);
     } finally { await ctx.close(); }
   }
+});
+await check('1123 角八本店の1月後半の不一致は、4日×6言語で確認を促す',async () => {
+  const k = shops.find(s => s.name === '御菓子司 角八本店');
+  const {ctx,page} = await setup({at:'2027-01-15T12:00:00+09:00'});
+  try {
+    await page.goto(base + 'robots.txt');
+    for (const d of [15,22,28,29]) {
+      const day = '2027-01-' + d;
+      await page.clock.setFixedTime(new Date(day + 'T12:00:00+09:00'));
+      assert.equal(k.days[day],undefined);
+      for (const language of ['ja','en','zh','ko','fr','es']) {
+        const {out} = await page.evaluate(readAll,{spots:[k.spot_id],language,siteRoot:base});
+        const detail = out.find(r => r.name === k.name).detail;
+        assert(detail.includes(language === 'ja' ? '店に確認' : k.world[language].regularNote),day + ' ' + language);
+      }
+    }
+  } finally { await ctx.close(); }
+});
+await check('1146 通常の休みと異なる営業・臨時休業・期間外の休み',async()=>{
+  const {ctx,page}=await setup({at:'2027-01-02T12:00:00+09:00'});
+  const failures=[];
+  try{
+    await page.goto(base+'robots.txt');
+    for(const language of ['ja','en','zh','ko','fr','es']){
+      const t=screenWords(language);
+      for(const [name,dates] of [
+        ['日光まるひで食堂 本店',[5,6,12,13]],
+        ['彩雲堂 松江本店',[2,7,14,21,28]]
+      ]){
+        const shop=shops.find(s=>s.name===name);
+        for(const d of dates){
+          const date='2027-01-'+String(d).padStart(2,'0');
+          await page.clock.setFixedTime(new Date(date+'T12:00:00+09:00'));
+          const {out}=await page.evaluate(readAll,{spots:[shop.spot_id],language,siteRoot:base});
+          const row=out.find(s=>s.name===name);
+          const ok=d===2 ? !row.days.some(([when])=>/1\/(14|21|28)/.test(when)) &&
+              ['1/14','1/21','1/28'].every(x=>row.later.includes(x))
+            : d===5||d===7 ? row.days.some(([when,txt])=>when==='1/'+d &&
+              txt===localDay(d===5?'火曜の特別営業':'営業・時刻未確認',language))
+            : row.rest.includes(t.restToday) && row.detail.includes(t.restToday) &&
+              !row.detail.includes('11:00–16:00');
+          if(!ok) failures.push([language,d]);
+        }
+      }
+    }
+    console.log('1146',54-failures.length,'/54',JSON.stringify(failures));
+    assert.equal(failures.length,0);
+  }finally{await ctx.close()}
 });
 await browser.close();
 server.close();

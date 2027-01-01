@@ -32,6 +32,7 @@ const browser = await chromium.launch({executablePath:process.env.CHROMIUM_PATH,
 const data = readdirSync(join(root,'data/food-shops')).filter(f => f !== 'index.json').flatMap(f => JSON.parse(readFileSync(join(root,'data/food-shops',f))).shops);
 const index = JSON.parse(readFileSync(join(root,'data/food-shops/index.json')));
 const ISE = 'osm-w555110597';
+const iseNames = data.filter(s => s.spot_id === ISE).map(s => s.name);
 const errors = [];
 let runs = 0;
 async function setup({width = 393, height = 800, sw = 'block', zoom = 1} = {}) {
@@ -71,6 +72,35 @@ const names = page => page.locator('.pf-card').allTextContents();
 const done = text => { console.log('OK',text); runs++; };
 
 try {
+  // Return from a shop marker without resetting the map to the bounds of all sites.
+  if (leaflet) for (const width of [320,390]) {
+    const {ctx,page,key}=await setup({width});
+    await page.goto(base+'food.html#spot=osm-w311253277');
+    await page.locator('.pf-card').first().waitFor();
+    await page.addScriptTag({path:join(leaflet,'leaflet.js')});
+    await page.addStyleTag({path:join(leaflet,'leaflet.css')});
+    await page.evaluate(()=>L.Map.addInitHook(function(){window.testMap=this}));
+    await key('map').click();
+    const waitMap=()=>page.waitForFunction(()=>window.testMap?.getContainer().isConnected && window.testMap._loaded);
+    await waitMap();
+    const position=()=>page.evaluate(()=>{
+      const m=window.testMap,c=m.getCenter();
+      return [m.getZoom(),c.lat.toFixed(4),c.lng.toFixed(4)];
+    });
+    await page.evaluate(()=>window.testMap.setView([35.1196,138.9147],17,{animate:false,reset:true}));
+    const seen=await position(); assert.equal(seen[0],17);
+    for(const viaBrowser of [false,true]){
+      await page.locator('path.leaflet-interactive').last().tap();
+      await page.locator('.pf-detail').waitFor();
+      assert.match(await page.locator('.pf-detail').innerText(),/和カフェ兎月園/);
+      if(viaBrowser)await page.goBack();else await key('back').click();
+      await waitMap();
+      assert.deepEqual(await position(),seen);
+    }
+    await key('back').click();
+    await page.locator('.pf-card').first().waitFor();
+    await ctx.close(); done('地図の印から詳細、戻るで位置と倍率を維持 '+width);
+  }
   // 6言語 × 幅393・320 × 文字の大きさ1倍・2倍。2画面と切りかえ、店のくわしい画面まで。
   for (const lang of process.env.ONLY_FLOW ? [] : languages) for (const [width,zoom] of [[393,1],[320,1],[320,2]]) {
     const t = screenWords(lang);
@@ -85,7 +115,7 @@ try {
     await fits(page,lang + width + 'B');
     await key('by:spot').click();
     await page.locator('[name=spot]').selectOption(ISE);
-    assert.equal(await page.locator('.pf-card').count(),3);
+    assert.equal(await page.locator('.pf-card').count(),iseNames.length);
     await key('filter').click();
     await page.locator('.pf-panel').waitFor();
     await fits(page,lang + width + 'A');
@@ -97,7 +127,7 @@ try {
     assert((await page.locator('.pf-end').textContent()).includes(t.pictures));
     assert.equal(await page.locator('.pf-osm').count(),0,'地図の候補は初めは出ない');
     await fits(page,lang + width + 'near');
-    await page.locator('.pf-more').first().click();
+    await page.locator('.pf-card').filter({hasText:'ふくすけ'}).locator('.pf-more').click();
     const text = await page.locator('.pf-detail').textContent();
     for (const part of [t.checked,'2026.12.26',t.change,t.officialGo]) assert(text.includes(part),part);
     assert.equal(await key('official').getAttribute('href'),'https://okageyokocho.com/tenpo/fukusuke/');
@@ -110,7 +140,7 @@ try {
     await ctx.close();
     done([lang,width,'文字x' + zoom].join(' '));
   }
-  // 全店が1度ずつ出て、要確認の店・確かめていない徒歩の分・位置の点が無い。
+  // 全店が1度ずつ出て、要確認の店・根拠のない徒歩分や位置がない。
   {
     const {ctx,page,key} = await setup();
     await page.goto(base + 'food.html');
@@ -128,13 +158,67 @@ try {
     assert(order[0].startsWith('足をのばして') && order[1].startsWith('利用に条件のあるお店') && !order.some(x => x.startsWith('今日はお休み')) === !data.some(s => s.days?.[new Date(Date.now() + 324e5).toISOString().slice(0,10)]?.[0] === 0),order.join());
     for (const s of data.filter(s => s.condition)) assert.equal(await page.locator('.pf-card',{hasText:s.name}).locator('.pf-cond').count(),1,s.name);
     await key('map').click();
-    await page.getByText('お店の位置はまだ確かめていない').waitFor();
+    const shopsWithPins = data.filter(s => s.lat != null && s.lon != null);
+    assert.equal(shopsWithPins.length,25);
+    await page.getByText(screenWords('ja').mapBoth,{exact:false}).waitFor();
+    await page.getByText(screenWords('ja').mapSome).waitFor();
     if (leaflet) {
       await page.locator('.leaflet-interactive').first().waitFor();
-      assert.equal(await page.locator('.leaflet-interactive').count(),Object.keys(index.spots).length,'点は聖地だけ');
+      assert.equal(await page.locator('.leaflet-interactive').count(),Object.keys(index.spots).length + shopsWithPins.length,'聖地と確認済みの店だけ');
     }
-    assert.equal(await page.locator('a[href*="mlat="]').count(),0);
-    await ctx.close(); done('全' + data.length + '店・区分け・地図に店の点なし');
+    assert.equal(await page.locator('a[href*="mlat="]').count(),shopsWithPins.length);
+    await ctx.close(); done('全' + data.length + '店・区分け・地図に確認済みの店だけ');
+  }
+  // 座標のある店は6言語で詳細から地図へ。外部の地図タイル・GAは読み込まない。
+  for (const language of languages) {
+    const {ctx,page} = await setup({width:320});
+    await page.clock.setFixedTime(new Date('2027-01-08T03:00:00Z'));
+    const fixture = base+'probe-1105.html';
+    await page.route(fixture,route=>route.fulfill({contentType:'text/html',body:'<!doctype html><body></body>'}));
+    await page.goto(fixture);
+    const checked = await page.evaluate(async ({language,shops,index,base,withLeaflet,legend})=>{
+      const {mountScreen} = await import('/assets/js/psj-food/screen.mjs');
+      const {default:settings} = await import('/assets/js/psj-food/settings.mjs');
+      const until = async fn => {
+        for(let i=0;i<300;i++){
+          if(fn()) return;
+          await new Promise(r=>setTimeout(r,10));
+        }
+        throw Error('画面の読み込み待ち '+document.body.innerText.slice(0,80));
+      };
+      const results = [];
+      for (const shop of shops) {
+        const root = document.body.appendChild(document.createElement('div'));
+        const id = shop.spot_id;
+        const screen = mountScreen(root,{mode:'near',spot:{id,...index.spots[id]},index,language,
+          siteRoot:base,settings,embedded:true,track(){}});
+        await until(()=>root.querySelector('.pf-card'));
+        root.querySelector('[data-key^="t:"][aria-pressed=true]')?.click();
+        while(root.querySelector('[data-key=more]')) root.querySelector('[data-key=more]').click();
+        const card = [...root.querySelectorAll('.pf-card')].find(c=>c.querySelector('.pf-name')?.textContent===shop.name);
+        if (!card) throw Error(shop.name+' 一覧');
+        card.querySelector('.pf-more').click();
+        const detail = root.querySelector('.pf-detail');
+        const local = shop.world[language];
+        for (const term of [shop.name,shop.tip,local?.intro ?? shop.why,local?.regularNote ?? shop.closed,local?.hours89 ?? shop.hours])
+          if (!detail.textContent.includes(term)) throw Error(shop.name+' '+language+' '+term);
+        if (detail.querySelector('[data-key=official]').href!==new URL(shop.url).href) throw Error(shop.name+' 公式');
+        detail.querySelector('[data-key=pin]').click();
+        if(withLeaflet) await until(()=>root.querySelectorAll('.leaflet-interactive').length===2);
+        if(!root.textContent.includes(legend) || !root.textContent.includes('OpenStreetMap')) throw Error(shop.name+' 凡例・出典');
+        const links = root.querySelectorAll('.pf-places a');
+        if(links.length!==1) throw Error(shop.name+' 店の数');
+        const u = new URL(links[0].href);
+        if(+u.searchParams.get('mlat')!==shop.lat || +u.searchParams.get('mlon')!==shop.lon) throw Error(shop.name+' 座標');
+        results.push(shop.name);
+        screen.unmount();
+        root.remove();
+      }
+      return results;
+    },{language,shops:data.filter(s=>s.lat!=null),index,base,withLeaflet:!!leaflet,legend:screenWords(language).mapBoth});
+    assert.equal(new Set(checked).size,25);
+    await ctx.close();
+    done(language+' 25店の詳細・公式・地図');
   }
   // 検索・条件・保存・戻る・進む・位置・計測。
   {
@@ -249,7 +333,7 @@ try {
     await page.reload();
     await page.locator('.pf-card').first().waitFor();
     await page.getByText('圏外です').waitFor();
-    assert.equal(await page.locator('.pf-card').count(),3);
+    assert.equal(await page.locator('.pf-card').count(),iseNames.length);
     await page.locator('.pf-more').first().click();
     assert.equal(await page.locator('.pf-detail a[href^="http"][target]').count(),0,'圏外では外へのリンクを出さない');
     await page.goBack();
@@ -271,7 +355,7 @@ try {
     await page.goto(base + '#spot=' + ISE);
     const near = page.locator('#spot-detail .food-near');
     await near.locator('.pf-card').first().waitFor();
-    assert.equal(await near.locator('.pf-card').count(),3);
+    assert.equal(await near.locator('.pf-card').count(),iseNames.length);
     await fits(page,'聖地の詳細');
     const box = page.locator('#spot-detail');
     await near.locator('.pf-more').nth(1).scrollIntoViewIfNeeded();
@@ -322,9 +406,9 @@ try {
     const text = await page.locator('.pf-osm').textContent();
     assert(text.includes('営業は未確認の、地図に載っている店') && text.includes('© OpenStreetMap contributors') && text.includes('ODbL') && /直線\d+m/.test(text) && !text.includes('徒歩'));
     assert.equal(asked.length,1);
-    assert.equal(await page.locator('.pf-card').count(),3,'紹介と混ざらない');
+    assert.equal(await page.locator('.pf-card').count(),iseNames.length,'紹介と混ざらない');
     const listed = await page.locator('.pf-osm li a').allTextContents();
-    assert(!listed.some(n => ['ふくすけ','海老丸','五十鈴川カフェ'].includes(n)),'紹介した店を重ねない');
+    assert(!listed.some(n => iseNames.includes(n)),'紹介した店を重ねない');
     await fits(page,'地図の候補');
     await ctx.close(); done('地図の候補の折りたたみ');
     candidates = false;
