@@ -39,6 +39,7 @@
     });
     sel.value = selectedId || '';
     $('profile-delete').hidden = !sel.value;
+    $('again').hidden = !sel.value;
     $('profile-box').classList.toggle('has-profiles', store.list.length > 0);
     $('profile-clear-all').hidden = store.list.length === 0;
   }
@@ -104,6 +105,7 @@
     if (cur) { p.id = cur.id; Object.assign(cur, p); } else { p.id = newId(); store.list.push(p); }
     store.lastId = p.id;
     if (save(store)) {
+      $('undo-remove').hidden = true;
       $('nickname').value = nick;
       renderSelect(p.id);
       msg('「' + nick + '」として、この端末に保存しました。');
@@ -122,21 +124,42 @@
       if (p) { apply(p); store.lastId = p.id; save(store); msg('「' + p.nickname + '」の内容を読み込みました。'); }
       else { clearForm(); msg(''); }
       $('profile-delete').hidden = !p;
+      $('again').hidden = !p;
+    });
+    var previous, after;
+    function removeSaved(next, label) {
+      if (!root.confirm(label + 'を削除しますか？')) return false;
+      if (!save(next)) { msg('削除できませんでした。'); return false; }
+      previous = store;
+      store = next;
+      after = JSON.stringify(next.list);
+      $('undo-remove').hidden = false;
+      return true;
+    }
+    $('undo-remove').addEventListener('click', function () {
+      var fresh = load();
+      if (!previous || !fresh || JSON.stringify(fresh.list) !== after || !save(previous)) {
+        msg('保存内容をご確認ください。元に戻せませんでした。'); return;
+      }
+      store = previous;
+      previous = null;
+      renderSelect(store.lastId);
+      var restored = store.list.find(function (x) { return x.id === store.lastId; });
+      if (restored) apply(restored);
+      $('undo-remove').hidden = true;
+      msg('削除を取り消しました。');
     });
     $('profile-delete').addEventListener('click', function () {
       var id = $('profile-select').value;
       var p = store.list.find(function (x) { return x.id === id; });
       if (!p) return;
-      store.list = store.list.filter(function (x) { return x.id !== id; });
-      if (store.lastId === id) store.lastId = null;
-      save(store);
+      if (!removeSaved({ list: store.list.filter(function (x) { return x.id !== id; }), lastId: null }, '「' + p.nickname + '」の入力1件')) return;
       clearForm();
       renderSelect('');
       msg('「' + p.nickname + '」を削除しました。');
     });
     $('profile-clear-all').addEventListener('click', function () {
-      store = { list: [], lastId: null };
-      try { root.localStorage.removeItem(KEY); } catch (e) { /* 何もしない */ }
+      if (!removeSaved({ list: [], lastId: null }, '保存した全' + store.list.length + '件（' + store.list.map(function (x) { return x.nickname; }).join('、') + '）')) return;
       clearForm();
       renderSelect('');
       msg('この端末に保存した内容をすべて消しました。');

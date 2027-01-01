@@ -188,10 +188,20 @@
 .col-tabs{flex-wrap:wrap}.col-tab{overflow-wrap:anywhere}
 #diagnose{white-space:normal;overflow-wrap:anywhere;height:auto}#collection-list:focus-visible{outline-offset:-3px}
 </style>
+<style>
+#toplink .lang-links{flex-wrap:wrap}
+#toplink .lang-link,.profile-box button,#profile-clear-all,.reasons summary,.actions a.btn-link{min-width:44px;min-height:44px;box-sizing:border-box}
+#toplink .lang-link,.actions a.btn-link{display:inline-flex;align-items:center;justify-content:center}
+#toplink{flex-wrap:wrap}
+#recommended article[hidden]{display:none}
+.card .actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}
+.card .actions .btn-detail{grid-column:1/-1}
+.card .actions>*{white-space:normal;min-width:0;text-align:center}
+</style>
 </head>
 <body>
 <header class="hero">
-  <div class="toplink" id="toplink"><span class="lang-links"><a class="lang-link" href="en/" hreflang="en" lang="en">English</a><a class="lang-link" href="zh/" hreflang="zh-Hant" lang="zh-Hant">中文</a><a class="lang-link" href="ko/" hreflang="ko" lang="ko">한국어</a><a class="lang-link" href="fr/" hreflang="fr" lang="fr">FR</a><a class="lang-link" href="es/" hreflang="es" lang="es">ES</a></span></div>
+  <div class="toplink" id="toplink"><span class="lang-links"><a class="lang-link" href="en/" hreflang="en" lang="en">English</a><a class="lang-link" href="zh/" hreflang="zh-Hant" lang="zh-Hant">中文</a><a class="lang-link" href="ko/" hreflang="ko" lang="ko">한국어</a><a class="lang-link" href="fr/" hreflang="fr" lang="fr">Français</a><a class="lang-link" href="es/" hreflang="es" lang="es">Español</a></span></div>
   <h1 class="hero-title">
     <picture>
       <source media="(max-width:400px)" type="image/webp" srcset="assets/img/hero-mobile.webp">
@@ -228,12 +238,15 @@
   <section class="panel" aria-labelledby="h-diagnose">
     <h2 id="h-diagnose">あなたにおすすめの聖地診断</h2>
     <form id="diagnose-form" novalidate>
+      <p class="note">必須は生年月日と出発地（都道府県）です。<span id="remaining" role="status"></span><br>保存を選ぶと、呼び名・生年月日・住所や地点・同行者・願いなどがこのブラウザに残ります。共有端末では保存を控えてください。</p>
       <div id="profile-box" class="profile-box">
         <div class="profile-row">
           <label for="profile-select">保存した入力</label>
           <select id="profile-select"><option value="">新しく入力する</option></select>
           <button type="button" id="profile-delete" class="btn-text" hidden>この人の入力を消す</button>
         </div>
+        <button type="submit" class="btn-sub" id="again" hidden>この条件で再診断</button>
+        <button type="button" class="btn-sub" id="undo-remove" hidden>削除を取り消す</button>
         <div id="profile-msg" class="profile-msg" role="status" hidden></div>
       </div>
       <fieldset class="step">
@@ -331,7 +344,7 @@
 
       <div id="form-error" class="form-error" role="alert" tabindex="-1" hidden></div>
       <div id="save-row" class="save-row">
-        <label class="check"><input type="checkbox" id="save-input" checked> 入力内容をこの端末に保存する（次回から自動で入ります）</label>
+        <label class="check"><input type="checkbox" id="save-input"> 入力内容をこの端末に保存する（次回から自動で入ります）</label>
         <button type="button" id="profile-clear-all" class="btn-text" hidden>保存した内容をすべて消す</button>
       </div>
       <div class="go-bar"><button type="submit" id="diagnose" class="btn-main btn-go"><span class="go-spark" aria-hidden="true">✦</span>おすすめスポットを診断する<span class="go-spark" aria-hidden="true">✦</span></button></div>
@@ -564,12 +577,12 @@
 <script defer fetchpriority="low" src="data/food-photos.js?v=1031"></script>
 <script defer fetchpriority="low" src="data/gourmet.js?v=3.23.0"></script>
 <script defer fetchpriority="low" src="assets/js/nearby.js?v=3.23.0"></script>
-<script defer fetchpriority="low" src="assets/js/data.js?v=185"></script>
+<script defer fetchpriority="low" src="assets/js/data.js?v=1189"></script>
 <script defer fetchpriority="low" src="assets/js/diagnosis.js?v=3.23.0"></script>
 <script defer fetchpriority="low" src="assets/js/map.js?v=3.23.0"></script>
 <script defer fetchpriority="low" src="assets/js/origin.js?v=185"></script>
 <script defer fetchpriority="low" src="assets/js/companions.js?v=3.23.0"></script>
-<script defer fetchpriority="low" src="assets/js/profiles.js?v=3.23.0"></script>
+<script defer fetchpriority="low" src="assets/js/profiles.js?v=1189"></script>
 <script defer fetchpriority="low" src="assets/js/photos.js?v=3.23.0"></script>
 <script defer fetchpriority="low" src="data/daily-content.js?v=3.23.0"></script>
 <script defer fetchpriority="low" src="assets/js/collection.js?v=3.23.0"></script>
@@ -577,8 +590,8 @@
 <script defer fetchpriority="low" src="data/model-courses.js?v=3.23.0"></script>
 <script defer fetchpriority="low" src="assets/js/courses.js?v=3.23.0"></script>
 <script defer fetchpriority="low" src="assets/js/detail.js?v=508"></script>
-<script defer fetchpriority="low" src="assets/js/daily.js?v=1033"></script>
-<script defer fetchpriority="low" src="assets/js/app.js?v=186"></script>
+<script defer fetchpriority="low" src="assets/js/daily.js?v=1189"></script>
+<script defer fetchpriority="low" src="assets/js/app.js?v=1189"></script>
 <script src="assets/js/pwa.js" defer></script>
 </body>
 </html>
