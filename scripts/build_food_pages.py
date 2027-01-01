@@ -7,7 +7,7 @@ SITE = 'https://motonory-a.github.io/japan-power-spots/'
 # code: (html の lang, 題, 説明, サイト名, og の地域, 自分の呼び名, JavaScript が動かない時の案内)
 L = {
     'ja': ('ja', '参拝グルメを探す｜聖地の近くで食べる店', 'お参りの前後に寄れるお店を、料理から、県や聖地から探せます。公式の案内で1店ずつ確かめ、確かめた日と公式へのリンクを添えました。', '開運パワースポット巡り', 'ja_JP', '日本語', 'この画面を見るには、ブラウザーの JavaScript を使えるようにしてください。名物は「ご当地グルメ図鑑」でも見られます。'),
-    'en': ('en', 'Food near Japan’s sacred sites | Search by dish or site', 'Find places to eat before or after visiting a shrine or temple, by dish, prefecture or site. Each place was checked against official information, with the date and a link.', 'Japan Power Spot Journey', 'en_US', 'English', 'Please turn on JavaScript to use this page.'),
+    'en': ('en', 'Food near Japan’s sacred sites | Search by dish or sacred site', 'Find places to eat before or after visiting a shrine or temple, by dish, prefecture or site. Each place was checked against official information, with the date and a link.', 'Japan Power Spot Journey', 'en_US', 'English', 'Please turn on JavaScript to use this page.'),
     'zh': ('zh-Hant', '參拜美食搜尋｜聖地附近的店家', '從料理、縣市或聖地，尋找參拜前後可順道前往的店。每家店都以官方資訊確認，並附上確認日期與官方連結。', '日本能量景點之旅', 'zh_TW', '中文', '請開啟瀏覽器的 JavaScript 以使用此頁面。'),
     'ko': ('ko', '참배길 먹거리 찾기｜성지 근처 가게', '음식, 지역, 성지로 참배 전후에 들르기 좋은 가게를 찾을 수 있습니다. 공식 안내로 한 곳씩 확인하고 확인한 날짜와 공식 링크를 함께 실었습니다.', '일본 파워스폿 여행', 'ko_KR', '한국어', '이 페이지를 보려면 JavaScript를 켜 주세요.'),
     'fr': ('fr', 'Où manger près des lieux sacrés du Japon', 'Trouvez où manger avant ou après la visite d’un sanctuaire ou d’un temple : par plat, préfecture ou lieu. Chaque adresse est vérifiée auprès de sources officielles, avec date et lien.', 'Japan Power Spot Journey', 'fr_FR', 'Français', 'Activez JavaScript pour utiliser cette page.'),
@@ -32,6 +32,7 @@ def page(code):
     ld = json.dumps({'@context':'https://schema.org','@type':'WebPage','name':title+'｜'+site,'inLanguage':lang,'url':url(code)},ensure_ascii=False).replace('<',r'\u003c')
     up = '' if code == 'ja' else '../'
     alternates = '\n'.join(f'<link rel="alternate" hreflang="{L[c][0]}" href="{url(c)}">' for c in L)
+    guide = {'ja':'ご当地グルメ図鑑へ','en':'Local Food Guide','ko':'일본 지역 음식 도감','fr':'Guide de la cuisine locale','es':'Guía de comida local','zh':'回到日本在地美食圖鑑'}[code]
     langs = ''.join(f'<a href="{up}{"" if c == "ja" else c + "/"}food.html" lang="{L[c][0]}" hreflang="{L[c][0]}">{L[c][5]}</a>' for c in L if c != code)
     head = '\n'.join(f'<link rel="modulepreload" href="{up}assets/js/psj-food/{m}.mjs">' for m in MODULES)
     brand, loading = SHELL[code]
@@ -69,7 +70,7 @@ def page(code):
 <link rel="manifest" href="{up}manifest.webmanifest">
 </head>
 <body class="pf-page">
-<div id="food" class="pf"><header class="pf-head"><span></span><a class="pf-brand" href="./">{e(brand)}</a><span></span></header><p class="pf-wait">{e(loading)}</p><noscript><p class="pf-status">{e(nojs)} <a href="gourmet.html">{e(site)}</a></p></noscript></div>
+<div id="food" class="pf"><header class="pf-head"><span></span><a class="pf-brand" href="./">{e(brand)}</a><span></span></header><p class="pf-wait">{e(loading)}<br><a class="pf-back" href="gourmet.html">{e(guide)}</a></p><noscript><p class="pf-status">{e(nojs)}</p></noscript></div>
 <nav class="pf-langs" aria-label="Language">{langs}</nav>
 <script defer src="{up}assets/js/config.js?v=3.23.0"></script>
 <script defer src="{up}assets/js/analytics.js?v=3.23.0"></script>

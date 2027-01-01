@@ -8,6 +8,7 @@ import {shopIndex} from './near.mjs';
 const siteRoot = new URL('../../../',import.meta.url);
 const root = document.getElementById('food');
 const memo = 'psj.food.view.v1';
+const fallback = root.querySelector('a.pf-back');
 let screen, shown;
 const firstShops = new Promise(done => { shown = done; });
 
@@ -34,6 +35,7 @@ async function show(restoring) {
     text.setAttribute('role','status'); text.className = 'pf-status'; text.textContent = navigator.onLine ? t.error : t.offline;
     root.className = 'pf';
     root.replaceChildren(text,again);
+    if (fallback) root.append(fallback);
   }
 }
 addEventListener('hashchange',() => show(false));
