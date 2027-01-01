@@ -50,9 +50,9 @@ TX = {
    {'name': 'Kibi dango', 'note': 'Bolitas tibias rebozadas en kinako, recuperación de un dango vendido aquí en la época Edo. Cómelas en el mostrador, no caminando por Nakamise.', 'where': 'Calle Nakamise', 'shop': 'Asakusa Kibidango Azuma'}),
  'Q701403': S(
    {'name': '하토 사브레 (비둘기 쿠키)', 'note': '가마쿠라의 유명한 비둘기 모양 버터 쿠키. 본점에서만 파는 계절 화과자도 있습니다.', 'where': '신사로 이어지는 와카미야오지 거리', 'shop': '도시마야 본점'},
-   {'name': '鳩鴿酥餅', 'note': '鎌倉著名的鴿子形奶油餅乾,本店還有只在這裡賣的季節和菓子。', 'where': '通往神社的若宮大路上', 'shop': '豊島屋 本店'},
+   {'name': '鴿子造型奶油酥餅（鳩サブレー）', 'note': '鎌倉著名的鴿子形奶油餅乾,本店還有只在這裡賣的季節和菓子。', 'where': '通往神社的若宮大路上', 'shop': '豊島屋 本店'},
    {'name': 'Hato sablé (biscuit colombe)', 'note': "Le célèbre sablé au beurre en forme de colombe de Kamakura ; la boutique principale vend aussi des douceurs de saison introuvables ailleurs.", 'where': "Sur Wakamiya-oji, l'avenue qui mène au sanctuaire", 'shop': 'Toshimaya (boutique principale)'},
-   {'name': 'Hato sablé (galleta de paloma)', 'note': 'La famosa galleta de mantequilla con forma de paloma de Kamakura; la tienda principal también vende dulces de temporada exclusivos.', 'where': 'En Wakamiya-oji, la avenida que lleva al santuario', 'shop': 'Toshimaya (tienda principal)'}),
+   {'name': 'Hato sablé (galleta con forma de paloma)', 'note': 'La famosa galleta de mantequilla con forma de paloma de Kamakura; la tienda principal también vende dulces de temporada exclusivos.', 'where': 'En Wakamiya-oji, la avenida que lleva al santuario', 'shop': 'Toshimaya (tienda principal)'}),
  'Q672056': S(
    {'name': '곤고로 치카라모치', 'note': '매일 아침 찧은 떡에 고운 팥앙금. 첨가물이 없어 당일에 드세요. 수요일·셋째 화요일 휴무.', 'where': '고료 신사 옆, 하세역에서 6~7분', 'shop': '치카라모치야'},
    {'name': '權五郎力餅', 'note': '每天早上搗的麻糬配細緻紅豆沙,無添加,請當天食用。週三及第3個週二公休。', 'where': '御靈神社旁,長谷站步行6~7分鐘', 'shop': '力餅家'},
@@ -67,7 +67,7 @@ TX = {
    {'name': '아게모미지 (튀긴 단풍 과자)', 'note': '미야지마의 단풍잎 모양 과자에 튀김옷을 입혀 바로 튀겨 줍니다. 2002년 모미지도에서 처음 만들었습니다.', 'where': '오모테산도 상점가, 신사에서 8분', 'shop': '모미지도 본점'},
    {'name': '炸紅葉饅頭', 'note': '宮島的紅葉饅頭裹上麵衣現炸,2002年由紅葉堂首創。', 'where': '表參道商店街,距神社8分鐘', 'shop': '紅葉堂 本店'},
    {'name': 'Age-momiji (gâteau feuille d’érable frit)', 'note': "Le gâteau en feuille d'érable de Miyajima, enrobé de pâte et frit devant vous. Inventé par Momijido en 2002.", 'where': 'Rue commerçante Omotesando, à 8 min du sanctuaire', 'shop': 'Momijido (boutique principale)'},
-   {'name': 'Age-momiji (pastel de hoja de arce frito)', 'note': 'El pastel con forma de hoja de arce de Miyajima, rebozado y frito al momento. Lo creó Momijido en 2002.', 'where': 'Calle comercial Omotesando, a 8 min del santuario', 'shop': 'Momijido (tienda principal)'}),
+   {'name': 'Age-momiji (pastelito frito con forma de hoja de arce)', 'note': 'El pastel con forma de hoja de arce de Miyajima, rebozado y frito al momento. Lo creó Momijido en 2002.', 'where': 'Calle comercial Omotesando, a 8 min del santuario', 'shop': 'Momijido (tienda principal)'}),
  'Q482065': S(
    {'name': '기시멘', 'note': '가쓰오 국물에 넣은 나고야의 납작한 우동. 신사 숲속에서 먹을 수 있습니다. 셀프서비스.', 'where': '신사 경내, 두 번째 도리이 근처', 'shop': '미야 기시멘 진구점'},
    {'name': '棊子麵', 'note': '名古屋的扁平烏龍麵配柴魚高湯,在神社的森林裡享用。自助式。', 'where': '神社境內,第二鳥居附近', 'shop': '宮きしめん 神宮店'},

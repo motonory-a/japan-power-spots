@@ -420,13 +420,14 @@ export function mountScreen(root, {
   function found(box,v) {
     shops(box,v,t.fill('found',{q:v.filters.query}),'find');
     box.append(h('button',{class:'pf-wide', key:'stop', on:{click:stopAsking}},t.stop));
-    if (!v.rows.length && !v.loading) box.append(h('a',{class:'pf-text-button', key:'guide', href:new URL('gourmet.html',langRoot).href},t.guide));
+    if (!v.rows.length && !v.loading && !v.error) box.append(h('a',{class:'pf-text-button', key:'guide', href:new URL('gourmet.html',langRoot).href},t.guide));
   }
 
   function messagesFor(box,v,count) {
     const some = v.rows.length || v.also.length;
     const text = v.loading ? t.loading : v.error ? t.error : !some ? t.none : count ? t.shops(v.rows.length) : '';
     box.append(h('p',{class:'pf-status' + (!v.loading && !v.error && some ? ' pf-hide' : ''), role:'status'},text));
+    if (v.error) box.append(h('a',{class:'pf-text-button', key:'error-guide', href:new URL('gourmet.html',langRoot).href},t.guide));
     if (v.partial) box.append(h('p',{class:'pf-note'},t.partial));
     if (v.error || v.fallback || v.partial) box.append(h('button',{class:'pf-wide', key:'retry', on:{click:() => session.retry()}},t.retry));
   }

@@ -187,10 +187,11 @@ function spotItem(s, depth, note, small, from) {
   // 都市のページでは、その都市から電車・バスでの道順(Google マップ)をすぐ開けるボタンを付ける
   const access = LANG === 'en' && EN.sites[s.wikidata];
   if (access?.mountain && note) note = 'Allow extra time for hiking. Check trail conditions.';
+  const label = LANG === 'ko' && s.wikidata === 'Q3136198' ? 'ひらききじんじゃ' : s.en;
   const go = from && !access?.noRoute && !access?.mountain ? `<a class="ed-go" href="${AMAP ? amapNav(from, s, s.name) : `https://www.google.com/maps/dir/?api=1&amp;origin=${from.lat},${from.lon}&amp;destination=${s.lat},${s.lon}&amp;travelmode=transit`}" target="_blank" rel="noopener">${ICON.pin}${esc(T.go)}</a>` : '';
   return `<li class="ed-spot${small ? ' ed-spot-s' : ''}${go ? ' ed-has-go' : ''}" data-q="${s.wikidata}">${go}<a href="${spotHref(s, depth)}">
     <span class="ed-thumb" aria-hidden="true"></span>
-    <span class="ed-spot-body"><span class="ed-spot-name" data-label="${s.wikidata}">${esc(s.en)}</span><span class="ed-spot-ja" lang="ja">${esc(s.name)}</span>
+    <span class="ed-spot-body"><span class="ed-spot-name"${label === s.en ? ` data-label="${s.wikidata}"` : ''}>${esc(label)}</span><span class="ed-spot-ja" lang="ja">${esc(s.name)}</span>
     <span class="ed-chips"><span class="ed-chip">${ICON.torii}${esc(typeShort(s))}</span>${note ? `<span class="ed-chip">${ICON.walk}${esc(note)}</span>` : `<span class="ed-chip">${ICON.pin}${esc(pref(s))}</span>`}${!small && b.length ? `<span class="ed-chip ed-chip-b">${esc(b.slice(0, 2).join(' / '))}</span>` : ''}</span></span>
     <span class="ed-chev" aria-hidden="true">›</span></a></li>`;
 }
@@ -240,7 +241,7 @@ function cityPage(c) {
   </section>` : ''}
   ${d.courses.length ? `<section class="ed-sec">
     <h2 class="ed-h2">${esc(T.routesH)}</h2>
-    <p class="ed-sub">${esc(T.routesSub)}</p>
+    <p class="ed-sub">${esc(T.routesSub)}${c.slug === 'hiroshima-miyajima' && T.miyajimaFerry ? ' ' + esc(T.miyajimaFerry) : ''}</p>
     ${d.courses.map(({ co, tx }) => `<div class="ed-route"><h3>${ICON.map}${esc(tx[0])}</h3><p>${esc(tx[1])}</p>
       <ol class="ed-steps">${co.stops.map((st) => { const s = SPOTS.find((x) => x.wikidata === st.q); return '<li>' + (s ? `<a href="${spotHref(s, depth)}" data-label="${s.wikidata}">${esc(s.en)}</a>` : `<span lang="ja">${esc(st.name)}</span>`) + '</li>'; }).join('')}</ol>
       <a class="ed-purple" href="${gm(co)}" target="_blank" rel="noopener">${ICON.pin}${esc(T.routeMap)}</a></div>`).join('\n')}
