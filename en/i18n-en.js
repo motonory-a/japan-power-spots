@@ -22,8 +22,8 @@ var EN = {
 
   // Keys are the Japanese wish keys used in the data (WISH_OPTIONS)
   wishes: {
-    '恋愛・縁結び': 'Love & good relationships', '金運': 'Money luck', '商売繁盛': 'Business success', '仕事・出世': 'Career success',
-    '学業・合格': 'Study & exams', '勝負運': 'Winning luck', '開運': 'Good fortune', '厄除け': 'Protection from bad luck',
+    '恋愛・縁結び': 'Love & good relationships', '金運': 'Financial good fortune', '商売繁盛': 'Business success', '仕事・出世': 'Career success',
+    '学業・合格': 'Study & exams', '勝負運': 'Success in competition', '開運': 'Good fortune', '厄除け': 'Protection from bad luck',
     '健康祈願': 'Health', '安産・子宝': 'Fertility & safe birth', '家内安全': 'Family safety', '交通安全': 'Safe travel',
     '芸事上達': 'Arts & talent', '美容': 'Beauty',
     '浄化': 'Purification', '自然': 'Nature', '森林': 'Sacred forest', '御神木・巨木': 'Sacred trees', '滝': 'Waterfalls',
@@ -117,7 +117,7 @@ var EN = {
     '○': { text: 'Auspicious direction', cls: 'good' },
     '―': { text: 'Neutral direction', cls: 'neutral' },
     '△': { text: 'Fine for the year and month, but not on this day', cls: 'warn' },
-    '×': { text: 'Not a lucky direction for you right now', cls: 'bad' }
+    '×': { text: 'This direction falls outside the current Nine Star Ki recommendations.', cls: 'bad' }
   },
 
   regions: {
@@ -239,12 +239,12 @@ EN.ui = {
   errBday: 'Please enter your birthday.', errBday1900: 'Please enter a birthday from 1900 or later.', errBdayFuture: 'Your birthday cannot be in the future.',
   errOrigin: 'Please choose where you are staying (a city, your location, or a pin on the map).', errTripDate: 'Please choose a travel date from today onward.',
   start: 'Start', yourStar: 'Your Nine Star Ki', yourLifePath: 'Your life path number', theme: 'Theme: {t}.',
-  luckyDirsYear: 'Lucky directions this year', noneThisYear: 'None this year', avoidLong: 'Better avoided for long trips: {d}.',
+  luckyDirsYear: 'Lucky directions this year', noneThisYear: 'None this year', avoidLong: 'Nine Star Ki suggests other directions for longer trips instead of {d}.',
   bornOnTerm: 'You were born on a seasonal turning day of the Japanese calendar, so your stars may differ depending on your birth time.',
   dirsForDate: 'Directions are checked from your starting point for {d}.',
-  dirsThisMonth: 'No date chosen, so directions are checked for this month. Each spot also shows good days to go.',
+  dirsThisMonth: 'No date selected. We’re showing this month’s directions and suggested dates for each site.',
   byMode: '{t} by {m}', islandNote: 'island: ferry or flight needed', tooClose: 'Very close to your starting point, so direction does not apply',
-  notLuckyDay: 'Not a lucky direction for you on that day', notLuckyMonth: 'Not a lucky direction for you this month', luckyAgain: '. Lucky again from {d}',
+  notLuckyDay: 'Not a suggested direction for that date', notLuckyMonth: 'Not a suggested direction for this month', luckyAgain: '. Lucky again from {d}',
   onThatDay: ' on that day', forYouThisMonth: ' for you this month',
   matchesWish: 'Matches your wish: {w}', resonates: 'Resonates with your life path number {n} ({t})', tradFor: 'Traditionally visited for: {w}',
   foodMore: 'See all {n} local dishes of {pref}',
@@ -259,10 +259,10 @@ EN.ui = {
   anything: 'Anything — surprise me', errLegDate: 'Please choose the arrival date for city {n}.', errLegPast: 'City {n}: please choose a date from today onward.',
   planning: 'Planning your trip…', planIntro: 'Your Nine Star Ki: {s}. For each day we picked places in a lucky direction from where you stay that night, when possible.',
   planIntroNoBday: 'For each day we picked well-known places near where you stay that night. Add your birthday for a Nine Star Ki reading.',
-  dayN: 'Day {n}', closeHotel: 'Close to your hotel', notLuckyButBest: 'Not a lucky direction that day, but one of the best places nearby',
+  dayN: 'Day {n}', closeHotel: 'Close to your hotel', notLuckyButBest: 'A nearby alternative outside that day’s suggested directions',
   freeDay: 'A free day. Explore the neighborhood!', saveAll: '♡ Save all to my list', savedAll: '♥ Saved to my list',
   listEmpty: 'Nothing saved yet. Tap ♡ Save on any place to add it here. Your list stays on this device.', remove: 'Remove',
-  openFirst10: 'Open the first 10 in Google Maps', openAsRoute: 'Open as a route in Google Maps', linkCopied: 'Link copied. Send it to your travel friends!',
+  openFirst10: 'Open the first 10 in Google Maps', openAsRoute: 'View route in Google Maps', linkCopied: 'Link copied. Send it to your travel friends!',
   shareTitle: 'My Japan power spots', friendShared: 'A friend shared {n} places with you:', addAll: '♡ Add all to my list',
   save: '♡ Save', saved: '♥ Saved'
 };
