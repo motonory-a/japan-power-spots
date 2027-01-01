@@ -61,7 +61,8 @@
     var wrap = el('span', 'copyurl-wrap');
     var b = el('button', 'copyurl');
     // スマホの上の列では「このサイトの」を省いて1段に収める（読み上げは全文）
-    function label() { b.replaceChildren('🔗 ', el('span', 'cu-pre', 'このサイトの'), 'リンクをコピー'); b.setAttribute('aria-label', 'このサイトのリンクをコピー'); }
+    // 幅375〜480では「リンクを」も省く(言語名を全部書いても1段に収めるため。index.html の .cu-mid)
+    function label() { b.replaceChildren('🔗 ', el('span', 'cu-pre', 'このサイトの'), el('span', 'cu-mid', 'リンクを'), 'コピー'); b.setAttribute('aria-label', 'このサイトのリンクをコピー'); }
     label();
     b.type = 'button';
     var timer = null;

@@ -27,7 +27,9 @@ async function route(page) {
   await page.goto('file://' + target); await page.waitForTimeout(500);
 
   check('初回は保存欄を表示しない', !(await page.$eval('#profile-box', (e) => getComputedStyle(e).display !== 'none')));
-  check('保存のチェックは最初からオン', await page.$eval('#save-input', (e) => e.checked));
+  // #169(1189-P)から、保存は自分で選んだ時だけ。最初はオフで、削除の前には確認が出る
+  check('保存のチェックは最初はオフ（選んだ時だけ保存）', !(await page.$eval('#save-input', (e) => e.checked)));
+  const asked = []; page.on('dialog', (d) => { asked.push(d.message()); d.accept(); });
 
   // 1人目
   await page.fill('#nickname', 'わたし');
@@ -36,6 +38,7 @@ async function route(page) {
   await page.fill('#address', '新宿三丁目'); await page.click('#address-search'); await page.waitForTimeout(400);
   await page.click('label.chip:has(input[value="金運"])');
   await page.click('label.chip:has(input[value=car])');
+  await page.check('#save-input');
   await page.click('#diagnose');
   // #85(初回の読み込みを軽く)から、最初の「診断」は全国のデータを読み終えてから動くので、お知らせが出るまで待つ
   await page.waitForFunction(() => document.querySelector('#profile-msg').textContent.includes('「わたし」として'), null, { timeout: 20000 }).catch(() => {});
@@ -59,6 +62,8 @@ async function route(page) {
   await page.fill('#nickname', '母');
   await setBD(page, '1950-08-20');
   await page.selectOption('#home', '神奈川県');
+  check('再読み込みの後も保存のチェックはオフ', !(await page.$eval('#save-input', (e) => e.checked)));
+  await page.check('#save-input');
   await page.click('#diagnose');
   // 再読み込みの後の最初の「診断」も、全国のデータを読み終えてから動く(#85)
   await page.waitForFunction(() => document.querySelectorAll('#profile-select option').length >= 3, null, { timeout: 20000 }).catch(() => {});
@@ -89,11 +94,13 @@ async function route(page) {
   await page.selectOption('#profile-select', momId); await page.waitForTimeout(200);
   await page.click('#profile-delete'); await page.waitForTimeout(200);
   check('1人分を削除できる', (await page.$$('#profile-select option')).length === 2 && (await page.textContent('#profile-msg')).includes('削除'));
+  check('削除の前に、誰の分かを確認する', asked.length === 1 && asked[0].includes('母'), asked.join(' | '));
 
   // すべて消す
   await page.click('#profile-clear-all'); await page.waitForTimeout(200);
   check('すべて消すと保存欄が消える', !(await page.$eval('#profile-box', (e) => getComputedStyle(e).display !== 'none')));
-  check('ブラウザの保存領域も空', await page.evaluate(() => localStorage.getItem('jps.profiles.v1') === null));
+  // 取り消せるように、空の入れ物(人は0件)だけが残る。人の情報は残らない
+  check('ブラウザの保存領域に人の情報が残らない', await page.evaluate(() => { const v = localStorage.getItem('jps.profiles.v1'); if (v === null) return true; const d = JSON.parse(v); return Object.keys(d).sort().join() === 'lastId,list' && d.list.length === 0 && d.lastId === null; }));
   await page.reload(); await page.waitForTimeout(500);
   check('再読み込みしても何も入らない', (await page.inputValue('#birthday')) === '');
 

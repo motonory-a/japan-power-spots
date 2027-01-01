@@ -193,6 +193,8 @@
 #toplink .lang-link,.profile-box button,#profile-clear-all,.reasons summary,.actions a.btn-link{min-width:44px;min-height:44px;box-sizing:border-box}
 #toplink .lang-link,.actions a.btn-link{display:inline-flex;align-items:center;justify-content:center}
 #toplink{flex-wrap:wrap}
+/* 言語名を全部書き、押す所を44pxにしても、幅375〜480では上の列を1段に保つ(2026-11からの決まり。写真が下がらない) */
+@media (min-width:375px) and (max-width:480px){#toplink{padding:6px;gap:4px}#toplink .cu-mid{display:none}#toplink .lang-links{gap:4px;flex-wrap:nowrap}#toplink .lang-link{padding:3px}}
 #recommended article[hidden]{display:none}
 .card .actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}
 .card .actions .btn-detail{grid-column:1/-1}
@@ -586,7 +588,7 @@
 <script defer fetchpriority="low" src="assets/js/photos.js?v=3.23.0"></script>
 <script defer fetchpriority="low" src="data/daily-content.js?v=3.23.0"></script>
 <script defer fetchpriority="low" src="assets/js/collection.js?v=3.23.0"></script>
-<script defer fetchpriority="low" src="assets/js/share.js?v=3.23.0"></script>
+<script defer fetchpriority="low" src="assets/js/share.js?v=1189"></script>
 <script defer fetchpriority="low" src="data/model-courses.js?v=3.23.0"></script>
 <script defer fetchpriority="low" src="assets/js/courses.js?v=3.23.0"></script>
 <script defer fetchpriority="low" src="assets/js/detail.js?v=508"></script>

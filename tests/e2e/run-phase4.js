@@ -73,6 +73,8 @@ async function setRowBD(row, v) { const s = await row.$$('.bd-row select'); cons
     check('生年月日が途中ならエラー', /一緒に行く人の生年月日/.test(await page.textContent('#form-error')));
     await setRowBD(row, '1980-08-20');
     await page.fill('#trip-date', '2027-02-20');
+    // #169(1189-P)から保存は選んだ時だけ。下の「一緒に行く人も保存され、次回入る」のために保存を選ぶ
+    await page.check('#save-input');
     await page.click('#diagnose');
     await page.waitForSelector('#recommended .card', { timeout: 30000 });
     check('見出しが「お二人へのおすすめ」', (await page.textContent('#h-result')).trim() === 'お二人へのおすすめ');
