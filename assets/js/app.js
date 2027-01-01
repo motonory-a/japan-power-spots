@@ -7,7 +7,7 @@
 
   var cfg = APP_CONFIG, D = Diagnosis;
   var SPOTS_ALL = window.ALL_SPOTS || SPOTS;
-  var PAGE = 20;
+  var PAGE = 5;
   var fetching, mapPromise, lastMap, ranking;
   function requestAll() {
     if (extrasReady || fetching) return fetching || Promise.resolve();
@@ -104,6 +104,7 @@
     if (window.SpotDetail) {
       var more = el('button', 'btn-sub btn-detail', 'くわしく見る');
       more.type = 'button';
+      more.setAttribute('aria-label', s.name + 'をくわしく見る');
       more.addEventListener('click', function () { SpotDetail.open(s); });
       box.append(more);
     }
@@ -710,7 +711,7 @@
     showError(others.length ? others : (errs.length ? ['入力が足りないところがあります。赤い表示の欄をご確認ください。'] : []));
     if (errs.length) {
       if (window.track) track('diagnose_error', { fields: [bErr ? 'birthday' : '', origin ? '' : 'home', tErr ? 'trip_date' : '', cErr ? 'companions' : ''].filter(Boolean).join(',') });
-      var first = bErr ? $('bd-y') : (!origin ? $('home') : $('form-error'));
+      var first = bErr ? (['bd-y','bd-m','bd-d'].map($).find(function (e) { return !e.value; }) || $('bd-y')) : (!origin ? $('home') : $('form-error'));
       first.scrollIntoView({ behavior: 'smooth', block: 'center' });
       setTimeout(function () { try { first.focus({ preventScroll: true }); } catch (e) { first.focus(); } }, 400);
       return;
@@ -821,6 +822,8 @@
       c.prepend(el('div', 'rank', '第' + (i + 1) + '位'));
       var why = el('div', 'why');
       why.append(el('p', 'why-title', 'ここが選ばれた理由'), el('p', 'why-text', whyText(s, { tripDate: tripDate, who: members.length ? who : '', mode: mode, numbers: numbers })));
+      if (wishes.length) c.append(el('p', 'wish-fit', s.reasons.find(function (r) { return r.indexOf('願い') !== -1; })));
+      c.hidden = i > 0;
       c.append(why);
 
       var meta = el('dl', 'meta');
@@ -852,6 +855,19 @@
       photoCards.push({ spot: s, el: c });
     });
 
+    if (shown.length > 1) {
+      var compare = el('button', 'btn-sub', 'ほかの候補も比べる（あと' + (shown.length - 1) + '件）');
+      compare.type = 'button';
+      compare.id = 'compare-all';
+      compare.addEventListener('click', function () {
+        photoCards.forEach(function (item) { item.el.hidden = false; });
+        compare.remove();
+        var next = photoCards[1].el;
+        next.tabIndex = -1;
+        next.focus();
+      });
+      out.append(compare);
+    }
     renderOuting(shown[0] && shown[0].fortune && shown[0].fortune.tier === 0 ? null : shown[0], { foodSpot: shown[0], tripDate: tripDate, mode: mode, modeKey: modeKey, origin: origin, stars: [person].concat(members.map(function (m) { return m.stars; })) });
     $('diagnosis').hidden = false;
     if (window.SpotPhotos) SpotPhotos.attach(photoCards);
@@ -988,6 +1004,12 @@
     if (window.SpotDetail) SpotDetail.init({ goMap: goMap, routeUrl: function (x) { return routeUrl(x, 'transit', null); } });
     if (window.Courses) Courses.init();
     if (window.Daily) Daily.init({ spots: SPOTS_ALL.slice(), baseCard: baseCard, actions: actions, goMap: goMap });
+    function progress() {
+      var left = Number(!($('bd-y').value.length === 4 && $('bd-m').value && $('bd-d').value)) + Number(!$('home').value);
+      $('remaining').textContent = left ? '未入力はあと' + left + '項目です。' : '入力済みです。';
+    }
+    ['input','change','click'].forEach(function (event) { $('diagnose-form').addEventListener(event, progress); });
+    progress();
     $('diagnose-form').addEventListener('submit', function (e) { e.preventDefault(); diagnose(); });
     $('keyword').addEventListener('input', searchLater);
     $('pref').addEventListener('change', search);

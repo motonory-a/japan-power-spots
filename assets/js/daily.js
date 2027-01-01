@@ -134,6 +134,7 @@
     if (s) {
       a.append(el('p', 'door-spot', s.name), el('p', 'door-sub', s.prefecture + (s.municipality ? ' ' + s.municipality : '') + '・' + s.category));
       var more = el('a', 'door-more', 'くわしく見る');
+      more.setAttribute('aria-label', '今日の聖地・' + s.name + 'をくわしく見る');
       more.href = '#h-daily-spot';
       a.append(more);
     } else a.append(el('p', 'door-sub', '準備中です。'));

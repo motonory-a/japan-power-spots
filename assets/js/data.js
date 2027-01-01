@@ -61,7 +61,7 @@
     if (worship[r[0]]) {
       deities = worship[r[0]].names.slice();
       desc += worship[r[0]].text;
-    } else if (deities.length) desc += (r[2] === '寺院' ? '本尊・ご本尊：' : '祭神：') + deities.join('・') + '。';
+    } else if (deities.length) desc += (r[2] === '寺院' ? 'ご本尊：' : '祭神：') + deities.join('・') + '。';
     if (r[17]) {
       var tr = r[17].split('|');
       desc = pref + (r[4] ? r[4] : '') + 'にある' + (tr[0] || '') + 'の巨木。' +
