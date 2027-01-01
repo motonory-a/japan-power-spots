@@ -36,7 +36,22 @@
     return Math.round(Date.UTC(+m[1], +m[2] - 1, +m[3]) / DAY_MS);
   }
 
-  var api = { parts: parts, today: today, todayDate: todayDate, dayNumber: dayNumber };
+  // 一晩開いたままの画面と、休止からの復帰で共用。日の変化だけを通知する。
+  function onDayChange(fn) {
+    var last = today(), timer;
+    function check() {
+      clearTimeout(timer);
+      timer = setTimeout(check, DAY_MS - (Date.now() + OFFSET_MS) % DAY_MS + 30);
+      var next = today();
+      if (last !== next) { last = next; fn(next); }
+    }
+    root.addEventListener('pageshow', check);
+    root.addEventListener('focus', check);
+    document.addEventListener('visibilitychange', function () { if (!document.hidden) check(); });
+    check();
+  }
+
+  var api = { onDayChange: onDayChange, parts: parts, today: today, todayDate: todayDate, dayNumber: dayNumber };
   root.JSTDate = api;
   if (typeof module !== 'undefined') module.exports = api;
 })(typeof window !== 'undefined' ? window : globalThis);

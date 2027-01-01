@@ -61,7 +61,7 @@ function biteSection(m, root) {
           <p>${esc(m.note)}</p>
           <p class="ed-bite-shop"><b>${esc(m.shop_en)}</b> <span lang="ja">${esc(m.shop_ja)}</span>${m.since ? ` · since ${m.since}` : ''}<br>${esc(m.where)}</p>
           <p><a class="btn-sub en-btn" href="${maps}" target="_blank" rel="noopener">Find the shop on Google Maps</a></p>
-          <p class="small">Checked in ${MONZEN.checked.slice(0, 7).replace('-', '/')} that the shop still sells it (${m.src.map((u, i) => `<a href="${esc(u)}" target="_blank" rel="noopener">source${m.src.length > 1 ? ' ' + (i + 1) : ''}</a>`).join(', ')}). Opening days change — please check before you go.${ph && ph.ai ? ` Picture: an AI illustration of a typical ${esc(m.en.split(' (')[0].toLowerCase())}, not a photo of this shop.` : ph ? ` Photo (a typical ${esc(m.en.split(' (')[0].toLowerCase())}, not necessarily this shop's): <a href="${esc(ph.page)}" target="_blank" rel="noopener">${esc(ph.artist)}</a>, ${esc(ph.license)}, Wikimedia Commons.` : ''}</p>
+          <p class="small">${m.src.length ? `Checked in ${MONZEN.checked.slice(0, 7).replace('-', '/')} that the shop still sells it (${m.src.map((u, i) => `<a href="${esc(u)}" target="_blank" rel="noopener">source${m.src.length > 1 ? ' ' + (i + 1) : ''}</a>`).join(', ')}). Opening days change — please check before you go.` : 'Please check with the shop before your visit for availability and opening days.'}${ph && ph.ai ? ` Picture: an AI illustration of a typical ${esc(m.en.split(' (')[0].toLowerCase())}, not a photo of this shop.` : ph ? ` Photo (a typical ${esc(m.en.split(' (')[0].toLowerCase())}, not necessarily this shop's): <a href="${esc(ph.page)}" target="_blank" rel="noopener">${esc(ph.artist)}</a>, ${esc(ph.license)}, Wikimedia Commons.` : ''}</p>
         </div>
       </div>
     </section>`;
@@ -136,6 +136,17 @@ POOL.slice().sort((a, b) => (b.fame - a.fame) || (a.wikidata < b.wikidata ? -1 :
   used[slug] = true;
   pages.push({ s, name, slug });
 });
+// 同じ英語の題名になる同名の寺社は、市の名前を足して区別する(PSJ-LINK-866。品質テスト係 2026-12-30:
+// 手で直した題名が毎週の作り直しで消えて、同じ題名に戻っていたため、作る側で足す)。英語の市名が無い市は日本語のまま。
+const CITY_EN = { '大阪市': 'Osaka City', '茨木市': 'Ibaraki City', '綾部市': 'Ayabe', '長岡京市': 'Nagaokakyo', '大仙市': 'Daisen', '秋田市': 'Akita City' };
+const baseTitle = (p) => `${p.name} (${p.s.name}) – ${pref(p.s)}`;
+const titleCount = {};
+pages.forEach((p) => { titleCount[baseTitle(p)] = (titleCount[baseTitle(p)] || 0) + 1; });
+pages.forEach((p) => {
+  const muni = String(p.s.municipality || '').trim();
+  const place = titleCount[baseTitle(p)] > 1 && muni ? (CITY_EN[muni] || muni) + ', ' : '';
+  p.title = `${p.name} (${p.s.name}) – ${place}${pref(p.s)} | Japan Power Spot Journey`;
+});
 const bySlugQ = {};
 pages.forEach((p) => { bySlugQ[p.s.wikidata] = p; });
 
@@ -166,7 +177,7 @@ function head({ title, desc, url, img, extra }) {
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-CX2WH9VGQ5');</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>${esc(title)}</title>
+<title>${esc(title)}</title>${url===SITE+'en/spots/'?'\n<script type="application/ld+json">'+JSON.stringify({'@context':'https://schema.org','@type':'CollectionPage',name:title,url,inLanguage:'en'}).replace(/</g,'\\u003c')+'</script>':''}
 <meta name="description" content="${esc(desc)}">
 <link rel="canonical" href="${url}">
 <meta name="theme-color" content="#4B2D7E">
@@ -217,6 +228,22 @@ function foodHead(s) {
 }
 
 // ---------- スポットのページ ----------
+// Some distinct spot pages share the same first sentence in the source text.
+const sharedSummary = new Set([
+  "fujisan-sacred-place-and-source-of-artistic-inspiration",
+  "ise-jingu-inner-shrine-naiku",
+  "ise-jingu-outer-shrine-geku",
+  "kasuga-shrine-osaka-2",
+  "kasuga-shrine-osaka",
+  "komyo-ji-temple-kyoto-2",
+  "komyo-ji-temple-kyoto",
+  "kotai-jingu",
+  "mount-fuji",
+  "myoshin-ji-temple",
+  "niukawakami-shrine-shimosha",
+  "niukawakami-shrine",
+  "torin-in"
+]);
 function spotPage(p) {
   const { s, name, slug } = p;
   const url = SITE + 'en/spots/' + slug + '.html';
@@ -230,8 +257,10 @@ function spotPage(p) {
   const cl = /^(Buddhist|Shinto)/.test(c) ? c : c.toLowerCase();
   let intro = `${name} is ${article(cl)} ${cl} in ${where}, Japan.`;
   if (bless.length) intro += ` It is traditionally visited for ${bless.slice(0, 3).join(', ').toLowerCase()}.`;
-  const desc = (w.x ? w.x.split(/(?<=\.)\s/)[0] + ' ' : intro + ' ') + `Find your lucky days to visit with Nine Star Ki.`;
-  const title = `${name} (${s.name}) – ${pref(s)} | Japan Power Spot Journey`;
+  const desc = sharedSummary.has(slug)
+    ? p.title.split(' | ')[0] + '. View the location, nearby places and visitor information for this site in ' + where + '.'
+    : (w.x ? w.x.split(/(?<=\.)\s/)[0] + ' ' : intro + ' ') + `Find your lucky days to visit with Nine Star Ki.`;
+  const title = p.title;
   const ld = {
     '@context': 'https://schema.org', '@type': 'TouristAttraction', name, alternateName: s.name, url,
     description: (w.x || intro).slice(0, 300),

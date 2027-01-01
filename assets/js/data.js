@@ -41,6 +41,13 @@
     return JA.test(t) ? t : n;
   }
 
+  // 名称と別名、寺号、山の名を同じ欄に並べない。確認した地点だけを補正する。
+  var worship = {
+    w173154847: {names: ['聖観音菩薩'], text: 'ご本尊は聖観音菩薩です。'},
+    w1363855538: {names: [], text: '堂ごとのご本尊は、お寺の公式案内でご確認ください。'},
+    w1306168429: {names: ['市杵島姫命', '田心姫命', '湍津姫命'], text: 'おまつりしているのは、市杵島姫命・田心姫命・湍津姫命の三柱です。'}
+  };
+
   function fromRow(r) {
     var obj = r[7] ? r[7].split('|') : [];
     var inferred = r[8] ? r[8].split('|') : [];
@@ -51,7 +58,10 @@
     var deities = r[14] ? r[14].split('|') : [];
     var heritage = r[15] || '';
     var desc = pref + (r[4] ? r[4] : '') + 'にある' + (CAT_LABEL[r[2]] || r[2]) + '。';
-    if (deities.length) desc += (r[2] === '寺院' ? '本尊・ご本尊：' : '祭神：') + deities.join('・') + '。';
+    if (worship[r[0]]) {
+      deities = worship[r[0]].names.slice();
+      desc += worship[r[0]].text;
+    } else if (deities.length) desc += (r[2] === '寺院' ? '本尊・ご本尊：' : '祭神：') + deities.join('・') + '。';
     if (r[17]) {
       var tr = r[17].split('|');
       desc = pref + (r[4] ? r[4] : '') + 'にある' + (tr[0] || '') + 'の巨木。' +
@@ -150,7 +160,7 @@
   }
 
   /* ---------- 追加データ（後から読み込む） ---------- */
-  var listeners = [], loadedParts = 0, extraPromise = null;
+  var listeners = [], completed = new Set(), loadedParts = 0, extraPromise = null;
 
   // 追加データのファイルから呼ばれる。ALL_SPOTS に同じ配列のまま追加する
   function addRows(rows) {
@@ -170,17 +180,48 @@
   function onExtraProgress(fn) { listeners.push(fn); }
 
   // 追加データを順番に読み込む。すべて終わると解決する Promise を返す
+  // Replace the preview in place. Search, links and diagnosis share one request.
   function loadExtras() {
+    if (!root.HOME_PREVIEW || root.HOME_PREVIEW.expanded) return loadParts();
+    if (!root.HOME_PREVIEW.request) {
+      root.HOME_PREVIEW.request = new Promise(function (resolve) {
+        var script = document.createElement('script');
+        script.src = 'data/spots-osm.js?v=3.23.0';
+        script.onerror = function () {
+          root.HOME_PREVIEW.request = null;
+          listeners.forEach(function (f) { f(0, 1, true); });
+          resolve({ loaded: 0, total: 1 });
+        };
+        script.onload = function () {
+          if (root.SPOTS_OSM.length !== root.SPOTS_OSM_META.count) return script.onerror();
+          root.HOME_PREVIEW.expanded = true;
+          root.ALL_SPOTS.length = 0;
+          build().forEach(function (s) { root.ALL_SPOTS.push(s); });
+          loadParts().then(resolve);
+        };
+        document.body.appendChild(script);
+      });
+    }
+    return root.HOME_PREVIEW.request;
+  }
+
+  function loadParts() {
     if (extraPromise) return extraPromise;
     var parts = ((root.SPOTS_OSM_META || {}).extraParts) || [];
     extraPromise = new Promise(function (resolve) {
       var i = 0;
       function next() {
-        if (i >= parts.length) { resolve({ loaded: loadedParts, total: parts.length }); return; }
+        while (i < parts.length && completed.has(parts[i])) i++;
+        if (i >= parts.length) {
+          if (loadedParts < parts.length && root.HOME_PREVIEW) {
+            root.HOME_PREVIEW.request = extraPromise = null;
+            listeners.forEach(function (f) { f(loadedParts, parts.length, true); });
+          }
+          resolve({ loaded: loadedParts, total: parts.length }); return; }
         var sc = document.createElement('script');
         sc.src = parts[i++];
         sc.async = true;
-        sc.onload = function () { loadedParts++; listeners.forEach(function (f) { f(loadedParts, parts.length); }); next(); };
+        sc.onload = function () { completed.add(parts[i-1]); loadedParts++; listeners.forEach(function (f) { f(loadedParts, parts.length); }); next(); };
         sc.onerror = function () { listeners.forEach(function (f) { f(loadedParts, parts.length, true); }); next(); };
         document.body.appendChild(sc);
       }

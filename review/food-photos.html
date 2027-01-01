@@ -13,7 +13,7 @@ h1{font-size:18px}h2{font-size:16px;margin:22px 0 8px;border-bottom:2px solid #4
 <h1>料理写真の見直し用一覧(社内用・検索に出さない)</h1>
 <p>番号は「都道府県番号-料理番号」。写真なしは灰色。評価は 1(まずそう)〜5(とても美味しそう)。</p>
 <div id="out"></div>
-<script src="../data/gourmet.js"></script><script src="../data/food-photos.js"></script>
+<script src="../data/gourmet.js"></script><script src="../data/food-photos.js?v=1031"></script>
 <script>
 var out=document.getElementById('out'),q=new URLSearchParams(location.search),only=q.get('pref');
 Object.keys(GOURMET).forEach(function(p,pi){

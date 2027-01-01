@@ -61,10 +61,13 @@ async function route(page, { blockCdn = false } = {}) {
     check('検索の件数も5万件に', Number((await page.textContent('#count')).replace(/[^0-9]/g, '')) >= 49500);
     check('地図は知名度の高い分だけ表示の案内', (await page.textContent('#map-note')).includes('知名度の高い'));
     check('初期表示：検索結果9,900件以上', Number((await page.textContent('#count')).replace(/[^0-9]/g, '')) >= 9900, await page.textContent('#count'));
-    check('初期表示：地図はCanvasで描画', (await page.$$('#map canvas')).length >= 1);
+    // #85 から、地図は「スポットマップ」を押すまで読み込まない(初回の読み込みを軽くするため)。押してから確かめる
+    check('初期表示：地図はまだ読み込まない(ボタンだけ)', (await page.$$('#map canvas')).length === 0 && !!(await page.$('#show-map')));
+    if (await page.$('#show-map')) { await page.click('#show-map'); await page.waitForSelector('#map canvas', { timeout: 15000 }).catch(() => {}); }
+    check('「スポットマップ」を押すと地図はCanvasで描画', (await page.$$('#map canvas')).length >= 1);
     check('検索結果は20件ずつ表示', (await page.$$('#results .card')).length === 20);
     check('さらに表示ボタン', !!(await page.$('#more-results')));
-    await page.click('#more-results'); await page.waitForTimeout(200);
+    await page.click('#more-results'); await page.waitForFunction(() => document.querySelectorAll('#results .card').length >= 40, null, { timeout: 10000 }).catch(() => {});
     check('さらに表示で40件', (await page.$$('#results .card')).length === 40);
     check('OSM出典表示あり', (await page.textContent('.leaflet-control-attribution')).includes('OpenStreetMap'));
     check('バナーに件数、フッターに出典', /全国[0-9,]+件/.test(await page.textContent('.trial-banner')) && (await page.textContent('footer')).includes('OpenStreetMap'));
@@ -88,11 +91,13 @@ async function route(page, { blockCdn = false } = {}) {
     check('未入力でエラー表示（生年月日・都道府県の欄の下）', err1.includes('生年月日') && err1.includes('都道府県'), JSON.stringify(err1));
     check('結果欄は非表示のまま', await page.$eval('#diagnosis', (e) => e.hidden));
 
-    await setBD(page, '2026-12-31');
+    // 年は今年までしか入らないので、未来の日付は「今年の12月31日」。大晦日当日だけは今年に未来の日が無いので、来年を入れて止まるかを見る
+    const jst = new Date(Date.now() + 9 * 36e5).toISOString().slice(0, 10), yy = Number(jst.slice(0, 4)), eve = jst.slice(5) === '12-31';
+    await setBD(page, eve ? (yy + 1) + '-01-01' : yy + '-12-31');
     await page.selectOption('#home', '東京都');
     await page.click('#diagnose');
     await page.waitForTimeout(200);
-    check('未来日付でエラー（生年月日の欄の下）', (await page.textContent('#err-birthday')).includes('未来'));
+    check('未来日付でエラー（生年月日の欄の下）', (await page.textContent('#err-birthday')).includes(eve ? '生年月日' : '未来'));
 
     await setBD(page, '1974-04-15');
     await page.click('#diagnose');
@@ -298,10 +303,14 @@ async function route(page, { blockCdn = false } = {}) {
   await page.goto('file://' + target);
   await page.evaluate(() => { const d = document.getElementById('wish-more'); if (d) d.open = true; });
   await page.waitForTimeout(400);
+  // #85 から、地図は「スポットマップ」を押した時に読み込む。押してから、読めない旨が出るかを見る
+  if (await page.$('#show-map')) await page.click('#show-map');
+  await page.waitForFunction(() => document.querySelector('#map').textContent.includes('読み込めません'), null, { timeout: 15000 }).catch(() => {});
   check('地図が読めない旨を表示', (await page.textContent('#map')).includes('読み込めません'));
   await setBD(page, '1974-04-15'); await page.selectOption('#home', '東京都');
   await page.click('#diagnose'); await page.waitForSelector('#recommended .card', { timeout: 20000 }).catch(() => {});
   check('地図なしでも診断は動く', (await page.$$('#recommended .card')).length === 5, errs.join('|'));
+  await require('./run-stamp-width')(browser);
   await browser.close();
   const ng = results.filter((r) => !r.ok).length;
   console.log(`\n結果：${results.length - ng}件成功 / ${ng}件失敗`);

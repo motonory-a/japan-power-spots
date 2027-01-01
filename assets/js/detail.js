@@ -46,6 +46,44 @@
     return null;
   }
 
+  // 詳細を組み直すとスクロール位置や開いている店を失うので、日付依存の値だけ更新する。
+  var midnightTimer, currentInfo;
+  function refreshInfo() {
+    clearTimeout(midnightTimer);
+    if (!dlg || !dlg.open || !currentInfo || document.hidden) return;
+    var now = Date.now();
+    var dayJ = new Date(now + 9*3600000).toISOString().slice(0,10);
+    var special = currentInfo.newYear2027;
+    if (special) {
+      var text = special.text('ja', dayJ);
+      var pair = dlg.querySelector('[data-year-info]');
+      var label = dlg.querySelector('[data-visit-field="hours"]');
+      if (label) label.previousElementSibling.textContent = text ? '通常の参拝時間' : '参拝時間';
+      if (text && !pair) {
+        pair = el('dd');
+        pair.dataset.yearInfo = '';
+        pair.append(el('span'), link('年始の公式案内', special.url));
+        dlg.querySelector('.detail-info dl').prepend(el('dt', null, '年末年始'), pair);
+      }
+      if (text) pair.firstChild.textContent = text + ' ';
+      else if (pair) { pair.previousElementSibling.remove(); pair.remove(); }
+    }
+    dlg.querySelectorAll('[data-visit-field]').forEach(function (node) {
+      var field = node.dataset.visitField;
+      var value = currentInfo[field];
+      if (field === 'notes' && currentInfo.notesOn) value = currentInfo.notesOn(dayJ);
+      if (field === 'hours' && currentInfo.hoursOn) value = currentInfo.hoursOn(dayJ);
+      if (field === 'notes') {
+        node.hidden = node.previousElementSibling.hidden = !value;
+        if (!value) node.textContent = '';
+      }
+      if (value && value !== node.textContent) node.textContent = value;
+    });
+    // 端末のタイムゾーンや夏時間にかかわらず次の日本時間0時に再評価。
+    var day = 86400000;
+    midnightTimer = setTimeout(refreshInfo, day - (now + 9 * 3600000) % day);
+  }
+
   function build(s) {
     var body = el('div', 'detail-body');
     var head = el('div', 'detail-head');
@@ -74,10 +112,13 @@
     box.append(el('h3', null, '参拝の基本情報'));
     if (v) {
       var dl = el('dl', 'meta');
-      [['所在地', v.address], ['参拝時間', v.hours], ['料金', v.fee], ['アクセス', v.access], ['御祭神', v.deities && v.deities.join('・')], ['補足', v.notes]].forEach(function (r) {
-        if (r[1]) dl.append(el('dt', null, r[0]), el('dd', null, r[1]));
+      [['所在地', v.address], ['参拝時間', v.hours, 'hours'], ['料金', v.fee, 'fee'], ['アクセス', v.access], ['御祭神', v.deities && v.deities.join('・')], ['補足', v.notes, v.notesOn ? 'notes' : null]].forEach(function (r) {
+        if (!r[1]) return;
+        var value = el('dd', null, r[1]);
+        if (r[2]) value.dataset.visitField = r[2];
+        dl.append(el('dt', null, r[0]), value);
       });
-      if (!v.hours) dl.append(el('dt', null, '参拝時間'), el('dd', 'muted', '参拝時間は未確認です。お出かけ前に寺社へご確認ください。'));
+      if (!v.hours) dl.append(el('dt', null, '参拝時間'), el('dd', 'muted', s.id === 'osm-w96291583' ? '参拝できる時間は、このページでは確認できていません。伏見稲荷大社の案内でお確かめください。' : (v.newYear2027 ? '通常の' : '') + '参拝時間は未確認です。お出かけ前に寺社へご確認ください。'));
       if (v.official) { var dd = el('dd'); dd.append(link(v.official.replace(/^https?:\/\//, '').replace(/\/$/, ''), v.official)); dl.append(el('dt', null, '公式サイト'), dd); }
       box.append(dl);
       var src = el('p', 'small src');
@@ -165,10 +206,18 @@
   }
 
   function open(s) {
+    if (root.HOME_PREVIEW && !root.HOME_PREVIEW.expanded) {
+      root.HOME_PREVIEW.expand().then(function () {
+        if (root.HOME_PREVIEW.expanded) open(s);
+      });
+      return;
+    }
     if (!dlg || !s) return;
     if (!dlg.open) lastFocus = document.activeElement;
     dlg.replaceChildren(build(s));
     if (!dlg.open) { if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', ''); }
+    currentInfo = s.verified;
+    refreshInfo();
     dlg.scrollTop = 0;
     var h = dlg.querySelector('.detail-close');
     if (h) h.focus({ preventScroll: true });
@@ -183,6 +232,9 @@
     try { if (/^#spot=/.test(root.location.hash)) history.replaceState(null, '', root.location.pathname + root.location.search); } catch (e) { /* 無視 */ }
   }
   function onClosed() {
+    if (dlg.open) return; // 直後に別の詳細を開いた場合の遅延 close
+    clearTimeout(midnightTimer);
+    currentInfo = null;
     foodSlot = null;
     var depth = food ? food.leaveNear() : 0;
     if (depth) {
@@ -210,6 +262,9 @@
     dlg = document.getElementById('spot-detail');
     if (!dlg) return;
     dlg.addEventListener('close', onClosed);
+    document.addEventListener('visibilitychange', refreshInfo);
+    root.addEventListener('pageshow', refreshInfo);
+    root.addEventListener('focus', refreshInfo);
     // 外側（暗い部分）を押したら閉じる
     dlg.addEventListener('click', function (e) { if (e.target === dlg) closeDlg(); });
     openFromHash();

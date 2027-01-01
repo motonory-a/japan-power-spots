@@ -12,6 +12,7 @@
   var MISSION_KEY = 'jps.mission.v1';
   var WD = ['日', '月', '火', '水', '木', '金', '土'];
   var ui, pool = [], todaySpot = null;
+  var displayedDay, midnightTimer;
 
   function $(id) { return document.getElementById(id); }
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
@@ -151,7 +152,11 @@
     cb.checked = !!(m && m.date === today && m.done);
     var thanks = el('span', 'door-thanks', 'すてきな一日になりますように。');
     thanks.hidden = !cb.checked;
-    cb.addEventListener('change', function () { writeJSON(MISSION_KEY, { date: today, done: cb.checked }); thanks.hidden = !cb.checked; });
+    cb.addEventListener('change', function () {
+      if (today !== JSTDate.today()) { refreshDaily(); return; }
+      writeJSON(MISSION_KEY, { date: today, done: cb.checked });
+      thanks.hidden = !cb.checked;
+    });
     lab.append(cb, document.createTextNode(' やってみた（記録は任意です）'));
     c.append(lab, thanks);
 
@@ -163,7 +168,7 @@
 
   function renderDoor() {
     var sec = $('daily-door');
-    var today = JSTDate.today();
+    var today = displayedDay;
     var demo = presenter();
     var saved = readJSON(DOOR_KEY);
     var opened = !demo && saved && saved.date === today;
@@ -194,35 +199,47 @@
     cap.append(el('span', 'door-cap-date', dateLabel(today)), el('span', 'door-cap-text', '扉をひらく'));
     btn.append(cap);
     wrap.append(btn);
-    btn.addEventListener('click', function () {
-      var n = personalNumber();
-      var seed = demo ? 'demo|' + Date.now() + '|' + Math.random() : today + '|' + (n || 0);
-      var rec = { date: today, n: n, seed: seed, msg: hash('msg|' + seed) % DAILY_MESSAGES.length, mis: hash('mis|' + seed) % DAILY_MISSIONS.length };
-      if (!demo) writeJSON(DOOR_KEY, rec);
-      var show = function () {
-        btn.remove();
-        var content = doorContent(today, rec);
-        wrap.append(content);
-        wrap.classList.add('is-open');
-        if (demo) {
-          var again = el('button', 'btn-sub door-again', 'もう一度ひらく（プレゼンモード）');
-          again.type = 'button';
-          again.addEventListener('click', function () { wrap.classList.remove('is-open'); renderDoor(); });
-          content.append(again);
-        }
-        content.setAttribute('tabindex', '-1');
-        content.focus({ preventScroll: true });
-      };
-      if (reduced()) { show(); return; }
-      btn.classList.add('opening');
-      btn.disabled = true;
-      setTimeout(show, 1100);
-    });
+    btn.addEventListener('click', openDoor);
+  }
+
+  function openDoor() {
+    // 復帰通知より先に押されても、今日のボタンでそのまま開く。
+    refreshDaily();
+    var btn = $('door-open');
+    if (!btn || btn.disabled) return;
+    var today = displayedDay, wrap = btn.parentNode, demo = presenter();
+    var saved = !demo && readJSON(DOOR_KEY);
+    if (saved && saved.date === today) { renderDoor(); return; }
+    var n = personalNumber();
+    var seed = demo ? 'demo|' + Date.now() + '|' + Math.random() : today + '|' + (n || 0);
+    var rec = { date: today, n: n, seed: seed, msg: hash('msg|' + seed) % DAILY_MESSAGES.length, mis: hash('mis|' + seed) % DAILY_MISSIONS.length };
+    if (!demo) writeJSON(DOOR_KEY, rec);
+    var show = function () {
+      // 開く演出中に日付が変わった場合は、昨日の結果へフォーカスを移さない。
+      if (today !== JSTDate.today()) { refreshDaily(); return; }
+      if (!wrap.isConnected) return;
+      btn.remove();
+      var content = doorContent(today, rec);
+      wrap.append(content);
+      wrap.classList.add('is-open');
+      if (demo) {
+        var again = el('button', 'btn-sub door-again', 'もう一度ひらく（プレゼンモード）');
+        again.type = 'button';
+        again.addEventListener('click', function () { wrap.classList.remove('is-open'); renderDoor(); });
+        content.append(again);
+      }
+      content.setAttribute('tabindex', '-1');
+      content.focus({ preventScroll: true });
+    };
+    if (reduced()) { show(); return; }
+    btn.classList.add('opening');
+    btn.disabled = true;
+    setTimeout(show, 1100);
   }
 
   /* ---------- 今日の運命の聖地と週末のお出かけ提案 ---------- */
-  function nextWeekend() {
-    var p = JSTDate.parts();
+  function nextWeekend(now) {
+    var p = JSTDate.parts(now);
     var base = Date.UTC(p.y, p.m - 1, p.d);
     var add = p.wd === 0 ? -1 : 6 - p.wd; // 日曜は「この週末」（前日の土曜から）
     var sat = new Date(base + add * 864e5);
@@ -231,7 +248,7 @@
     return { sat: f(sat), sun: f(sun), isNow: p.wd === 6 || p.wd === 0, sunday: p.wd === 0 };
   }
 
-  function renderDailySpot() {
+  function renderDailySpot(now) {
     var sec = $('daily-spot');
     var body = $('daily-spot-body') || el('div');
     body.id = 'daily-spot-body';
@@ -247,12 +264,16 @@
     card.append(ui.actions(s, 'transit', null));
     body.append(card);
     body.append(el('p', 'note', '日付で選んだ日替わりのおすすめです。あなたの生年月日や出発地から見た吉方位とは関係ありません。参拝時間や立ち入りは、公式情報でご確認ください。'));
-    if (root.SpotPhotos) SpotPhotos.attach([{ el: card, spot: s }]);
+    if (root.SpotPhotos) {
+      var photo = function () { SpotPhotos.attach([{ el: card, spot: s }]); };
+      if (root.whenNearHome) root.whenNearHome(card, photo);
+      else photo();
+    }
 
     if (root.Share) {
       body.append(Share.box({ heading: '今日の聖地を紹介する', text: '今日の運命の聖地は「' + s.name + '」（' + s.prefecture + '）。毎日ちがう聖地に出会える『開運パワースポット巡り』' }));
     }
-    var w = nextWeekend();
+    var w = nextWeekend(now);
     var box = el('div', 'weekend');
     box.append(el('h3', null, '週末のお出かけ提案'));
     var dl = dateLabel(w.sat) + '・' + dateLabel(w.sun).replace(/^\d+月/, '');
@@ -324,10 +345,26 @@
     // 一覧のタブ
     var tabs = el('div', 'col-tabs');
     tabs.setAttribute('role', 'tablist');
+    tabs.setAttribute('aria-label', '保存した聖地の種類');
+    tabs.addEventListener('keydown', function (e) {
+      var list = Array.from(tabs.children);
+      var i = list.indexOf(e.target);
+      if (i < 0) return;
+      if (e.key === 'Home') i = 0;
+      else if (e.key === 'End') i = list.length - 1;
+      else if (e.key === 'ArrowLeft') i = (i + list.length - 1) % list.length;
+      else if (e.key === 'ArrowRight') i = (i + 1) % list.length;
+      else return;
+      e.preventDefault();
+      list[i].click();
+    });
     Collection.KINDS.forEach(function (k) {
       var b = el('button', 'col-tab', k.label + '（' + Collection.list(k.key).length + '）');
       b.type = 'button';
       b.setAttribute('role', 'tab');
+      b.id = 'collection-tab-' + k.key;
+      b.tabIndex = tab === k.key ? 0 : -1;
+      b.setAttribute('aria-controls', 'collection-list');
       b.setAttribute('aria-selected', String(tab === k.key));
       b.dataset.kind = k.key;
       b.addEventListener('click', function () { tab = k.key; renderCollection(); var t = sec.querySelector('.col-tab[data-kind="' + k.key + '"]'); if (t) t.focus(); });
@@ -337,7 +374,11 @@
 
     var items = Collection.list(tab);
     var ul = el('ul', 'col-list');
-    ul.setAttribute('role', 'tabpanel');
+    var panel = el('div', 'col-panel');
+    panel.id = 'collection-list';
+    panel.tabIndex = 0;
+    panel.setAttribute('role', 'tabpanel');
+    panel.setAttribute('aria-labelledby', 'collection-tab-' + tab);
     if (!items.length) ul.append(el('li', 'col-empty', 'まだありません。'));
     items.forEach(function (it) {
       var li = el('li', 'col-item');
@@ -354,7 +395,8 @@
       li.append(info, acts);
       ul.append(li);
     });
-    body.append(ul);
+    panel.append(ul);
+    body.append(panel);
 
     var foot = el('div', 'col-foot');
     foot.append(el('p', 'note', '保存は、この端末のブラウザの中だけです（サーバーへは送りません）。「行った」は自己申告で、位置情報は使いません。一つずつ外すときは「ここから外す」、まとめて消すときは下のボタンを使ってください。'));
@@ -371,13 +413,33 @@
     body.append(foot);
   }
 
+  // 扉と聖地は同じ時刻から決める。同日中の復帰では、開封状態や記録を作り直さない。
+  function refreshDaily() {
+    var now = Date.now();
+    var today = JSTDate.today(now);
+    var nextMidnight = Date.parse(today + 'T00:00:00+09:00') + 864e5;
+    clearTimeout(midnightTimer);
+    midnightTimer = setTimeout(refreshDaily, nextMidnight - now);
+    if (today === displayedDay) return;
+    displayedDay = today;
+    todaySpot = pickSpot(today);
+    try { renderDoor(); } catch (e) { $('daily-door').hidden = true; }
+    try { renderDailySpot(now); } catch (e) { $('daily-spot').hidden = true; }
+  }
+
+  function onReturn() {
+    if (!document.hidden) refreshDaily();
+  }
+
   function init(opts) {
     ui = opts;
     if (!root.JSTDate || !root.DAILY_MESSAGES) return;
     pool = buildPool(opts.spots || []);
-    todaySpot = pickSpot(JSTDate.today());
-    try { renderDoor(); } catch (e) { $('daily-door').hidden = true; }
-    try { renderDailySpot(); } catch (e) { $('daily-spot').hidden = true; }
+    displayedDay = null;
+    refreshDaily();
+    document.addEventListener('visibilitychange', onReturn);
+    root.addEventListener('pageshow', onReturn);
+    root.addEventListener('focus', onReturn);
     if (root.Collection) {
       try { renderCollection(); Collection.onChange(renderCollection); } catch (e) { $('collection').hidden = true; }
     }

@@ -1,0 +1,93 @@
+# サイト本体(日本語・6言語のページ)のテストを、PRの時点で自動で動かす。品質テスト係 2026-12-27 追加。
+# ねらい:ページの作りを変えたPRで、古いテストが落ちるのを「取り込む前」に見つける(12/24・12/27 に同じ種類の失敗が続いたため)。
+# テストを走らせるだけで、何も書き込まない・公開しない。AIは使わない。公開リポジトリなので Actions は無料。
+name: サイトのテスト(本体・ブラウザ)
+on:
+  pull_request:
+    paths-ignore: ['ai-reports/**', 'ai-requests/**', 'ig/**', 'ios-app/**', 'kanji-name/**', 'onsen/**', 'omikuji-lens/**', '**/*.md']
+  push:
+    branches: [main]
+    paths-ignore: ['ai-reports/**', 'ai-requests/**', 'ig/**', 'ios-app/**', 'kanji-name/**', 'onsen/**', 'omikuji-lens/**', '**/*.md']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: site-tests-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: tests/e2e/package-lock.json
+      - name: ブラウザのテストの部品
+        working-directory: tests/e2e
+        run: |
+          npm ci --no-audit --no-fund
+          npx playwright install --with-deps chromium
+      - name: データ・日付・九星・リンクなど(1本ずつ。速さの検査があるので並べない)
+        run: for f in tests/run-*.js; do echo "== $f"; node "$f"; done
+      - name: 季節の特集(1月)
+        run: python3 tests/january9.py
+      - name: 参拝グルメ
+        run: for f in tests/psj-food/*.test.mjs; do node --test "$f"; done
+      - name: ストアの絵・事実の直し
+        run: |
+          node tests/store-tile.test.cjs
+          node tests/site-fact-432.cjs
+          NODE_PATH=tests/e2e/node_modules node tests/season77.cjs
+          NODE_PATH=tests/e2e/node_modules node tests/fact-pages432.cjs
+      - name: PRで足された試験も全部(日本時間0時・年始の案内・冬春の特集など。品質テスト係 2026-12-30 追加)
+        # tests/*.cjs・tests/*.py は、PRで足されても CI で動いていなかった(newyear900/1000・yearfix969・day907 など)。
+        # entry866.py は英語ページを作り直した後に下で動かすので、ここでは外す。
+        run: |
+          python3 -m pip install --quiet lxml playwright
+          python3 -m playwright install chromium
+          for f in tests/*.cjs; do echo "== $f"; NODE_PATH=tests/e2e/node_modules node "$f"; done
+          for f in tests/*.py; do [ "$f" = tests/entry866.py ] && continue; echo "== $f"; python3 "$f"; done
+      - name: 参拝グルメを画面で動かす(圏外・保存・復帰・戻る)
+        run: |
+          PLAYWRIGHT=$PWD/tests/e2e/node_modules/playwright node tests/psj-food/screen.mjs
+          NODE_PATH=$PWD/tests/e2e/node_modules node tests/psj-food/browser.mjs
+      - name: ページを作るプログラムで作り直しても、手で直した所が戻らない(#136・#147・#148 と同じ種類の失敗を防ぐ)
+        # 作り直して差が出たら、HTMLだけを手で直していて、次の自動作り直しで元に戻るということ。元の原稿(scripts/)も直すこと。
+        # 英語のスポットページ(build_en_pages.js)は日付入りの sitemap を書くので、この下の手順で別に確かめる。
+        run: |
+          python3 -m pip install --quiet pillow
+          python3 scripts/build_food_guides.py
+          python3 scripts/build_gourmet_pages.py
+          python3 scripts/build_food_pages.py
+          python3 scripts/build_food_photos.py
+          python3 scripts/build_gourmet_info.py
+          python3 scripts/build_manners.py
+          python3 scripts/build_monzen.py
+          python3 scripts/season77/build.py
+          python3 scripts/build_food_shops.py --check
+          python3 scripts/build_food_candidate278.py --check
+          node scripts/build_lang_pages.js
+          for l in en ko zh fr es; do node scripts/build_edition.js --lang $l; done
+          git add -N .
+          git diff --stat --exit-code
+      - name: ブラウザで動かす(PC・スマホ)
+        working-directory: tests/e2e
+        run: npm test
+      - name: npm test に入っていない tests/e2e/run-* も全部動かす(品質テスト係 2026-12-30・入れ忘れの再発防止)
+        # 恵方ナビ(#156)の run-ehou*.cjs などが、足されてもCIで動いていなかった。新しく足した物も自動で動く。
+        working-directory: tests/e2e
+        run: |
+          for f in run-*.js run-*.cjs; do
+            [ -f "$f" ] || continue
+            grep -q "node $f" package.json && continue
+            echo "== $f"; node "$f"
+          done
+      - name: 英語ページを作り直しても、同じ題名・リンク切れが出ない(PSJ-LINK-866)
+        # 毎週の自動作り直し(en-pages.yml)は、手で直した題名を元に戻してしまう。作り直した結果で確かめる。
+        run: |
+          python3 -m pip install --quiet lxml
+          node scripts/build_en_pages.js
+          python3 tests/entry866.py

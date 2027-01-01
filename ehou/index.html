@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-CX2WH9VGQ5"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-CX2WH9VGQ5');</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#fff9ef">
+<title>2027年の恵方ナビ</title>
+<link rel="stylesheet" href="paper.css">
+<script type="module" src="nav.mjs"></script>
+</head>
+<body>
+<main>
+<h1>恵方ナビ</h1>
+<p id="year">2027年の恵方</p>
+<h2>北北西やや北</h2>
+<strong id="angle"></strong>
+<div class="dial" aria-hidden="true">
+  <div id="ring"><b>北</b><b>東</b><b>南</b><b>西</b></div>
+  <svg id="hand" viewBox="0 0 200 200">
+   <path fill="#bd432d" d="M100 35 124 87 105 81 105 146 100 158 95 146 95 81 76 87Z"/>
+   <path fill="#d9b26d" d="M100 99 105 105 105 146 100 158 95 146 95 105Z"/>
+   <circle cx="100" cy="100" r="4.6" fill="#fff9ef" stroke="#bd432d"/>
+  </svg>
+</div>
+<p id="state">目標方角のみ・未測定</p>
+<div class="message" role="status" aria-live="polite">
+ <h3 id="turn">方位盤の準備</h3>
+ <p id="help">安全な場所で立ち止まり、スマホを水平に。</p>
+</div>
+<div class="actions">
+<button id="start" type="button">方位盤を使う</button>
+<button id="find" type="button" disabled>この向きにある神社を探す</button>
+</div>
+<section hidden id="note">
+ <p id="use" role="status"></p>
+ <button type="button" id="confirm" aria-describedby="use"></button>
+</section>
+<div id="results" role="status"></div>
+<p id="north"></p>
+<div class="settings">
+ <label><span id="refLabel"></span> <select id="base"><option value="">未確認</option><option value="true">真北</option><option value="mag">磁北</option></select></label>
+ <label hidden id="correction"><span id="westLabel"></span> <input id="west" type="number" min="0" max="15" step="any" inputmode="decimal" autocomplete="off"></label>
+ <button id="stop" type="button" hidden>測定を止める</button>
+ <label>Language <select id="lang"><option value="ja">日本語</option><option value="en">English</option><option value="zh-Hant">繁體中文</option><option value="fr">Français</option><option value="ko">한국어</option><option value="es">Español</option></select></label>
+</div>
+<div lang="ja">
+<details>
+ <summary>真北と磁北の違い</summary>
+ <p>地図の北が真北です。コンパスの北は磁北で、場所や時期によりずれます。端末だけでは北の基準や精度を確かめられないため、矢印は目安です。端末の向きにかかわらず、神社は地図の真北から測った恵方で探します。</p>
+ <p>日本で磁北の値を使っていると分かる場合だけ、<a href="https://www.gsi.go.jp/buturisokuchi/menu03_magnetic_chart.html" rel="noreferrer">国土地理院の磁気図</a>で調べた西偏を指定できます。補正済みの端末では空欄にしてください。</p>
+</details>
+<details>
+ <summary>恵方参りと暦について</summary>
+ <p>年の初めに自宅から見て恵方にある社寺を訪れ、幸せを願う習わしです。このページの検索は今いる場所が起点です。</p>
+ <p>2027年は丁未。恵方は壬の方で、二十四方位で北から西へ一区画（15度）です。北北西の中心とは異なります。</p>
+ <p>正月の参拝向けに、表示の年は日本時間1月1日からとしています。立春を区切りにする習わしもあります。2027年の節分は2月3日、立春は2月4日10時46分です。</p>
+ <p><a href="https://www.ndl.go.jp/koyomi/chapter3/s2.html" rel="noreferrer">国立国会図書館</a> ・ <a href="https://koyomi8.com/reki_doc/doc_0430.html" rel="noreferrer">恵方の表</a> ・ <a href="https://kotobank.jp/word/恵方参り" rel="noreferrer">恵方参りの意味</a> ・ <a href="https://eco.mtk.nao.ac.jp/koyomi/yoko/2027/rekiyou272.html" rel="noreferrer">国立天文台の暦要項</a></p>
+</details>
+<footer>神社データ © <a href="https://www.openstreetmap.org/copyright" rel="noreferrer">OpenStreetMap contributors</a>（ODbL）。収録した一部の神社が対象です。</footer>
+</div>
+</main>
+</body>
+</html>

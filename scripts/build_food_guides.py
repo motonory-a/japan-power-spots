@@ -1,16 +1,35 @@
 # scripts/food_guides_src.py から 食の読みもの（gourmet-guide / gourmet-shrine）を6言語で作る
-import os, sys, json, html
+import os, sys, json, html, re
 sys.path.insert(0, os.path.dirname(__file__))
 from food_guides_src import PAGES, UI, LANGS
 root = os.path.join(os.path.dirname(__file__), '..')
 BASE = 'https://motonory-a.github.io/japan-power-spots/'
-fp = open(os.path.join(root, 'data/food-photos.js'), encoding='utf-8').read()
-P = json.loads(fp[fp.index('{'):fp.rindex('}') + 1])
 from gourmet_src import G
+from food_photo_commons import commons_photo
 from gourmet_i18n_zh import T as Tzh
 from gourmet_i18n_ko import T as Tko
 from gourmet_i18n_fr import T as Tfr
 from gourmet_i18n_es import T as Tes
+
+def read_photos(source):
+    # build_food_photos.py appends JS after this assignment. Never run it.
+    assignment = re.search(r'(?m)^[ \t]*var\s+FOOD_PHOTOS\s*=\s*', source)
+    if not assignment:
+        raise ValueError('Missing FOOD_PHOTOS assignment in food-photos.js')
+    photos, end = json.JSONDecoder().raw_decode(source, assignment.end())
+    if not isinstance(photos, dict) or not source[end:].lstrip().startswith(';'):
+        raise ValueError('Expected a single FOOD_PHOTOS object followed by a semicolon')
+    # These articles use Commons photos and attribution, not the catalog's AI images.
+    for page in PAGES.values():
+        for key, *_ in page['items']:
+            entry = photos[key]
+            if len(entry) >= 5 and entry[4]:
+                photos[key] = commons_photo(key)
+    return photos
+
+
+with open(os.path.join(root, 'data/food-photos.js'), encoding='utf-8') as fp:
+    P = read_photos(fp.read())
 EN = {d[0]: d[1] for p in G for d in G[p]}
 TR = {'zh': Tzh, 'ko': Tko, 'fr': Tfr, 'es': Tes}
 HL = {'ja': 'ja', 'en': 'en', 'zh': 'zh-Hant', 'ko': 'ko', 'fr': 'fr', 'es': 'es'}
@@ -59,7 +78,7 @@ for page, pg in PAGES.items():
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@600;700&display=swap">
-<link rel="stylesheet" href="{pre}assets/css/gourmet.css">
+<link rel="stylesheet" href="{pre}assets/css/gourmet.css?v=3.23.0">
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 <link rel="manifest" href="{pre}manifest.webmanifest">
 </head>
@@ -97,8 +116,8 @@ for page, pg in PAGES.items():
   <p>{e(u["foot"])}</p>
   <p><a href="./">{e(u["site"])}</a> · {e(u["run"])}</p>
 </footer>
-<script src="{pre}assets/js/config.js"></script>
-<script src="{pre}assets/js/analytics.js"></script>
+<script src="{pre}assets/js/config.js?v=3.23.0"></script>
+<script src="{pre}assets/js/analytics.js?v=3.23.0"></script>
 <script src="{pre}assets/js/pwa.js" defer></script>
 </body>
 </html>

@@ -36,7 +36,9 @@ async function route(page) {
   await page.fill('#address', '新宿三丁目'); await page.click('#address-search'); await page.waitForTimeout(400);
   await page.click('label.chip:has(input[value="金運"])');
   await page.click('label.chip:has(input[value=car])');
-  await page.click('#diagnose'); await page.waitForTimeout(500);
+  await page.click('#diagnose');
+  // #85(初回の読み込みを軽く)から、最初の「診断」は全国のデータを読み終えてから動くので、お知らせが出るまで待つ
+  await page.waitForFunction(() => document.querySelector('#profile-msg').textContent.includes('「わたし」として'), null, { timeout: 20000 }).catch(() => {});
   check('保存のお知らせ', (await page.textContent('#profile-msg')).includes('「わたし」として'));
 
   // 再読み込み
@@ -57,7 +59,9 @@ async function route(page) {
   await page.fill('#nickname', '母');
   await setBD(page, '1950-08-20');
   await page.selectOption('#home', '神奈川県');
-  await page.click('#diagnose'); await page.waitForTimeout(500);
+  await page.click('#diagnose');
+  // 再読み込みの後の最初の「診断」も、全国のデータを読み終えてから動く(#85)
+  await page.waitForFunction(() => document.querySelectorAll('#profile-select option').length >= 3, null, { timeout: 20000 }).catch(() => {});
   const opts = await page.$$eval('#profile-select option', (o) => o.map((x) => x.textContent));
   check('2人分が選べる', opts.length === 3 && opts.some((t) => t.startsWith('母（1950/08/20）')) && opts.some((t) => t.startsWith('わたし')), opts.join(' / '));
 

@@ -51,7 +51,7 @@ async function route(page) {
     check('公式情報を確認済みと日付', /公式情報を確認済み（2026年11月4日）/.test(d1));
     check('所在地・アクセス・公式サイト・確認した資料', /深草薮之内町68/.test(d1) && /稲荷駅/.test(d1) && /inari\.jp/.test(d1) && /確認した資料/.test(d1));
     // 文言は変わってよい(#54 で「未確認です」に言い換え)。確かめていないことを伝えているかを見る
-    check('参拝時間が確認できていないことを正直に表示', /参拝時間は未確認|公式サイトに記載が見当たりませんでした/.test(d1));
+    check('参拝時間が確認できていないことを正直に表示', /参拝時間は未確認|公式サイトに記載が見当たりませんでした|参拝できる時間は、このページでは確認できていません/.test(d1));
     check('「週末の候補」を含む4つの保存ボタン', (await page.$$('#spot-detail .keep-btn')).length === 4);
     await page.click('#spot-detail .keep-weekend');
     check('週末の候補に保存', await page.getAttribute('#spot-detail .keep-weekend', 'aria-pressed') === 'true');
@@ -64,6 +64,8 @@ async function route(page) {
     const shareHref = await page.getAttribute('#spot-detail .share-line', 'href');
     check('この聖地を紹介：#spot= 付きのリンク', decodeURIComponent(shareHref).includes('#spot='));
     await page.click('#spot-detail .detail-close');
+    // URLの #spot= は dialog の close イベント(少しあと)で消えるので、消えるまで待つ(CIで1回落ちた・12/27)
+    await page.waitForFunction(() => !document.getElementById('spot-detail').open && !location.hash, null, { timeout: 5000 }).catch(() => {});
     check('閉じると画面とURLの #spot= が消える', !(await page.$eval('#spot-detail', (d) => d.open)) && !(await page.evaluate(() => location.hash)));
 
     // カードの「くわしく見る」（公式情報のないスポット）
@@ -130,6 +132,67 @@ async function route(page) {
   check('許可されなかったことを案内し、ほかの探し方を示す', /許可されませんでした/.test(await p2.textContent('#near-msg')));
   check('ボタンは押せる状態に戻る', !(await p2.$eval('#near-start', (b) => b.disabled)));
   await c2.close();
+
+  // 位置の取得中に別の探し方へ移った場合。端末の許可画面や実際の現在地は使わない。
+  for (const width of [360, 390, 393]) {
+    console.log('[現在地の取得を中止 ' + width + 'px]');
+    const page = await browser.newPage({ viewport: { width, height: 800 }, hasTouch: true, isMobile: true });
+    await route(page);
+    await page.goto('file://' + target);
+    await page.evaluate(() => {
+      const pending = [];
+      navigator.geolocation.getCurrentPosition = (ok, fail) => pending.push({ok, fail});
+      window.replyNear = (i, denied) => {
+        if (denied) pending[i].fail({code: 1});
+        else pending[i].ok({coords: {latitude: 34.9671, longitude: 135.7727}});
+      };
+    });
+    await page.click('#near-start');
+    check('取得中に周辺検索をやめられる', await page.isVisible('#near-stop'));
+    await page.click('#reset-search');
+    check('クリアしたらすぐ再検索できる', await page.isEnabled('#near-start'));
+    await page.selectOption('#pref', {label: '北海道'});
+    await page.waitForFunction(() => !document.querySelector('#load-status').textContent.trim() &&
+      document.querySelector('#results .btn-detail') && document.querySelector('#pref').value);
+    const count = await page.textContent('#count');
+    await page.evaluate(() => window.replyNear(0, false));
+    const finalCount = await page.textContent('#count');
+    check('遅い成功通知で別の地域の検索結果を消さない',
+      count === finalCount && await page.isVisible('#results .btn-detail') &&
+      !await page.isVisible('#near-stop') && !await page.textContent('#near-msg'), count + ' → ' + finalCount);
+    await page.click('#reset-search');
+    await page.click('#near-start');
+    await page.click('#reset-search');
+    if (await page.isEnabled('#near-start')) {
+      await page.click('#near-start');
+      await page.evaluate(() => window.replyNear(1, true));
+      check('古い拒否通知が新しい取得を中断しない',
+        await page.isDisabled('#near-start') && /確認しています/.test(await page.textContent('#near-msg')));
+      await page.evaluate(() => window.replyNear(2, false));
+      await page.waitForSelector('#results .near-dist');
+      await page.click('#near-start');
+      await page.click('#near-stop');
+      await page.evaluate(() => window.replyNear(3, false));
+      check('停止後に遅い通知が来ても周辺検索が復活しない',
+        await page.isEnabled('#near-start') && !await page.isVisible('#near-stop') &&
+        !await page.textContent('#near-msg') && !await page.isVisible('#results .near-dist'));
+
+      // 新しい検索が完了した後に、取り消した検索の拒否が戻っても案内を変えない。
+      await page.click('#near-start');
+      await page.click('#near-stop');
+      await page.click('#near-start');
+      await page.evaluate(() => window.replyNear(5, false));
+      await page.waitForSelector('#results .near-dist');
+      const message = await page.textContent('#near-msg');
+      await page.evaluate(() => window.replyNear(4, true));
+      check('前の拒否で現在の検索結果と件数案内を上書きしない',
+        message.includes('km以内') && message === await page.textContent('#near-msg') &&
+        await page.isVisible('#near-stop') && await page.isVisible('#results .near-dist'));
+    } else {
+      check('取得を続けてやり直せる', false);
+    }
+    await page.close();
+  }
 
   await browser.close();
   const ng = results.filter((r) => !r).length;

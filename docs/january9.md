@@ -18,3 +18,54 @@
 2. ★の根拠が取れなければ前年と当年を分け、当年の断定を外す。中止や安全上の不明点があれば対象記事は保留し、一覧・関連記事・サイトマップも同時に調整する。本文修正時はFAQの構造化データ・検索説明・一覧も照合する。
 3. python3 tests/january9.py を実行。公開前の先端を控え、代表承認後だけ通常のPages公開手順で反映。トップ→特集一覧→9記事→各関連2本と地図をスマホで確認。サイトマップと正規URLの応答、検索除外の有無を再確認。
 4. 誤りが見つかったら公開担当が本差分を戻す。記事自体の撤回は依存する追加分から逆に戻し、一覧・トップ・サイトマップを同じ公開前版に合わせる。再配布後、キャッシュのある端末でも誤案内が残らないことを確認。
+
+## 年始9本の確認は2回のみ
+1. 12/27実施済み。12/30朝は下の出典を開き直し、更新日・対象年・臨時のお知らせと、上の表の未確認項目を照合。各URL末尾の確認欄にJST、差分、担当を記入。PDFは紙面で時刻・申込期限と見物条件を区別する。前年記事・取得失敗は未確認とし、推測で補わない。
+2. 変更が確認できた場合だけ scripts/season77/番号.txt の6列と各言語の本文・FAQ・説明を合わせる。python3 tests/january9.py と node tests/season77.cjs で関連リンク・数字・幅360/393・文字100/130%を検査。下書きで独立点検へ。自動公開や毎日の予約なし。
+
+|番号と出典順|公式ページ|12/27|12/30朝|
+|---|---|---|---|
+|01a|[公式](https://www.naritasan.or.jp/lp_special/qa/)|取得済み|12/30 08:45 JST Codex① 一致。令和9年。境内は通年開放、堂ごとに時刻が違う。年越しは入場制限の場合あり。交通規制は12/31の21時から1月末までの期間内。|
+|01b|[公式](https://www.naritasan.or.jp/lp_special/event_info/)|取得済み|12/30 08:45 JST Codex① 一致。令和9年。大しめ縄と初不動の節目は1/28。全国共通の期限ではない。|
+|01c|[公式](https://sumiyoshitaisha.net/newyear/)|取得済み|12/30 08:45 JST Codex① 一致。令和9年。1/4・5は6〜18時、以降6時半〜17時。駐車場は12/31〜1/3閉鎖、1/4〜31普通車1時間千円、祈祷で2時間無料。|
+|01d|[公式](https://osakatemmangu.or.jp/4442)|取得済み|12/30 08:45 JST Codex① 更新。11/9の券案内と[大阪の追報][A]を照合。1/15の焼納9〜15時、通り抜け15〜16時。古札の受付終了は未確認。|
+|02a|[公式](https://t-navi.city.taito.lg.jp/spot/1082)|取得済み|12/30 08:45 JST Codex① 未確認。経路一致。台東区に1/1〜10の9〜17時とあるが対象年と当年料金の明示なし。|
+|02b|[公式](https://www.nihonbashi-shichifukujin.gr.jp/)|取得済み|12/30 08:45 JST Codex① 一致。令和9年。押印済み色紙・像付き宝船は茶ノ木を除く6社、なくなり次第終了。御朱印は各社対応。|
+|02c|[公式](https://www.suitengu.or.jp/post/hatsumode)|取得済み|12/30 08:45 JST Codex① 一致。令和9年、12/25更新。御神像の特別拝観1/1〜26。書置きの期間とは別。|
+|02d|[公式](https://www.tokyo-walkingmap.metro.tokyo.lg.jp/map/detail/289)|取得済み|12/30 08:45 JST Codex① 更新。都の経路案内に無料範囲の記載なし。[園の案内][B]で1/1〜3は休園、福禄寿尊堂周辺だけ無料と確認。|
+|03a|[公式](https://www.imamiya-ebisu.jp/archives/2726)|取得済み|12/30 08:45 JST Codex① 更新。12/26更新の申込案内と[今宮の追報][C]。1/8は福笹なし、1/12は在庫があれば授与予定。行列は1/9、時刻未確認。|
+|03b|[公式](https://www.imamiya-ebisu.jp/archives/4457)|取得済み|12/30 08:45 JST Codex① 一致。令和9年の申込案内からリンクする10/30更新表。1/9〜11福笹7時〜翌1時、福娘9〜21時。|
+|03c|[公式](https://nishinomiya-ebisu.com/event/mutsuki/)|取得済み|12/30 08:45 JST Codex① 一致。開門は1/10朝6時。[西宮の抽選案内][D]に抽選受付1/9夜22時〜23時半、先着1,500人。受付と抽選開始を区別。|
+|03d|[公式](https://nishinomiya-ebisu.jp/tookaebisu/item.html)|取得済み|12/30 08:45 JST Codex① 一致。未年の案内。福笹は大3千円・小千五百円、1/4〜2月末。本文に金額の相違なし。|
+|03e|[公式](https://www.kyoto-ebisu.jp/)|取得済み|12/30 08:45 JST Codex① 一致。令和9年。1/9・10終夜、11日は24時まで、12日は9〜22時。祈祷は予約制。|
+|03f|[公式](https://www.kyoto-ebisu.jp/tooka.html)|取得済み|12/30 08:45 JST Codex① 一致。令和9年。祈祷受付は9〜21時、最終日の12日は19時まで。|
+|04a|[公式](https://www.city.taito.lg.jp/event/kanko/usokaenosinzi.html)|取得済み|12/30 08:45 JST Codex① 一致。台東区11/27更新。令和9年1/25は五條天神社の案内。|
+|04b|[公式](https://www.dazaifutenmangu.or.jp/omatsuri/usokae-onisube)|取得済み|12/30 08:45 JST Codex① 未確認。太宰府の通例は1/7夕刻から木鷽授与、神事は18時。令和9年の時刻と金額の確定は保留。|
+|04c|[公式](https://osakatemmangu.or.jp/4442)|取得済み|12/30 08:45 JST Codex① 更新。通り抜け券の時刻と区別。[大阪の追報][A]で大阪の有料の木鷽・土鷽は1/24・25限定と確認。亀戸の時刻・料金・在庫は未確認。|
+|04d|[公式](https://osakatemmangu.or.jp/saijireki)|取得済み|12/30 08:45 JST Codex① 一致。年中行事の初天神梅花祭と[大阪の追報][A]を照合。大阪の鷽替の開始時刻は未確認。|
+|05a|[公式](https://www.town.oiso.kanagawa.jp/isotabi/meguru/pagedate/14419.html)|取得済み|12/30 08:45 JST Codex① 一致。12/2更新。令和9年1/16北浜海岸、火入れは18時半ごろ。|
+|05b|[公式](https://www.town.oiso.kanagawa.jp/soshiki/kyoiku/shogaigakushu/tanto/syogai_gakusyu/culture/18534.html)|取得済み|12/30 08:45 JST Codex① 未確認。10/30更新。9地区と1/16点火予定は一致。荒天時の変更、町外からの持込期限、港の料金は不明。|
+|05c|[公式](https://kodaira-shinmeigu.jp/furufuda.html)|取得済み|12/30 08:45 JST Codex① 未確認。小平の一般案内で授与元への返納とプラスチック類の扱いを確認。大磯の受付条件には転用せず。|
+|06a|[公式](https://www.pref.nagano.lg.jp/suwachi/suwachi-shokan/kanko/omiwatari.html)|取得済み|12/30 08:45 JST Codex① 未確認。県の12/24更新は氷上・岸の氷・路上駐車への注意。今季の出現や観察は確定せず。|
+|06b|[公式](https://www.city.suwa.lg.jp/site/enjoy/36684.html)|取得済み|12/30 08:45 JST Codex① 未確認。市の案内は2021年3月更新。八剱神社の認定という説明のみ参照。今季の規制の根拠には使わず。|
+|07a|[公式](https://www.zojoji.or.jp/pdf/r9_mamemaki_form.pdf)|取得済み|12/30 08:45 JST Codex① 一致。令和9年PDF 1頁。2/3豆まき12:20。登壇申込は1/26締切、3万円。見物料とは別。|
+|07b|[公式](https://honmonji.jp/news/img/schedule/setsubun.pdf)|取得済み|12/30 08:45 JST Codex① 一致。令和9年PDF両面。2/3行列13時・豆まき15時。申込1/20必着、5万円。中止時は舞台での豆まきなし。|
+|07c|[公式](https://honmonji.jp/news/schedule.html)|取得済み|12/30 08:45 JST Codex① 未確認。2/3の入場制限の可能性あり。年越しの交通規制を節分に流用しない。節分当日の交通は未確認。|
+|07d|[公式](https://www.senso-ji.jp/annual_event/05.html)|取得済み|12/30 08:45 JST Codex① 未確認。浅草寺の掛け声は一致。令和9年の豆まきの時刻や入場条件は未確認。|
+|07e|[公式](https://www.naritasan.or.jp/lp_special/access/)|取得済み|12/30 08:45 JST Codex① 未確認。令和9年初詣の交通規制図。成田山の節分時刻、入場条件については根拠外。|
+|08a|[公式](https://inari.jp/rite/%E5%88%9D%E5%8D%88%E5%A4%A7%E7%A5%AD/)|取得済み|12/30 08:45 JST Codex① 未確認。伏見の青山飾り・しるしの杉の説明は一致。令和9年の祭日時・授与時間・初穂料は不明。|
+|08b|[公式](https://kanko.city.kita.lg.jp/event/593-2/)|取得済み|12/30 08:45 JST Codex① 未確認。北区は2月の午の日、おおむね10〜18時という一般案内。当年の凧の授与時間・金額は不明。|
+|08c|[公式](https://toyokawainari-tokyo.jp/wp/?p=1530)|取得済み|12/30 08:45 JST Codex① 一致。12/1の令和9年案内。12/30〜2/3と2/8は本殿内参拝不可。別表の2/8祈祷受付は6時〜16時半。|
+|16a|[公式](https://shinagawa-kanko.or.jp/spot/ebarajinja/)|取得済み|12/30 08:45 JST Codex① 未確認。品川の紹介は6/11更新。今季の開花や混雑規制の記載を確認できず。|
+|16b|[公式](https://www.sakura.jingu.net/news.html)|取得済み|12/30 08:45 JST Codex① 未確認。1月の月替わり御朱印は9〜16時。桜の御朱印や花帯の授与期間と金額には転用せず。|
+|16c|[公式](https://www.sakura.jingu.net/access.html)|取得済み|12/30 08:45 JST Codex① 未確認。桜新町駅北口から徒歩2分は一致。通常の受付時間から花の時期の授与を推定せず。|
+|16d|[公式](https://t-navi.city.taito.lg.jp/spot/1018)|取得済み|12/30 08:45 JST Codex① 未確認。台東区の蔵前の桜・ミモザは一般案内。今季の見頃、規制、授与条件は不明。|
+
+### 12/30朝の照合記録（DAY-CHECK-907）
+
+上段9記事の「前日の再確認」は開催前の管理欄。朝の実績は上の35欄に記入した。01dと04cは同じ案内を別の行事として照合。判定は記事中の対象事項についてのもの。未確認の項目から日程を補っていない。追加で読んだ公式案内は同日08:46〜08:47 JST。
+
+[A]: https://osakatemmangu.or.jp/4530
+[B]: https://www.tokyo-park.or.jp/park/mukojima-hyakkaen/news/2026/2027_2026_12_21_2027_1_7.html
+[C]: https://www.imamiya-ebisu.jp/archives/4981
+[D]: https://nishinomiya-ebisu.jp/tookaebisu/kaimonshinji.html

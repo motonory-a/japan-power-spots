@@ -54,39 +54,67 @@
   if (!window.SpotPhotos) return;
   var els = Array.prototype.slice.call(document.querySelectorAll('[data-q]')).filter(function (e) { return e.getAttribute('data-q'); });
   if (!els.length) return;
-  var qs = els.map(function (e) { return e.getAttribute('data-q'); });
-  window.SpotPhotos.lookup(qs).then(function (res) {
-    var used = {};
-    // 読み込みが終わってから入れる(途中で上だけ見える・白く欠けるのを防ぐ)
-    function show(src, done, fallback) {
-      var im = new Image();
-      im.onload = function () { done('url("' + src.replace(/"/g, '%22') + '")'); };
-      im.onerror = function () { if (fallback && fallback !== src) show(fallback, done); };
-      im.src = src;
-    }
-    els.forEach(function (e) {
-      var info = res[e.getAttribute('data-q')];
-      if (!info) return;
-      var slot = e.querySelector('.ed-thumb');
-      if (slot) {
-        // カードの小さな写真は 330px の縮小版(軽い)。出せなければ元の大きさ
-        show(info.thumb.replace(/\/\d+px-/, '/330px-'), function (u) { slot.style.backgroundImage = u; slot.classList.add('ed-loaded'); }, info.thumb);
-      } else {
-        show(info.thumb, function (u) { e.style.setProperty('--bg', u); });
+  // Keep the first screen free of photo requests. Preserve the credit list
+  // and use the original eager path where observers are not supported.
+  var pending = new WeakMap();
+  var observer = typeof IntersectionObserver === 'function' && document.querySelector('.ed-hero')
+    ? new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        var node = entry.target, load = pending.get(node);
+        observer.unobserve(node);
+        pending.delete(node);
+        if (load) load();
+      });
+    }, { rootMargin: '240px 0px' }) : null;
+  function near(node, load) {
+    if (!observer) return load();
+    pending.set(node, load);
+    observer.observe(node);
+  }
+  var started = false;
+  function startPhotos() {
+    if (started) return;
+    started = true;
+    if (observer) observer.disconnect();
+    var qs = els.map(function (e) { return e.getAttribute('data-q'); });
+    window.SpotPhotos.lookup(qs).then(function (res) {
+      var used = {};
+      // 読み込みが終わってから入れる(途中で上だけ見える・白く欠けるのを防ぐ)
+      function show(src, done, fallback) {
+        var im = new Image();
+        im.onload = function () { done('url("' + src.replace(/"/g, '%22') + '")'); };
+        im.onerror = function () { if (fallback && fallback !== src) show(fallback, done); };
+        im.src = src;
       }
-      used[info.page] = info;
+      els.forEach(function (e) {
+        var info = res[e.getAttribute('data-q')];
+        if (!info) return;
+        near(e, function () {
+          var slot = e.querySelector('.ed-thumb');
+          if (slot) {
+            // カードの小さな写真は 330px の縮小版(軽い)。出せなければ元の大きさ
+            show(info.thumb.replace(/\/\d+px-/, '/330px-'), function (u) { slot.style.backgroundImage = u; slot.classList.add('ed-loaded'); }, info.thumb);
+          } else {
+            show(info.thumb, function (u) { e.style.setProperty('--bg', u); });
+          }
+        });
+        used[info.page] = info;
+      });
+      var box = document.querySelector('[data-credits]');
+      var list = Object.keys(used);
+      if (!box || !list.length) return;
+      box.append(({ ko: '사진', 'zh-hant': '照片', 'zh-cn': '照片', fr: 'Photos', es: 'Fotos' }[lang] || 'Photos') + ' (Wikimedia Commons): ');
+      list.forEach(function (page, i) {
+        var a = document.createElement('a');
+        a.href = page; a.target = '_blank'; a.rel = 'noopener noreferrer';
+        a.textContent = used[page].artist + ' (' + used[page].license + ')';
+        if (i) box.append(' · ');
+        box.append(a);
+      });
+      box.hidden = false;
     });
-    var box = document.querySelector('[data-credits]');
-    var list = Object.keys(used);
-    if (!box || !list.length) return;
-    box.append(({ ko: '사진', 'zh-hant': '照片', 'zh-cn': '照片', fr: 'Photos', es: 'Fotos' }[lang] || 'Photos') + ' (Wikimedia Commons): ');
-    list.forEach(function (page, i) {
-      var a = document.createElement('a');
-      a.href = page; a.target = '_blank'; a.rel = 'noopener noreferrer';
-      a.textContent = used[page].artist + ' (' + used[page].license + ')';
-      if (i) box.append(' · ');
-      box.append(a);
-    });
-    box.hidden = false;
-  });
+  }
+  if (observer) els.forEach(function (e) { near(e, startPhotos); });
+  else startPhotos();
 })();

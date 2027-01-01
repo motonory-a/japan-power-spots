@@ -68,6 +68,8 @@ async function setRowBD(row, v) { const s = await row.$$('.bd-row select'); cons
     const row = await page.$('.companion');
     await (await row.$('.bd-year')).fill('1980');
     await page.click('#diagnose');
+    // #85(初回の読み込みを軽く)から、最初の「診断」は全国のデータを読み終えてから確かめるので、知らせが出るまで待つ
+    await page.waitForFunction(() => /一緒に行く人の生年月日/.test(document.querySelector('#form-error').textContent), null, { timeout: 20000 }).catch(() => {});
     check('生年月日が途中ならエラー', /一緒に行く人の生年月日/.test(await page.textContent('#form-error')));
     await setRowBD(row, '1980-08-20');
     await page.fill('#trip-date', '2027-02-20');
