@@ -4,6 +4,137 @@
  *   日本語のデータはそのまま使い、表示だけ英語にする。訳を直すときはここだけ直す。
  */
 var EN = {
+  // English display and access rules. Keep the original URLs.
+  sites: {
+    "Q500413": {
+      "name": "Akihasan Hongū Akiha Shrine (Upper Shrine)"
+    },
+    "Q3435733": {
+      "name": "Lake Arimine"
+    },
+    "Q11657516": {
+      "name": "Awa Kokubun-ji (Shikoku Pilgrimage No. 15)"
+    },
+    "Q1157535": {
+      "name": "Shimo-Daigo (Lower Precinct of Daigo-ji)"
+    },
+    "Q66111215": {
+      "name": "Hetsu-gū, Munakata Taisha"
+    },
+    "Q11410134": {
+      "name": "Itsukushima Shrine (Kyoto Gyoen)"
+    },
+    "Q2827917": {
+      "name": "Aiki Shrine (Ibaraki)"
+    },
+    "Q11129340": {
+      "name": "Keta Taisha (Ishikawa)"
+    },
+    "Q11537282": {
+      "name": "Kiryū Tenmangū"
+    },
+    "Q1077984": {
+      "name": "Nishiura, Lake Kasumigaura"
+    },
+    "Q246370": {
+      "name": "Niukawakami Shrine Nakasha"
+    },
+    "Q11434713": {
+      "name": "Ōyama Afuri Shrine (Summit)",
+      "mountain": true
+    },
+    "Q11659204": {
+      "name": "Oyama Shrine (Summit)",
+      "mountain": true
+    },
+    "Q11644289": {
+      "name": "Former site of Sakatsura Isosaki Shrine",
+      "kind": "Former shrine site",
+      "noRoute": true
+    },
+    "Q3511694": {
+      "name": "Former site of Sōken-ji",
+      "kind": "Former temple site"
+    },
+    "Q6125832": {
+      "name": "Miracle Pine Memorial",
+      "kind": "Memorial"
+    },
+    "Q11633647": {
+      "name": "Toyokawa Inari Tokyo Betsuin"
+    },
+    "Q9068128": {
+      "name": "Lake Kinsha"
+    },
+    "Q16482294": {
+      "kind": "World Heritage cultural site",
+      "mountain": true
+    },
+    "Q5367406": {
+      "kind": "Forest"
+    },
+    "Q11381878": {
+      "kind": "Historic site"
+    },
+    "Q7797685": {
+      "kind": "Imperial sanctuaries",
+      "noRoute": true
+    },
+    "Q107020333": {
+      "kind": "Buddhist hall"
+    },
+    "Q123474494": {
+      "kind": "Protective hall"
+    },
+    "Q11363889": {
+      "kind": "Buddhist hall"
+    },
+    "Q11372280": {
+      "kind": "Buddhist hall"
+    },
+    "Q3012032": {
+      "kind": "Buddhist hall"
+    },
+    "Q3139218": {
+      "kind": "Buddhist hall"
+    },
+    "Q15717263": {
+      "kind": "Buddhist hall"
+    },
+    "Q19826408": {
+      "kind": "Buddhist hall",
+      "mountain": true
+    },
+    "Q2480885": {
+      "kind": "Mausoleum"
+    },
+    "Q3198275": {
+      "noRoute": true
+    },
+    "Q107020323": {
+      "noRoute": true,
+      "name": "Main sanctuary (location unconfirmed)",
+      "kind": "Building"
+    },
+    "Q11516052": {
+      "mountain": true
+    },
+    "Q242730": {
+      "mountain": true
+    },
+    "Q733710": {
+      "mountain": true
+    },
+    "Q1964765": {
+      "mountain": true
+    },
+    "Q3077344": {
+      "mountain": true
+    },
+    "Q39231": {
+      "mountain": true
+    }
+  },
   prefectures: {
     '01': 'Hokkaido', '02': 'Aomori', '03': 'Iwate', '04': 'Miyagi', '05': 'Akita', '06': 'Yamagata', '07': 'Fukushima',
     '08': 'Ibaraki', '09': 'Tochigi', '10': 'Gunma', '11': 'Saitama', '12': 'Chiba', '13': 'Tokyo', '14': 'Kanagawa',
