@@ -64,3 +64,12 @@ test("sources are recorded in data and README", () => {
     assert.ok(readme.includes(s.url), "README に出典がない " + s.url);
   }
 });
+
+// 改良の候補24(2027-01-01):スポットのページから作法のページを1タップで開ける。戻ると元のスポットに戻る(push で重ねる)
+test("spot page links to the etiquette guide in one tap", () => {
+  const app = fs.readFileSync(require("node:path").join(__dirname, "..", "App.js"), "utf8");
+  const detail = app.slice(app.indexOf('case "detail":'), app.indexOf('case "guide":'));
+  assert.match(detail, /push\("guide"\)/);
+  assert.match(detail, /\{t\.guide\} ›/);
+  for (const lang of langs) assert.ok(labels[lang].guide, lang);
+});

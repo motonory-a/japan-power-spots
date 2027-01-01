@@ -574,6 +574,7 @@ function Journey({ fontReady }) {
                 </View>
               ) : null;
             })}
+            <Button onPress={() => push("guide")}>{t.guide} ›</Button>
             <Button onPress={() => open(links.detailURL(lang, spot, false))}>
               {t.more} ›
             </Button>
