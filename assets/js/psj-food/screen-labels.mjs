@@ -130,6 +130,7 @@ const dayTerms = {
   "食事11時から": ["meals from 11:00", "11:00開始供餐", "식사 11:00부터", "repas dès 11:00", "comidas desde las 11:00"],
   "道路規制に注意": ["check road restrictions", "留意交通管制", "도로 통제 주의", "vérifier les restrictions routières", "consultar cortes de tráfico"],
   "オードブル受渡": ["platter pickup by ", "拼盤取貨截止", "모둠 요리 수령 마감 ", "retrait des plateaux avant ", "recogida de bandejas hasta "],
+  "営業・時刻未確認": ["open, hours unconfirmed", "營業，時間待確認", "영업, 시간 미확인", "ouvert, horaires à vérifier", "abierto, horario sin confirmar"],
   "火曜の特別営業": ["special Tuesday opening", "週二特別營業", "화요일 특별 영업", "ouverture exceptionnelle mardi", "apertura especial el martes"],
   "開始の二部制。": [" (two seatings)", "（兩梯次）", " (2부제)", " (deux services)", " (dos turnos)"],
   "ラウンジ内販売": ["sold in lounge", "於休息廳販售", "라운지 판매", "vente au salon", "venta en el salón"],

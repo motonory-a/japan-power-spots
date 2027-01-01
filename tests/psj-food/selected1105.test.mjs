@@ -87,7 +87,12 @@ test('1105 特別日程と未確認日の区別',()=>{
   for(const d of ['15','22','28','29']) assert(!Object.hasOwn(get('G074').days,'2027-01-'+d));
   for(const d of ['01','14','21','28']) assert(closedOn(get('G223'),'2027-01-'+d));
   assert(closedOn(get('G224'),'2027-01-01'));
-  assert(!get('G047').days); // 予約不可は休業ではない
+  const nikko=get('G047');
+  assert.deepEqual(nikko.days_source,['https://nikko-maruhide.com/info/7029891']);
+  for(const d of ['01','02','03']) assert(!nikko.days['2027-01-'+d]); // 予約不可は休業ではない
+  for(const d of ['06','12','13']) assert(closedOn(nikko,'2027-01-'+d));
+  assert.deepEqual(nikko.days['2027-01-05'],[1,'火曜の特別営業']);
+  assert.deepEqual(get('G223').days['2027-01-07'],[1,'営業・時刻未確認']);
 });
 
 test('1123 公式の日付と曜日が食い違う期間は確認を促す。別店舗を示さない',()=>{

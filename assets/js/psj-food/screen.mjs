@@ -180,6 +180,7 @@ export function mountScreen(root, {
     if (closedOn(s,today)) return h('p',{class:'pf-rest'},t.restToday);
     if (pickupOn(s,today)) return h('p',{class:'pf-rest'},t.pickupToday);
     const now = s.days[today];
+    if (now?.[0] === 1 && now[1] === '火曜の特別営業') return h('p',{class:'pf-rest'},md(today) + ' ',localDay(now[1],t.code));
     if (now?.[0] === 2) return h('p',{class:'pf-rest'},t.hall);
     // 一部しか分かっていない日・予定の日は、一覧でも断りを出す。
     if (now && (now[0] === 4 || /未確認|のみ|予定|注文/.test(now[1]))) return h('p',{class:'pf-rest'},md(today) + ' ',h('span',{},localDay(now[1],t.code)));
@@ -190,16 +191,26 @@ export function mountScreen(root, {
   const dayText = v => v[0] === 1 || v[0] === 4 ? localDay(v[1],t.code) || t.openAsk : [t.resting,,t.hall,t.pickup][v[0]];
   function newYear(s) {
     const today = jstDate();
-    if (today > holiday.until) return closedOn(s,today) ? h('p',{class:'pf-rest'},t.restToday) : '';
-    const known = ahead(s,today);
+    const dates = ahead(s,today);
+    const known = dates.filter(([d]) => d >= holiday.from && d <= holiday.until);
+    const later = dates.filter(([d]) => d > holiday.until);
+    const lateNotice = later.length ? h('div',{class:'pf-later'},
+      runs(later.map(([d,v]) => [d,dayText(v)])).map(([day,text]) =>
+        h('p',{class:'pf-rest'},day + ' ' + text))) : '';
+    const credit = s.days_source.length && !view().offline ? h('p',{class:'pf-credit'},
+      s.days_source.map((u,i) => h('a',{href:u,...outside},t.srcNews + (i ? ' ' + (i + 1) : '')))) : '';
+    if (today > holiday.until) return [
+      closedOn(s,today) ? h('p',{class:'pf-rest'},t.restToday) : '',
+      lateNotice, later.length ? credit : ''
+    ];
     let missing = false;
     for (let d = today > holiday.from ? today : holiday.from; d <= holiday.until; d = next(d)) if (!s.days[d]) missing = true;
-    return h('div',{class:'pf-newyear'},h('b',{},t.fill('newYear',{a:md(holiday.from),b:md(holiday.until)})),
+    return [h('div',{class:'pf-newyear'},h('b',{},t.fill('newYear',{a:md(holiday.from),b:md(holiday.until)})),
       closedOn(s,today) ? h('p',{class:'pf-rest'},t.restToday) : '',
       known.length ? h('ul',{},runs(known.map(([d,v]) => [d,dayText(v)])).map(([d,text]) =>
         h('li',{},h('span',{},d),h('span',{},text)))) : '',
       missing ? h('p',{},known.length ? t.otherDays : t.newYearAsk) : '',
-      s.days_source.length && !view().offline ? h('p',{class:'pf-credit'},s.days_source.map((u,i) => h('a',{href:u,...outside},t.srcNews + (i ? ' ' + (i + 1) : '')))) : '');
+      credit), lateNotice];
   }
 
   // ---- 店のカード ----
