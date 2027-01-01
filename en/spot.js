@@ -51,7 +51,7 @@
   $('lk-go').addEventListener('click', function () {
     var out = $('lk-out'); out.replaceChildren();
     var bday = $('lk-bday').value;
-    if (!bday || bday > JSTDate.today() || bday < '1900-01-01') { out.append(el('p', 'form-error', 'Please enter your birthday.')); return; }
+    if (!bday || bday > JSTDate.today() || bday < '1900-01-01') { out.append(el('p', 'form-error', 'Enter a date of birth between January 1, 1900 and today (Japan time).')); return; }
     try { localStorage.setItem('jps-en-bday', bday); } catch (e) { /* ignore */ }
     var c = EN.cities.filter(function (x) { return x.key === sel.value; })[0];
     var km = D.distanceKm(c.lat, c.lon, S.lat, S.lon), deg = D.bearingBy(APP_CONFIG.bearingMethod, c.lat, c.lon, S.lat, S.lon);
