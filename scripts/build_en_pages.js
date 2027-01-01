@@ -111,7 +111,7 @@ function slugify(t) {
 const REGION_OF = {};
 [['Hokkaido & Tohoku', '01-07'], ['Tokyo & Kanto', '08-14'], ['Central Japan', '15-23'], ['Kansai', '24-30'], ['Chugoku & Shikoku', '31-39'], ['Kyushu & Okinawa', '40-47']]
   .forEach(([name, range]) => { const [a, b] = range.split('-').map(Number); for (let i = a; i <= b; i++) REGION_OF[String(i).padStart(2, '0')] = name; });
-const HERITAGE = [[/世界遺産/, 'Part of a UNESCO World Heritage Site'], [/国宝/, 'Has a National Treasure of Japan'], [/重要文化財/, 'Has an Important Cultural Property of Japan'],
+const HERITAGE = [[/世界遺産/, 'Part of a UNESCO World Heritage Site'], [/国宝/, 'Home to a designated National Treasure'], [/重要文化財/, 'Home to a designated Important Cultural Property'],
   [/特別史跡|特別名勝/, 'Special Historic Site / Special Place of Scenic Beauty'], [/史跡|名勝/, 'Historic Site / Place of Scenic Beauty'], [/天然記念物/, 'Natural Monument of Japan']];
 function heritageEn(h) { for (const [re, t] of HERITAGE) if (re.test(h || '')) return t; return ''; }
 const cat = (s) => EN.categories[s.category] || s.category;
@@ -201,7 +201,7 @@ ${extra || ''}</head>
 <body class="en en-page ed">
 <header class="ed-bar">
   <a class="ed-brand" href="../"><img src="../../assets/img/flower-of-life-icon.svg" width="34" height="34" alt=""><span><b>Japan Power <i>Spot</i> Journey</b><small>by Akki, the Higher-Dimensional Negotiator</small></span></a>
-  <nav class="ed-nav"><a href="../cities/">Cities</a><a href="./">All spots</a><a href="../guide/">Shrine guide</a><a href="../my-list/">My list <span class="en-count" data-mylist-count></span></a></nav>
+  <nav class="ed-nav"><a href="../cities/">Cities</a><a href="./">All spots</a><a href="../guide/">Shrine and temple etiquette</a><a href="../my-list/">My list <span class="en-count" data-mylist-count></span></a></nav>
 </header>
 `;
 }
@@ -247,7 +247,9 @@ const sharedSummary = new Set([
 function spotPage(p) {
   const { s, name, slug } = p;
   const url = SITE + 'en/spots/' + slug + '.html';
-  const w = WIKI[s.wikidata] || {};
+  const original = WIKI[s.wikidata] || {};
+  // Preserve the source wording and credit. Only collapse redundant spacing.
+  const w = {...original, x: original.x && original.x.replace(/\s+/g, ' ').trim()};
   const bless = (s.wishesInferred || []).map((k) => EN.wishes[k]).filter(Boolean);
   const feats = (s.wishes || []).filter((k) => (s.wishesInferred || []).indexOf(k) === -1 && EN.wishes[k] && ['神社', '寺院'].indexOf(k) === -1).map((k) => EN.wishes[k]);
   const her = heritageEn(s.heritage);
@@ -257,13 +259,18 @@ function spotPage(p) {
   const cl = /^(Buddhist|Shinto)/.test(c) ? c : c.toLowerCase();
   let intro = `${name} is ${article(cl)} ${cl} in ${where}, Japan.`;
   if (bless.length) intro += ` It is traditionally visited for ${bless.slice(0, 3).join(', ').toLowerCase()}.`;
-  const desc = sharedSummary.has(slug)
+  const editorial = ({
+    'myoman-ji-temple': 'Myōman-ji is a Buddhist temple in Kyoto, Japan.',
+    'togetsukyo-bridge': 'Togetsukyo Bridge spans the Katsura River in Arashiyama, western Kyoto.'
+  })[slug];
+  if (editorial) intro = editorial;
+  const desc = editorial ? editorial + " Explore possible dates using Nine Star Ki." : (sharedSummary.has(slug)
     ? p.title.split(' | ')[0] + '. View the location, nearby places and visitor information for this site in ' + where + '.'
-    : (w.x ? w.x.split(/(?<=\.)\s/)[0] + ' ' : intro + ' ') + `Find your lucky days to visit with Nine Star Ki.`;
+    : (w.x ? w.x.split(/(?<=\.)\s/)[0] + ' ' : intro + ' ') + `Explore possible dates using Nine Star Ki.`);
   const title = p.title;
   const ld = {
     '@context': 'https://schema.org', '@type': 'TouristAttraction', name, alternateName: s.name, url,
-    description: (w.x || intro).slice(0, 300),
+    description: (editorial || w.x || intro).slice(0, 300),
     geo: { '@type': 'GeoCoordinates', latitude: s.lat, longitude: s.lon },
     address: { '@type': 'PostalAddress', addressRegion: pref(s), addressCountry: 'JP' },
     sameAs: ['https://www.wikidata.org/wiki/' + s.wikidata].concat(w.u ? [w.u] : []).concat(s.verified && s.verified.official ? [s.verified.official] : [])
@@ -294,11 +301,11 @@ function spotPage(p) {
     <div id="photo-slot" class="en-spot-photo"></div>
 ${ENTRY_CARDS[s.wikidata] ? '    ' + entryCard(ENTRY_CARDS[s.wikidata]) : ''}    <section class="en-spot-sec">
       <h2>About</h2>
-      ${w.x ? `<p>${esc(w.x)}</p><p class="small">From <a href="${esc(w.u)}" target="_blank" rel="noopener">Wikipedia</a>, licensed under <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>.</p>` : `<p>${esc(intro)}</p>`}
+      ${editorial && w.x ? '<p>'+esc(editorial)+'</p>' : ''}${w.x ? `<p>${esc(w.x)}</p><p class="small">From <a href="${esc(w.u)}" target="_blank" rel="noopener">Wikipedia</a>, licensed under <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>.${original.x !== w.x ? " Spacing adjusted." : ""}</p>` : `<p>${esc(intro)}</p>`}
       ${bless.length ? `<p><b>Traditionally visited for:</b></p><div class="en-tags">${bless.map((b) => `<span class="en-tag">${esc(b)}</span>`).join('')}</div>` : ''}
       ${feats.length ? `<p><b>What you'll find:</b> ${esc(feats.join(', '))}</p>` : ''}
       ${her ? `<p><b>Heritage:</b> ${esc(her)}</p>` : ''}
-      <p class="small">Blessings are the traditional ones associated with this place's deities, name or local custom.</p>
+      <p class="small">These associations reflect local traditions. They do not guarantee a particular outcome.</p>
     </section>
 ${BITE_ON && BITE_OF[s.wikidata] ? '    ' + biteSection(BITE_OF[s.wikidata], '../../') + '\n' : ''}${NEAR_ON && NEARBY.spots[s.wikidata] ? '    ' + nearbySection(NEARBY.spots[s.wikidata]) + '\n' : ''}    <section class="en-spot-sec">
       <h2>Getting there</h2>
@@ -308,8 +315,8 @@ ${BITE_ON && BITE_OF[s.wikidata] ? '    ' + biteSection(BITE_OF[s.wikidata], '..
       <div id="spot-map" class="en-spot-map" aria-label="Map of ${esc(name)}"></div>
     </section>
     ${FOOD_HTML[s.id] || ''}<section class="en-spot-sec en-lucky" id="lucky">
-      <h2>Your lucky days to visit</h2>
-      <p>In Japanese Nine Star Ki, the direction you travel from where you stay matters. Enter your birthday and where you will stay to see good days in the next three months.</p>
+      <h2>Suggested dates based on Nine Star Ki</h2>
+      <p>Nine Star Ki is a Japanese tradition that considers the direction of travel. Enter your date of birth and where you’re staying to explore suggested dates over the next three months.</p>
       <div class="en-lucky-form">
         <label>Birthday <input type="date" id="lk-bday" min="1900-01-01"></label>
         <label>Staying in <select id="lk-city"></select></label>
@@ -318,8 +325,8 @@ ${BITE_ON && BITE_OF[s.wikidata] ? '    ' + biteSection(BITE_OF[s.wikidata], '..
       <div id="lk-out" role="status" aria-live="polite"></div>
     </section>
     ${courses.length ? `<section class="en-spot-sec"><h2>Model routes with this place</h2><ul>${courses.map((c2) => `<li><a href="../cities/">${esc((EN.courses[c2.id] || [c2.title])[0])}</a></li>`).join('')}</ul></section>` : ''}
-    ${near.length ? `<section class="en-spot-sec"><h2>Power spots nearby</h2><ul class="en-near">${near.map((x) => `<li><a href="${x.p.slug}.html">${esc(x.p.name)}</a> <span class="small">${esc(cat(x.p.s))} · ${x.km.toFixed(1)} km</span></li>`).join('')}</ul></section>` : ''}
-    <p class="en-cta"><a class="btn-main en-btn" href="../finder/">Find more power spots for you</a></p>
+    ${near.length ? `<section class="en-spot-sec"><h2>Nearby sacred sites</h2><ul class="en-near">${near.map((x) => `<li><a href="${x.p.slug}.html">${esc(x.p.name)}</a> <span class="small">${esc(cat(x.p.s))} · ${x.km.toFixed(1)} km</span></li>`).join('')}</ul></section>` : ''}
+    <p class="en-cta"><a class="btn-main en-btn" href="../finder/">Explore more sacred sites</a></p>
   </article>
 </main>
 ${FOOT}<script>var SPOT = ${JSON.stringify(data).replace(/</g, "\\u003c")};</script>
