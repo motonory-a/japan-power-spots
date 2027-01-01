@@ -72,6 +72,35 @@ const names = page => page.locator('.pf-card').allTextContents();
 const done = text => { console.log('OK',text); runs++; };
 
 try {
+  // Return from a shop marker without resetting the map to the bounds of all sites.
+  if (leaflet) for (const width of [320,390]) {
+    const {ctx,page,key}=await setup({width});
+    await page.goto(base+'food.html#spot=osm-w311253277');
+    await page.locator('.pf-card').first().waitFor();
+    await page.addScriptTag({path:join(leaflet,'leaflet.js')});
+    await page.addStyleTag({path:join(leaflet,'leaflet.css')});
+    await page.evaluate(()=>L.Map.addInitHook(function(){window.testMap=this}));
+    await key('map').click();
+    const waitMap=()=>page.waitForFunction(()=>window.testMap?.getContainer().isConnected && window.testMap._loaded);
+    await waitMap();
+    const position=()=>page.evaluate(()=>{
+      const m=window.testMap,c=m.getCenter();
+      return [m.getZoom(),c.lat.toFixed(4),c.lng.toFixed(4)];
+    });
+    await page.evaluate(()=>window.testMap.setView([35.1196,138.9147],17,{animate:false,reset:true}));
+    const seen=await position(); assert.equal(seen[0],17);
+    for(const viaBrowser of [false,true]){
+      await page.locator('path.leaflet-interactive').last().tap();
+      await page.locator('.pf-detail').waitFor();
+      assert.match(await page.locator('.pf-detail').innerText(),/和カフェ兎月園/);
+      if(viaBrowser)await page.goBack();else await key('back').click();
+      await waitMap();
+      assert.deepEqual(await position(),seen);
+    }
+    await key('back').click();
+    await page.locator('.pf-card').first().waitFor();
+    await ctx.close(); done('地図の印から詳細、戻るで位置と倍率を維持 '+width);
+  }
   // 6言語 × 幅393・320 × 文字の大きさ1倍・2倍。2画面と切りかえ、店のくわしい画面まで。
   for (const lang of process.env.ONLY_FLOW ? [] : languages) for (const [width,zoom] of [[393,1],[320,1],[320,2]]) {
     const t = screenWords(lang);

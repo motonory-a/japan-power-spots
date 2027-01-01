@@ -89,3 +89,38 @@ test('1105 特別日程と未確認日の区別',()=>{
   assert(closedOn(get('G224'),'2027-01-01'));
   assert(!get('G047').days); // 予約不可は休業ではない
 });
+
+test('1123 公式の日付と曜日が食い違う期間は確認を促す。別店舗を示さない',()=>{
+  const kak=rows.find(s=>s.name===expected.G074[0]);
+  assert.match(kak.closed,/2027年1月後半.*店に確認/);
+  for(const lang of ['en','zh','ko','fr','es']) assert.match(kak.world[lang].regularNote,/2027/);
+  for(const [id,site,addr,host] of [
+    ['G151','osm-w311253277','三島市本町2-1','www.togetsuen.co.jp'],
+    ['G224','osm-w317671247','松江市寺町151','www.furyudo.jp'],
+    ['G300','osm-w412025724','阿蘇市一の宮町宮地3075-1','asogotoya.jp']
+  ]){
+    const r=rows.find(s=>s.name===expected[id][0]);
+    assert.deepEqual([r.spot_id,r.tip,new URL(r.url).hostname],[site,addr,host]);
+  }
+});
+test('1123 公式確認61店、未検証の位置・徒歩分は足さない',()=>{
+  const batch=readFileSync('scripts/food_shops/drafts/selected1123.jsonl','utf8').trim().split('\n').map(JSON.parse);
+  assert.equal(rows.length,600);
+  assert.equal(batch.length,61);
+  const held=Object.keys(JSON.parse(read('scripts/food_shops/rules.json')).hold).map(fold);
+  for(const q of batch) assert.ok(!held.some(name=>fold(q.name).includes(name)),q.name+' は保留名に該当。別店か要確認');
+  assert.equal(new Set(batch.map(x=>x.url)).size,61);
+  for(const q of batch){
+    const hits=rows.filter(r=>r.url===q.url);
+    assert.equal(hits.length,1,q.name);
+    const s=hits[0];
+    assert.deepEqual([s.name,s.spot_id,s.tip,s.hours,s.closed],[q.name,q.spot_id,q.tip,q.hours,q.closed]);
+    assert.equal(index.spots[q.spot_id].name,q.spot);
+    assert(!s.lat&&!s.lon&&!s.walk_min);
+    for(const lang of ['en','zh','ko','fr','es']){
+      const v=s.world[lang];
+      assert(v.intro&&v.regularNote&&v.hours89);
+      assert.deepEqual(v.hours89.match(/\d+:\d+/g),q.hours.match(/\d+:\d+/g),q.name);
+    }
+  }
+});

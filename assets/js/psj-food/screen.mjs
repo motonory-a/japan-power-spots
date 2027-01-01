@@ -80,6 +80,7 @@ export function mountScreen(root, {
   const langRoot = new URL(ja ? './' : t.code + '/', siteRoot);
   const id = Math.random().toString(36).slice(2);
   const positions = new Map();
+  let activeMap = null;
   let limit = PAGE, panel = false, detach = null, alive = true, pending = false, drawn = null, before = null;
   let pictured = false;
   let ready = mode !== 'near', saveList = null;
@@ -113,13 +114,15 @@ export function mountScreen(root, {
   const start = () => scroller ? Math.max(0,root.getBoundingClientRect().top - scroller.getBoundingClientRect().top + scroller.scrollTop - 8) : 0;
   const stamp = depth => ({...window.history.state, food:{id,depth}});
   function remember(depth) {
-    positions.set(depth,{top:top(), limit, panel, key:document.activeElement?.dataset?.key});
+    // Keep the viewport in this screen's history only, never in storage or analytics.
+    const viewport = activeMap && {center:activeMap.getCenter(),zoom:activeMap.getZoom()};
+    positions.set(depth,{top:top(), limit, panel, viewport, key:document.activeElement?.dataset?.key});
   }
   function goBackTo(depth) {
     const pos = positions.get(depth);
     if (!pos) return;
     ({limit,panel} = pos);
-    render(view());
+    render(view(),pos.viewport);
     if (pos.key) root.querySelector('[data-key="' + CSS.escape(pos.key) + '"]')?.focus({preventScroll:true});
     moveTo(pos.top);
   }
@@ -502,7 +505,7 @@ export function mountScreen(root, {
   }
 
   // ---- 地図。位置を確かめた店だけ点にし、聖地は聖地として示す ----
-  function map(box,v) {
+  function map(box,v,viewport) {
     const pins = v.pins.filter(p => !v.selected || p.key === v.selected.key);
     const rows = v.selected ? [v.selected] : [...v.rows,...v.also];
     const sites = [...new Set(rows.map(s => s.spot_id))].filter(k => index.spots[k]).map(k => ({key:'',name:spotLabel(k),lat:index.spots[k].lat,lon:index.spots[k].lon}));
@@ -518,8 +521,10 @@ export function mountScreen(root, {
         for (const s of sites) L.circleMarker([s.lat,s.lon],{radius:9,color:'#fff',weight:2,fillColor:'#62409C',fillOpacity:1}).bindTooltip(h('span',{},s.name)).addTo(m);
         const off = pins.length ? showPins(L,m,pins,key => go('detail',key)) : () => {};
         const all = [...pins,...sites].map(p => [p.lat,p.lon]);
-        if (all.length) m.fitBounds(all,{maxZoom:15,padding:[30,30]});
-        detach = () => { off(); m.remove(); };
+        if (viewport) m.setView(viewport.center,viewport.zoom,{animate:false,reset:true});
+        else if (all.length) m.fitBounds(all,{maxZoom:15,padding:[30,30],animate:false});
+        if (all.length) activeMap = m;
+        detach = () => { activeMap = null; off(); m.remove(); };
       }).catch(() => canvas.remove());
     }
     box.append(h('p',{class:'pf-note'},pins.length ? t.mapBoth : t.mapSpot,' · ',v.offline ? credit : h('a',{href:copyright,...outside},credit)));
@@ -540,7 +545,7 @@ export function mountScreen(root, {
   }
 
   let day = jstDate();
-  function render(v) {
+  function render(v,viewport) {
     if (!alive) return;
     day = jstDate();
     if (!ready && !v.loading && v.catalog.length) {
@@ -562,7 +567,7 @@ export function mountScreen(root, {
     if (v.fallback) main.append(h('p',{class:'pf-status'},t.copy));
     if (v.cached === false || uncached) main.append(h('p',{class:'pf-status'},t.noCache));
     if (v.view === 'detail') detail(main,v);
-    else if (v.view === 'map') map(main,v);
+    else if (v.view === 'map') map(main,v,viewport);
     else if (v.scope === 'saved') saved(main,v);
     else if (mode === 'near') near(main,v);
     else find(main,v);
