@@ -8,8 +8,8 @@ from .approved450 import key, norm
 
 
 def append_727(src, approved, locales):
-    # Review lists are never globbed. Only the two independently selected batches enter the catalog.
-    rows = [json.loads(line) for batch in ('selected727', 'selected773')
+    # Review lists are never globbed. Only the explicitly selected batches enter the catalog.
+    rows = [json.loads(line) for batch in ('selected727', 'selected773', 'selected1105')
             for line in (Path(src) / 'drafts' / (batch + '.jsonl')).read_text(encoding='utf-8').splitlines()]
     names = {norm(r['name']) for r in approved}
     urls = {unquote(r['url']).rstrip('/') for r in approved}

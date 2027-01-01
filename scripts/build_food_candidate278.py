@@ -16,11 +16,11 @@ from food_shops.approved450 import selected
 inputs,translations=selected(src)
 assert len(inputs) == len(translations) == 55
 original = set(translations)
-# The curated files add 32 shops (727) and 7 shops (773).
+# The curated files add 32 shops (727), 7 shops (773) and 25 shops (1105).
 if (src / 'selected727.py').is_file():
     from food_shops.selected727 import append_727
     append_727(src, inputs, translations)
-    assert len(inputs) == len(translations) == 55 + 32 + 7
+    assert len(inputs) == len(translations) == 55 + 32 + 7 + 25
 prior={key(r):r for r in build.build(include_selected=False)[1]}
 assert len(prior)==420
 assert not {norm(r['name']) for r in inputs} & {norm(r['name']) for r in prior.values()}

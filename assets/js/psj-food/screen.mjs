@@ -522,8 +522,8 @@ export function mountScreen(root, {
         detach = () => { off(); m.remove(); };
       }).catch(() => canvas.remove());
     }
-    box.append(h('p',{class:'pf-note'},t.mapSpot,' · ',v.offline ? credit : h('a',{href:copyright,...outside},credit)));
-    if (rows.some(s => s.lat == null)) box.append(h('p',{class:'pf-notice'},t.mapNone));
+    box.append(h('p',{class:'pf-note'},pins.length ? t.mapBoth : t.mapSpot,' · ',v.offline ? credit : h('a',{href:copyright,...outside},credit)));
+    if (rows.some(s => s.lat == null)) box.append(h('p',{class:'pf-notice'},pins.length ? t.mapSome : t.mapNone));
     box.append(h('ul',{class:'pf-places'},rows.map(s => h('li',{},h('button',{key:'m:' + s.key, on:{click:() => go('detail',s.key)}},h('span',original,s.name),h('small',{},spotLabel(s.spot_id,s.spot)),icon('next')),
       s.lat != null ? v.offline ? h('small',{},s.lat + ', ' + s.lon) : h('a',{href:mapLink(s),...outside},t.map) : ''))));
   }
