@@ -65,10 +65,11 @@ async function route(page, { blockCdn = false } = {}) {
     check('初期表示：地図はまだ読み込まない(ボタンだけ)', (await page.$$('#map canvas')).length === 0 && !!(await page.$('#show-map')));
     if (await page.$('#show-map')) { await page.click('#show-map'); await page.waitForSelector('#map canvas', { timeout: 15000 }).catch(() => {}); }
     check('「スポットマップ」を押すと地図はCanvasで描画', (await page.$$('#map canvas')).length >= 1);
-    check('検索結果は20件ずつ表示', (await page.$$('#results .card')).length === 20);
+    // #169(1189-P)から、検索結果も最初は5件ずつ(assets/js/app.js の PAGE)。押すたびに5件ふえる
+    check('検索結果は5件ずつ表示', (await page.$$('#results .card')).length === 5);
     check('さらに表示ボタン', !!(await page.$('#more-results')));
-    await page.click('#more-results'); await page.waitForFunction(() => document.querySelectorAll('#results .card').length >= 40, null, { timeout: 10000 }).catch(() => {});
-    check('さらに表示で40件', (await page.$$('#results .card')).length === 40);
+    await page.click('#more-results'); await page.waitForFunction(() => document.querySelectorAll('#results .card').length >= 10, null, { timeout: 10000 }).catch(() => {});
+    check('さらに表示で10件', (await page.$$('#results .card')).length === 10);
     check('OSM出典表示あり', (await page.textContent('.leaflet-control-attribution')).includes('OpenStreetMap'));
     check('バナーに件数、フッターに出典', /全国[0-9,]+件/.test(await page.textContent('.trial-banner')) && (await page.textContent('footer')).includes('OpenStreetMap'));
     check('フッターにODbL', (await page.textContent('footer')).includes('ODbL'));
