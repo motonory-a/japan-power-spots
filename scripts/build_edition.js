@@ -39,7 +39,7 @@ const ZX = LANG === 'zh-cn' ? require('../data/zh-cn-extra.js') : null;
 const AMAP = !!ED.amap;
 const amapNav = (o, s, name) => `https://uri.amap.com/navigation?from=${o.lon},${o.lat},${encodeURIComponent(o.name || '')}&amp;to=${s.lon},${s.lat},${encodeURIComponent(name || '')}&amp;mode=bus&amp;coordinate=wgs84&amp;callnative=1&amp;src=japan-power-spots`;
 const amapMarker = (lat, lon, name) => `https://uri.amap.com/marker?position=${lon},${lat}&amp;name=${encodeURIComponent(name)}&amp;coordinate=wgs84&amp;callnative=1&amp;src=japan-power-spots`;
-const NEAR_UI_EN = { h: 'Near the shrines of {city}: eat, drink, shop', sub: "Checked against the shops' own sites or shop-approved listings (November 2026). Hours and prices change — see the official site before you go. No paid listings, no ranking.", kind: { cafe: 'Café', sweets: 'Sweets', meal: 'Meal', souvenir: 'Souvenirs', experience: 'Experience' }, walk: 'about {n} min walk', site: 'Official site', map: 'Map', sv: 'Storefront (Street View)', ai: "AI-made image for mood — not the shop's actual item", photo: 'Photo', caps: {} };
+const NEAR_UI_EN = { h: 'Near the shrines and temples of {city}: eat, drink, shop', sub: "Checked against the shops' own sites or shop-approved listings (November 2026). Hours and prices change — see the official site before you go. No paid listings, no ranking.", kind: { cafe: 'Café', sweets: 'Sweets', meal: 'Meal', souvenir: 'Souvenirs', experience: 'Experience' }, walk: 'about {n} min walk', site: 'Official site', map: 'Map', sv: 'Storefront (Street View)', ai: "AI-made image for mood — not the shop's actual item", photo: 'Photo', caps: {} };
 const fill = (s, o) => String(s).replace(/\{(\w+)\}/g, (m, k) => (k in o ? o[k] : m));
 
 // ---------- 共通のデータを読む(ブラウザと同じファイル) ----------
@@ -180,12 +180,14 @@ const ICON = {
   search: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3a7 7 0 0 1 5.6 11.2l5.6 5.6-1.4 1.4-5.6-5.6A7 7 0 1 1 10 3zm0 2a5 5 0 1 0 0 10 5 5 0 0 0 0-10z" fill="currentColor"/></svg>',
   map: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3 3 5v16l6-2 6 2 6-2V3l-6 2zm0 2.2 6 2v13.6l-6-2z" fill="currentColor"/></svg>'
 };
-const typeShort = (s) => (s.category === '神社' ? T.shrine : s.category === '寺院' ? T.temple : cat(s));
+const typeShort = (s) => (LANG === 'en' && EN.sites[s.wikidata]?.kind) || (s.category === '神社' ? T.shrine : s.category === '寺院' ? T.temple : cat(s));
 // スポットのカード。写真(と英語以外の名前)は開いたときに ui.js が Wikimedia Commons・Wikidata から入れる
 function spotItem(s, depth, note, small, from) {
   const b = blessings(s);
   // 都市のページでは、その都市から電車・バスでの道順(Google マップ)をすぐ開けるボタンを付ける
-  const go = from ? `<a class="ed-go" href="${AMAP ? amapNav(from, s, s.name) : `https://www.google.com/maps/dir/?api=1&amp;origin=${from.lat},${from.lon}&amp;destination=${s.lat},${s.lon}&amp;travelmode=transit`}" target="_blank" rel="noopener">${ICON.pin}${esc(T.go)}</a>` : '';
+  const access = LANG === 'en' && EN.sites[s.wikidata];
+  if (access?.mountain && note) note = 'Allow extra time for hiking. Check trail conditions.';
+  const go = from && !access?.noRoute && !access?.mountain ? `<a class="ed-go" href="${AMAP ? amapNav(from, s, s.name) : `https://www.google.com/maps/dir/?api=1&amp;origin=${from.lat},${from.lon}&amp;destination=${s.lat},${s.lon}&amp;travelmode=transit`}" target="_blank" rel="noopener">${ICON.pin}${esc(T.go)}</a>` : '';
   return `<li class="ed-spot${small ? ' ed-spot-s' : ''}${go ? ' ed-has-go' : ''}" data-q="${s.wikidata}">${go}<a href="${spotHref(s, depth)}">
     <span class="ed-thumb" aria-hidden="true"></span>
     <span class="ed-spot-body"><span class="ed-spot-name" data-label="${s.wikidata}">${esc(s.en)}</span><span class="ed-spot-ja" lang="ja">${esc(s.name)}</span>
@@ -250,7 +252,7 @@ function cityPage(c) {
     if (!inCity.length) return '';
     return `<section class="ed-sec ed-bites">
     <h2 class="ed-h2">${esc(fill(BT('biteCityH', 'One local bite after you pray, around {city}'), o))}</h2>
-    <p class="ed-sub">${esc(BT('biteSub', "The snack pilgrims have eaten at each shrine's gate for generations. We checked that every shop still sells it (November 2026)."))}</p>
+    <p class="ed-sub">${esc(BT('biteSub', "Local specialties near shrines and temples. Check availability with each shop."))}</p>
     <ul class="ed-bitecards">${biteCardList(inCity, depth)}</ul>
     ${biteCredits(inCity, depth)}
   </section>`;
@@ -486,7 +488,7 @@ function homePage() {
   const biteCards = biteCardList(BITE_ITEMS.slice(0, 12), depth);
   const biteSec = BITES ? `<section class="ed-sec ed-bites">
     <h2 class="ed-h2">${esc(BT('biteH', 'After you pray: one local bite'))}</h2>
-    <p class="ed-sub">${esc(BT('biteSub', "The snack pilgrims have eaten at each shrine's gate for generations. We checked that every shop still sells it (November 2026)."))}</p>
+    <p class="ed-sub">${esc(BT('biteSub', "Local specialties near shrines and temples. Check availability with each shop."))}</p>
     <ul class="ed-bitecards">${biteCards}</ul>
   </section>` : '';
   const cardCredits = BITES ? biteCredits(BITE_ITEMS.slice(0, 12), depth) : '';

@@ -94,6 +94,7 @@ function nearbySection(list) {
       <p class="small">Checked against the shops' own sites or shop-approved listings in ${String(NEARBY.checked || '').slice(0, 7).replace('-', '/')}. Hours, prices and menus change — please see the official site before you go. Walking times are rough. No paid listings and no ranking.</p>
     </section>`;
 }
+const reviewed = require("../data/en-reviewed.json");
 const WIKI = fs.existsSync(r('data/en-wiki.json')) ? JSON.parse(fs.readFileSync(r('data/en-wiki.json'), 'utf8')) : {};
 
 // ---------- 小さな道具 ----------
@@ -114,7 +115,7 @@ const REGION_OF = {};
 const HERITAGE = [[/世界遺産/, 'Part of a UNESCO World Heritage Site'], [/国宝/, 'Home to a designated National Treasure'], [/重要文化財/, 'Home to a designated Important Cultural Property'],
   [/特別史跡|特別名勝/, 'Special Historic Site / Special Place of Scenic Beauty'], [/史跡|名勝/, 'Historic Site / Place of Scenic Beauty'], [/天然記念物/, 'Natural Monument of Japan']];
 function heritageEn(h) { for (const [re, t] of HERITAGE) if (re.test(h || '')) return t; return ''; }
-const cat = (s) => EN.categories[s.category] || s.category;
+const cat = (s) => EN.sites[s.wikidata]?.kind || EN.categories[s.category] || s.category;
 const pref = (s) => EN.prefectures[s.prefecture_code] || '';
 function article(word) { return /^[aeiou]/i.test(word) ? 'an' : 'a'; }
 function fmtMin(m) {
@@ -134,7 +135,7 @@ POOL.slice().sort((a, b) => (b.fame - a.fame) || (a.wikidata < b.wikidata ? -1 :
   let n = 2; const base = slug;
   while (used[slug]) slug = base + '-' + (n++);
   used[slug] = true;
-  pages.push({ s, name, slug });
+  pages.push({ s, name: EN.sites[s.wikidata]?.name || name, slug });
 });
 // 同じ英語の題名になる同名の寺社は、市の名前を足して区別する(PSJ-LINK-866。品質テスト係 2026-12-30:
 // 手で直した題名が毎週の作り直しで消えて、同じ題名に戻っていたため、作る側で足す)。英語の市名が無い市は日本語のまま。
@@ -248,10 +249,12 @@ function spotPage(p) {
   const { s, name, slug } = p;
   const url = SITE + 'en/spots/' + slug + '.html';
   const original = WIKI[s.wikidata] || {};
-  // Preserve the source wording and credit. Only collapse redundant spacing.
-  const w = {...original, x: original.x && original.x.replace(/\s+/g, ' ').trim()};
-  const bless = (s.wishesInferred || []).map((k) => EN.wishes[k]).filter(Boolean);
-  const feats = (s.wishes || []).filter((k) => (s.wishesInferred || []).indexOf(k) === -1 && EN.wishes[k] && ['神社', '寺院'].indexOf(k) === -1).map((k) => EN.wishes[k]);
+  // Leave the original extract in en-wiki.json. Credit adapted excerpts in place.
+  const { noRoute, mountain } = EN.sites[s.wikidata] || {};
+  const correction = reviewed[s.wikidata];
+  const w = {...original, x: correction || original.x && original.x.replace(/\s+/g, ' ').trim()};
+  const bless = noRoute ? [] : (s.wishesInferred || []).map((k) => EN.wishes[k]).filter(Boolean);
+  const feats = noRoute ? [] : (s.wishes || []).filter((k) => (s.wishesInferred || []).indexOf(k) === -1 && EN.wishes[k] && ['神社', '寺院'].indexOf(k) === -1).map((k) => EN.wishes[k]);
   const her = heritageEn(s.heritage);
   const cities = nearestCities(s);
   const c = cat(s);
@@ -264,7 +267,7 @@ function spotPage(p) {
     'togetsukyo-bridge': 'Togetsukyo Bridge spans the Katsura River in Arashiyama, western Kyoto.'
   })[slug];
   if (editorial) intro = editorial;
-  const desc = editorial ? editorial + " Explore possible dates using Nine Star Ki." : (sharedSummary.has(slug)
+  const desc = noRoute ? correction : editorial ? editorial + " Explore possible dates using Nine Star Ki." : (sharedSummary.has(slug)
     ? p.title.split(' | ')[0] + '. View the location, nearby places and visitor information for this site in ' + where + '.'
     : (w.x ? w.x.split(/(?<=\.)\s/)[0] + ' ' : intro + ' ') + `Explore possible dates using Nine Star Ki.`);
   const title = p.title;
@@ -275,13 +278,14 @@ function spotPage(p) {
     address: { '@type': 'PostalAddress', addressRegion: pref(s), addressCountry: 'JP' },
     sameAs: ['https://www.wikidata.org/wiki/' + s.wikidata].concat(w.u ? [w.u] : []).concat(s.verified && s.verified.official ? [s.verified.official] : [])
   };
+  if (noRoute) { delete ld.geo; ld['@type'] = 'Place'; }
   const crumbs = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
     { '@type': 'ListItem', position: 1, name: 'Japan Power Spot Journey', item: SITE + 'en/' },
     { '@type': 'ListItem', position: 2, name: 'All spots', item: SITE + 'en/spots/' },
     { '@type': 'ListItem', position: 3, name, item: url }] };
   const near = nearby(s);
   const courses = coursesOf[s.wikidata] || [];
-  const data = { q: s.wikidata, n: name, j: s.name, lat: s.lat, lon: s.lon, s: slug, c: s.category, p: s.prefecture_code };
+  const data = noRoute ? { q: s.wikidata, n: name, j: s.name, s: slug, restricted: true } : { q: s.wikidata, n: name, j: s.name, lat: s.lat, lon: s.lon, s: slug, c: s.category, p: s.prefecture_code };
   const gmaps = 'https://www.google.com/maps/search/?api=1&query=' + s.lat + ',' + s.lon;
 
   return head({ title, desc, url, extra: foodHead(s) + `<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
@@ -296,20 +300,20 @@ function spotPage(p) {
         <p class="en-jp" lang="ja">${esc(s.name)}</p>
         <p class="en-meta">${esc(c)} · ${esc(pref(s))}${s.verified ? ' · <span class="en-ok">✓ Checked on the official website</span>' : ''}</p>
       </div>
-      <div id="save-slot"></div>
+${noRoute ? '' : '      <div id="save-slot"></div>'}
     </div>
-    <div id="photo-slot" class="en-spot-photo"></div>
+${noRoute ? '' : '    <div id="photo-slot" class="en-spot-photo"></div>'}
 ${ENTRY_CARDS[s.wikidata] ? '    ' + entryCard(ENTRY_CARDS[s.wikidata]) : ''}    <section class="en-spot-sec">
       <h2>About</h2>
-      ${editorial && w.x ? '<p>'+esc(editorial)+'</p>' : ''}${w.x ? `<p>${esc(w.x)}</p><p class="small">From <a href="${esc(w.u)}" target="_blank" rel="noopener">Wikipedia</a>, licensed under <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>.${original.x !== w.x ? " Spacing adjusted." : ""}</p>` : `<p>${esc(intro)}</p>`}
+      ${correction && !original.u ? `<p>${esc(correction)}</p>` : editorial && w.x ? '<p>'+esc(editorial)+'</p>' : ''}${w.x && (!correction || original.u) ? `<p>${esc(w.x)}</p><p class="small">From <a href="${esc(w.u)}" target="_blank" rel="noopener">Wikipedia</a>, licensed under <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>.${correction ? " Adapted for factual accuracy and visitor safety." : original.x !== w.x ? " Spacing adjusted." : ""}</p>` : correction ? '' : `<p>${esc(intro)}</p>`}
       ${bless.length ? `<p><b>Traditionally visited for:</b></p><div class="en-tags">${bless.map((b) => `<span class="en-tag">${esc(b)}</span>`).join('')}</div>` : ''}
       ${feats.length ? `<p><b>What you'll find:</b> ${esc(feats.join(', '))}</p>` : ''}
       ${her ? `<p><b>Heritage:</b> ${esc(her)}</p>` : ''}
       <p class="small">These associations reflect local traditions. They do not guarantee a particular outcome.</p>
     </section>
-${BITE_ON && BITE_OF[s.wikidata] ? '    ' + biteSection(BITE_OF[s.wikidata], '../../') + '\n' : ''}${NEAR_ON && NEARBY.spots[s.wikidata] ? '    ' + nearbySection(NEARBY.spots[s.wikidata]) + '\n' : ''}    <section class="en-spot-sec">
+${BITE_ON && BITE_OF[s.wikidata] ? '    ' + biteSection(BITE_OF[s.wikidata], '../../') + '\n' : ''}${NEAR_ON && NEARBY.spots[s.wikidata] ? '    ' + nearbySection(NEARBY.spots[s.wikidata]) + '\n' : ''}    ${noRoute ? '' : `<section class="en-spot-sec">
       <h2>Getting there</h2>
-      <ul>${cities.map((x) => `<li>From ${esc(x.label)}: ${fmtMin(x.min)} by train &amp; bus (${Math.round(x.km)} km, rough estimate)</li>`).join('')}</ul>
+      ${mountain ? '<p>Allow extra time for hiking. Check trail closures and conditions before setting out.</p>' : `<ul>${cities.map((x) => `<li>From ${esc(x.label)}: ${fmtMin(x.min)} by train &amp; bus (${Math.round(x.km)} km, rough estimate)</li>`).join('')}</ul>`}
       ${s.verified && s.verified.official ? `<p><a href="${esc(s.verified.official)}" target="_blank" rel="noopener">Official website</a> (Japanese) — please check opening hours before you go.</p>` : ''}
       <p><a class="btn-sub en-btn" href="${gmaps}" target="_blank" rel="noopener">Open in Google Maps</a></p>
       <div id="spot-map" class="en-spot-map" aria-label="Map of ${esc(name)}"></div>
@@ -326,7 +330,7 @@ ${BITE_ON && BITE_OF[s.wikidata] ? '    ' + biteSection(BITE_OF[s.wikidata], '..
     </section>
     ${courses.length ? `<section class="en-spot-sec"><h2>Model routes with this place</h2><ul>${courses.map((c2) => `<li><a href="../cities/">${esc((EN.courses[c2.id] || [c2.title])[0])}</a></li>`).join('')}</ul></section>` : ''}
     ${near.length ? `<section class="en-spot-sec"><h2>Nearby sacred sites</h2><ul class="en-near">${near.map((x) => `<li><a href="${x.p.slug}.html">${esc(x.p.name)}</a> <span class="small">${esc(cat(x.p.s))} · ${x.km.toFixed(1)} km</span></li>`).join('')}</ul></section>` : ''}
-    <p class="en-cta"><a class="btn-main en-btn" href="../finder/">Explore more sacred sites</a></p>
+`}    <p class="en-cta"><a class="btn-main en-btn" href="../finder/">Explore more sacred sites</a></p>
   </article>
 </main>
 ${FOOT}<script>var SPOT = ${JSON.stringify(data).replace(/</g, "\\u003c")};</script>
@@ -339,7 +343,7 @@ ${FOOT}<script>var SPOT = ${JSON.stringify(data).replace(/</g, "\\u003c")};</scr
 <script src="../../assets/js/photos.js"></script>
 <script src="../i18n-en.js"></script>
 <script src="../mylist.js"></script>
-<script src="../spot.js"></script>
+${noRoute ? '' : '<script src="../spot.js"></script>'}
 <script src="../../assets/js/pwa.js" defer></script>
 </body>
 </html>
@@ -362,7 +366,7 @@ function indexPage() {
     desc: `${pages.length} famous shrines, temples, sacred trees, waterfalls and mountains across Japan, with traditional blessings, access and your lucky days to visit.`, url }) +
     `<main class="ed-main ed-tool en-index">
   <section class="panel"><h1 class="en-spot-title">All power spots</h1>
-  <p>${pages.length} well-known shrines, temples and sacred places across Japan. Each page shows what the place is traditionally visited for, how to get there, and your lucky days to visit.</p>
+  <p>${pages.length} well-known shrines, temples and sacred places across Japan. Pages may include traditional associations, travel estimates and suggested dates.</p>
   <p class="en-jump">${order.filter((rg) => regions[rg]).map((rg) => `<a href="#${slugify(rg)}">${esc(rg)}</a>`).join(' · ')}</p></section>
 ${body}
 </main>

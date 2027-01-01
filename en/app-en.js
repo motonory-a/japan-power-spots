@@ -32,6 +32,7 @@
   var EXC = EN.exclude || null;   // places not suggested in this language (例：中国語・韓国語版では靖国神社・護国神社を出さない)
   var EXC_RE = EXC && EXC.nameRe ? new RegExp(EXC.nameRe) : null;
   var POOL = EnPool.build(window.ALL_SPOTS || []).filter(function (s) {
+    if (LANG === "en" && EN.sites[s.wikidata]?.noRoute) return false;
     return !EXC || ((EXC.q || []).indexOf(s.wikidata) === -1 && !(EXC_RE && EXC_RE.test(s.name)));
   });
   var LBL = window.EN_LABELS || {};   // English name, page slug, enwiki title (data/en-labels.js)
@@ -110,6 +111,7 @@
     var kana = /[\u3040-\u30ff]/;
     if (LANG !== 'en' && l && l.n && (LANG === 'zh' ? !kana.test(l.n) : !/[\u3040-\u30ff\u4e00-\u9fff]/.test(l.n))) return l.n;
     if (LANG === 'zh') return '';
+    if (LANG === "en" && EN.sites[q]?.name) return EN.sites[q].name;
     if (EN.names && EN.names[q]) return EN.names[q];
     if (LBL[q] && LBL[q][0]) return LBL[q][0];
     if (l && l.n && !/[\u3040-\u30ff\u4e00-\u9fff]/.test(l.n)) return l.n;
@@ -433,7 +435,7 @@
     var body = el('div', 'en-card-body');
     body.append(nameBlock(s));
     var meta = el('p', 'en-meta');
-    meta.textContent = (EN.categories[s.category] || s.category) + ' · ' + (EN.prefectures[s.prefecture_code] || '') +
+    meta.textContent = ((LANG === 'en' && EN.sites[s.wikidata]?.kind) || EN.categories[s.category] || s.category) + ' · ' + (EN.prefectures[s.prefecture_code] || '') +
       ' · ' + U('byMode', { t: fmtMin(s.minutes), m: EN.modes[ctx.mode].lower || EN.modes[ctx.mode].label.toLowerCase() }) + (s.island ? ' (' + U('islandNote') + ')' : '') + ' (' + fmtKm(s.km) +
       (s.direction && s.direction !== '—' ? SEP + (EN.palaces[s.direction] || s.direction) : '') + ')';
     body.append(meta);
@@ -629,7 +631,7 @@
           var li = el('li');
           var a = link(gmapsDir(origin, s, mode), enName(s) || s.name);
           if (!enName(s)) a.lang = 'ja';
-          li.append(a, document.createTextNode(' — ' + (EN.categories[s.category] || s.category) + SEP + (EN.prefectures[s.prefecture_code] || '') + SEP + fmtMin(s.minutes)));
+          li.append(a, document.createTextNode(' — ' + ((LANG === 'en' && EN.sites[s.wikidata]?.kind) || EN.categories[s.category] || s.category) + SEP + (EN.prefectures[s.prefecture_code] || '') + SEP + fmtMin(s.minutes)));
           ul.append(li);
         });
         det.append(ul);
@@ -809,7 +811,7 @@
         x.pick.forEach(function (s) {
           var it = el('div', 'en-day-item');
           it.append(nameBlock(s, 'h4'));
-          it.append(el('p', 'en-meta', (EN.categories[s.category] || s.category) + ' · ' + U('byMode', { t: fmtMin(s.minutes), m: EN.modes.transit.lower || EN.modes.transit.label.toLowerCase() }) + ' (' + fmtKm(s.km) + ')'));
+          it.append(el('p', 'en-meta', ((LANG === 'en' && EN.sites[s.wikidata]?.kind) || EN.categories[s.category] || s.category) + ' · ' + U('byMode', { t: fmtMin(s.minutes), m: EN.modes.transit.lower || EN.modes.transit.label.toLowerCase() }) + ' (' + fmtKm(s.km) + ')'));
           if (s.fortune) {
             var f = EN.fortune[s.fortune.mark] || EN.fortune['―'];
             it.append(el('p', 'en-fortune en-' + (s.km < 1 ? 'neutral' : f.cls), s.km < 1 ? U('closeHotel') : s.fortune.mark + ' ' + (s.fortune.mark === '×' ? U('notLuckyButBest') : f.text + U('onThatDay'))));
