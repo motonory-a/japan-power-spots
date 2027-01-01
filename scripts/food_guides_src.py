@@ -10,7 +10,7 @@ PAGES = {}
 PAGES['gourmet-guide'] = {
 'meta': {
  'ja': ('日本の食べ方ガイド｜知っておくと安心な食事のマナー', 'いただきます、お箸のタブー、麺をすする理由、お通し、チップ、食べ歩きのマナー、だしとうま味。日本で食事をする前に知っておくと安心なことを、やさしくまとめました。', '日本の食べ方ガイド', '知っておくと、もっとおいしく、もっと安心。<br>日本の食卓の「小さな決まりごと」を10個だけ。'),
- 'en': ('How to Eat in Japan | Simple table manners for visitors', 'Itadakimasu, chopstick taboos, why slurping is fine, otōshi, no tipping, eating while walking, and dashi and umami. Ten simple things to know before you eat in Japan.', 'How to Eat in Japan', 'Know these and every meal feels easier.<br>Just ten small customs of the Japanese table.'),
+ 'en': ('How to Eat in Japan | Simple table manners for visitors', 'Itadakimasu, chopstick taboos, why slurping is fine, otōshi, no tipping, eating while walking, and dashi and umami. Ten simple things to know before you eat in Japan.', 'How to Eat in Japan', 'Know these and every meal feels easier.<br>Ten tips for dining in Japan.'),
  'zh': ('日本用餐指南｜旅客必知的餐桌禮儀', '「いただきます」、筷子的禁忌、吃麵出聲的理由、居酒屋的小菜、不用給小費、邊走邊吃的禮儀、高湯與鮮味。在日本用餐前值得知道的10件事。', '日本用餐指南', '知道這些，吃得更安心、更美味。<br>日本餐桌上的10個小規矩。'),
  'ko': ('일본 식사 가이드｜여행자를 위한 식사 매너', '이타다키마스, 젓가락 금기, 면을 소리 내어 먹는 이유, 오토시, 팁 문화, 걸으며 먹기 매너, 다시와 감칠맛. 일본에서 식사하기 전에 알아 두면 좋은 10가지.', '일본 식사 가이드', '알아 두면 더 맛있고 더 편해요.<br>일본 식탁의 작은 약속 10가지.'),
  'fr': ('Manger au Japon | Les bonnes manières à table, simplement', 'Itadakimasu, tabous des baguettes, pourquoi on aspire les nouilles, l’otōshi, pas de pourboire, manger en marchant, dashi et umami. Dix choses à savoir avant de manger au Japon.', 'Manger au Japon', 'Quelques repères pour des repas plus sereins.<br>Dix petites coutumes de la table japonaise.'),
@@ -43,7 +43,7 @@ PAGES['gourmet-guide'] = {
  }, ['讃岐うどん', '博多ラーメン', '信州そば']),
  ('博多ラーメン', {
   'ja': ('ラーメン店の「食券機」', '入口に券売機があるお店では、先にボタンで料理を選んでお金を払い、出てきた券をお店の人に渡します。写真があれば、食べたい料理と見比べてみましょう。迷ったら、メニューを指して「どのボタンですか」と聞いてみてください。現金だけの機械もあるので、小銭や千円札があると安心です。'),
-  'en': ('Ticket machines at noodle shops', 'If there is a machine by the door, choose your dish there, pay, and hand the ticket to the staff. Many buttons have photos, so you do not need to read Japanese. Some machines take cash only, so keep coins and 1,000-yen notes handy.'),
+  'en': ('Ticket machines at noodle shops', 'If there is a machine by the door, choose your dish there, pay, and hand the ticket to the staff. Some machines show photos. Ask staff if you’re unsure what to select. Some machines take cash only, so keep coins and 1,000-yen notes handy.'),
   'zh': ('拉麵店的「餐券機」', '門口有售票機的店，要先按按鈕選餐、付錢，再把餐券交給店員。很多按鈕附有照片，看不懂日文也沒關係。有些機器只收現金，準備些零錢和千元鈔比較安心。'),
   'ko': ('라멘 가게의 "식권 자판기"', '입구에 자판기가 있는 가게에서는 먼저 버튼으로 메뉴를 고르고 돈을 낸 뒤, 나온 식권을 직원에게 건넵니다. 사진이 있는 버튼이 많아 일본어를 몰라도 괜찮아요. 현금만 되는 기계도 있으니 동전과 천 엔 지폐가 있으면 편해요.'),
   'fr': ('Les distributeurs de tickets', 'Si une machine se trouve à l’entrée, choisissez votre plat, payez, puis donnez le ticket au personnel. Beaucoup de boutons ont des photos : pas besoin de lire le japonais. Certaines machines n’acceptent que les espèces ; gardez de la monnaie et des billets de 1 000 yens.'),
@@ -103,7 +103,7 @@ PAGES['gourmet-guide'] = {
 PAGES['gourmet-shrine'] = {
 'meta': {
  'ja': ('門前グルメと神さまの食｜神饌・精進料理・縁起物', 'お参りのあとに味わいたい門前の名物、神さまにお供えする神饌と直会、お寺の精進料理、縁起のいい食べ物。食べ物から、日本の神社とお寺の文化をやさしく紹介します。', '門前グルメと神さまの食', 'お参りのあとの一皿には、意味がある。<br>神さま・仏さまとつながる、日本の食のお話。'),
- 'en': ('Food of Shrines and Temples | Offerings, shōjin ryōri and lucky foods', 'Treats sold on the way to shrines, food offered to the gods, Buddhist temple cuisine, and foods eaten for good luck. A gentle introduction to Japanese shrine and temple culture through food.', 'Food of Shrines and Temples', 'The snack after your shrine visit has a story.<br>How Japanese food connects with the gods and the Buddha.'),
+ 'en': ('Food at Shrines and Temples | Offerings, shōjin ryōri and lucky foods', 'Treats sold on the way to shrines, food offered to the gods, Buddhist temple cuisine, and foods eaten for good luck. A gentle introduction to Japanese shrine and temple culture through food.', 'Food at Shrines and Temples', 'The snack after your shrine visit has a story.<br>How Japanese food connects with the gods and the Buddha.'),
  'zh': ('門前美食與神明的食物｜神饌・精進料理・吉祥食物', '參拜後想品嚐的門前名產、獻給神明的神饌與直會、寺院的精進料理、討吉利的食物。從食物認識日本神社與寺院的文化。', '門前美食與神明的食物', '參拜後的那一口，背後有故事。<br>與神佛相連的日本飲食文化。'),
  'ko': ('신사 앞 먹거리와 신의 음식｜신찬·사찰 음식·길한 음식', '참배 후에 맛보고 싶은 신사 앞 명물, 신에게 바치는 신찬과 나오라이, 절의 쇼진 요리, 복을 부르는 음식. 음식으로 만나는 일본 신사와 절의 문화.', '신사 앞 먹거리와 신의 음식', '참배 후의 한 입에는 이야기가 있어요.<br>신과 부처와 이어지는 일본의 음식 이야기.'),
  'fr': ('La cuisine des sanctuaires et des temples | Offrandes, shōjin ryōri et mets porte-bonheur', 'Douceurs des allées de sanctuaires, offrandes aux divinités, cuisine bouddhiste des temples et mets porte-bonheur : la culture des sanctuaires et temples japonais racontée par la nourriture.', 'La cuisine des sanctuaires et des temples', 'La douceur après la visite a une histoire.<br>Comment la cuisine japonaise rejoint les dieux et le Bouddha.'),
@@ -128,7 +128,7 @@ PAGES['gourmet-shrine'] = {
  }, ['胡麻豆腐', '日光の湯葉', '湯豆腐']),
  ('赤福餅', {
   'ja': ('門前町の名物は、旅人へのおもてなし', '昔から、大きな神社やお寺の参道には、遠くから歩いてきた参拝者のためのお店が並びました。伊勢神宮の門前では赤福餅や伊勢うどん、出雲大社の門前では出雲そばが親しまれています。お参りのあとにその土地の味をいただくのも、昔からの旅の楽しみです。'),
-  'en': ('Temple-town treats: a welcome for travelers', 'For centuries, shops have lined the approaches to great shrines and temples to feed pilgrims who walked a long way. Akafuku mochi and Ise udon near Ise Jingu, Izumo soba near Izumo Taisha: tasting the local food after your visit is a pleasure travelers have enjoyed for generations.'),
+  'en': ('Treats near shrines and temples: a welcome for travelers', 'For centuries, shops have lined the approaches to great shrines and temples to feed pilgrims who walked a long way. Akafuku mochi and Ise udon near Ise Jingu, Izumo soba near Izumo Taisha: tasting the local food after your visit is a pleasure travelers have enjoyed for generations.'),
   'zh': ('門前町的名產，是對旅人的款待', '自古以來，大神社和寺院的參道上就開滿了店，招待遠道走來的參拜者。伊勢神宮旁的赤福餅、伊勢烏龍麵，出雲大社旁的出雲蕎麥麵。參拜後品嚐當地的味道，是自古以來旅行的樂趣。'),
   'ko': ('절·신사 앞 마을의 명물은 나그네를 위한 대접', '예로부터 큰 신사와 절의 참배길에는 먼 길을 걸어온 참배객을 위한 가게가 늘어섰습니다. 이세 신궁 옆의 아카후쿠모치와 이세 우동, 이즈모 대사 옆의 이즈모 소바. 참배 후에 그 지역의 맛을 즐기는 것도 오래된 여행의 즐거움이에요.'),
   'fr': ('Les spécialités des bourgs de temples, un accueil pour les voyageurs', 'Depuis des siècles, des boutiques bordent les allées des grands sanctuaires et temples pour nourrir les pèlerins venus de loin. L’akafuku mochi et les udon d’Ise près d’Ise Jingu, les soba d’Izumo près d’Izumo Taisha : goûter la cuisine locale après la visite est un plaisir de voyageur très ancien.'),
@@ -163,7 +163,7 @@ PAGES['gourmet-shrine'] = {
 
 UI = {
  'ja': {'back': '← ご当地グルメ図鑑', 'see': 'この料理を見る', 'other': 'あわせて読みたい', 'credit': '写真', 'site': '開運パワースポット巡り', 'run': '運営：アッキー', 'foot': '内容は2026年11月時点のものです。お店や行事の情報は変わることがあります。', 'guide': '日本の食べ方ガイド', 'shrine': '門前グルメと神さまの食', 'toGourmet': 'ご当地グルメ図鑑で331品を写真で見る'},
- 'en': {'back': '← Local Food Guide', 'see': 'See this dish', 'other': 'Read next', 'credit': 'Photo', 'site': 'Japan Power Spot Journey', 'run': 'by Akki', 'foot': 'Information as of November 2026. Shops and events may change.', 'guide': 'How to Eat in Japan', 'shrine': 'Food of Shrines and Temples', 'toGourmet': 'See all 331 dishes in photos in the Local Food Guide'},
+ 'en': {'back': '← Local Food Guide', 'see': 'See this dish', 'other': 'Read next', 'credit': 'Photo', 'site': 'Japan Power Spot Journey', 'run': 'by Akki', 'foot': 'Information as of November 2026. Shops and events may change.', 'guide': 'How to Eat in Japan', 'shrine': 'Food at Shrines and Temples', 'toGourmet': 'Explore the illustrated food guide in the Local Food Guide'},
  'zh': {'back': '← 日本在地美食圖鑑', 'see': '看這道料理', 'other': '延伸閱讀', 'credit': '照片', 'site': '日本能量景點之旅', 'run': 'Akki', 'foot': '內容為2026年11月的資訊，店家與活動可能會變動。', 'guide': '日本用餐指南', 'shrine': '門前美食與神明的食物', 'toGourmet': '在美食圖鑑用照片看全部331道料理'},
  'ko': {'back': '← 일본 지역 음식 도감', 'see': '이 요리 보기', 'other': '함께 읽기', 'credit': '사진', 'site': '일본 파워스폿 여행', 'run': 'Akki', 'foot': '2026년 11월 기준 정보입니다. 가게와 행사 정보는 바뀔 수 있어요.', 'guide': '일본 식사 가이드', 'shrine': '신사 앞 먹거리와 신의 음식', 'toGourmet': '음식 도감에서 331가지 요리를 사진으로 보기'},
  'fr': {'back': '← Guide de la cuisine locale', 'see': 'Voir ce plat', 'other': 'À lire aussi', 'credit': 'Photo', 'site': 'Japan Power Spot Journey', 'run': 'Akki', 'foot': 'Informations de novembre 2026. Boutiques et événements peuvent changer.', 'guide': 'Manger au Japon', 'shrine': 'La cuisine des sanctuaires et des temples', 'toGourmet': 'Voir les 331 plats en photos dans le guide'},

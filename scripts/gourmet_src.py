@@ -156,7 +156,7 @@ G = {
  ('のどぐろ', 'Nodoguro (rosy seabass)', '脂がのった高級魚。塩焼きや炙りで', 'Rich, prized fish, grilled or seared'),
  ('かぶら寿司', 'Kabura-zushi', 'かぶでぶりをはさみ、麹で漬けた冬の味', 'Turnip and yellowtail fermented with koji'),
  ('金沢カレー', 'Kanazawa curry', '濃いルーにカツとキャベツ。ステンレス皿で', 'Thick curry with cutlet and cabbage on a steel plate'),
- ('能登丼', 'Noto-don', '能登の米と魚で作る、地元のどんぶり', 'Rice bowls made with Noto rice and seafood'),
+ ('能登丼', 'Noto-don', '能登の米と魚で作る、地元のどんぶり', 'Rice bowls made with Noto rice and local ingredients'),
  ('大根ずし', 'Daikon-zushi', '大根と身欠きにしんを麹で漬けた、冬の保存食', 'Daikon and herring fermented with koji'),
  ('とり野菜', 'Tori yasai nabe', '鶏肉と野菜を味噌で煮る、能登の鍋', 'Chicken and vegetables simmered in miso'),
 ],
@@ -298,7 +298,7 @@ G = {
 ],
 '広島県': [
  ('広島風お好み焼き', 'Hiroshima okonomiyaki', '生地・キャベツ・そばを重ねて焼く', 'Layers of batter, cabbage and noodles'),
- ('牡蠣', 'Oysters', '日本一の産地。冬が旬', 'Japan\'s top oyster region, best in winter'),
+ ('牡蠣', 'Oysters', '日本一の産地。冬が旬', 'Hiroshima is known for its oysters, especially in winter.'),
  ('もみじ饅頭', 'Momiji manju', '宮島名物の、もみじの形のおまんじゅう', 'Maple-leaf-shaped cakes from Miyajima'),
  ('あなご飯', 'Anago-meshi', '宮島口の名物。焼いたあなごをごはんに', 'Grilled conger eel over rice, a Miyajima classic'),
  ('牡蠣の土手鍋', 'Oyster dote-nabe', '鍋のふちに味噌を塗って、かきを煮る', 'Oysters simmered in a pot lined with miso'),
@@ -351,7 +351,7 @@ G = {
 '福岡県': [
  ('博多ラーメン', 'Hakata ramen', '白い豚骨スープに極細麺。替え玉もどうぞ', 'Creamy pork broth, thin noodles and refills'),
  ('もつ鍋', 'Motsunabe', 'もつとキャベツ、にらをたっぷり煮る鍋', 'Hot pot of offal, cabbage and garlic chives'),
- ('明太子', 'Mentaiko', 'ぴりっと辛い、たらこの漬けもの', 'Spicy marinated cod roe'),
+ ('明太子', 'Mentaiko', 'ぴりっと辛い、たらこの漬けもの', 'Spicy marinated pollock roe'),
  ('がめ煮', 'Gameni', '鶏肉と根菜を煮た、博多のお祝いの煮物', 'Chicken and root vegetables simmered for celebrations'),
  ('久留米やきとり', 'Kurume yakitori', '焼き鳥の店が多い久留米。豚バラ巻きなども', 'Kurume\'s many yakitori bars, with pork-wrapped skewers too'),
  ('博多うどん', 'Hakata udon', 'やわらかい麺に、ごぼう天がよく合う', 'Soft udon, best with burdock tempura'),
